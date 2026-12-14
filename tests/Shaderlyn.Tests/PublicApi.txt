@@ -1062,6 +1062,16 @@ Shaderlyn.Core.Diagnostics.TextReplacement :: static System.Boolean op_Inequalit
 Shaderlyn.Core.Diagnostics.TextReplacement :: virtual System.Boolean Equals(System.Object)
 Shaderlyn.Core.Diagnostics.TextReplacement :: virtual System.Int32 GetHashCode()
 Shaderlyn.Core.Diagnostics.TextReplacement :: virtual System.String ToString()
+Shaderlyn.Core.Localization.ShaderlynLanguage : enum (System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable)
+Shaderlyn.Core.Localization.ShaderlynLanguage :: English = 1
+Shaderlyn.Core.Localization.ShaderlynLanguage :: Japanese = 0
+Shaderlyn.Core.Localization.ShaderlynLocalization : static class
+Shaderlyn.Core.Localization.ShaderlynLocalization :: static Shaderlyn.Core.Localization.ShaderlynLanguage CurrentLanguage { get; }
+Shaderlyn.Core.Localization.ShaderlynLocalization :: static Shaderlyn.Core.Localization.ShaderlynLanguage DefaultLanguage { get; set; }
+Shaderlyn.Core.Localization.ShaderlynLocalization :: static System.Boolean TryParseLanguage(System.String, out Shaderlyn.Core.Localization.ShaderlynLanguage)
+Shaderlyn.Core.Localization.ShaderlynLocalization :: static System.IDisposable Use(Shaderlyn.Core.Localization.ShaderlynLanguage)
+Shaderlyn.Core.Localization.ShaderlynLocalization :: static System.Nullable`1[Shaderlyn.Core.Localization.ShaderlynLanguage] FromEnvironment()
+Shaderlyn.Core.Localization.ShaderlynLocalization :: static System.String EnvironmentVariableName
 Shaderlyn.Core.Syntax.SymbolCondition : struct (System.IEquatable`1[Shaderlyn.Core.Syntax.SymbolCondition])
 Shaderlyn.Core.Syntax.SymbolCondition :: Shaderlyn.Core.Syntax.SymbolCondition And(Shaderlyn.Core.Syntax.SymbolCondition)
 Shaderlyn.Core.Syntax.SymbolCondition :: Shaderlyn.Core.Syntax.SymbolCondition Assume(System.Func`2[System.String,System.Nullable`1[System.Boolean]])
