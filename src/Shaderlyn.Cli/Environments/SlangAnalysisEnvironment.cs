@@ -51,7 +51,7 @@ internal sealed class SlangAnalysisEnvironment(ShaderlynConfiguration configurat
             ? []
             : [.. configuration.Units
                 .Where(unit => unit.Entry is not null && unit.Matches(text.FilePath))
-                .Select(unit => new ShaderEntryPoint(unit.Entry!, "設定ファイルの entry", Stage: StageOf(unit.Stage)))];
+                .Select(unit => new ShaderEntryPoint(unit.Entry!, SR.ConfigEntryOrigin, Stage: StageOf(unit.Stage)))];
 
     /// <summary>slangc の -stage の名前に当たるステージ。レイトレーシングのステージと、書いていない場合は <see langword="null"/>。</summary>
     private static HlslShaderStage? StageOf(string? stage) => stage switch

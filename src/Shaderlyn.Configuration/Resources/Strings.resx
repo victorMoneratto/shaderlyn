@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="FailedToReadConfigurationFile" xml:space="preserve">
+    <value>設定ファイルを読み込めません: {0}</value>
+  </data>
+  <data name="ConfigurationRootMustBeMapping" xml:space="preserve">
+    <value>設定ファイルの最上位はキーと値の対でなければなりません。</value>
+  </data>
+  <data name="VersionMustBeInteger" xml:space="preserve">
+    <value>version には整数を指定してください ('{0}')。</value>
+  </data>
+  <data name="ConfigurationVersionNewerThanTool" xml:space="preserve">
+    <value>設定ファイルのバージョン {0} はこのツールより新しいものです (対応しているバージョン: {1})。解釈できない設定は無視されます。</value>
+  </data>
+  <data name="NonScalarRoot" xml:space="preserve">
+    <value>{0} には値を 1 つだけ書いてください。並びやキーと値の対は書けません。</value>
+  </data>
+  <data name="NonScalarInSection" xml:space="preserve">
+    <value>{0} の {1} には値を 1 つだけ書いてください。並びやキーと値の対は書けません。</value>
+  </data>
+  <data name="NonScalarInSymbolsItem" xml:space="preserve">
+    <value>symbols の要素の {0} には値を 1 つだけ書いてください。並びやキーと値の対は書けません。</value>
+  </data>
+  <data name="NonScalarInUnitsItem" xml:space="preserve">
+    <value>units の要素の {0} には値を 1 つだけ書いてください。並びやキーと値の対は書けません。</value>
+  </data>
+  <data name="NonScalarInRule" xml:space="preserve">
+    <value>ルール {0} の {1} には値を 1 つだけ書いてください。並びやキーと値の対は書けません。</value>
+  </data>
+  <data name="SectionMustBeMapping" xml:space="preserve">
+    <value>{0}: にはキーと値の対を指定してください。</value>
+  </data>
+  <data name="ProfileShouldBeUnderUnitySection" xml:space="preserve">
+    <value>profile は unity: の節の下に書いてください。Unity の環境だけの設定です。節の外の profile も読み込みます。</value>
+  </data>
+  <data name="ProfileSpecifiedBothRootAndUnity" xml:space="preserve">
+    <value>profile が節の外と unity: の節の両方にあります。unity: の節の '{0}' を使用します。節の外の profile は消してください。</value>
+  </data>
+  <data name="UnrealVirtualPathsMustBeMapping" xml:space="preserve">
+    <value>unreal: の virtual-paths には、仮想パスとフォルダーの対を書いてください。</value>
+  </data>
+  <data name="VirtualPathMustStartWithSlash" xml:space="preserve">
+    <value>仮想パス '{0}' は / で始めてください (/Plugin/MyPlugin のように)。</value>
+  </data>
+  <data name="VirtualPathMustSpecifyDirectory" xml:space="preserve">
+    <value>仮想パス '{0}' にはフォルダーを書いてください。</value>
+  </data>
+  <data name="BooleanOptionExpected" xml:space="preserve">
+    <value>{0} の {1} には true か false を指定してください ('{2}')。</value>
+  </data>
+  <data name="Hlsl16BitTypesRequiresDxc" xml:space="preserve">
+    <value>hlsl: の enable-16bit-types は DXC の設定です。compiler が fxc では使用できません (FXC に 16 ビットの型は存在しません)。</value>
+  </data>
+  <data name="Hlsl16BitTypesRequiresHlsl2018" xml:space="preserve">
+    <value>hlsl: の enable-16bit-types は HLSL 2018 から使用できます (version が {0})。</value>
+  </data>
+  <data name="Hlsl16BitTypesRequiresShaderModel62" xml:space="preserve">
+    <value>16 ビットの型 (hlsl: の enable-16bit-types) はシェーダーモデル 6.2 から使用できます (target が {0})。</value>
+  </data>
+  <data name="InvalidHlslCompiler" xml:space="preserve">
+    <value>hlsl: の compiler には dxc か fxc を指定してください ('{0}')。</value>
+  </data>
+  <data name="InvalidGlslCompiler" xml:space="preserve">
+    <value>glsl: の compiler には glslang か glslc を指定してください ('{0}')。</value>
+  </data>
+  <data name="InvalidSectionOptionChoice" xml:space="preserve">
+    <value>{0} の {1} には {2} のどれかを指定してください ('{3}')。</value>
+  </data>
+  <data name="InvalidUnityVersion" xml:space="preserve">
+    <value>unity: の version には 6.3 や 2022.3 のようなバージョンを指定してください ('{0}')。</value>
+  </data>
+  <data name="UnknownUnityGraphicsApi" xml:space="preserve">
+    <value>unity: の graphics-apis に知らない API '{0}' があります ({1} のどれか)。</value>
+  </data>
+  <data name="InvalidUnityShaderCompilerBackend" xml:space="preserve">
+    <value>unity: の shader-compiler-backend には dxc か fxc を指定してください ('{0}')。</value>
+  </data>
+  <data name="SymbolEntryMustSpecifyExactlyOneKind" xml:space="preserve">
+    <value>symbols の要素には name / one-of / at-most-one のどれか 1 つを書いてください。</value>
+  </data>
+  <data name="DuplicateSymbolDeclaration" xml:space="preserve">
+    <value>シンボル '{0}' が 2 回宣言されています。</value>
+  </data>
+  <data name="SymbolGroupRequiresAtLeastTwoNames" xml:space="preserve">
+    <value>{0} にはシンボルの名前を 2 つ以上並べてください。</value>
+  </data>
+  <data name="MultiValueSymbolCannotBeInGroup" xml:space="preserve">
+    <value>値を持つシンボル '{0}' は組に入れられません。値ごとの構成はもともと同時には有効になりません。</value>
+  </data>
+  <data name="SymbolNameRequired" xml:space="preserve">
+    <value>symbols の name にはシンボルの名前を書いてください。</value>
+  </data>
+  <data name="SymbolValuesMustBeIntegers" xml:space="preserve">
+    <value>シンボル '{0}' の values には整数を並べてください。</value>
+  </data>
+  <data name="SymbolValuesRequiresAtLeastTwo" xml:space="preserve">
+    <value>シンボル '{0}' の values には、とりうる値を 2 つ以上並べてください。</value>
+  </data>
+  <data name="UnitEntryRequiresFiles" xml:space="preserve">
+    <value>units の要素には files (対象のファイルの glob) を書いてください。</value>
+  </data>
+  <data name="InvalidUnitTarget" xml:space="preserve">
+    <value>target '{0}' を解釈できません。ps_6_6 のように、ステージ (ps / vs / gs / hs / ds / cs / lib / ms / as) とシェーダーモデルを書いてください。</value>
+  </data>
+  <data name="InvalidUnitStage" xml:space="preserve">
+    <value>stage '{0}' を解釈できません。slangc の -stage と同じ名前 ({1}) を書いてください。</value>
+  </data>
+  <data name="UndeclaredUnitSymbol" xml:space="preserve">
+    <value>シンボル '{0}' は symbols: で宣言されていません。</value>
+  </data>
+  <data name="MappingSequenceExpected" xml:space="preserve">
+    <value>{0} には要素の並びを指定してください。</value>
+  </data>
+  <data name="MappingSequenceItemMustBeMapping" xml:space="preserve">
+    <value>{0} の要素にはキーと値の対を書いてください。</value>
+  </data>
+  <data name="StringSequenceExpected" xml:space="preserve">
+    <value>{0} には値の並びを指定してください。</value>
+  </data>
+  <data name="StringSequenceItemMustBeString" xml:space="preserve">
+    <value>{0} の要素は文字列でなければなりません。</value>
+  </data>
+  <data name="InvalidRuleConfiguration" xml:space="preserve">
+    <value>ルール {0} の設定を解釈できません。</value>
+  </data>
+  <data name="RulesMustBeMapping" xml:space="preserve">
+    <value>rules にはルール ID と設定の対を指定してください。</value>
+  </data>
+  <data name="RegexRuleCannotHaveOptions" xml:space="preserve">
+    <value>ルール {0} には options を書けません。正規表現で指定したルールには重要度だけを書けます。</value>
+  </data>
+  <data name="InvalidRuleSeverity" xml:space="preserve">
+    <value>ルール {0} の重要度 '{1}' を解釈できません。none, info, warning, error のいずれかを指定してください。</value>
+  </data>
+  <data name="InvalidRuleRegex" xml:space="preserve">
+    <value>ルール {0} を正規表現として解析できません: {1}</value>
+  </data>
+  <data name="InvalidReportIncludeTrace" xml:space="preserve">
+    <value>report: の include-trace には none, first, all のいずれかを指定してください。</value>
+  </data>
+  <data name="ReportMinSeverityFormatMustBeScalar" xml:space="preserve">
+    <value>report: の min-severity の {0} には重要度を 1 つ指定してください。</value>
+  </data>
+  <data name="InvalidReportMinSeverityStructure" xml:space="preserve">
+    <value>report: の min-severity には、重要度 (info, warning, error) か、出力形式と重要度の対を指定してください。</value>
+  </data>
+  <data name="InvalidReportMinSeverity" xml:space="preserve">
+    <value>report: の min-severity の重要度 '{0}' を解釈できません。info, warning, error のいずれかを指定してください。</value>
+  </data>
+  <data name="InvalidReportMinSeverityForFormat" xml:space="preserve">
+    <value>report: の min-severity の {0} の重要度 '{1}' を解釈できません。info, warning, error のいずれかを指定してください。</value>
+  </data>
+  <data name="RuleOptionsMustBeMapping" xml:space="preserve">
+    <value>ルール {0} の options にはキーと値の対を指定してください。</value>
+  </data>
+  <data name="RuleOptionValueMustBeString" xml:space="preserve">
+    <value>ルール {0} の options の値は文字列でなければなりません。</value>
+  </data>
+  <data name="UnknownKeyInConfiguration" xml:space="preserve">
+    <value>設定に指定できないキー '{0}' があります。指定できるキー: {1}</value>
+  </data>
+  <data name="UnknownKeyInSection" xml:space="preserve">
+    <value>{0} に指定できないキー '{1}' があります。指定できるキー: {2}</value>
+  </data>
+  <data name="UnknownKeyInSymbolsItem" xml:space="preserve">
+    <value>symbols の要素に指定できないキー '{0}' があります。指定できるキー: {1}</value>
+  </data>
+  <data name="UnknownKeyInUnitsItem" xml:space="preserve">
+    <value>units の要素に指定できないキー '{0}' があります。指定できるキー: {1}</value>
+  </data>
+  <data name="UnknownKeyInRule" xml:space="preserve">
+    <value>ルール {0}に指定できないキー '{1}' があります。指定できるキー: {2}</value>
+  </data>
+  <data name="UnknownKeyInReportMinSeverity" xml:space="preserve">
+    <value>report: の min-severity に指定できないキー '{0}' があります。指定できるキー: {1}</value>
+  </data>
+  <data name="YamlTabsNotAllowed" xml:space="preserve">
+    <value>字下げにタブを使用することはできません。空白を使用してください。</value>
+  </data>
+  <data name="YamlInconsistentIndentation" xml:space="preserve">
+    <value>字下げの深さが揃っていません。</value>
+  </data>
+  <data name="YamlExpectedKeyValuePair" xml:space="preserve">
+    <value>'{0}' はキーと値の対になっていません。</value>
+  </data>
+  <data name="YamlDuplicateKey" xml:space="preserve">
+    <value>キー '{0}' が重複しています。</value>
+  </data>
+  <data name="YamlUnexpectedTrailingContent" xml:space="preserve">
+    <value>'{0}' を解釈できません。</value>
+  </data>
+  <data name="YamlUnclosedBracket" xml:space="preserve">
+    <value>']' が閉じられていません。</value>
+  </data>
+  <data name="YamlUnclosedBrace" xml:space="preserve">
+    <value>'}' が閉じられていません。</value>
+  </data>
+  <data name="YamlMissingColon" xml:space="preserve">
+    <value>キー '{0}' に ':' が存在しません。</value>
+  </data>
+  <data name="YamlUnclosedQuote" xml:space="preserve">
+    <value>引用符が閉じられていません。</value>
+  </data>
+</root>

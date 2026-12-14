@@ -116,7 +116,7 @@ internal sealed class AnalysisCache
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            warning = ex is JsonException ? "中身が壊れているか、キャッシュの形式ではありません。" : FileErrorDescriber.Describe(ex, filePath);
+            warning = ex is JsonException ? SR.CacheCorrupt : FileErrorDescriber.Describe(ex, filePath);
             return new AnalysisCache(key, loaded);
         }
 
@@ -323,7 +323,7 @@ internal sealed class AnalysisCache
         // 置き換え先がフォルダーなら、置き換え (File.Move) で失敗する。
         if (Directory.Exists(filePath))
         {
-            error = "そのパスはフォルダーです。ファイルのパスを指定してください。";
+            error = SR.CachePathIsDirectory;
             return false;
         }
 
@@ -381,7 +381,7 @@ internal sealed class AnalysisCache
         // NUL へ書くと書き込みは成功し、何も残らない。黙って毎回全件を解析することになる。
         if (FileErrorDescriber.IsDeviceName(filePath))
         {
-            error = $"'{Path.GetFileName(filePath)}' は Windows のデバイス名で、ファイルとして残りません。別の名前にしてください。";
+            error = SR.FormatCachePathIsDeviceName(Path.GetFileName(filePath));
             return false;
         }
 

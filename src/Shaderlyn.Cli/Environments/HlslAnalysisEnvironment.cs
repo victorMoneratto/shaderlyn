@@ -25,7 +25,7 @@ namespace Shaderlyn.Cli.Environments;
 internal sealed class HlslAnalysisEnvironment : IAnalysisEnvironment
 {
     /// <summary>設定ファイルで指定したエントリポイントの出どころとして、診断に出す語。</summary>
-    private const string EntryOrigin = "設定ファイルの entry";
+    private static string EntryOrigin => SR.ConfigEntryOrigin;
 
     private readonly ShaderlynConfiguration _configuration;
     private readonly IShaderEnvironment _environment;

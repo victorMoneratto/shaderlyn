@@ -92,8 +92,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   if (server === undefined) {
     // 起動できないことを表示する
     void vscode.window.showErrorMessage(
-      "shaderlyn の言語サーバが見つかりません。" +
-        "shaderlyn.serverPath に実行ファイルのパスを設定してください。",
+      vscode.l10n.t(
+        "The Shaderlyn language server was not found. Set the path to the executable in shaderlyn.serverPath.",
+      ),
     );
     return;
   }
@@ -130,7 +131,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     },
     // 効いていない範囲はこの拡張が表示できる。
     // 表示しないクライアントのために、サーバは申告があったときだけ求める (保存のたびにセマンティックモデルを組むため)。
-    initializationOptions: { inactiveRegions: true },
+    initializationOptions: {
+      inactiveRegions: true,
+      locale: resolveLocale(),
+    },
     outputChannelName: "Shaderlyn",
   };
 
@@ -233,7 +237,7 @@ async function showInspector(): Promise<void> {
   const editor = vscode.window.activeTextEditor;
 
   if (client === undefined || editor === undefined) {
-    void vscode.window.showWarningMessage("シェーダーを開いた状態で実行してください。");
+    void vscode.window.showWarningMessage(vscode.l10n.t("Open a shader file before running this command."));
     return;
   }
 
@@ -242,13 +246,13 @@ async function showInspector(): Promise<void> {
   });
 
   if (response === null) {
-    void vscode.window.showWarningMessage("解析の中身を取得できませんでした。");
+    void vscode.window.showWarningMessage(vscode.l10n.t("Could not retrieve the analysis inspection."));
     return;
   }
 
   const panel = vscode.window.createWebviewPanel(
     "shaderlyn.inspector",
-    "解析の中身: " + editor.document.fileName.split(/[\\/]/).pop(),
+    vscode.l10n.t("Analysis inspection: {0}", editor.document.fileName.split(/[\\/]/).pop() ?? ""),
     vscode.ViewColumn.Beside,
     // 外部を一切参照しない 1 枚の HTML なので、要るのはスクリプトの実行だけである。
     { enableScripts: true },
@@ -271,7 +275,7 @@ async function selectConditionSymbols(context: vscode.ExtensionContext): Promise
   const editor = vscode.window.activeTextEditor;
 
   if (client === undefined || editor === undefined) {
-    void vscode.window.showWarningMessage("シェーダーを開いた状態で実行してください。");
+    void vscode.window.showWarningMessage(vscode.l10n.t("Open a shader file before running this command."));
     return;
   }
 
@@ -283,12 +287,14 @@ async function selectConditionSymbols(context: vscode.ExtensionContext): Promise
   );
 
   if (response === null) {
-    void vscode.window.showWarningMessage("シンボルの一覧を取得できませんでした。");
+    void vscode.window.showWarningMessage(vscode.l10n.t("Could not retrieve the list of symbols."));
     return;
   }
 
   if (response.symbols.length === 0) {
-    void vscode.window.showInformationMessage("このファイルの条件には、選べるシンボルがありません。");
+    void vscode.window.showInformationMessage(
+      vscode.l10n.t("There are no selectable condition symbols in this file."),
+    );
     return;
   }
 
@@ -299,8 +305,8 @@ async function selectConditionSymbols(context: vscode.ExtensionContext): Promise
   // シンボルを 1 つも選ばないときに、すべての構成を合わせるか、シンボルをすべて外した構成にするかを決める項目。
   // `multi_compile _ _FOO` の「_FOO を外した構成」を見る手段は、これを外して確定する以外に無い。
   const allConfigurations: vscode.QuickPickItem = {
-    label: "$(layers) すべての構成を合わせて表示",
-    description: "シンボルを選ばないとき、シンボルで分かれる分岐を薄くしない",
+    label: "$(layers) " + vscode.l10n.t("Combine all configurations"),
+    description: vscode.l10n.t("When no symbol is selected, do not dim branches separated by symbols"),
     picked: response.display !== "selectedConfiguration",
   };
 
@@ -309,7 +315,10 @@ async function selectConditionSymbols(context: vscode.ExtensionContext): Promise
   if (declared.length > 0) {
     items.push(
       allConfigurations,
-      { label: "シンボル（選ばなかったものは無効として表示）", kind: vscode.QuickPickItemKind.Separator },
+      {
+        label: vscode.l10n.t("Symbols (unselected symbols are shown as disabled)"),
+        kind: vscode.QuickPickItemKind.Separator,
+      },
       ...declared.map(symbol => ({
         label: labelOf(symbol),
         picked: symbol.defined,
@@ -320,7 +329,10 @@ async function selectConditionSymbols(context: vscode.ExtensionContext): Promise
 
   if (others.length > 0) {
     items.push(
-      { label: "定義されていないシンボル（#define して解析）", kind: vscode.QuickPickItemKind.Separator },
+      {
+        label: vscode.l10n.t("Undefined symbols (analyzed as #define)"),
+        kind: vscode.QuickPickItemKind.Separator,
+      },
       ...others.map(symbol => ({ label: labelOf(symbol), picked: symbol.defined })),
     );
   }
@@ -367,16 +379,18 @@ function describeGroup(symbol: ConditionSymbol): string | undefined {
   }
 
   if (symbol.variable !== undefined) {
-    return `${symbol.variable} の値を 1 つ選びます`;
+    return vscode.l10n.t("Select one value for {0}", symbol.variable);
   }
 
   if (groupsOf(symbol).length > 1) {
-    return "複数の組に入っています。どの組でも、ほかのシンボルと同時には有効にできません";
+    return vscode.l10n.t(
+      "Belongs to multiple groups; cannot be enabled together with another symbol in any group",
+    );
   }
 
   return symbol.requiresOne === true
-    ? "同じ行のどれか 1 つが必ず有効（外せません）"
-    : "同じ行では 1 つだけ有効にできます";
+    ? vscode.l10n.t("One symbol on this line is always enabled (cannot be cleared)")
+    : vscode.l10n.t("Only one symbol on this line can be enabled");
 }
 
 /**
@@ -416,8 +430,8 @@ function pickSymbols(
   const quickPick = vscode.window.createQuickPick();
   quickPick.items = items;
   quickPick.canSelectMany = true;
-  quickPick.title = "条件のシンボルを選ぶ";
-  quickPick.placeholder = "シンボルを選ぶと、その構成で無効な範囲を薄く表示します";
+  quickPick.title = vscode.l10n.t("Select condition symbols");
+  quickPick.placeholder = vscode.l10n.t("Select symbols to dim regions that are inactive in that configuration");
 
   // 区切りは選べないので、最初の選択から外しておく。
   quickPick.selectedItems = items.filter(
@@ -592,4 +606,21 @@ function resolveServerPath(context: vscode.ExtensionContext): string | undefined
   ];
 
   return candidates.find(candidate => fs.existsSync(candidate));
+}
+
+/**
+ * 言語サーバへ渡す表示言語を決める。
+ *
+ * 設定が "en" / "ja" ならそれをそのまま渡し、"auto" (既定) なら VS Code の表示言語を渡す。
+ */
+function resolveLocale(): string {
+  const configured = vscode.workspace
+    .getConfiguration("shaderlyn")
+    .get<string>("locale", "auto");
+
+  if (configured === "en" || configured === "ja") {
+    return configured;
+  }
+
+  return vscode.env.language;
 }

@@ -28,12 +28,12 @@ internal static partial class HoverBuilder
         int separator = shader.Name.LastIndexOf('/');
 
         string menu = separator > 0
-            ? $"メニュー: `{shader.Name[..separator]}` の下に `{shader.Name[(separator + 1)..]}` として並ぶ"
-            : "メニューの階層が存在しない。`分類/名前` の形にすると探しやすくなる";
+            ? SR.FormatHover_ShaderLabMenuHierarchy(shader.Name[..separator], shader.Name[(separator + 1)..])
+            : SR.Hover_ShaderLabMenuNoHierarchy;
 
         return new HoverResult(
             $"```shaderlab\nShader \"{shader.Name}\"\n```\n\n{menu}"
-            + $"\n\nレンダーパイプライン: {compilation.GetUnity()?.Profile.DisplayName}",
+            + $"\n\n{SR.FormatHover_ShaderLabRenderPipeline(compilation.GetUnity()?.Profile.DisplayName)}",
             shader.NameToken.Span);
     }
 
@@ -43,8 +43,7 @@ internal static partial class HoverBuilder
     /// <remarks>Unity は上から順に、動く最初の SubShader を選ぶ。</remarks>
     private static HoverResult DescribeSubShader(SubShaderSyntax subShader)
         => new(
-            $"```shaderlab\nSubShader\n```\n\n{subShader.Passes.Count()} 件の Pass。"
-            + "\n\nUnity は上から順に見て、動く最初の SubShader を使用する。",
+            $"```shaderlab\nSubShader\n```\n\n{SR.FormatHover_ShaderLabSubShader(subShader.Passes.Count())}",
             subShader.Keyword.Span);
 
     /// <summary>
@@ -64,18 +63,18 @@ internal static partial class HoverBuilder
             .Where(c => string.Equals(c.Name, "Name", StringComparison.OrdinalIgnoreCase))
             .SelectMany(c => c.Arguments.OfType<LiteralArgumentSyntax>())
             .Select(a => a.Token.ValueText)
-            .FirstOrDefault() ?? "(名前なし)";
+            .FirstOrDefault() ?? SR.Hover_ShaderLabPassUnnamed;
 
         string lightMode = pass.Body.Statements
             .OfType<TagsBlockSyntax>()
             .SelectMany(t => t.Tags)
             .Where(t => string.Equals(t.Key, "LightMode", StringComparison.OrdinalIgnoreCase))
             .Select(t => $"`{t.Value}`")
-            .FirstOrDefault() ?? "指定なし";
+            .FirstOrDefault() ?? SR.Hover_ShaderLabLightModeUnspecified;
 
         return new HoverResult(
             $"```shaderlab\nPass  // {name}\n```\n\nLightMode: {lightMode}"
-            + $"\n\nレンダーパイプライン: {compilation.GetUnity()?.Profile.DisplayName}",
+            + $"\n\n{SR.FormatHover_ShaderLabRenderPipeline(compilation.GetUnity()?.Profile.DisplayName)}",
             pass.Keyword.Span);
     }
 
@@ -93,14 +92,14 @@ internal static partial class HoverBuilder
     {
         string hlsl = type.TypeName.ToUpperInvariant() switch
         {
-            "COLOR" or "VECTOR" => "HLSL 側は `float4` / `half4` で受ける",
-            "FLOAT" or "RANGE" => "HLSL 側は `float` / `half` で受ける",
-            "INT" or "INTEGER" => "HLSL 側は `int` で受ける",
-            "2D" => "HLSL 側は `TEXTURE2D` と `SAMPLER`。`_ST` を使用する場合は `float4` も必要",
-            "3D" => "HLSL 側は `TEXTURE3D`",
-            "CUBE" => "HLSL 側は `TEXTURECUBE`",
-            "2DARRAY" => "HLSL 側は `TEXTURE2D_ARRAY`",
-            _ => "HLSL 側で受ける型は不明",
+            "COLOR" or "VECTOR" => SR.Hover_PropTypeColorVector,
+            "FLOAT" or "RANGE" => SR.Hover_PropTypeFloatRange,
+            "INT" or "INTEGER" => SR.Hover_PropTypeInt,
+            "2D" => SR.Hover_PropType2D,
+            "3D" => SR.Hover_PropType3D,
+            "CUBE" => SR.Hover_PropTypeCube,
+            "2DARRAY" => SR.Hover_PropType2DArray,
+            _ => SR.Hover_PropTypeUnknown,
         };
 
         string arguments = type.ArgumentTokens.IsEmpty
@@ -108,7 +107,7 @@ internal static partial class HoverBuilder
             : $" ({string.Join("", type.ArgumentTokens.Select(t => t.Text))})";
 
         return new HoverResult(
-            $"```shaderlab\n{type.TypeName}{arguments}\n```\n\nプロパティの型。{hlsl}",
+            $"```shaderlab\n{type.TypeName}{arguments}\n```\n\n{SR.FormatHover_ShaderLabPropertyTypeSummary(hlsl)}",
             type.TypeToken.Span);
     }
 
@@ -125,18 +124,18 @@ internal static partial class HoverBuilder
     {
         string meaning = attribute.Name switch
         {
-            "MainColor" => "このシェーダーの主色。`Material.color` から読み書きされる",
-            "MainTexture" => "このシェーダーの主テクスチャ。`Material.mainTexture` から読み書きされる",
-            "HideInInspector" => "インスペクタに出さない。値は保存される",
-            "NoScaleOffset" => "テクスチャの Tiling / Offset を出さない。`_ST` も不要になる",
-            "Normal" => "法線マップとして扱う。設定を誤ると警告が出る",
-            "HDR" => "HDR の色として扱う。1 を超える値を入れられる",
-            "PerRendererData" => "マテリアルではなく描画側から与える。インスペクタでは編集できない",
-            "Toggle" or "ToggleOff" => "チェックボックスとして出し、対応するシンボルを切り替える",
-            "KeywordEnum" => "選択肢として出し、対応するシンボルを切り替える",
-            "Enum" => "選択肢として出す",
-            "Space" or "Header" => "インスペクタの見た目を整える",
-            _ => "このツールが知らない属性。`MaterialPropertyDrawer` で足したものかもしれない",
+            "MainColor" => SR.Hover_AttrMainColor,
+            "MainTexture" => SR.Hover_AttrMainTexture,
+            "HideInInspector" => SR.Hover_AttrHideInInspector,
+            "NoScaleOffset" => SR.Hover_AttrNoScaleOffset,
+            "Normal" => SR.Hover_AttrNormal,
+            "HDR" => SR.Hover_AttrHdr,
+            "PerRendererData" => SR.Hover_AttrPerRendererData,
+            "Toggle" or "ToggleOff" => SR.Hover_AttrToggle,
+            "KeywordEnum" => SR.Hover_AttrKeywordEnum,
+            "Enum" => SR.Hover_AttrEnum,
+            "Space" or "Header" => SR.Hover_AttrSpaceHeader,
+            _ => SR.Hover_AttrUnknown,
         };
 
         return new HoverResult(
@@ -165,14 +164,13 @@ internal static partial class HoverBuilder
         AnalyzedProgramInfo info = Summarize(compilation, block);
 
         string note = keyword.EndsWith("INCLUDE", StringComparison.Ordinal)
-            ? "同じブロック内の各 PROGRAM の先頭へ差し込まれる共通コード片。"
-            : $"{info.Uniforms} 件の uniform を参照できる。";
+            ? SR.Hover_ShaderLabIncludeBlockNote
+            : SR.FormatHover_ShaderLabProgramUniformsNote(info.Uniforms);
 
         return new HoverResult(
             $"```shaderlab\n{keyword}\n```\n\n{note}"
             + (info.Unresolved > 0
-                ? $"\n\n**解決できない include が {info.Unresolved} 件ある。**"
-                  + "この状態では対応検査を見送る (CF0101)。"
+                ? "\n\n" + SR.FormatHover_ShaderLabUnresolvedIncludesNote(info.Unresolved)
                 : string.Empty),
             GetProgramKeywordSpan(block, offset));
     }

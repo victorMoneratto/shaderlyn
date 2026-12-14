@@ -69,7 +69,7 @@ public abstract class SyntaxNode
         if (Parent is not null && !ReferenceEquals(Parent, parent))
         {
             throw new InvalidOperationException(
-                $"ノード {GetType().Name} には既に親 {Parent.GetType().Name} が設定されています。");
+                SR.FormatSyntaxNodeAlreadyHasParent(GetType().Name, Parent.GetType().Name));
         }
 
         Parent = parent;

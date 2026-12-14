@@ -58,7 +58,7 @@ internal static class AnalysisEnvironments
             if (string.IsNullOrWhiteSpace(host.Name) || !names.Add(host.Name))
             {
                 throw new ArgumentException(
-                    $"環境の名前 '{host.Name}' は使用できません。組み込みの環境 ({string.Join(", ", BuiltInNames)}) やほかの環境と重ならない名前にしてください。",
+                    SR.FormatInvalidHostEnvironmentName(host.Name, string.Join(", ", BuiltInNames)),
                     nameof(hosts));
             }
         }
@@ -115,5 +115,5 @@ internal static class AnalysisEnvironments
     /// <param name="hosts">自前のホストが足した環境。</param>
     /// <returns>指定できる名前を添えた文。</returns>
     public static string DescribeUnknown(string name, ImmutableArray<HostEnvironment> hosts)
-        => $"環境 '{name}' はありません。指定できる環境: {string.Join(", ", Names(hosts))}";
+        => SR.FormatUnknownEnvironment(name, string.Join(", ", Names(hosts)));
 }

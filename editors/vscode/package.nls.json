@@ -1,0 +1,12 @@
+{
+  "command.inspect.title": "Inspect the analysis",
+  "command.selectConditionSymbols.title": "Select condition symbols",
+  "config.serverPath.description": "Path to the language server executable. When empty, the bundled executable is used.",
+  "config.locale.description": "Display language for language server diagnostics and messages. Reload the window after changing it.",
+  "config.locale.enum.auto": "Follow the VS Code display language.",
+  "config.locale.enum.en": "English",
+  "config.locale.enum.ja": "Japanese (日本語)",
+  "config.trace.server.description": "Records communication with the language server in the Output panel.",
+  "config.inactiveRegions.enabled.description": "Dims #if / #ifdef blocks whose condition is false. Updated when a file is opened, saved, or when symbols are selected.",
+  "config.inactiveRegions.opacity.description": "Opacity used to dim inactive regions."
+}

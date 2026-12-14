@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Collections.Immutable;
 using Shaderlyn.CFamily.Preprocessing;
 using Shaderlyn.CFamily.Syntax;
@@ -28,51 +29,37 @@ namespace Shaderlyn.LanguageServer;
 internal static partial class HoverBuilder
 {
     /// <summary>名前がそのまま決まっている <c>#pragma</c> と、その説明。</summary>
-    internal static readonly Dictionary<string, string> PragmaDescriptions = new(StringComparer.Ordinal)
-    {
-        ["vertex"] = "頂点シェーダーのエントリポイントを指定する。",
-        ["fragment"] = "フラグメント (ピクセル) シェーダーのエントリポイントを指定する。",
-        ["geometry"] = "ジオメトリシェーダーのエントリポイントを指定する。`#pragma target 4.0` 以上が必要になる。",
-        ["hull"] = "ハルシェーダーのエントリポイントを指定する。テッセレーションに使用し、`#pragma target 4.6` 以上が必要になる。",
-        ["domain"] = "ドメインシェーダーのエントリポイントを指定する。テッセレーションに使用し、`#pragma target 4.6` 以上が必要になる。",
-        ["kernel"] =
-            "コンピュートシェーダーのカーネルを宣言する。C# からは `FindKernel` で名前から取得して `Dispatch` する。"
-            + "名前の後ろに書いたマクロは、このカーネルのコンパイルでだけ定義される。",
-        ["surface"] = "サーフェスシェーダーの関数と照明モデルを指定する。ビルトインレンダーパイプライン専用。",
-        ["target"] = "シェーダーモデルの下限を指定する。満たさない GPU では、この SubShader は使用されない。",
-        ["require"] =
-            "必要な GPU の機能を個別に指定する (`geometry`、`compute` など)。満たさない GPU では、この SubShader は使用されない。"
-            + "`int64` / `native16bit` / ウェーブの命令 (`wavebasic` など) / `barycentrics` などの値は、パスを DXC (HLSL 2018) でコンパイルさせ、"
-            + "DX11 では使用できなくなる。`inlineraytracing` は Unity 6.4 から DXC になる。",
-        ["only_renderers"] = "指定したグラフィックス API に対してだけコンパイルする。",
-        ["exclude_renderers"] = "指定したグラフィックス API に対してはコンパイルしない。",
-        ["skip_variants"] = "指定したシンボルを含むバリアントをコンパイルしない。",
-        ["instancing_options"] = "GPU インスタンシングの動作を調整する (`assumeuniformscaling`、`procedural:関数名` など)。",
-        ["hardware_tier_variants"] = "グラフィックスの階層 (Tier) ごとにバリアントを作る。",
-        ["editor_sync_compilation"] = "エディタでこのシェーダーを非同期にコンパイルせず、使用する前に同期でコンパイルする。",
-        ["enable_d3d11_debug_symbols"] = "D3D11 向けにデバッグ情報を付けてコンパイルする。最適化も弱まるため、調査が済んだら外す。",
-        ["use_dxc"] =
-            "DXC (HLSL 2018) でコンパイルする。API を書くとその API だけ (`vulkan`、6.6 から `dx12`。6.5 以前の DX12 は `d3d11`。`d3d12` は無視される)。"
-            + "6.5 以前は API を書かないと DX11 も DXC になり、DX11 では使用できなくなる。include ファイルの中に書いても、2023.2 以降は反映されない。",
-        ["once"] =
-            "このファイルを 1 度だけ取り込む (DXC / FXC)。Unity では無効 (2022.3 / 6.3 / 6.6 で確認した)。"
-            + "Unity では `#ifndef` / `#define` / `#endif` のインクルードガードを使用する (UN0101)。",
-        ["never_use_dxc"] =
-            "DXC を使用せず、FXC でコンパイルする。6.5 以前は DXC が必要な `require` より優先され、6.6 からは `require` に負ける。"
-            + "6.6 の Shader Compiler Backend の DXC の設定には勝つ。",
-        ["multi_compile_fog"] =
-            "霧のモード (`FOG_LINEAR` / `FOG_EXP` / `FOG_EXP2`) ごとのバリアントを作る。"
-            + "ビルドでは、プロジェクトで使用していない霧のモードのバリアントが取り除かれる。",
-        ["multi_compile_instancing"] =
-            "GPU インスタンシング用のバリアント (`INSTANCING_ON` など) を作る。"
-            + "マテリアルで Enable GPU Instancing を有効にしたときに使用される。",
-        ["multi_compile_fwdbase"] = "ビルトインの ForwardBase パスに必要なバリアント (ライトマップ、影、球面調和など) を作る。",
-        ["multi_compile_fwdadd"] = "ビルトインの ForwardAdd パスに必要なバリアント (ライトの種類ごと) を作る。追加ライトの影は含まない。",
-        ["multi_compile_fwdadd_fullshadows"] = "`multi_compile_fwdadd` に加え、追加ライトの影に必要なバリアントも作る。",
-        ["multi_compile_shadowcaster"] = "ShadowCaster パスに必要なバリアント (点光源の影など) を作る。",
-        ["multi_compile_prepassfinal"] = "ビルトインの Deferred パスなどに必要なバリアント (ライトマップ、GI など) を作る。",
-        ["multi_compile_particles"] = "ビルトインのパーティクル用のバリアント (ソフトパーティクルなど) を作る。",
-    };
+    internal static readonly FrozenDictionary<string, Func<string>> PragmaDescriptions =
+        new Dictionary<string, Func<string>>(StringComparer.Ordinal)
+        {
+            ["vertex"] = static () => SR.Pragma_Vertex,
+            ["fragment"] = static () => SR.Pragma_Fragment,
+            ["geometry"] = static () => SR.Pragma_Geometry,
+            ["hull"] = static () => SR.Pragma_Hull,
+            ["domain"] = static () => SR.Pragma_Domain,
+            ["kernel"] = static () => SR.Pragma_Kernel,
+            ["surface"] = static () => SR.Pragma_Surface,
+            ["target"] = static () => SR.Pragma_Target,
+            ["require"] = static () => SR.Pragma_Require,
+            ["only_renderers"] = static () => SR.Pragma_OnlyRenderers,
+            ["exclude_renderers"] = static () => SR.Pragma_ExcludeRenderers,
+            ["skip_variants"] = static () => SR.Pragma_SkipVariants,
+            ["instancing_options"] = static () => SR.Pragma_InstancingOptions,
+            ["hardware_tier_variants"] = static () => SR.Pragma_HardwareTierVariants,
+            ["editor_sync_compilation"] = static () => SR.Pragma_EditorSyncCompilation,
+            ["enable_d3d11_debug_symbols"] = static () => SR.Pragma_EnableD3d11DebugSymbols,
+            ["use_dxc"] = static () => SR.Pragma_UseDxc,
+            ["once"] = static () => SR.Pragma_Once,
+            ["never_use_dxc"] = static () => SR.Pragma_NeverUseDxc,
+            ["multi_compile_fog"] = static () => SR.Pragma_MultiCompileFog,
+            ["multi_compile_instancing"] = static () => SR.Pragma_MultiCompileInstancing,
+            ["multi_compile_fwdbase"] = static () => SR.Pragma_MultiCompileFwdbase,
+            ["multi_compile_fwdadd"] = static () => SR.Pragma_MultiCompileFwdadd,
+            ["multi_compile_fwdadd_fullshadows"] = static () => SR.Pragma_MultiCompileFwdaddFullshadows,
+            ["multi_compile_shadowcaster"] = static () => SR.Pragma_MultiCompileShadowcaster,
+            ["multi_compile_prepassfinal"] = static () => SR.Pragma_MultiCompilePrepassfinal,
+            ["multi_compile_particles"] = static () => SR.Pragma_MultiCompileParticles,
+        }.ToFrozenDictionary(StringComparer.Ordinal);
 
     /// <summary>
     /// シンボルを宣言する <c>#pragma</c> の名前の先頭と、その説明。
@@ -81,40 +68,36 @@ internal static partial class HoverBuilder
     /// <c>_local</c> や <c>_fragment</c> が後ろに付いた形は、ここに付け足して説明する。
     /// 組み合わせをすべて並べても、説明の中身は変わらない。
     /// </remarks>
-    internal static readonly (string Prefix, string Description)[] KeywordPragmaDescriptions =
+    internal static readonly (string Prefix, Func<string> Description)[] KeywordPragmaDescriptions =
     [
-        ("shader_feature",
-            "マテリアルが使用しているシンボルの組み合わせだけを、バリアントとしてビルドに含める。"
-            + "**どのマテリアルも使用していないバリアントはビルドで取り除かれるため、実行時にスクリプトから有効にしても反映されない。**"),
-        ("multi_compile",
-            "列挙したシンボルのすべての組み合わせを、バリアントとしてビルドに含める。"
-            + "実行時に切り替えられるが、バリアントの数は宣言ごとに掛け算で増える。"),
-        ("dynamic_branch",
-            "バリアントを作らず、シンボルを実行時の `if` として分岐させる。"
-            + "バリアントは増えないが、分岐のコストが毎回かかる。"),
+        ("shader_feature", static () => SR.Pragma_ShaderFeature),
+        ("multi_compile", static () => SR.Pragma_MultiCompile),
+        ("dynamic_branch", static () => SR.Pragma_DynamicBranch),
     ];
 
     /// <summary>段階を限る接尾辞と、その段階の名前。</summary>
-    internal static readonly Dictionary<string, string> PragmaStageSuffixes = new(StringComparer.Ordinal)
-    {
-        ["_vertex"] = "頂点シェーダー",
-        ["_fragment"] = "フラグメントシェーダー",
-        ["_hull"] = "ハルシェーダー",
-        ["_domain"] = "ドメインシェーダー",
-        ["_geometry"] = "ジオメトリシェーダー",
-        ["_raytracing"] = "レイトレーシングシェーダー",
-    };
+    internal static readonly FrozenDictionary<string, Func<string>> PragmaStageSuffixes =
+        new Dictionary<string, Func<string>>(StringComparer.Ordinal)
+        {
+            ["_vertex"] = static () => SR.ShaderStage_Vertex,
+            ["_fragment"] = static () => SR.ShaderStage_Fragment,
+            ["_hull"] = static () => SR.ShaderStage_Hull,
+            ["_domain"] = static () => SR.ShaderStage_Domain,
+            ["_geometry"] = static () => SR.ShaderStage_Geometry,
+            ["_raytracing"] = static () => SR.ShaderStage_Raytracing,
+        }.ToFrozenDictionary(StringComparer.Ordinal);
 
     /// <summary>エントリポイントを指定する <c>#pragma</c> と、その段階の名前。</summary>
-    internal static readonly Dictionary<string, string> EntryPointPragmas = new(StringComparer.Ordinal)
-    {
-        ["vertex"] = "頂点シェーダー",
-        ["fragment"] = "フラグメントシェーダー",
-        ["geometry"] = "ジオメトリシェーダー",
-        ["hull"] = "ハルシェーダー",
-        ["domain"] = "ドメインシェーダー",
-        ["surface"] = "サーフェスシェーダー",
-    };
+    internal static readonly FrozenDictionary<string, Func<string>> EntryPointPragmas =
+        new Dictionary<string, Func<string>>(StringComparer.Ordinal)
+        {
+            ["vertex"] = static () => SR.ShaderStage_Vertex,
+            ["fragment"] = static () => SR.ShaderStage_Fragment,
+            ["geometry"] = static () => SR.ShaderStage_Geometry,
+            ["hull"] = static () => SR.ShaderStage_Hull,
+            ["domain"] = static () => SR.ShaderStage_Domain,
+            ["surface"] = static () => SR.ShaderStage_Surface,
+        }.ToFrozenDictionary(StringComparer.Ordinal);
 
     /// <summary>
     /// <c>#pragma</c> について答える。
@@ -190,11 +173,10 @@ internal static partial class HoverBuilder
     {
         string line = Shorten(string.Join(" ", ["#pragma", name.Text, .. arguments.Select(a => a.Text)]));
 
-        string body = PragmaDescriptions.TryGetValue(name.Text, out string? described)
-            ? described
+        string body = PragmaDescriptions.TryGetValue(name.Text, out Func<string>? described)
+            ? described()
             : DescribeKeywordPragma(name.Text)
-              ?? "このツールが説明を持たない `#pragma`。"
-              + "Unity のバージョンやプラットフォーム固有のものである可能性がある。";
+              ?? SR.Pragma_Unknown;
 
         return new HoverResult($"```hlsl\n{line}\n```\n\n{body}", name.Span);
     }
@@ -210,7 +192,7 @@ internal static partial class HoverBuilder
     /// </remarks>
     internal static string? DescribeKeywordPragma(string name)
     {
-        foreach ((string prefix, string description) in KeywordPragmaDescriptions)
+        foreach ((string prefix, Func<string> description) in KeywordPragmaDescriptions)
         {
             if (!name.StartsWith(prefix, StringComparison.Ordinal))
             {
@@ -225,7 +207,7 @@ internal static partial class HoverBuilder
                 rest = rest["_local".Length..];
             }
 
-            string? stage = null;
+            Func<string>? stage = null;
 
             if (rest.Length > 0 && !PragmaStageSuffixes.TryGetValue(rest, out stage))
             {
@@ -233,15 +215,14 @@ internal static partial class HoverBuilder
             }
 
             string local = isLocal
-                ? "\n\n`_local`: このシンボルはこのシェーダーの中だけのもの。"
-                  + "グローバルキーワードの上限を消費しないが、`Shader.EnableKeyword` では切り替わらない。"
+                ? "\n\n" + SR.Pragma_LocalSuffixNote
                 : string.Empty;
 
             string stageNote = stage is null
                 ? string.Empty
-                : $"\n\n`{name[^rest.Length..]}`: バリアントは{stage}にだけ作られ、他の段階では共有される。";
+                : "\n\n" + SR.FormatPragma_StageSuffixNote(name[^rest.Length..], stage());
 
-            return description + local + stageNote;
+            return description() + local + stageNote;
         }
 
         return null;
@@ -257,22 +238,22 @@ internal static partial class HoverBuilder
         string? body = pragma switch
         {
             _ when ShaderSymbols.IsDeclaringPragmaName(pragma) => ShaderSymbols.IsNoSymbol(argument.Text)
-                ? "シンボルを 1 つも有効にしない構成を表すプレースホルダー。"
-                : $"`#pragma {pragma}` で宣言されたシェーダーのシンボル。",
+                ? SR.PragmaArg_NoSymbolPlaceholder
+                : SR.FormatPragmaArg_DeclaredSymbol(pragma),
 
             "kernel" => index == 0
-                ? "コンピュートシェーダーのカーネルとして宣言された関数。"
-                : "このカーネルのコンパイルでだけ定義されるマクロ。",
+                ? SR.PragmaArg_ComputeKernelFunction
+                : SR.PragmaArg_ComputeKernelMacro,
 
             "surface" => index switch
             {
-                0 => "サーフェスシェーダーの関数。",
-                1 => $"照明モデル。`Lighting{argument.Text}` という名前の関数が使用される。",
+                0 => SR.PragmaArg_SurfaceFunction,
+                1 => SR.FormatPragmaArg_SurfaceLightingModel(argument.Text),
                 _ => null,
             },
 
-            _ when index == 0 && EntryPointPragmas.TryGetValue(pragma, out string? stage)
-                => $"{stage}のエントリポイントとして指定された関数。",
+            _ when index == 0 && EntryPointPragmas.TryGetValue(pragma, out Func<string>? stage)
+                => SR.FormatPragmaArg_EntryPointFunction(stage()),
 
             _ => null,
         };

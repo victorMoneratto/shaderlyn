@@ -115,13 +115,13 @@ internal sealed class ShaderLabParser
         }
         else if (leadingSkipped is null)
         {
-            ReportError(Current.Span, "'Shader' 宣言が見つかりません。ShaderLab ファイルは Shader \"名前\" { ... } で始まる必要があります。");
+            ReportError(Current.Span, SR.ParserMissingShaderDeclaration);
         }
 
         SkippedTokensSyntax? trailingSkipped = null;
         if (!AtEnd)
         {
-            ReportError(Current.Span, "'Shader' 宣言より後に余分な記述があります。1 つのファイルに書ける Shader 宣言は 1 つだけです。");
+            ReportError(Current.Span, SR.ParserTrailingContentAfterShader);
             trailingSkipped = SkipToEnd();
         }
 
@@ -167,16 +167,16 @@ internal sealed class ShaderLabParser
     {
         if (head.Contains('\0') || text.Length > 0 && text[0] == '\0')
         {
-            return "ファイルの先頭に 'Shader' 以外の記述があります (NUL 文字)。その文字を消してください。";
+            return SR.ParserLeadingNulCharacter;
         }
 
         // \u30CE\u30FC\u30D6\u30EC\u30FC\u30AF\u30B9\u30DA\u30FC\u30B9 (U+00A0) \u3082\u3001\u30D5\u30A1\u30A4\u30EB\u306E\u5148\u982D\u3067\u306F Unity \u304C\u69CB\u6587\u30A8\u30E9\u30FC\u306B\u3059\u308B (6.6 \u3067\u78BA\u304B\u3081\u305F)\u3002
         if (text.Length > 0 && text[0] is '\u200B' or '\u200C' or '\u200D' or '\u2060' or '\uFEFF' or '\u00A0')
         {
-            return $"ファイルの先頭に 'Shader' 以外の記述があります (表示されない文字 U+{(int)text[0]:X4})。その文字を消してください。";
+            return SR.FormatParserLeadingInvisibleCharacter((int)text[0]);
         }
 
-        return "ファイルの先頭に 'Shader' 以外の記述があります。";
+        return SR.ParserLeadingUnexpectedContent;
     }
 
     /// <summary>ファイル終端まで全トークンを読み飛ばす。</summary>
@@ -200,7 +200,7 @@ internal sealed class ShaderLabParser
     private ShaderDeclarationSyntax ParseShaderDeclaration()
     {
         SyntaxToken keyword = Advance();
-        SyntaxToken name = Expect(SyntaxKind.StringLiteralToken, "シェーダー名の文字列");
+        SyntaxToken name = Expect(SyntaxKind.StringLiteralToken, SR.ExpectationShaderNameString);
         BlockSyntax body = ParseBlock();
         return new ShaderDeclarationSyntax(keyword, name, body);
     }
@@ -252,7 +252,7 @@ internal sealed class ShaderLabParser
 
         if (Current.Kind != SyntaxKind.IdentifierToken)
         {
-            ReportError(Current.Span, $"命令名が必要ですが '{Current.Text}' がありました。");
+            ReportError(Current.Span, SR.FormatParserExpectedCommandName(Current.Text));
             return new SkippedTokensSyntax([Advance()]);
         }
 
@@ -361,7 +361,7 @@ internal sealed class ShaderLabParser
     /// </remarks>
     private SkippedTokensSyntax SkipToNextProperty()
     {
-        ReportError(Current.Span, $"プロパティ宣言として解釈できない記述があります: '{Current.Text}'");
+        ReportError(Current.Span, SR.FormatParserInvalidPropertyDeclaration(Current.Text));
 
         ImmutableArray<SyntaxToken>.Builder skipped = ImmutableArray.CreateBuilder<SyntaxToken>();
         skipped.Add(Advance());
@@ -392,9 +392,9 @@ internal sealed class ShaderLabParser
             attributes.Add(ParsePropertyAttribute());
         }
 
-        SyntaxToken name = Expect(SyntaxKind.IdentifierToken, "プロパティ名");
+        SyntaxToken name = Expect(SyntaxKind.IdentifierToken, SR.ExpectationPropertyName);
         SyntaxToken openParen = Expect(SyntaxKind.OpenParenToken, "'('");
-        SyntaxToken displayName = Expect(SyntaxKind.StringLiteralToken, "インスペクタに表示する名前の文字列");
+        SyntaxToken displayName = Expect(SyntaxKind.StringLiteralToken, SR.ExpectationPropertyDisplayNameString);
         SyntaxToken comma = Expect(SyntaxKind.CommaToken, "','");
         PropertyTypeSyntax type = ParsePropertyType();
         SyntaxToken closeParen = Expect(SyntaxKind.CloseParenToken, "')'");
@@ -416,7 +416,7 @@ internal sealed class ShaderLabParser
     private PropertyAttributeSyntax ParsePropertyAttribute()
     {
         SyntaxToken openBracket = Advance();
-        SyntaxToken name = Expect(SyntaxKind.IdentifierToken, "属性名");
+        SyntaxToken name = Expect(SyntaxKind.IdentifierToken, SR.ExpectationAttributeName);
 
         SyntaxToken? openParen = null;
         SyntaxToken? closeParen = null;
@@ -454,7 +454,7 @@ internal sealed class ShaderLabParser
     {
         // 型名は 2D や 2DArray のように数字で始まりうるが、
         // これらは字句解析ツールが識別子として返す (ShaderLabLexer.LexNumericLiteral を参照)。
-        SyntaxToken typeToken = Expect(SyntaxKind.IdentifierToken, "プロパティの型名");
+        SyntaxToken typeToken = Expect(SyntaxKind.IdentifierToken, SR.ExpectationPropertyTypeName);
 
         SyntaxToken? openParen = null;
         SyntaxToken? closeParen = null;
@@ -498,7 +498,7 @@ internal sealed class ShaderLabParser
                 return ParseTextureDefaultValue();
 
             default:
-                ReportError(Current.Span, $"プロパティの既定値が必要ですが '{Current.Text}' がありました。");
+                ReportError(Current.Span, SR.FormatParserExpectedPropertyDefaultValue(Current.Text));
                 return null;
         }
     }
@@ -559,14 +559,14 @@ internal sealed class ShaderLabParser
         {
             if (Current.Kind != SyntaxKind.StringLiteralToken)
             {
-                ReportError(Current.Span, $"タグ名の文字列が必要ですが '{Current.Text}' がありました。");
+                ReportError(Current.Span, SR.FormatParserExpectedTagNameString(Current.Text));
                 Advance();
                 continue;
             }
 
             SyntaxToken key = Advance();
             SyntaxToken equals = Expect(SyntaxKind.EqualsToken, "'='");
-            SyntaxToken value = Expect(SyntaxKind.StringLiteralToken, "タグ値の文字列");
+            SyntaxToken value = Expect(SyntaxKind.StringLiteralToken, SR.ExpectationTagValueString);
             tags.Add(new TagSyntax(key, equals, value));
         }
 
@@ -593,7 +593,7 @@ internal sealed class ShaderLabParser
         {
             if (Current.Kind != SyntaxKind.IdentifierToken)
             {
-                ReportError(Current.Span, $"ステンシルの設定名が必要ですが '{Current.Text}' がありました。");
+                ReportError(Current.Span, SR.FormatParserExpectedStencilSettingName(Current.Text));
                 Advance();
                 continue;
             }
@@ -739,7 +739,7 @@ internal sealed class ShaderLabParser
     private PropertyReferenceArgumentSyntax ParsePropertyReferenceArgument(out SyntaxToken lastToken)
     {
         SyntaxToken openBracket = Advance();
-        SyntaxToken name = Expect(SyntaxKind.IdentifierToken, "参照するプロパティ名");
+        SyntaxToken name = Expect(SyntaxKind.IdentifierToken, SR.ExpectationReferencedPropertyName);
         SyntaxToken closeBracket = Expect(SyntaxKind.CloseBracketToken, "']'");
         lastToken = closeBracket;
         return new PropertyReferenceArgumentSyntax(openBracket, name, closeBracket);
@@ -813,10 +813,15 @@ internal sealed class ShaderLabParser
             return Advance();
         }
 
-        string space = expectation.Length > 0 && char.IsAscii(expectation[^1]) ? " " : string.Empty;
-        ReportError(Current.Span, Current.Kind == SyntaxKind.EndOfFileToken
-            ? $"ファイルの末尾には {expectation}{space}が必要です。"
-            : $"{expectation}{space}が必要ですが '{Current.Text}' がありました。");
+        bool endsWithAscii = expectation.Length > 0 && char.IsAscii(expectation[^1]);
+        string message = Current.Kind == SyntaxKind.EndOfFileToken
+            ? endsWithAscii
+                ? SR.FormatParserExpectedAtEndOfFileWithSpace(expectation)
+                : SR.FormatParserExpectedAtEndOfFile(expectation)
+            : endsWithAscii
+                ? SR.FormatParserExpectedTokenWithSpace(expectation, Current.Text)
+                : SR.FormatParserExpectedToken(expectation, Current.Text);
+        ReportError(Current.Span, message);
 
         return new SyntaxToken(kind, new TextSpan(Current.Span.Start, 0), string.Empty, isMissing: true);
     }

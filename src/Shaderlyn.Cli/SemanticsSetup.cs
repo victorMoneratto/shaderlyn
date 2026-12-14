@@ -106,15 +106,15 @@ internal static class SemanticsSetup
             ? UnityProjectSettings.Read(path)
             : UnityProjectSettings.Empty;
 
-        const string FromConfiguration = "設定ファイル";
-        const string FromProject = "Unity プロジェクト";
-        const string FromDefault = "既定";
+        string fromConfiguration = SR.SourceConfiguration;
+        string fromProject = SR.SourceUnityProject;
+        string fromDefault = SR.SourceDefault;
 
         (string? version, string versionSource) = configuration.UnityVersion is { } configuredVersion
-            ? (configuredVersion, FromConfiguration)
+            ? (configuredVersion, fromConfiguration)
             : project.EditorVersion is { } projectVersion
-                ? (projectVersion, FromProject)
-                : ((string?)null, FromDefault);
+                ? (projectVersion, fromProject)
+                : ((string?)null, fromDefault);
 
         ImmutableArray<UnityGraphicsApi> configuredApis =
         [
@@ -124,16 +124,16 @@ internal static class SemanticsSetup
         ];
 
         (ImmutableArray<UnityGraphicsApi> apis, string apisSource) = !configuredApis.IsEmpty
-            ? (configuredApis, FromConfiguration)
+            ? (configuredApis, fromConfiguration)
             : !project.GraphicsApis.IsEmpty
-                ? (project.GraphicsApis, FromProject)
-                : (UnityGraphicsApis.Default, FromDefault);
+                ? (project.GraphicsApis, fromProject)
+                : (UnityGraphicsApis.Default, fromDefault);
 
         (ImmutableArray<UnityGraphicsApi> dxc, string dxcSource) = configuration.UnityShaderCompilerBackend switch
         {
-            "dxc" => ([.. apis.Where(api => api != UnityGraphicsApi.Direct3D11)], FromConfiguration),
-            "fxc" => ([], FromConfiguration),
-            _ => !project.DxcBackendApis.IsEmpty ? (project.DxcBackendApis, FromProject) : ([], FromDefault),
+            "dxc" => ([.. apis.Where(api => api != UnityGraphicsApi.Direct3D11)], fromConfiguration),
+            "fxc" => ([], fromConfiguration),
+            _ => !project.DxcBackendApis.IsEmpty ? (project.DxcBackendApis, fromProject) : ([], fromDefault),
         };
 
         return new UnityCompilerSettings(version, versionSource, apis, apisSource, dxc, dxcSource);
@@ -436,9 +436,9 @@ internal static class SemanticsSetup
         bool isUnity = settings.Environment == UnityAnalysisEnvironment.EnvironmentName;
         string? candidate = isUnity && options.UnityProjectPath is null ? UnityInstallation.FindProjectAbove(options.InputPaths) : null;
         Lazy<string?> editorData = new(() => ResolveEditorDataPath(options, settings));
-        string projectHint = candidate is null
-            ? "Unity プロジェクトとして解析する場合は --unity-project でプロジェクトのルートを指定してください。"
-            : $"Unity プロジェクトとして解析する場合は --unity-project \"{candidate}\" を指定してください。";
+        string ProjectHint() => candidate is null
+            ? SR.UnresolvedIncludeUnityProjectHint
+            : SR.FormatUnresolvedIncludeUnityProjectHintWithPath(candidate);
 
         return include =>
         {
@@ -449,7 +449,7 @@ internal static class SemanticsSetup
                 bool inCandidate = candidate is not null
                     && Path.GetFullPath(outside).StartsWith(Path.GetFullPath(candidate) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
-                return inCandidate ? projectHint : "読み込んでよい範囲の外にあるため読み込みません。読み込む場合は --include-path (設定ファイルは include-paths) に加えてください。";
+                return inCandidate ? ProjectHint() : SR.UnresolvedIncludeOutsideBoundary;
             }
 
             if (isUnity
@@ -457,7 +457,7 @@ internal static class SemanticsSetup
                 && (normalized.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase)
                     || normalized.StartsWith("Packages/", StringComparison.OrdinalIgnoreCase)))
             {
-                return projectHint;
+                return ProjectHint();
             }
 
             // Unity 同梱のヘッダ (UnityCG.cginc など) はフォルダーを付けずに .cginc で書く。
@@ -468,8 +468,8 @@ internal static class SemanticsSetup
                 && !HasEditorHeaders(editorData.Value))
             {
                 return editorData.Value is null
-                    ? $"{include.Path} は Unity Editor 同梱のヘッダですが、Unity Editor が見つかりません。--unity-editor で Editor のデータフォルダー (…/Editor/Data) を指定してください。"
-                    : $"{include.Path} は Unity Editor 同梱のヘッダですが、Editor のデータフォルダー ({editorData.Value}) に同梱のヘッダがありません。--unity-editor で Editor のデータフォルダー (…/Editor/Data) を指定してください。";
+                    ? SR.FormatUnresolvedIncludeMissingUnityEditor(include.Path)
+                    : SR.FormatUnresolvedIncludeMissingUnityEditorHeaders(include.Path, editorData.Value);
             }
 
             return null;

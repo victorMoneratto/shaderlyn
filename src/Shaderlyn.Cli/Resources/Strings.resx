@@ -1,0 +1,1073 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- AnalysisTimings -->
+  <data name="TimingsHeader" xml:space="preserve">
+    <value>解析の内訳 (CPU 時間の合計。並列に走るので実時間より大きい)</value>
+  </data>
+  <data name="TimingsShaderLabParse" xml:space="preserve">
+    <value>ShaderLab の構文解析</value>
+  </data>
+  <data name="TimingsExpandAndSemantics" xml:space="preserve">
+    <value>展開とセマンティックモデル</value>
+  </data>
+  <data name="TimingsSubPreprocess" xml:space="preserve">
+    <value>  うち 展開</value>
+  </data>
+  <data name="TimingsSubParse" xml:space="preserve">
+    <value>  うち 構文解析</value>
+  </data>
+  <data name="TimingsSubWireParents" xml:space="preserve">
+    <value>  うち 親の設定</value>
+  </data>
+  <data name="TimingsBuildTarget" xml:space="preserve">
+    <value>解析単位の組み立て</value>
+  </data>
+  <data name="TimingsRules" xml:space="preserve">
+    <value>ルール</value>
+  </data>
+  <data name="TimingsTotal" xml:space="preserve">
+    <value>合計</value>
+  </data>
+  <data name="TimingsScaleSummary" xml:space="preserve">
+    <value>  コードブロック {0:N0} 個 / バリアント {1:N0} 個 / 展開後トークン {2:N0} 個</value>
+  </data>
+  <data name="TimingsIncludeCacheSummary" xml:space="preserve">
+    <value>  取り込みの使い回し {0:N0} 回 / 展開 {1:N0} 回 / 覚えた {2:N0} 件</value>
+  </data>
+  <data name="TimingsAnalysisCacheSummary" xml:space="preserve">
+    <value>  前回の結果の使い回し {0:N0} 件 / 解析 {1:N0} 件 / 記録済み {2:N0} 件</value>
+  </data>
+  <data name="TimingsHeaviestRulesHeader" xml:space="preserve">
+    <value>重い順のルール (ルールの合計に対する割合)</value>
+  </data>
+
+  <!-- CommandLineOptions -->
+  <data name="NoInputPaths" xml:space="preserve">
+    <value>解析対象のパスが指定されていません。ファイルまたはフォルダーを 1 つ以上指定してください。</value>
+  </data>
+  <data name="OptionRequiresValue" xml:space="preserve">
+    <value>オプション '{0}' には値が必要です。</value>
+  </data>
+  <data name="UnknownOption" xml:space="preserve">
+    <value>不明なオプション '{0}' が指定されました。--help で使用方法を確認してください。</value>
+  </data>
+  <data name="FixRuleRequiresIds" xml:space="preserve">
+    <value>--fix-rule にはルール ID を指定してください (例: --fix-rule SG0102,GD0101)。</value>
+  </data>
+  <data name="FixAndDryRunMutuallyExclusive" xml:space="preserve">
+    <value>--fix と --fix-dry-run は同時に指定できません。</value>
+  </data>
+  <data name="FixRuleRequiresFixOption" xml:space="preserve">
+    <value>--fix-rule は --fix か --fix-dry-run と一緒に指定してください。</value>
+  </data>
+  <data name="ConflictingOptions" xml:space="preserve">
+    <value>{0} は {1} と同時に指定できません。</value>
+  </data>
+  <data name="InvalidLangOption" xml:space="preserve">
+    <value>--lang の値 '{0}' は不正です。ja, en のいずれかを指定してください。</value>
+  </data>
+  <data name="InvalidFormatOption" xml:space="preserve">
+    <value>--format の値 '{0}' は不正です。text, json, sarif, github のいずれかを指定してください。</value>
+  </data>
+  <data name="InvalidErrorOnOption" xml:space="preserve">
+    <value>--error-on の値 '{0}' は不正です。info, warning, error のいずれかを指定してください。</value>
+  </data>
+  <data name="InvalidMinSeverityOption" xml:space="preserve">
+    <value>--min-severity の値 '{0}' は不正です。info, warning, error のいずれかを指定してください。</value>
+  </data>
+  <data name="InvalidIncludeTraceOption" xml:space="preserve">
+    <value>--include-trace の値 '{0}' は不正です。none, first, all のいずれかを指定してください。</value>
+  </data>
+  <data name="InvalidProfileOption" xml:space="preserve">
+    <value>--profile の値 '{0}' は不正です。{1} のいずれかを指定してください。</value>
+  </data>
+  <data name="InvalidMaxSymbolVariantsOption" xml:space="preserve">
+    <value>--max-symbol-variants の値 '{0}' は不正です。0 以上の整数を指定してください。</value>
+  </data>
+  <data name="Usage" xml:space="preserve">
+    <value>shaderlyn - シェーダーの静的解析ツール (Unity ShaderLab / HLSL・Unreal Engine・GLSL)
+
+使い方:
+  shaderlyn &lt;パス...&gt; [オプション]
+
+引数:
+  &lt;パス...&gt;              解析対象のファイルまたはフォルダー。
+                         フォルダーを指定すると再帰的に探索し、環境のファイル
+                         (unity は .shader と .compute、hlsl は .hlsl、unreal は .usf) と、
+                         GLSL (.vert / .frag など)・Godot・Slang・WGSL のファイルを解析します。
+                         Unity の .hlsl と .cginc は単体では成立しない断片であることが多いため
+                         探索しません。明示的に指定した場合は解析します。
+
+オプション:
+  --environment &lt;名前&gt;   解析する環境: unity (既定), hlsl, unreal, glsl。設定ファイルの environment より優先します。
+  --format &lt;形式&gt;        出力形式: text (既定), json, sarif, github
+  --lang &lt;ja|en&gt;         表示言語: ja (既定), en。環境変数 SHADERLYN_LANG より優先します。
+  --error-on &lt;重要度&gt;    この重要度以上の指摘で終了コード 1 を返す: info, warning (既定), error
+  --min-severity &lt;重要度&gt;
+                         この重要度以上の指摘だけを出力する: info (既定), warning, error。
+                         設定ファイルの report: min-severity より優先します。
+                         終了コードは出力しなかった指摘も含めて --error-on で決めます。
+  --include-trace &lt;範囲&gt; ヘッダの中の指摘に、どのシェーダーのどの Pass から、どの #include をたどって
+                         取り込んだかを添える: first (既定。1 本と残りの本数), all, none。
+                         json / sarif は none でなければ、すべての経路を出力します。
+                         設定ファイルの report: include-trace より優先します。
+  -o, --output &lt;パス&gt;    出力先ファイル。省略時は標準出力へ書きます。
+  --base-path &lt;パス&gt;     出力するパスを相対化する基点。省略時は現在のフォルダー。
+                         sarif / github 形式では、これがリポジトリのルートを指していないと
+                         GitHub 上で指摘がファイルに対応づきません。
+  --annotate             出力形式とは別に、ワークフローコマンドによる注釈も標準出力へ書きます。
+                         --format sarif --output &lt;パス&gt; --annotate とすることで、
+                         1 回の解析で SARIF の生成と PR への注釈を同時に行えます。
+  --fix                  既定の候補の修正をファイルに書き込み、書き込んだ後のファイルを解析し直して報告します。
+                         修正するのは解析の対象のファイルだけで、取り込んだヘッダは書き換えません。
+                         BOM・エンコーディング・改行の書き方は変えません。
+  --fix-dry-run          書き込まずに、--fix で適用する修正を unified diff で表示します。
+                         適用する修正があれば終了コード 1 を返します。
+  --fix-rule &lt;ID[,ID…]&gt;  修正するルールを絞ります。複数回指定できます。
+                         指定したルールは、既定の候補でない修正 (SL1003 の型の修正など) も、
+                         候補が 1 つだけなら適用します。
+  --timings              解析の内訳 (構文解析・展開・ルール) を標準エラーへ出します。
+                         どの処理に時間がかかっているかを測定するための機能です。
+  --list-rules           実装されている全ルールを一覧表示します。
+  --version              バージョンを表示します。
+  -h, --help             このヘルプを表示します。
+
+意味解析のオプション:
+  --unity-project &lt;パス&gt; Unity プロジェクトのルート。パッケージ配下のヘッダを解決するために使います (Unity の環境だけ)。
+                         明示的に指定してください (推定はしません)。
+  --unity-editor &lt;パス&gt;  Unity Editor のデータフォルダー。Unity 同梱のヘッダを解決します (Unity の環境だけ)。
+                         省略時は ProjectSettings/ProjectVersion.txt から推定し、
+                         --unity-project も無ければインストール済みの最新バージョンを使います。
+  --include-path &lt;パス&gt;  #include の追加探索パス。複数回指定できます。
+  --profile &lt;名前&gt;       レンダーパイプライン: urp (既定), brp, hdrp (Unity の環境だけ)
+  --define &lt;名前[=値]&gt;   定義済みマクロ。複数回指定できます。
+  --max-symbol-variants &lt;数&gt;
+                         #pragma shader_feature / multi_compile で宣言された
+                         シンボルを 1 つずつ有効にして解析する上限 (既定 8)。
+                         上限を増やすと見落としは減り、解析時間は長くなります。
+                         調べきれなかった経路は CF0102 として報告されます。
+
+設定ファイルとベースライン:
+  --config &lt;パス&gt;        設定ファイル。省略時は解析対象から上へ .shaderlyn.yaml を探します。
+  --no-config            設定ファイルを探しません。
+  --baseline &lt;パス&gt;      ベースラインに記録済みの指摘を除外します。
+  --write-baseline &lt;パス&gt;
+                         現在の指摘をベースラインとして出力します。
+                         既存プロジェクトへ導入する際に、既存の指摘を凍結する操作です。
+
+解析を高速化する:
+  --cache &lt;パス&gt;         前回の結果をこのファイルに保存し、次回の解析で再利用します。
+                         シェーダー自身と、それが取り込んだヘッダのすべてが
+                         前回と同じ内容の場合に限り、結果を再利用します。
+                         設定・ルール・このツール自体が変われば全件を解析し直します。
+                         指定しなければ何も作りません。消せば必ず元の挙動に戻ります。
+                         マシンごとのものなので、バージョン管理へは入れないでください。
+
+解析の中身を見る:
+  --env                  解析はせずに、解析が使う環境を表示します。
+                         見つけた設定ファイル、Unity Editor とその決め方、#include を探す順序、
+                         パッケージの解決先、解析対象に書かれた #include を解決できるかを確かめます。
+                         指摘が報告されない場合に、ヘッダを読み込めていないのかを切り分けるための機能です。
+  --inspect &lt;パス&gt;       構文木・トークン・解決した型を 1 つの HTML に出力します。
+                         対象は 1 ファイルに限ります。指摘は出力しません。
+                         誤検出の原因が構文解析・マクロ展開・型判定のどれかを
+                         切り分けるための機能です。
+
+Unity:
+  --unity-generate &lt;フォルダー&gt;
+                         解析はせずに、Unity のプロジェクトの Library/PackageCache と
+                         Unity Editor から、解析に必要なヘッダ (パッケージの .hlsl、
+                         UnityCG.cginc など) とライセンス表示だけをこのフォルダーに出力します。
+                         設定ファイルの unity: generated にこのフォルダーを指定すると、
+                         Library や Editor の無いマシン (GitHub のホストランナーなど) でも
+                         解析できます。出力前にパッケージとライセンスの一覧を表示して確認します。
+  --yes                  --unity-generate の確認プロンプトを表示せず、「はい」と回答します。
+                         入力待ちができない環境 (CI など) で出力するときに指定します。
+
+Unreal Engine:
+  --unreal-generate &lt;フォルダー&gt;
+                         解析はせずに、設定ファイルの unreal: engine と project の C++ を読み、
+                         ビルド時に生成される取り込み (uniform buffer の宣言など) を
+                         このフォルダーに出力します。設定ファイルの unreal: generated に
+                         このフォルダーを指定すると、/Engine/Generated の宣言を読み込んで解析します。
+                         エンジンやプロジェクトの C++ を変更した場合は再生成してください。
+
+プロパティと HLSL の対応検査 (SL1001 / SL1003 など) は、埋め込みコードの
+依存関係を解決できて初めて働きます。見送ったことは CF0101 として報告されます。
+--unity-project の指定が無く Unity Editor も見つからないなど、ヘッダを
+1 つも解決できない場合は TOOL0004 のエラーになります。
+
+指摘を個別に抑制するには、コードにコメントを書きます。
+  // shaderlyn-disable-next-line SL1003
+  half _Color; // shaderlyn-disable-line SL1003
+  // shaderlyn-disable SL1003  …  // shaderlyn-enable SL1003
+  // shaderlyn-disable-file SL1003
+ルール ID を省略すると、すべてのルールが対象になります。
+
+終了コード:
+  0  閾値以上の指摘なし
+  1  閾値以上の指摘あり
+  2  ツールの実行に失敗 (引数の誤り、ファイル読み込み失敗など)</value>
+  </data>
+
+  <!-- EffectiveSettings -->
+  <data name="UnityConfigSymbolsAndUnitsUnused" xml:space="preserve">
+    <value>symbols: と units: は Unity の環境では使用しません。Unity の構成の軸は #pragma multi_compile などから、コンパイル単位は ShaderLab から読み取ります。ほかの環境で使用する場合は environment を指定してください。</value>
+  </data>
+  <data name="UnknownRuleRenamedFromHlToCf" xml:space="preserve">
+    <value>ルール {0} はありません。0.3.1 で、C 系の言語に共通のルールの ID を HL から CF に振り直しました (docs/guide/migration-0.3.1.md)。</value>
+  </data>
+  <data name="UnknownRuleCheckSpelling" xml:space="preserve">
+    <value>ルール {0} はありません。ID の綴りを確認してください (shaderlyn --list-rules で一覧を表示できます)。</value>
+  </data>
+
+  <!-- SemanticsSetup & Shared Source Labels -->
+  <data name="SourceConfiguration" xml:space="preserve">
+    <value>設定ファイル</value>
+  </data>
+  <data name="SourceUnityProject" xml:space="preserve">
+    <value>Unity プロジェクト</value>
+  </data>
+  <data name="SourceDefault" xml:space="preserve">
+    <value>既定</value>
+  </data>
+  <data name="SourceCommandLine" xml:space="preserve">
+    <value>コマンドライン</value>
+  </data>
+  <data name="UnresolvedIncludeUnityProjectHint" xml:space="preserve">
+    <value>Unity プロジェクトとして解析する場合は --unity-project でプロジェクトのルートを指定してください。</value>
+  </data>
+  <data name="UnresolvedIncludeUnityProjectHintWithPath" xml:space="preserve">
+    <value>Unity プロジェクトとして解析する場合は --unity-project "{0}" を指定してください。</value>
+  </data>
+  <data name="UnresolvedIncludeOutsideBoundary" xml:space="preserve">
+    <value>読み込んでよい範囲の外にあるため読み込みません。読み込む場合は --include-path (設定ファイルは include-paths) に加えてください。</value>
+  </data>
+  <data name="UnresolvedIncludeMissingUnityEditor" xml:space="preserve">
+    <value>{0} は Unity Editor 同梱のヘッダですが、Unity Editor が見つかりません。--unity-editor で Editor のデータフォルダー (…/Editor/Data) を指定してください。</value>
+  </data>
+  <data name="UnresolvedIncludeMissingUnityEditorHeaders" xml:space="preserve">
+    <value>{0} は Unity Editor 同梱のヘッダですが、Editor のデータフォルダー ({1}) に同梱のヘッダがありません。--unity-editor で Editor のデータフォルダー (…/Editor/Data) を指定してください。</value>
+  </data>
+
+  <!-- EnvironmentReport -->
+  <data name="EnvHeader" xml:space="preserve">
+    <value>Shaderlyn {0} の解析環境 (解析はしていません)</value>
+  </data>
+  <data name="EnvSettingGroupHeader" xml:space="preserve">
+    <value>━━ 解析設定 {0}/{1}: 環境 {2}、設定ファイル {3} ━━</value>
+  </data>
+  <data name="EnvNone" xml:space="preserve">
+    <value>(なし)</value>
+  </data>
+  <data name="EnvSectionInputs" xml:space="preserve">
+    <value>解析対象</value>
+  </data>
+  <data name="EnvInputsNotSpecified" xml:space="preserve">
+    <value>  (指定なし)</value>
+  </data>
+  <data name="EnvPathKindDirectory" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="EnvPathKindFile" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="EnvPathKindMissing" xml:space="preserve">
+    <value>存在しない</value>
+  </data>
+  <data name="EnvDiscoveredShaders" xml:space="preserve">
+    <value>  見つかったシェーダー: {0} 件 ({1})</value>
+  </data>
+  <data name="EnvNoFilesToAnalyzeUnity" xml:space="preserve">
+    <value>  {0}解析するファイルがありません。.hlsl / .cginc はフォルダーからは探しません。</value>
+  </data>
+  <data name="EnvNoFilesToAnalyzeOther" xml:space="preserve">
+    <value>  {0}解析するファイルがありません。.hlsli はフォルダーからは探しません。</value>
+  </data>
+  <data name="EnvSectionConfiguration" xml:space="preserve">
+    <value>設定ファイル ({0})</value>
+  </data>
+  <data name="EnvConfigDisabled" xml:space="preserve">
+    <value>  --no-config のため読み込んでいません。</value>
+  </data>
+  <data name="EnvConfigExplicit" xml:space="preserve">
+    <value>  --config で指定: {0}</value>
+  </data>
+  <data name="EnvConfigExplicitMissing" xml:space="preserve">
+    <value>  {0}--config で指定したファイルがありません: {1}</value>
+  </data>
+  <data name="EnvConfigSearchStart" xml:space="preserve">
+    <value>  探し始めた場所: {0} (ここから上のフォルダーへ辿ります)</value>
+  </data>
+  <data name="EnvConfigFound" xml:space="preserve">
+    <value>  見つかったファイル: {0}</value>
+  </data>
+  <data name="EnvConfigNotFound" xml:space="preserve">
+    <value>  見つかりませんでした。既定の設定で解析します。</value>
+  </data>
+  <data name="EnvConfigProblemLine" xml:space="preserve">
+    <value>  {0}{1} 行目: {2}</value>
+  </data>
+  <data name="EnvEnvironmentLine" xml:space="preserve">
+    <value>  環境: {0} ({1})</value>
+  </data>
+  <data name="EnvProfileLine" xml:space="preserve">
+    <value>  プロファイル: {0} ({1})</value>
+  </data>
+  <data name="EnvExtraDefineLine" xml:space="preserve">
+    <value>  追加のマクロ: {0} ({1})</value>
+  </data>
+  <data name="EnvMinSeverityLine" xml:space="preserve">
+    <value>  出力する指摘 ({0}): {1} 以上 ({2})</value>
+  </data>
+  <data name="EnvRuleSeveritiesLine" xml:space="preserve">
+    <value>  重要度を変えたルール: {0}</value>
+  </data>
+  <data name="EnvRuleSeverityPatternsLine" xml:space="preserve">
+    <value>  正規表現で重要度を変えたルール: {0}</value>
+  </data>
+  <data name="EnvRuleOptionsLine" xml:space="preserve">
+    <value>  オプションを設定したルール: {0}</value>
+  </data>
+  <data name="EnvSectionUnityProject" xml:space="preserve">
+    <value>Unity プロジェクト</value>
+  </data>
+  <data name="EnvUnityProjectNotSpecified" xml:space="preserve">
+    <value>  --unity-project: 指定なし (Editor 同梱のパッケージだけを解決します)</value>
+  </data>
+  <data name="EnvUnityProjectDetectedAbove" xml:space="preserve">
+    <value>  {0}解析対象は Unity プロジェクトの中にあります: {1}</value>
+  </data>
+  <data name="EnvUnityProjectHintLine1" xml:space="preserve">
+    <value>     --unity-project "{0}" を指定しないと、Assets/... と Packages/... の #include、</value>
+  </data>
+  <data name="EnvUnityProjectHintLine2" xml:space="preserve">
+    <value>     解析対象のフォルダーより上を指す相対パス (../...) の #include を解決できません。</value>
+  </data>
+  <data name="EnvDirectoryNotFound" xml:space="preserve">
+    <value>  {0}フォルダーがありません。</value>
+  </data>
+  <data name="EnvExists" xml:space="preserve">
+    <value>あり</value>
+  </data>
+  <data name="EnvMissing" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="EnvPackageCacheHint" xml:space="preserve">
+    <value>     Library/PackageCache は Unity でプロジェクトを 1 度開くと作られます。無いとパッケージのヘッダを解決できません。</value>
+  </data>
+  <data name="EnvSectionShaderCompiler" xml:space="preserve">
+    <value>シェーダーのコンパイラ</value>
+  </data>
+  <data name="EnvUnknownVersion" xml:space="preserve">
+    <value>知らないバージョン</value>
+  </data>
+  <data name="EnvUnityVersionKnown" xml:space="preserve">
+    <value>  Unity のバージョン: {0} ({1} の規則、{2})</value>
+  </data>
+  <data name="EnvUnityVersionUnknown" xml:space="preserve">
+    <value>  Unity のバージョン: 不明 (バージョンで変わる判定は、どのバージョンの結果も並べます。unity: の version で指定できます)</value>
+  </data>
+  <data name="EnvGraphicsApis" xml:space="preserve">
+    <value>  グラフィックス API: {0} ({1})</value>
+  </data>
+  <data name="EnvBackendFxc" xml:space="preserve">
+    <value>  Shader Compiler Backend: FXC ({0})</value>
+  </data>
+  <data name="EnvBackendDxc" xml:space="preserve">
+    <value>  Shader Compiler Backend: DXC ({0}、{1})</value>
+  </data>
+  <data name="EnvBackendFxcNote1" xml:space="preserve">
+    <value>  既定は FXC です。#pragma use_dxc、DXC が必要な #pragma require、UNITY_DEVICE_SUPPORTS_NATIVE_16BIT などの構成で</value>
+  </data>
+  <data name="EnvBackendDxcNote1" xml:space="preserve">
+    <value>  Backend を DXC にした API は、#pragma never_use_dxc が存在しないパスを DXC でコンパイルします。ほかの API は FXC で、#pragma use_dxc などの構成で</value>
+  </data>
+  <data name="EnvBackendNote2" xml:space="preserve">
+    <value>  DXC (HLSL 2018) になります。DXC になるパスは DX11 では使用できません。</value>
+  </data>
+  <data name="EnvUnrealAutoDetect" xml:space="preserve">
+    <value>  エンジンとプロジェクトの自動検出: {0}</value>
+  </data>
+  <data name="EnvUnrealNoVirtualPaths" xml:space="preserve">
+    <value>  {0}仮想パスの割り当てがありません。/Engine/... を解決するには unreal: の engine を書くか、エンジンの中のファイルか .uproject のあるプロジェクトの中のファイルを解析してください。</value>
+  </data>
+  <data name="EnvNotFoundSuffix" xml:space="preserve">
+    <value> (ありません)</value>
+  </data>
+  <data name="EnvUnrealVirtualPathMapping" xml:space="preserve">
+    <value>  {0}{1} → {2}{3}</value>
+  </data>
+  <data name="EnvUnrealGeneratedIncludes" xml:space="preserve">
+    <value>  生成される取り込み (解決せず、CF0021 にしない): {0}</value>
+  </data>
+  <data name="EnvUnrealPredefinedMacros" xml:space="preserve">
+    <value>  定義するマクロ: {0} (HLSL 2021 で解析するシェーダーには COMPILER_SUPPORTS_HLSL2021=1 も)</value>
+  </data>
+  <data name="EnvUnrealHlslVersionFallback" xml:space="preserve">
+    <value>エンジンの設定を読み込めないため {0} (既定)</value>
+  </data>
+  <data name="EnvUnrealHlslVersionGlobal2021" xml:space="preserve">
+    <value>グローバルシェーダーは 2021、マテリアルのシェーダー (Material.ush を取り込むもの) は 2018</value>
+  </data>
+  <data name="EnvUnrealHlslVersionAll2021" xml:space="preserve">
+    <value>どのシェーダーも 2021</value>
+  </data>
+  <data name="EnvUnrealHlslVersionAll2018" xml:space="preserve">
+    <value>どのシェーダーも 2018</value>
+  </data>
+  <data name="EnvUnrealLanguageVersion" xml:space="preserve">
+    <value>  言語のバージョン: {0} (エンジンの {1} の EnablesHLSL2021ByDefault から決めた。hlsl: version で固定できます)</value>
+  </data>
+  <data name="EnvDefaultSuffix" xml:space="preserve">
+    <value> (既定)</value>
+  </data>
+  <data name="EnvHlslCompiler" xml:space="preserve">
+    <value>  コンパイラ: {0}{1}</value>
+  </data>
+  <data name="EnvHlslVersionNoneForFxc" xml:space="preserve">
+    <value>  言語のバージョン: (FXC には無い)</value>
+  </data>
+  <data name="EnvHlslVersionFollowsUnreal" xml:space="preserve">
+    <value>  言語のバージョン: Unreal Engine の設定に従う (下記)</value>
+  </data>
+  <data name="EnvHlslVersionValue" xml:space="preserve">
+    <value>  言語のバージョン: {0}{1}</value>
+  </data>
+  <data name="EnvHlsl16BitEnabled" xml:space="preserve">
+    <value>使う (__HLSL_ENABLE_16_BIT=1)</value>
+  </data>
+  <data name="EnvHlsl16BitDisabled" xml:space="preserve">
+    <value>使わない</value>
+  </data>
+  <data name="EnvHlsl16BitLine" xml:space="preserve">
+    <value>  16 ビットの型 (enable-16bit-types): {0}</value>
+  </data>
+  <data name="EnvCompilationUnitsNone" xml:space="preserve">
+    <value>  コンパイル単位 (units): (なし。ファイル全体を 1 つの単位として解析します)</value>
+  </data>
+  <data name="EnvCompilationUnitsHeader" xml:space="preserve">
+    <value>  コンパイル単位 (units):</value>
+  </data>
+  <data name="EnvGlslStage" xml:space="preserve">
+    <value>  ステージ: ファイルの拡張子で決める (.vert / .frag など。.glsl は取り込まれる断片)</value>
+  </data>
+  <data name="EnvGlslVersion" xml:space="preserve">
+    <value>  言語のバージョン: ファイルの #version で決める (無ければ glslang と同じく ES の 100)</value>
+  </data>
+  <data name="EnvGodotShaderType" xml:space="preserve">
+    <value>  シェーダーの種類: ファイルの shader_type で決める (.gdshaderinc は取り込まれる断片)</value>
+  </data>
+  <data name="EnvGodotRootFoundAbove" xml:space="preserve">
+    <value>ファイルから上へ辿って見つけた project.godot</value>
+  </data>
+  <data name="EnvGodotRootNotFound" xml:space="preserve">
+    <value>project.godot が見つからない</value>
+  </data>
+  <data name="EnvGodotProjectLine" xml:space="preserve">
+    <value>  プロジェクト (res://): {0} ({1})</value>
+  </data>
+  <data name="EnvGodotRendererFromProject" xml:space="preserve">
+    <value>project.godot の rendering/renderer/rendering_method</value>
+  </data>
+  <data name="EnvGodotRendererLine" xml:space="preserve">
+    <value>  レンダラー: {0} ({1})</value>
+  </data>
+  <data name="EnvSymbolsLine" xml:space="preserve">
+    <value>  構成の軸 (symbols): {0}</value>
+  </data>
+  <data name="EnvEditorDataDirectory" xml:space="preserve">
+    <value>  データフォルダー: {0}</value>
+  </data>
+  <data name="EnvEditorSourceGenerated" xml:space="preserve">
+    <value>  決め方: プロジェクトと同じバージョンの Editor が見つからないため、unity: generated の中の Editor のヘッダを使用する</value>
+  </data>
+  <data name="EnvEditorHubRoots" xml:space="preserve">
+    <value>  探したインストール先: {0}</value>
+  </data>
+  <data name="EnvEditorInstalledVersions" xml:space="preserve">
+    <value>  インストール済み: {0}</value>
+  </data>
+  <data name="EnvEditorSourceExplicit" xml:space="preserve">
+    <value>--unity-editor で指定</value>
+  </data>
+  <data name="EnvEditorSourceProjectVersion" xml:space="preserve">
+    <value>プロジェクトの ProjectVersion.txt と同じバージョン ({0})</value>
+  </data>
+  <data name="EnvEditorSourceFallbackWithVersion" xml:space="preserve">
+    <value>{0}プロジェクトのバージョン {1} が見つからないため、インストール済みの最新バージョンで代用</value>
+  </data>
+  <data name="EnvEditorSourceFallbackUnknown" xml:space="preserve">
+    <value>{0}プロジェクトのバージョンを読み取れないため、インストール済みの最新バージョンで代用</value>
+  </data>
+  <data name="EnvEditorSourceNewestInstalled" xml:space="preserve">
+    <value>インストール済みの最新バージョン</value>
+  </data>
+  <data name="EnvEditorSourceNotFound" xml:space="preserve">
+    <value>{0}見つかりませんでした</value>
+  </data>
+  <data name="EnvEditorSourceLine" xml:space="preserve">
+    <value>  決め方: {0}</value>
+  </data>
+  <data name="EnvCgIncludesMissing" xml:space="preserve">
+    <value>なし (Editor のデータフォルダーではない可能性があります)</value>
+  </data>
+  <data name="EnvSectionUnityGenerated" xml:space="preserve">
+    <value>--unity-generate で書き出したファイル (unity: generated)</value>
+  </data>
+  <data name="EnvUnityGeneratedMissingSuffix" xml:space="preserve">
+    <value> (書き出したファイルがありません。--unity-generate で書き出してください)</value>
+  </data>
+  <data name="EnvUnityGeneratedDirectoryLine" xml:space="preserve">
+    <value>  {0}フォルダー: {1}{2}</value>
+  </data>
+  <data name="EnvUnityGeneratedUsageNote" xml:space="preserve">
+    <value>  プロジェクトの Library/PackageCache と、プロジェクトと同じバージョンの Unity Editor が見つからないときに、代わりに読み込みます。</value>
+  </data>
+  <data name="EnvSectionIncludeSearchOrder" xml:space="preserve">
+    <value>#include を探す順序</value>
+  </data>
+  <data name="EnvIncludeOrderRelativeToCurrent" xml:space="preserve">
+    <value>  {0}. #include を書いているファイルからの相対</value>
+  </data>
+  <data name="EnvIncludeOrderPackagesUnavailable" xml:space="preserve">
+    <value>  {0}. {1}Packages/&lt;名前&gt;/... は解決できません (--unity-project も Editor もありません)</value>
+  </data>
+  <data name="EnvIncludeOrderPackagesFrom" xml:space="preserve">
+    <value>  {0}. Packages/&lt;名前&gt;/... はパッケージの置き場所から: {1}</value>
+  </data>
+  <data name="EnvIncludeOrderRelativeToShader" xml:space="preserve">
+    <value>  {0}. ヘッダの中の #include は、ここまでで見つからなければ、解析しているシェーダーからの相対</value>
+  </data>
+  <data name="EnvSectionPackages" xml:space="preserve">
+    <value>パッケージの解決先</value>
+  </data>
+  <data name="EnvPackagesNoneReferenced" xml:space="preserve">
+    <value>  解析対象は Packages/ のヘッダを参照していません。</value>
+  </data>
+  <data name="EnvPackageOriginReferenced" xml:space="preserve">
+    <value>参照あり</value>
+  </data>
+  <data name="EnvPackageNotFound" xml:space="preserve">
+    <value>  {0}{1} → 見つかりません ({2})</value>
+  </data>
+  <data name="EnvPackageFound" xml:space="preserve">
+    <value>  {0} → {1} ({2}、{3})</value>
+  </data>
+  <data name="EnvPackageRootEmbedded" xml:space="preserve">
+    <value>Packages (埋め込み)</value>
+  </data>
+  <data name="EnvPackageRootBuiltIn" xml:space="preserve">
+    <value>Editor 同梱</value>
+  </data>
+  <data name="EnvSectionIncludes" xml:space="preserve">
+    <value>解析対象に書かれた #include (直接書かれたものだけ。#if の条件は見ていません)</value>
+  </data>
+  <data name="EnvIncludesNone" xml:space="preserve">
+    <value>  ありません。</value>
+  </data>
+  <data name="EnvIncludesResolvedCount" xml:space="preserve">
+    <value>  解決できた: {0} / {1}</value>
+  </data>
+  <data name="EnvIncludesMoreUnresolved" xml:space="preserve">
+    <value>  ほか {0} 件</value>
+  </data>
+  <data name="EnvSectionPredefinedMacros" xml:space="preserve">
+    <value>定義済みマクロ (展開に使用する値)</value>
+  </data>
+
+  <!-- Program -->
+  <data name="BasePathNotFound" xml:space="preserve">
+    <value>--base-path に指定されたフォルダーが存在しません: {0}</value>
+  </data>
+  <data name="UnityOnlyOptionsError" xml:space="preserve">
+    <value>{0} は Unity の環境でだけ使用できます (環境: {1})。</value>
+  </data>
+  <data name="InputPathNotFound" xml:space="preserve">
+    <value>指定されたパスが存在しません: {0}</value>
+  </data>
+  <data name="InspectSkippedSetting" xml:space="preserve">
+    <value>--inspect は 1 つの解析設定のファイルだけを書きます。次の解析設定のファイルは書きません: 環境 {0}、設定ファイル {1}、{2} ファイル</value>
+  </data>
+  <data name="UnknownFixRuleId" xml:space="preserve">
+    <value>--fix-rule のルール ID '{0}' は存在しません。--list-rules でルールの一覧を確認してください。</value>
+  </data>
+  <data name="BaselineLoadFailed" xml:space="preserve">
+    <value>ベースラインを読み込めません ({0}): {1}</value>
+  </data>
+  <data name="FixWriteSkipped" xml:space="preserve">
+    <value>{0}: 修正を書き込みません ({1})。</value>
+  </data>
+  <data name="FixSummaryZeroDryRun" xml:space="preserve">
+    <value>適用する修正: 0 件</value>
+  </data>
+  <data name="FixSummaryZeroApplied" xml:space="preserve">
+    <value>修正を適用しました: 0 件</value>
+  </data>
+  <data name="FixSummaryDryRun" xml:space="preserve">
+    <value>適用する修正: {0} 件 ({1} ファイル。{2})</value>
+  </data>
+  <data name="FixSummaryApplied" xml:space="preserve">
+    <value>修正を適用しました: {0} 件 ({1} ファイル。{2})</value>
+  </data>
+  <data name="FixSkippedAmbiguous" xml:space="preserve">
+    <value>候補を 1 つに決められない修正 {0} 件は適用しません。エディタのクイックフィックスで選ぶか、候補が 1 つの修正は --fix-rule でルールを指定してください。</value>
+  </data>
+  <data name="FixSkippedConflicting" xml:space="preserve">
+    <value>ほかの修正と同じ位置を書き換える修正 {0} 件は適用しません。もう一度実行すると適用できることがあります。</value>
+  </data>
+  <data name="FixSkippedOutsideTarget" xml:space="preserve">
+    <value>解析の対象の外 (取り込んだヘッダ) にある修正 {0} 件は適用しません。そのファイルも解析の対象に指定してください。</value>
+  </data>
+  <data name="CacheLoadWarning" xml:space="preserve">
+    <value>キャッシュを読み込めませんでした ({0}): {1}</value>
+  </data>
+  <data name="CacheNotWritableWarning" xml:space="preserve">
+    <value>キャッシュを書き出せません ({0}): {1} 解析は続けますが、キャッシュは残りません。</value>
+  </data>
+  <data name="CacheSaveWarning" xml:space="preserve">
+    <value>キャッシュを書き出せませんでした ({0}): {1}</value>
+  </data>
+  <data name="InspectRequiresSingleFile" xml:space="preserve">
+    <value>--inspect は 1 つのシェーダーを対象にします ({0} 件が指定されました)。</value>
+  </data>
+  <data name="FileReadFailedMessage" xml:space="preserve">
+    <value>ファイルを読み込めません ({0}): {1}</value>
+  </data>
+  <data name="InspectUnsupportedEnvironment" xml:space="preserve">
+    <value>--inspect は環境 '{0}' のファイルにはまだ使用できません。</value>
+  </data>
+  <data name="InspectWritten" xml:space="preserve">
+    <value>解析の中身を書き出しました: {0}</value>
+  </data>
+  <data name="UnityGenerateRequiresProject" xml:space="preserve">
+    <value>--unity-generate には、--unity-project (か設定ファイルの unity: project) で Unity のプロジェクトのルートを指定してください。</value>
+  </data>
+  <data name="UnityGenerateEditorVersionMismatch" xml:space="preserve">
+    <value>プロジェクトの Unity のバージョン ({0}) の Editor が見つかりません。そのバージョンを入れるか、--unity-editor でそのバージョンの Editor のデータフォルダー (…/Editor/Data) を指定してください。</value>
+  </data>
+  <data name="UnityGenerateNothingToWrite" xml:space="preserve">
+    <value>書き出すものがありません。Unity でプロジェクトを開いて Library/PackageCache を作り、Unity Editor を --unity-editor で指定してください。プロジェクト: {0}</value>
+  </data>
+  <data name="UnityGenerateConfirmPrompt" xml:space="preserve">
+    <value>書き出しますか? [y/n] </value>
+  </data>
+  <data name="UnityGenerateNonInteractiveError" xml:space="preserve">
+    <value>入力を待てないため、確認できませんでした。一覧を確認したうえで書き出す場合は、--yes を付けてください。</value>
+  </data>
+  <data name="UnityGenerateCancelled" xml:space="preserve">
+    <value>書き出しませんでした。</value>
+  </data>
+  <data name="WriteFailedMessage" xml:space="preserve">
+    <value>書き出せませんでした: {0}</value>
+  </data>
+  <data name="UnityGenerateCompleted" xml:space="preserve">
+    <value>ファイル {0} 個 ({1}) を書き出しました: {2}</value>
+  </data>
+  <data name="UnityGenerateConfigHint" xml:space="preserve">
+    <value>解析に使用するには、設定ファイルの unity: に次を書いてください (設定ファイルからの相対パスでも書けます):</value>
+  </data>
+  <data name="UnityGenerateRegenerateHint" xml:space="preserve">
+    <value>Unity のバージョンかパッケージを変えたら、作り直してください。</value>
+  </data>
+  <data name="UnityGeneratePlanHeader" xml:space="preserve">
+    <value>次のパッケージのシェーダーのファイルを書き出します。</value>
+  </data>
+  <data name="UnityGenerateUnknownLicense" xml:space="preserve">
+    <value>ライセンスが不明</value>
+  </data>
+  <data name="UnityGenerateLicenseGroup" xml:space="preserve">
+    <value>  {0} ({1} 個):</value>
+  </data>
+  <data name="UnityGenerateNoEditorHeaders" xml:space="preserve">
+    <value>  Unity Editor が見つからないため、Unity Editor のヘッダ (CGIncludes) と同梱パッケージは書き出しません。--unity-editor で指定できます。</value>
+  </data>
+  <data name="UnityGenerateEditorHeaders" xml:space="preserve">
+    <value>  Unity Editor のヘッダ (CGIncludes。{0})</value>
+  </data>
+  <data name="UnityGenerateMissingPackages" xml:space="preserve">
+    <value>packages-lock.json にあるが見つからないパッケージ: {0}</value>
+  </data>
+  <data name="UnityGenerateMissingPackagesHint" xml:space="preserve">
+    <value>  Unity でプロジェクトを開き直すと、Library/PackageCache に作られます。</value>
+  </data>
+  <data name="UnityGeneratePlanTotal" xml:space="preserve">
+    <value>合わせてファイル {0} 個 ({1})。</value>
+  </data>
+  <data name="UnityGenerateLicenseWarning" xml:space="preserve">
+    <value>書き出したファイルをリポジトリに入れるときは、各パッケージのライセンスを確認してください。公開のリポジトリには入れないでください。</value>
+  </data>
+  <data name="UnrealGenerateRequiresEngine" xml:space="preserve">
+    <value>--unreal-generate には、設定ファイルの unreal: engine にエンジンのフォルダー (…/UE_5.5/Engine) を書いてください。</value>
+  </data>
+  <data name="UnrealGenerateSummaryCpp" xml:space="preserve">
+    <value>C++ のファイル {0} 個から、uniform buffer {1} 個と、エンジンが定義するマクロ {2} 個を読み取りました。</value>
+  </data>
+  <data name="UnrealGenerateSummaryRegistrations" xml:space="preserve">
+    <value>シェーダーの登録 (エントリポイントとステージ) を {0} 個読み取りました。</value>
+  </data>
+  <data name="UnrealGenerateSummaryClasses" xml:space="preserve">
+    <value>登録されたシェーダーのクラス {0} 個から、定義するマクロとパーミュテーションを読み取りました。</value>
+  </data>
+  <data name="UnrealGenerateMissingClasses" xml:space="preserve">
+    <value>宣言が見つからなかったクラスが {0} 個あります。これらのクラスが登録したシェーダーには、クラスで決まるマクロを定義せずに解析します。</value>
+  </data>
+  <data name="UnrealGenerateMaterialSkipped" xml:space="preserve">
+    <value>MaterialTemplate.ush か、マテリアルの属性を書いた C++ が見つからないので、マテリアルのシェーダーの代わりの Material.ush は作りませんでした。</value>
+  </data>
+  <data name="UnrealGenerateMaterialWritten" xml:space="preserve">
+    <value>マテリアルのシェーダーの代わりの Material.ush を作りました (実際のマテリアルの中身ではなく、既定値で埋めたもの)。</value>
+  </data>
+  <data name="UnrealGenerateOutputDirectory" xml:space="preserve">
+    <value>書き出し先: {0}</value>
+  </data>
+  <data name="UnrealGenerateUnreadRegistrationsHeader" xml:space="preserve">
+    <value>解析できなかったシェーダーの登録 ({0} 個。これらの .usf はエントリポイントを特定できないため、必要な場合は設定の units: に書いてください):</value>
+  </data>
+  <data name="UnrealGenerateUnreadRegistrationCount" xml:space="preserve">
+    <value>  {0}: {1} 個</value>
+  </data>
+  <data name="UnrealGenerateIncompleteUniformBuffers" xml:space="preserve">
+    <value>メンバーを読み切れなかった uniform buffer:</value>
+  </data>
+  <data name="UnrealGenerateUnknownTypes" xml:space="preserve">
+    <value>知らない C++ の型 (float4 として書いた): {0}</value>
+  </data>
+  <data name="UnrealGenerateConfigHint" xml:space="preserve">
+    <value>解析に使用するには、設定ファイルの unreal: に次を書いてください:</value>
+  </data>
+  <data name="BaselineWritten" xml:space="preserve">
+    <value>{0} 件の指摘をベースラインへ記録しました: {1}</value>
+  </data>
+  <data name="RuleListTotal" xml:space="preserve">
+    <value>{0} 個のルールが実装されています。</value>
+  </data>
+  <data name="UnsupportedFileDirect" xml:space="preserve">
+    <value>解析の対象外です: {0}</value>
+  </data>
+  <data name="UnsupportedFileExtensionCount" xml:space="preserve">
+    <value>{0} {1} 件</value>
+  </data>
+  <data name="UnsupportedFilesSummary" xml:space="preserve">
+    <value>解析の対象外のファイルがあります: {0}</value>
+  </data>
+
+  <!-- Baseline -->
+  <data name="BaselineEmpty" xml:space="preserve">
+    <value>ベースラインファイルの内容が空です。</value>
+  </data>
+  <data name="BaselineUnsupportedVersion" xml:space="preserve">
+    <value>ベースラインのバージョン {0} はこのツールより新しいものです (対応しているバージョン: {1})。</value>
+  </data>
+  <data name="BaselineCorrupt" xml:space="preserve">
+    <value>中身が壊れているか、ベースラインの形式ではありません。</value>
+  </data>
+
+  <!-- Caching -->
+  <data name="CacheCorrupt" xml:space="preserve">
+    <value>中身が壊れているか、キャッシュの形式ではありません。</value>
+  </data>
+  <data name="CachePathIsDirectory" xml:space="preserve">
+    <value>そのパスはフォルダーです。ファイルのパスを指定してください。</value>
+  </data>
+  <data name="CachePathIsDeviceName" xml:space="preserve">
+    <value>'{0}' は Windows のデバイス名で、ファイルとして残りません。別の名前にしてください。</value>
+  </data>
+
+  <!-- Environments -->
+  <data name="InvalidHostEnvironmentName" xml:space="preserve">
+    <value>環境の名前 '{0}' は使用できません。組み込みの環境 ({1}) やほかの環境と重ならない名前にしてください。</value>
+  </data>
+  <data name="UnknownEnvironment" xml:space="preserve">
+    <value>環境 '{0}' はありません。指定できる環境: {1}</value>
+  </data>
+  <data name="ConfigEntryOrigin" xml:space="preserve">
+    <value>設定ファイルの entry</value>
+  </data>
+
+  <!-- Fixing -->
+  <data name="ReplaceWithFixTitle" xml:space="preserve">
+    <value>{0} に修正する</value>
+  </data>
+  <data name="FixFileChangedAfterAnalysis" xml:space="preserve">
+    <value>解析の後にファイルが変わりました</value>
+  </data>
+  <data name="FixFileInvalidUtf8" xml:space="preserve">
+    <value>UTF-8 として認識できないバイトがあります</value>
+  </data>
+
+  <!-- Inspection -->
+  <data name="InspectorHtmlLang" xml:space="preserve">
+    <value>ja</value>
+  </data>
+  <data name="InspectorPageTitle" xml:space="preserve">
+    <value>シェーダー解析ビューアー</value>
+  </data>
+  <data name="InspectorAndSeparator" xml:space="preserve">
+    <value> かつ </value>
+  </data>
+  <data name="InspectorReexpandedProgram" xml:space="preserve">
+    <value>{0} — {1} を有効にして展開し直したもの</value>
+  </data>
+  <data name="InspectorDeclineRegionNotSelfContained" xml:space="preserve">
+    <value>分岐の中身が文・宣言の単位で閉じていない</value>
+  </data>
+  <data name="InspectorDeclineRegionDefinesMacros" xml:space="preserve">
+    <value>分岐の中で、コードで使用するマクロを定義している (定義ごとの複製で補えなかった)</value>
+  </data>
+  <data name="InspectorDeclineRegionSwitchesIncludes" xml:space="preserve">
+    <value>分岐で取り込むファイルを切り替えている</value>
+  </data>
+  <data name="InspectorDeclineRegionUnterminated" xml:space="preserve">
+    <value>#endif が存在しない</value>
+  </data>
+  <data name="InspectorDeclineCallsConfigMacro" xml:space="preserve">
+    <value>分岐の中で、構成によって定義が変わるマクロを使用している</value>
+  </data>
+  <data name="InspectorDeclineUnreadableCondition" xml:space="preserve">
+    <value>条件式をシンボルの条件として解析できない (値として解いた)</value>
+  </data>
+  <data name="InspectorDeclineOuterNotMerged" xml:space="preserve">
+    <value>外側の #if を並べていない</value>
+  </data>
+  <data name="InspectorDeclineFollowsUnmergedBranch" xml:space="preserve">
+    <value>並べなかった #if に続く #elif</value>
+  </data>
+  <data name="InspectorDeclineNotInFile" xml:space="preserve">
+    <value>指令がマクロの展開から出てきた</value>
+  </data>
+  <data name="InspectorDeclineOutsideDefaultMergedRegions" xml:space="preserve">
+    <value>既定の構成が並べなかった領域</value>
+  </data>
+  <data name="InspectorSymbolStateVariant" xml:space="preserve">
+    <value>方法 B: 構成ごとに展開した</value>
+  </data>
+  <data name="InspectorSymbolStateUnexplored" xml:space="preserve">
+    <value>方法 B が必要だが、上限で展開していない (CF0102)</value>
+  </data>
+  <data name="InspectorSymbolStateDefault" xml:space="preserve">
+    <value>既定の構成で有効。無効な側は同じ行の別のシンボルの構成で解析する</value>
+  </data>
+  <data name="InspectorSymbolStateDeclined" xml:space="preserve">
+    <value>並べられなかったが、構成は作っていない</value>
+  </data>
+  <data name="InspectorSymbolStateMerged" xml:space="preserve">
+    <value>方法 A: 両方の分岐を 1 本の木に並べた</value>
+  </data>
+  <data name="InspectorSymbolStateUnused" xml:space="preserve">
+    <value>条件に現れない</value>
+  </data>
+  <data name="InspectorMacroConflictReason" xml:space="preserve">
+    <value>並べた分岐で定義したマクロを、コードで使用している (取り込むファイルの切り替えなど)</value>
+  </data>
+  <data name="InspectorMacroExpandedTag" xml:space="preserve">
+    <value> (マクロ展開)</value>
+  </data>
+  <data name="InspectorMacroBodyPrefix" xml:space="preserve">
+    <value> 本体 </value>
+  </data>
+  <data name="InspectorTabShaderLabTree" xml:space="preserve">
+    <value>ShaderLab 構文木</value>
+  </data>
+  <data name="InspectorEmptySyntaxTree" xml:space="preserve">
+    <value>構文木がありません。</value>
+  </data>
+  <data name="InspectorProgramDeclarationsNote" xml:space="preserve">
+    <value>{0} — このファイルに書かれた宣言のみを表示しています。include したヘッダの中身は含みません。</value>
+  </data>
+  <data name="InspectorMacroExpansionNote" xml:space="preserve">
+    <value>「マクロ展開」と付いたノードは、展開の結果として現れたものです。位置は展開元のマクロを呼び出した場所を指すため、同じ行が重なって表示されます。「本体」が付いているものは、このファイル自身が書いたマクロから来たもので、その行が報告の位置になります。</value>
+  </data>
+  <data name="InspectorHoistedNote" xml:space="preserve">
+    <value>条件で中身が変わるマクロを使用する文や、文の途中で分かれる #if を含む文を {0} か所で定義・分岐ごとに複製し、それぞれに条件を付けています。同じ位置に複数の形が並ぶのはこのためです。</value>
+  </data>
+  <data name="InspectorHoistedNoteWithGiveUps" xml:space="preserve">
+    <value>条件で中身が変わるマクロを使用する文や、文の途中で分かれる #if を含む文を {0} か所で定義・分岐ごとに複製し、それぞれに条件を付けています。同じ位置に複数の形が並ぶのはこのためです。文にならず複製を諦めた箇所が {1} か所あります。</value>
+  </data>
+  <data name="InspectorTruncatedNote" xml:space="preserve">
+    <value>ノード数の上限に達したため、途中で打ち切っています。</value>
+  </data>
+  <data name="InspectorEmptyDeclarations" xml:space="preserve">
+    <value>このブロックに宣言はありません。</value>
+  </data>
+  <data name="InspectorTabSymbols" xml:space="preserve">
+    <value>シンボルの扱い</value>
+  </data>
+  <data name="InspectorSymbolsNote" xml:space="preserve">
+    <value>#pragma で宣言したシンボルごとに、#if の両方の分岐を 1 本の木に並べたか (方法 A)、そのシンボルを有効にした構成を別に展開したか (方法 B) を示します。方法 B は解析を遅くし、上限 (--max-symbol-variants) に届くと CF0102 になります。理由の行を選ぶと、原因の #if をソースで示します。</value>
+  </data>
+  <data name="InspectorColSymbol" xml:space="preserve">
+    <value>シンボル</value>
+  </data>
+  <data name="InspectorColHandling" xml:space="preserve">
+    <value>扱い</value>
+  </data>
+  <data name="InspectorColDeclineReason" xml:space="preserve">
+    <value>並べなかった理由</value>
+  </data>
+  <data name="InspectorColLocation" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="InspectorEmptySymbols" xml:space="preserve">
+    <value>宣言されたシンボルはありません。</value>
+  </data>
+  <data name="InspectorExpandedConfigsPrefix" xml:space="preserve">
+    <value>展開した構成: </value>
+  </data>
+  <data name="InspectorExpandedConfigsLegend" xml:space="preserve">
+    <value> (A+B は同時に有効にした組、{A,B} は互いに関係しないシンボルを 1 回にまとめた展開)</value>
+  </data>
+  <data name="InspectorUnexploredHeading" xml:space="preserve">
+    <value>上限で展開しなかった組 (CF0102)</value>
+  </data>
+  <data name="InspectorColCombination" xml:space="preserve">
+    <value>組</value>
+  </data>
+  <data name="InspectorUniformsNote" xml:space="preserve">
+    <value>このファイルに書かれた宣言のみを表示しています。</value>
+  </data>
+  <data name="InspectorColName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="InspectorColType" xml:space="preserve">
+    <value>型</value>
+  </data>
+  <data name="InspectorColConstantBuffer" xml:space="preserve">
+    <value>定数バッファ</value>
+  </data>
+  <data name="InspectorColBlock" xml:space="preserve">
+    <value>ブロック</value>
+  </data>
+  <data name="InspectorEmptyUniforms" xml:space="preserve">
+    <value>uniform はありません。</value>
+  </data>
+  <data name="InspectorTabExpressionTypes" xml:space="preserve">
+    <value>式の型</value>
+  </data>
+  <data name="InspectorExpressionsNote" xml:space="preserve">
+    <value>ルールが「この式は何型か」をどう判定したかです。型が空欄の式は判定できておらず、型を根拠にするルールは何も報告しません。</value>
+  </data>
+  <data name="InspectorResolvedExpressionsCount" xml:space="preserve">
+    <value>判定できた式: {0} / {1}</value>
+  </data>
+  <data name="InspectorColExpression" xml:space="preserve">
+    <value>式</value>
+  </data>
+  <data name="InspectorColSyntax" xml:space="preserve">
+    <value>構文</value>
+  </data>
+  <data name="InspectorEmptyExpressions" xml:space="preserve">
+    <value>式がありません。</value>
+  </data>
+  <data name="InspectorTabMacros" xml:space="preserve">
+    <value>マクロ</value>
+  </data>
+  <data name="InspectorMacrosNote" xml:space="preserve">
+    <value>展開の時点で定義されていたマクロです。呼び出しをトークン列から探すか構文木から探すかは、名前が関数形式マクロとして定義されているかで決まります。</value>
+  </data>
+  <data name="InspectorColForm" xml:space="preserve">
+    <value>形式</value>
+  </data>
+  <data name="InspectorColBody" xml:space="preserve">
+    <value>本体</value>
+  </data>
+  <data name="InspectorMacroFunctionLike" xml:space="preserve">
+    <value>関数形式 ({0})</value>
+  </data>
+  <data name="InspectorMacroObjectLike" xml:space="preserve">
+    <value>オブジェクト形式</value>
+  </data>
+  <data name="InspectorEmptyMacros" xml:space="preserve">
+    <value>マクロはありません。</value>
+  </data>
+  <data name="InspectorColKind" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="InspectorEmptyProperties" xml:space="preserve">
+    <value>Properties はありません。</value>
+  </data>
+  <data name="InspectorTabTokens" xml:space="preserve">
+    <value>トークン</value>
+  </data>
+  <data name="InspectorTokensNote" xml:space="preserve">
+    <value>マクロ展開前のトークンです。「この識別子は使用しない」という形のルールはこれを見て判断します。</value>
+  </data>
+  <data name="InspectorColTokenKind" xml:space="preserve">
+    <value>種別</value>
+  </data>
+  <data name="InspectorColText" xml:space="preserve">
+    <value>文字列</value>
+  </data>
+  <data name="InspectorEmptyTokens" xml:space="preserve">
+    <value>トークンがありません。</value>
+  </data>
+  <data name="InspectorIncludesCompleteNote" xml:space="preserve">
+    <value>依存関係はすべて解決できています。</value>
+  </data>
+  <data name="InspectorIncludesIncompleteNote" xml:space="preserve">
+    <value>解決できていない依存関係があります。この状態では一部の検査を見送ります (CF0101)。</value>
+  </data>
+  <data name="InspectorIncludeUnresolved" xml:space="preserve">
+    <value>未解決</value>
+  </data>
+  <data name="InspectorIncludeResolved" xml:space="preserve">
+    <value>解決</value>
+  </data>
+  <data name="InspectorColStatus" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="InspectorColPath" xml:space="preserve">
+    <value>パス</value>
+  </data>
+  <data name="InspectorEmptyIncludes" xml:space="preserve">
+    <value>include はありません。</value>
+  </data>
+  <data name="InspectorTabDiagnostics" xml:space="preserve">
+    <value>診断 ({0})</value>
+  </data>
+  <data name="InspectorColSeverity" xml:space="preserve">
+    <value>重要度</value>
+  </data>
+  <data name="InspectorColMessage" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="InspectorEmptyDiagnostics" xml:space="preserve">
+    <value>指摘はありません。</value>
+  </data>
+  <data name="InspectorMetaLine" xml:space="preserve">
+    <value>{0} / {1} / 埋め込みブロック {2} 件</value>
+  </data>
+
+  <!-- Reporting -->
+  <data name="ReporterSummary" xml:space="preserve">
+    <value>{0} ファイルを解析: エラー {1} 件, 警告 {2} 件, 情報 {3} 件</value>
+  </data>
+  <data name="ReporterHiddenSummarySuffix" xml:space="preserve">
+    <value> (重要度で絞り、ほかに {0} 件を出力していません)</value>
+  </data>
+  <data name="ReporterIncludedFromPrefix" xml:space="preserve">
+    <value>取り込み元: </value>
+  </data>
+  <data name="ReporterMoreRoutesText" xml:space="preserve">
+    <value>ほかに {0} 本の経路があります (--include-trace all ですべて出します)。</value>
+  </data>
+  <data name="ReporterMoreRoutesGitHub" xml:space="preserve">
+    <value>ほかに {0} 本の経路があります。</value>
+  </data>
+  <data name="SarifIncludedFromStep" xml:space="preserve">
+    <value>取り込み元 (経路 {0} の {1} 段目){2}</value>
+  </data>
+</root>

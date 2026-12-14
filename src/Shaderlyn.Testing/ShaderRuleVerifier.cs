@@ -143,7 +143,7 @@ public sealed class ShaderRuleVerifier
 
         if (environment is not ("unity" or "hlsl" or "unreal" or "glsl" or "godot" or "slang" or "wgsl"))
         {
-            throw new ArgumentException($"環境 '{environment}' は不明です。unity・hlsl・unreal・glsl・godot・slang・wgsl のどれかを指定してください。", nameof(environment));
+            throw new ArgumentException(SR.FormatUnknownEnvironment(environment), nameof(environment));
         }
 
         _environment = environment;
@@ -235,7 +235,7 @@ public sealed class ShaderRuleVerifier
     /// </remarks>
     public static string Describe(ImmutableArray<Diagnostic> diagnostics)
         => diagnostics.IsDefaultOrEmpty
-            ? "(指摘なし)"
+            ? SR.NoDiagnostics
             : string.Join(
                 Environment.NewLine,
                 diagnostics.Select(d => $"  {d.Location.LineSpan.Start} {d.Id}: {d.GetMessage()}"));

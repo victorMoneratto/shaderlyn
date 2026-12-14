@@ -150,7 +150,7 @@ internal sealed class SupersededException : OperationCanceledException
 {
     /// <summary>例外を作る。</summary>
     public SupersededException()
-        : base("新しいバージョンのモデルに置き換えられました。")
+        : base(SR.ModelSuperseded)
     {
     }
 }

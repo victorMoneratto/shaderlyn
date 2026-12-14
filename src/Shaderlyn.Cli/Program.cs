@@ -110,7 +110,7 @@ public static class Program
 
         if (options.BasePath is { } basePath && !Directory.Exists(basePath))
         {
-            await errorOutput.WriteLineAsync($"--base-path に指定されたフォルダーが存在しません: {basePath}")
+            await errorOutput.WriteLineAsync(SR.FormatBasePathNotFound(basePath))
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -140,7 +140,7 @@ public static class Program
         if (environment.Name != UnityAnalysisEnvironment.EnvironmentName && !settings.UnityOnlyCommandLineOptions.IsEmpty)
         {
             await errorOutput.WriteLineAsync(
-                $"{string.Join(", ", settings.UnityOnlyCommandLineOptions)} は Unity の環境でだけ使用できます (環境: {environment.Name})。")
+                SR.FormatUnityOnlyOptionsError(string.Join(", ", settings.UnityOnlyCommandLineOptions), environment.Name))
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -189,7 +189,7 @@ public static class Program
         {
             foreach (string missing in missingPaths)
             {
-                await errorOutput.WriteLineAsync($"指定されたパスが存在しません: {missing}").ConfigureAwait(false);
+                await errorOutput.WriteLineAsync(SR.FormatInputPathNotFound(missing)).ConfigureAwait(false);
             }
 
             return ExitCode.ToolError;
@@ -208,8 +208,10 @@ public static class Program
             foreach (AnalysisSetting skipped in groups.Skip(1))
             {
                 await errorOutput.WriteLineAsync(
-                    $"--inspect は 1 つの解析設定のファイルだけを書きます。次の解析設定のファイルは書きません: 環境 {skipped.Environment.DisplayName}、"
-                    + $"設定ファイル {skipped.Settings.Configuration.FilePath ?? "(なし)"}、{skipped.Files.Length} ファイル")
+                    SR.FormatInspectSkippedSetting(
+                        skipped.Environment.DisplayName,
+                        skipped.Settings.Configuration.FilePath ?? SR.EnvNone,
+                        skipped.Files.Length))
                     .ConfigureAwait(false);
             }
 
@@ -231,8 +233,7 @@ public static class Program
         // 修正するルールの ID の誤りは、解析の前に伝える。誤った ID で何も修正されないまま終わると、気付けない。
         if (options.FixRuleIds.FirstOrDefault(id => !knownRuleIds.Contains(id)) is { } unknownFixRule)
         {
-            await errorOutput.WriteLineAsync(
-                $"--fix-rule のルール ID '{unknownFixRule}' は存在しません。--list-rules でルールの一覧を確認してください。")
+            await errorOutput.WriteLineAsync(SR.FormatUnknownFixRuleId(unknownFixRule))
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -273,7 +274,7 @@ public static class Program
 
             if (options.BaselinePath is { } baselinePath && !TryApplyBaseline(baselinePath, ref analyzed, out string? baselineError))
             {
-                return (null, $"ベースラインを読み込めません ({baselinePath}): {baselineError}");
+                return (null, SR.FormatBaselineLoadFailed(baselinePath, baselineError));
             }
 
             return (analyzed, null);
@@ -393,7 +394,7 @@ public static class Program
 
             if (source is null)
             {
-                await errorOutput.WriteLineAsync($"{shown}: 修正を書き込みません ({error})。").ConfigureAwait(false);
+                await errorOutput.WriteLineAsync(SR.FormatFixWriteSkipped(shown, error)).ConfigureAwait(false);
                 continue;
             }
 
@@ -411,29 +412,27 @@ public static class Program
         }
 
         string byRule = string.Join(", ", applied.GroupBy(f => f.RuleId).OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => $"{g.Key}: {g.Count()}"));
-        string counts = applied.Count == 0 ? "0 件" : $"{applied.Count} 件 ({fileCount} ファイル。{byRule})";
+        string summary = applied.Count == 0
+            ? (dryRun ? SR.FixSummaryZeroDryRun : SR.FixSummaryZeroApplied)
+            : (dryRun ? SR.FormatFixSummaryDryRun(applied.Count, fileCount, byRule) : SR.FormatFixSummaryApplied(applied.Count, fileCount, byRule));
 
-        await errorOutput.WriteLineAsync(dryRun ? $"適用する修正: {counts}" : $"修正を適用しました: {counts}").ConfigureAwait(false);
+        await errorOutput.WriteLineAsync(summary).ConfigureAwait(false);
 
         if (plan.AmbiguousCount > 0)
         {
-            await errorOutput.WriteLineAsync(
-                $"候補を 1 つに決められない修正 {plan.AmbiguousCount} 件は適用しません。エディタのクイックフィックスで選ぶか、"
-                + "候補が 1 つの修正は --fix-rule でルールを指定してください。")
+            await errorOutput.WriteLineAsync(SR.FormatFixSkippedAmbiguous(plan.AmbiguousCount))
                 .ConfigureAwait(false);
         }
 
         if (plan.ConflictingCount > 0)
         {
-            await errorOutput.WriteLineAsync(
-                $"ほかの修正と同じ位置を書き換える修正 {plan.ConflictingCount} 件は適用しません。もう一度実行すると適用できることがあります。")
+            await errorOutput.WriteLineAsync(SR.FormatFixSkippedConflicting(plan.ConflictingCount))
                 .ConfigureAwait(false);
         }
 
         if (plan.OutsideTargetCount > 0)
         {
-            await errorOutput.WriteLineAsync(
-                $"解析の対象の外 (取り込んだヘッダ) にある修正 {plan.OutsideTargetCount} 件は適用しません。そのファイルも解析の対象に指定してください。")
+            await errorOutput.WriteLineAsync(SR.FormatFixSkippedOutsideTarget(plan.OutsideTargetCount))
                 .ConfigureAwait(false);
         }
 
@@ -482,7 +481,7 @@ public static class Program
         if (warning is not null)
         {
             await errorOutput.WriteLineAsync(
-                $"キャッシュを読み込めませんでした ({cachePath}): {warning}").ConfigureAwait(false);
+                SR.FormatCacheLoadWarning(cachePath, warning)).ConfigureAwait(false);
         }
 
         return cache;
@@ -506,7 +505,7 @@ public static class Program
         }
 
         await errorOutput.WriteLineAsync(
-            $"キャッシュを書き出せません ({cachePath}): {error} 解析は続けますが、キャッシュは残りません。").ConfigureAwait(false);
+            SR.FormatCacheNotWritableWarning(cachePath, error)).ConfigureAwait(false);
         return false;
     }
 
@@ -533,7 +532,7 @@ public static class Program
         if (!cache.TrySave(cachePath, out string? error))
         {
             await errorOutput.WriteLineAsync(
-                $"キャッシュを書き出せませんでした ({cachePath}): {error}").ConfigureAwait(false);
+                SR.FormatCacheSaveWarning(cachePath, error)).ConfigureAwait(false);
         }
     }
 
@@ -597,8 +596,7 @@ public static class Program
     {
         if (files.Length != 1)
         {
-            await errorOutput.WriteLineAsync(
-                $"--inspect は 1 つのシェーダーを対象にします ({files.Length} 件が指定されました)。")
+            await errorOutput.WriteLineAsync(SR.FormatInspectRequiresSingleFile(files.Length))
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -610,7 +608,7 @@ public static class Program
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            await errorOutput.WriteLineAsync($"ファイルを読み込めません ({files[0]}): {FileErrorDescriber.Describe(ex, files[0])}")
+            await errorOutput.WriteLineAsync(SR.FormatFileReadFailedMessage(files[0], FileErrorDescriber.Describe(ex, files[0])))
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -620,7 +618,7 @@ public static class Program
         // 中身を見せる画面は HLSL のセマンティックモデルを描く。HLSL ではない言語の環境では、まだ描けない。
         if (prepared.Compilation is not { } compilation)
         {
-            await errorOutput.WriteLineAsync($"--inspect は環境 '{environment.Name}' のファイルにはまだ使用できません。")
+            await errorOutput.WriteLineAsync(SR.FormatInspectUnsupportedEnvironment(environment.Name))
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -632,7 +630,7 @@ public static class Program
             outputPath, AnalysisInspector.BuildHtml(compilation, diagnostics), cancellationToken)
             .ConfigureAwait(false);
 
-        await output.WriteLineAsync($"解析の中身を書き出しました: {outputPath}").ConfigureAwait(false);
+        await output.WriteLineAsync(SR.FormatInspectWritten(outputPath)).ConfigureAwait(false);
         return ExitCode.Success;
     }
 
@@ -671,8 +669,7 @@ public static class Program
 
         if (project is null || !Directory.Exists(project))
         {
-            await errorOutput.WriteLineAsync(
-                "--unity-generate には、--unity-project (か設定ファイルの unity: project) で Unity のプロジェクトのルートを指定してください。")
+            await errorOutput.WriteLineAsync(SR.UnityGenerateRequiresProject)
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -682,9 +679,7 @@ public static class Program
         // 同梱パッケージとヘッダは Editor のバージョンで中身が違う。プロジェクトと違うバージョンの Editor から写すと、解析が別のヘッダを読む。
         if (editor.Source == EditorDataSource.NewestInstalledInsteadOfProject)
         {
-            await errorOutput.WriteLineAsync(
-                $"プロジェクトの Unity のバージョン ({editor.ProjectVersion}) の Editor が見つかりません。"
-                + "そのバージョンを入れるか、--unity-editor でそのバージョンの Editor のデータフォルダー (…/Editor/Data) を指定してください。")
+            await errorOutput.WriteLineAsync(SR.FormatUnityGenerateEditorVersionMismatch(editor.ProjectVersion))
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -698,27 +693,26 @@ public static class Program
 
         if (plan.Packages.IsEmpty && plan.CgIncludesDirectory is null)
         {
-            await errorOutput.WriteLineAsync(
-                $"書き出すものがありません。Unity でプロジェクトを開いて Library/PackageCache を作り、Unity Editor を --unity-editor で指定してください。プロジェクト: {project}")
+            await errorOutput.WriteLineAsync(SR.FormatUnityGenerateNothingToWrite(project))
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
 
         if (!options.AssumeYes)
         {
-            await output.WriteAsync("書き出しますか? [y/n] ").ConfigureAwait(false);
+            await output.WriteAsync(SR.UnityGenerateConfirmPrompt).ConfigureAwait(false);
             await output.FlushAsync().ConfigureAwait(false);
 
             if (ReadConfirmation() is not { } answer)
             {
                 await output.WriteLineAsync().ConfigureAwait(false);
-                await errorOutput.WriteLineAsync("入力を待てないため、確認できませんでした。一覧を確認したうえで書き出す場合は、--yes を付けてください。").ConfigureAwait(false);
+                await errorOutput.WriteLineAsync(SR.UnityGenerateNonInteractiveError).ConfigureAwait(false);
                 return ExitCode.ToolError;
             }
 
             if (!answer.Trim().Equals("y", StringComparison.OrdinalIgnoreCase) && !answer.Trim().Equals("yes", StringComparison.OrdinalIgnoreCase))
             {
-                await output.WriteLineAsync("書き出しませんでした。").ConfigureAwait(false);
+                await output.WriteLineAsync(SR.UnityGenerateCancelled).ConfigureAwait(false);
                 return ExitCode.Success;
             }
         }
@@ -734,15 +728,15 @@ public static class Program
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            await errorOutput.WriteLineAsync($"書き出せませんでした: {FileErrorDescriber.Describe(exception, fullOutput)}").ConfigureAwait(false);
+            await errorOutput.WriteLineAsync(SR.FormatWriteFailedMessage(FileErrorDescriber.Describe(exception, fullOutput))).ConfigureAwait(false);
             return ExitCode.ToolError;
         }
 
         StringBuilder report = new();
-        report.AppendLine(CultureInfo.InvariantCulture, $"ファイル {plan.FileCount} 個 ({FormatBytes(plan.Bytes)}) を書き出しました: {fullOutput}");
-        report.AppendLine("解析に使用するには、設定ファイルの unity: に次を書いてください (設定ファイルからの相対パスでも書けます):");
+        report.AppendLine(SR.FormatUnityGenerateCompleted(plan.FileCount, FormatBytes(plan.Bytes), fullOutput));
+        report.AppendLine(SR.UnityGenerateConfigHint);
         report.AppendLine(CultureInfo.InvariantCulture, $"  generated: {fullOutput.Replace('\\', '/')}");
-        report.AppendLine("Unity のバージョンかパッケージを変えたら、作り直してください。");
+        report.AppendLine(SR.UnityGenerateRegenerateHint);
         await output.WriteAsync(report.ToString()).ConfigureAwait(false);
         return ExitCode.Success;
     }
@@ -754,14 +748,14 @@ public static class Program
     private static string DescribeUnityGenerationPlan(UnityGenerationPlan plan, string? editorData)
     {
         StringBuilder builder = new();
-        builder.AppendLine("次のパッケージのシェーダーのファイルを書き出します。");
+        builder.AppendLine(SR.UnityGeneratePlanHeader);
 
         foreach (IGrouping<string, UnityGeneratedPackage> group in plan.Packages
-                     .GroupBy(p => p.License ?? $"ライセンスが不明")
+                     .GroupBy(p => p.License ?? SR.UnityGenerateUnknownLicense)
                      .OrderBy(g => g.Key == "Unity Companion License" ? 0 : g.First().License is null ? 2 : 1)
                      .ThenBy(g => g.Key, StringComparer.Ordinal))
         {
-            builder.AppendLine(CultureInfo.InvariantCulture, $"  {group.Key} ({group.Count()} 個):");
+            builder.AppendLine(SR.FormatUnityGenerateLicenseGroup(group.Key, group.Count()));
 
             foreach (UnityGeneratedPackage package in group)
             {
@@ -771,17 +765,17 @@ public static class Program
         }
 
         builder.AppendLine(plan.CgIncludesDirectory is null
-            ? "  Unity Editor が見つからないため、Unity Editor のヘッダ (CGIncludes) と同梱パッケージは書き出しません。--unity-editor で指定できます。"
-            : $"  Unity Editor のヘッダ (CGIncludes。{editorData})");
+            ? SR.UnityGenerateNoEditorHeaders
+            : SR.FormatUnityGenerateEditorHeaders(editorData));
 
         if (!plan.MissingPackages.IsEmpty)
         {
-            builder.AppendLine(CultureInfo.InvariantCulture, $"packages-lock.json にあるが見つからないパッケージ: {string.Join(", ", plan.MissingPackages.Select(p => $"{p.Name} ({p.Source})"))}");
-            builder.AppendLine("  Unity でプロジェクトを開き直すと、Library/PackageCache に作られます。");
+            builder.AppendLine(SR.FormatUnityGenerateMissingPackages(string.Join(", ", plan.MissingPackages.Select(p => $"{p.Name} ({p.Source})"))));
+            builder.AppendLine(SR.UnityGenerateMissingPackagesHint);
         }
 
-        builder.AppendLine(CultureInfo.InvariantCulture, $"合わせてファイル {plan.FileCount} 個 ({FormatBytes(plan.Bytes)})。");
-        builder.AppendLine("書き出したファイルをリポジトリに入れるときは、各パッケージのライセンスを確認してください。公開のリポジトリには入れないでください。");
+        builder.AppendLine(SR.FormatUnityGeneratePlanTotal(plan.FileCount, FormatBytes(plan.Bytes)));
+        builder.AppendLine(SR.UnityGenerateLicenseWarning);
         return builder.ToString();
     }
 
@@ -809,8 +803,7 @@ public static class Program
 
         if (configuration.UnrealEngineDirectory is not { } engine || !Directory.Exists(engine))
         {
-            await errorOutput.WriteLineAsync(
-                "--unreal-generate には、設定ファイルの unreal: engine にエンジンのフォルダー (…/UE_5.5/Engine) を書いてください。")
+            await errorOutput.WriteLineAsync(SR.UnrealGenerateRequiresEngine)
                 .ConfigureAwait(false);
             return ExitCode.ToolError;
         }
@@ -847,39 +840,39 @@ public static class Program
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            await errorOutput.WriteLineAsync($"書き出せませんでした: {FileErrorDescriber.Describe(exception, fullOutput)}").ConfigureAwait(false);
+            await errorOutput.WriteLineAsync(SR.FormatWriteFailedMessage(FileErrorDescriber.Describe(exception, fullOutput))).ConfigureAwait(false);
             return ExitCode.ToolError;
         }
 
         StringBuilder report = new();
-        report.AppendLine(CultureInfo.InvariantCulture, $"C++ のファイル {generation.SourceFileCount} 個から、uniform buffer {generation.UniformBufferCount} 個と、エンジンが定義するマクロ {generation.EngineDefineCount} 個を読み取りました。");
-        report.AppendLine(CultureInfo.InvariantCulture, $"シェーダーの登録 (エントリポイントとステージ) を {generation.ShaderRegistrationCount} 個読み取りました。");
-        report.AppendLine(CultureInfo.InvariantCulture, $"登録されたシェーダーのクラス {generation.ShaderClassCount} 個から、定義するマクロとパーミュテーションを読み取りました。");
+        report.AppendLine(SR.FormatUnrealGenerateSummaryCpp(generation.SourceFileCount, generation.UniformBufferCount, generation.EngineDefineCount));
+        report.AppendLine(SR.FormatUnrealGenerateSummaryRegistrations(generation.ShaderRegistrationCount));
+        report.AppendLine(SR.FormatUnrealGenerateSummaryClasses(generation.ShaderClassCount));
 
         if (generation.MissingShaderClassCount > 0)
         {
-            report.AppendLine(CultureInfo.InvariantCulture, $"宣言が見つからなかったクラスが {generation.MissingShaderClassCount} 個あります。これらのクラスが登録したシェーダーには、クラスで決まるマクロを定義せずに解析します。");
+            report.AppendLine(SR.FormatUnrealGenerateMissingClasses(generation.MissingShaderClassCount));
         }
 
         report.AppendLine(materialTemplate is null
-            ? "MaterialTemplate.ush か、マテリアルの属性を書いた C++ が見つからないので、マテリアルのシェーダーの代わりの Material.ush は作りませんでした。"
-            : "マテリアルのシェーダーの代わりの Material.ush を作りました (実際のマテリアルの中身ではなく、既定値で埋めたもの)。");
-        report.AppendLine(CultureInfo.InvariantCulture, $"書き出し先: {fullOutput}");
+            ? SR.UnrealGenerateMaterialSkipped
+            : SR.UnrealGenerateMaterialWritten);
+        report.AppendLine(SR.FormatUnrealGenerateOutputDirectory(fullOutput));
 
         if (!generation.UnreadShaderRegistrations.IsEmpty)
         {
             // 独自のマクロで登録したシェーダーは、設定の units: に書けば解析できる。
-            report.AppendLine(CultureInfo.InvariantCulture, $"解析できなかったシェーダーの登録 ({generation.UnreadShaderRegistrations.Values.Sum()} 個。これらの .usf はエントリポイントを特定できないため、必要な場合は設定の units: に書いてください):");
+            report.AppendLine(SR.FormatUnrealGenerateUnreadRegistrationsHeader(generation.UnreadShaderRegistrations.Values.Sum()));
 
             foreach ((string macro, int count) in generation.UnreadShaderRegistrations.OrderByDescending(p => p.Value).ThenBy(p => p.Key, StringComparer.Ordinal))
             {
-                report.AppendLine(CultureInfo.InvariantCulture, $"  {macro}: {count} 個");
+                report.AppendLine(SR.FormatUnrealGenerateUnreadRegistrationCount(macro, count));
             }
         }
 
         if (!generation.Incomplete.IsEmpty)
         {
-            report.AppendLine("メンバーを読み切れなかった uniform buffer:");
+            report.AppendLine(SR.UnrealGenerateIncompleteUniformBuffers);
 
             foreach (string incomplete in generation.Incomplete)
             {
@@ -889,12 +882,12 @@ public static class Program
 
         if (!generation.UnknownTypes.IsEmpty)
         {
-            report.AppendLine(CultureInfo.InvariantCulture, $"知らない C++ の型 (float4 として書いた): {string.Join(", ", generation.UnknownTypes)}");
+            report.AppendLine(SR.FormatUnrealGenerateUnknownTypes(string.Join(", ", generation.UnknownTypes)));
         }
 
         if (!string.Equals(configuration.UnrealGeneratedDirectory is { } configured ? Path.GetFullPath(configured) : null, fullOutput, StringComparison.OrdinalIgnoreCase))
         {
-            report.AppendLine("解析に使用するには、設定ファイルの unreal: に次を書いてください:");
+            report.AppendLine(SR.UnrealGenerateConfigHint);
             report.AppendLine(CultureInfo.InvariantCulture, $"  generated: {fullOutput.Replace('\\', '/')}");
         }
 
@@ -926,8 +919,7 @@ public static class Program
 
         await File.WriteAllTextAsync(baselinePath, content, cancellationToken).ConfigureAwait(false);
 
-        await output.WriteLineAsync(
-            $"{result.Diagnostics.Length} 件の指摘をベースラインへ記録しました: {baselinePath}")
+        await output.WriteLineAsync(SR.FormatBaselineWritten(result.Diagnostics.Length, baselinePath))
             .ConfigureAwait(false);
     }
 
@@ -1028,7 +1020,7 @@ public static class Program
         }
 
         builder.AppendLine();
-        builder.Append(CultureInfo.InvariantCulture, $"{count} 個のルールが実装されています。");
+        builder.Append(SR.FormatRuleListTotal(count));
         builder.AppendLine();
         return builder.ToString();
     }
@@ -1058,7 +1050,7 @@ public static class Program
 
         foreach (string file in unsupported.Where(direct.Contains))
         {
-            await errorOutput.WriteLineAsync($"解析の対象外です: {file}").ConfigureAwait(false);
+            await errorOutput.WriteLineAsync(SR.FormatUnsupportedFileDirect(file)).ConfigureAwait(false);
         }
 
         string[] counts =
@@ -1067,12 +1059,12 @@ public static class Program
                 .Where(f => !direct.Contains(f))
                 .GroupBy(f => Path.GetExtension(f).ToLowerInvariant())
                 .OrderBy(g => g.Key, StringComparer.Ordinal)
-                .Select(g => $"{g.Key} {g.Count()} 件"),
+                .Select(g => SR.FormatUnsupportedFileExtensionCount(g.Key, g.Count())),
         ];
 
         if (counts.Length > 0)
         {
-            await errorOutput.WriteLineAsync($"解析の対象外のファイルがあります: {string.Join(", ", counts)}")
+            await errorOutput.WriteLineAsync(SR.FormatUnsupportedFilesSummary(string.Join(", ", counts)))
                 .ConfigureAwait(false);
         }
     }

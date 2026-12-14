@@ -1,0 +1,12 @@
+{
+  "command.inspect.title": "解析の中身を見る",
+  "command.selectConditionSymbols.title": "条件のシンボルを選ぶ",
+  "config.serverPath.description": "言語サーバの実行ファイル。空の場合は拡張に同梱したものを使います。",
+  "config.locale.description": "言語サーバの診断やメッセージの表示言語。変更後はウィンドウを再読み込みしてください。",
+  "config.locale.enum.auto": "VS Code の表示言語に合わせます。",
+  "config.locale.enum.en": "英語 (English)",
+  "config.locale.enum.ja": "日本語",
+  "config.trace.server.description": "サーバとのやり取りを出力へ記録します。",
+  "config.inactiveRegions.enabled.description": "条件が外れて無効な #if / #ifdef の中を薄く表示します。開いたとき・保存したとき・シンボルを選んだときの解析で更新されます。",
+  "config.inactiveRegions.opacity.description": "無効な範囲を表示するときの不透明度。"
+}

@@ -438,7 +438,7 @@ internal sealed class CommandLineOptions
             && parsed.UnrealGenerateOutputPath is null
             && parsed.UnityGenerateOutputPath is null)
         {
-            error = "解析対象のパスが指定されていません。ファイルまたはフォルダーを 1 つ以上指定してください。";
+            error = SR.NoInputPaths;
         }
 
         options = error is null ? parsed : null;
@@ -465,7 +465,7 @@ internal sealed class CommandLineOptions
             {
                 if (i + 1 >= args.Length)
                 {
-                    return $"オプション '{arg}' には値が必要です。";
+                    return SR.FormatOptionRequiresValue(arg);
                 }
 
                 if (read(parsed, args[++i]) is { } invalid)
@@ -478,7 +478,7 @@ internal sealed class CommandLineOptions
 
             if (arg.StartsWith('-'))
             {
-                return $"不明なオプション '{arg}' が指定されました。--help で使用方法を確認してください。";
+                return SR.FormatUnknownOption(arg);
             }
 
             parsed.InputPaths = parsed.InputPaths.Add(arg);
@@ -506,7 +506,7 @@ internal sealed class CommandLineOptions
 
         if (ids.Length == 0)
         {
-            return "--fix-rule にはルール ID を指定してください (例: --fix-rule SG0102,GD0101)。";
+            return SR.FixRuleRequiresIds;
         }
 
         parsed.FixRuleIds = parsed.FixRuleIds.AddRange(ids.Select(id => id.ToUpperInvariant()));
@@ -524,12 +524,12 @@ internal sealed class CommandLineOptions
     {
         if (parsed.Fix == (FixMode.Write | FixMode.DryRun))
         {
-            return "--fix と --fix-dry-run は同時に指定できません。";
+            return SR.FixAndDryRunMutuallyExclusive;
         }
 
         if (parsed.Fix == FixMode.None)
         {
-            return parsed.FixRuleIds.IsEmpty ? null : "--fix-rule は --fix か --fix-dry-run と一緒に指定してください。";
+            return parsed.FixRuleIds.IsEmpty ? null : SR.FixRuleRequiresFixOption;
         }
 
         string option = parsed.Fix == FixMode.Write ? "--fix" : "--fix-dry-run";
@@ -541,7 +541,7 @@ internal sealed class CommandLineOptions
             : parsed.UnrealGenerateOutputPath is not null ? "--unreal-generate"
             : null;
 
-        return conflicting is null ? null : $"{option} は {conflicting} と同時に指定できません。";
+        return conflicting is null ? null : SR.FormatConflictingOptions(option, conflicting);
     }
 
     /// <summary>引数から <c>--lang</c> の値だけを先に拾う。解析エラーや <c>--help</c> を正しい言語で出すために使う。</summary>
@@ -568,9 +568,7 @@ internal sealed class CommandLineOptions
     {
         if (!ShaderlynLocalization.TryParseLanguage(value, out ShaderlynLanguage language))
         {
-            return ShaderlynLocalization.CurrentLanguage == ShaderlynLanguage.English
-                ? $"Invalid value '{value}' for --lang. Specify ja or en."
-                : $"--lang の値 '{value}' は不正です。ja, en のいずれかを指定してください。";
+            return SR.FormatInvalidLangOption(value);
         }
 
         parsed.Language = language;
@@ -585,7 +583,7 @@ internal sealed class CommandLineOptions
     {
         if (!Enum.TryParse(value, ignoreCase: true, out OutputFormat format))
         {
-            return $"--format の値 '{value}' は不正です。text, json, sarif, github のいずれかを指定してください。";
+            return SR.FormatInvalidFormatOption(value);
         }
 
         parsed.Format = format;
@@ -601,7 +599,7 @@ internal sealed class CommandLineOptions
         if (!Enum.TryParse(value, ignoreCase: true, out DiagnosticSeverity severity)
             || severity == DiagnosticSeverity.None)
         {
-            return $"--error-on の値 '{value}' は不正です。info, warning, error のいずれかを指定してください。";
+            return SR.FormatInvalidErrorOnOption(value);
         }
 
         parsed.ErrorOn = severity;
@@ -617,7 +615,7 @@ internal sealed class CommandLineOptions
         if (!Enum.TryParse(value, ignoreCase: true, out DiagnosticSeverity severity)
             || severity == DiagnosticSeverity.None)
         {
-            return $"--min-severity の値 '{value}' は不正です。info, warning, error のいずれかを指定してください。";
+            return SR.FormatInvalidMinSeverityOption(value);
         }
 
         parsed.MinSeverity = severity;
@@ -632,7 +630,7 @@ internal sealed class CommandLineOptions
     {
         if (Reporting.IncludeTraceModes.TryParse(value) is not { } mode)
         {
-            return $"--include-trace の値 '{value}' は不正です。none, first, all のいずれかを指定してください。";
+            return SR.FormatInvalidIncludeTraceOption(value);
         }
 
         parsed.IncludeTrace = mode;
@@ -647,8 +645,7 @@ internal sealed class CommandLineOptions
     {
         if (!RenderPipelineProfiles.TryGet(value, out _))
         {
-            return $"--profile の値 '{value}' は不正です。"
-                + $"{RenderPipelineProfiles.GetAvailableNames()} のいずれかを指定してください。";
+            return SR.FormatInvalidProfileOption(value, RenderPipelineProfiles.GetAvailableNames());
         }
 
         parsed.Profile = value;
@@ -667,7 +664,7 @@ internal sealed class CommandLineOptions
     {
         if (!int.TryParse(value, out int count) || count < 0)
         {
-            return $"--max-symbol-variants の値 '{value}' は不正です。0 以上の整数を指定してください。";
+            return SR.FormatInvalidMaxSymbolVariantsOption(value);
         }
 
         parsed.MaxSymbolVariants = count;
@@ -676,129 +673,5 @@ internal sealed class CommandLineOptions
 
     /// <summary>使い方の説明文を返す。</summary>
     /// <returns>標準出力へ表示する説明文。</returns>
-    public static string GetUsage() =>
-        """
-        shaderlyn - シェーダーの静的解析ツール (Unity ShaderLab / HLSL・Unreal Engine・GLSL)
-
-        使い方:
-          shaderlyn <パス...> [オプション]
-
-        引数:
-          <パス...>              解析対象のファイルまたはフォルダー。
-                                 フォルダーを指定すると再帰的に探索し、環境のファイル
-                                 (unity は .shader と .compute、hlsl は .hlsl、unreal は .usf) と、
-                                 GLSL (.vert / .frag など)・Godot・Slang・WGSL のファイルを解析します。
-                                 Unity の .hlsl と .cginc は単体では成立しない断片であることが多いため
-                                 探索しません。明示的に指定した場合は解析します。
-
-        オプション:
-          --environment <名前>   解析する環境: unity (既定), hlsl, unreal, glsl。設定ファイルの environment より優先します。
-          --format <形式>        出力形式: text (既定), json, sarif, github
-          --error-on <重要度>    この重要度以上の指摘で終了コード 1 を返す: info, warning (既定), error
-          --min-severity <重要度>
-                                 この重要度以上の指摘だけを出力する: info (既定), warning, error。
-                                 設定ファイルの report: min-severity より優先します。
-                                 終了コードは出力しなかった指摘も含めて --error-on で決めます。
-          --include-trace <範囲> ヘッダの中の指摘に、どのシェーダーのどの Pass から、どの #include をたどって
-                                 取り込んだかを添える: first (既定。1 本と残りの本数), all, none。
-                                 json / sarif は none でなければ、すべての経路を出力します。
-                                 設定ファイルの report: include-trace より優先します。
-          -o, --output <パス>    出力先ファイル。省略時は標準出力へ書きます。
-          --base-path <パス>     出力するパスを相対化する基点。省略時は現在のフォルダー。
-                                 sarif / github 形式では、これがリポジトリのルートを指していないと
-                                 GitHub 上で指摘がファイルに対応づきません。
-          --annotate             出力形式とは別に、ワークフローコマンドによる注釈も標準出力へ書きます。
-                                 --format sarif --output <パス> --annotate とすることで、
-                                 1 回の解析で SARIF の生成と PR への注釈を同時に行えます。
-          --fix                  既定の候補の修正をファイルに書き込み、書き込んだ後のファイルを解析し直して報告します。
-                                 修正するのは解析の対象のファイルだけで、取り込んだヘッダは書き換えません。
-                                 BOM・エンコーディング・改行の書き方は変えません。
-          --fix-dry-run          書き込まずに、--fix で適用する修正を unified diff で表示します。
-                                 適用する修正があれば終了コード 1 を返します。
-          --fix-rule <ID[,ID…]>  修正するルールを絞ります。複数回指定できます。
-                                 指定したルールは、既定の候補でない修正 (SL1003 の型の修正など) も、
-                                 候補が 1 つだけなら適用します。
-          --timings              解析の内訳 (構文解析・展開・ルール) を標準エラーへ出します。
-                                 どの処理に時間がかかっているかを測定するための機能です。
-          --list-rules           実装されている全ルールを一覧表示します。
-          --version              バージョンを表示します。
-          -h, --help             このヘルプを表示します。
-
-        意味解析のオプション:
-          --unity-project <パス> Unity プロジェクトのルート。パッケージ配下のヘッダを解決するために使います (Unity の環境だけ)。
-                                 明示的に指定してください (推定はしません)。
-          --unity-editor <パス>  Unity Editor のデータフォルダー。Unity 同梱のヘッダを解決します (Unity の環境だけ)。
-                                 省略時は ProjectSettings/ProjectVersion.txt から推定し、
-                                 --unity-project も無ければインストール済みの最新バージョンを使います。
-          --include-path <パス>  #include の追加探索パス。複数回指定できます。
-          --profile <名前>       レンダーパイプライン: urp (既定), brp, hdrp (Unity の環境だけ)
-          --define <名前[=値]>   定義済みマクロ。複数回指定できます。
-          --max-symbol-variants <数>
-                                 #pragma shader_feature / multi_compile で宣言された
-                                 シンボルを 1 つずつ有効にして解析する上限 (既定 8)。
-                                 上限を増やすと見落としは減り、解析時間は長くなります。
-                                 調べきれなかった経路は CF0102 として報告されます。
-
-        設定ファイルとベースライン:
-          --config <パス>        設定ファイル。省略時は解析対象から上へ .shaderlyn.yaml を探します。
-          --no-config            設定ファイルを探しません。
-          --baseline <パス>      ベースラインに記録済みの指摘を除外します。
-          --write-baseline <パス>
-                                 現在の指摘をベースラインとして出力します。
-                                 既存プロジェクトへ導入する際に、既存の指摘を凍結する操作です。
-
-        解析を高速化する:
-          --cache <パス>         前回の結果をこのファイルに保存し、次回の解析で再利用します。
-                                 シェーダー自身と、それが取り込んだヘッダのすべてが
-                                 前回と同じ内容の場合に限り、結果を再利用します。
-                                 設定・ルール・このツール自体が変われば全件を解析し直します。
-                                 指定しなければ何も作りません。消せば必ず元の挙動に戻ります。
-                                 マシンごとのものなので、バージョン管理へは入れないでください。
-
-        解析の中身を見る:
-          --env                  解析はせずに、解析が使う環境を表示します。
-                                 見つけた設定ファイル、Unity Editor とその決め方、#include を探す順序、
-                                 パッケージの解決先、解析対象に書かれた #include を解決できるかを確かめます。
-                                 指摘が報告されない場合に、ヘッダを読み込めていないのかを切り分けるための機能です。
-          --inspect <パス>       構文木・トークン・解決した型を 1 つの HTML に出力します。
-                                 対象は 1 ファイルに限ります。指摘は出力しません。
-                                 誤検出の原因が構文解析・マクロ展開・型判定のどれかを
-                                 切り分けるための機能です。
-
-        Unity:
-          --unity-generate <フォルダー>
-                                 解析はせずに、Unity のプロジェクトの Library/PackageCache と
-                                 Unity Editor から、解析に必要なヘッダ (パッケージの .hlsl、
-                                 UnityCG.cginc など) とライセンス表示だけをこのフォルダーに出力します。
-                                 設定ファイルの unity: generated にこのフォルダーを指定すると、
-                                 Library や Editor の無いマシン (GitHub のホストランナーなど) でも
-                                 解析できます。出力前にパッケージとライセンスの一覧を表示して確認します。
-          --yes                  --unity-generate の確認プロンプトを表示せず、「はい」と回答します。
-                                 入力待ちができない環境 (CI など) で出力するときに指定します。
-
-        Unreal Engine:
-          --unreal-generate <フォルダー>
-                                 解析はせずに、設定ファイルの unreal: engine と project の C++ を読み、
-                                 ビルド時に生成される取り込み (uniform buffer の宣言など) を
-                                 このフォルダーに出力します。設定ファイルの unreal: generated に
-                                 このフォルダーを指定すると、/Engine/Generated の宣言を読み込んで解析します。
-                                 エンジンやプロジェクトの C++ を変更した場合は再生成してください。
-
-        プロパティと HLSL の対応検査 (SL1001 / SL1003 など) は、埋め込みコードの
-        依存関係を解決できて初めて働きます。見送ったことは CF0101 として報告されます。
-        --unity-project の指定が無く Unity Editor も見つからないなど、ヘッダを
-        1 つも解決できない場合は TOOL0004 のエラーになります。
-
-        指摘を個別に抑制するには、コードにコメントを書きます。
-          // shaderlyn-disable-next-line SL1003
-          half _Color; // shaderlyn-disable-line SL1003
-          // shaderlyn-disable SL1003  …  // shaderlyn-enable SL1003
-          // shaderlyn-disable-file SL1003
-        ルール ID を省略すると、すべてのルールが対象になります。
-
-        終了コード:
-          0  閾値以上の指摘なし
-          1  閾値以上の指摘あり
-          2  ツールの実行に失敗 (引数の誤り、ファイル読み込み失敗など)
-        """;
+    public static string GetUsage() => SR.Usage;
 }

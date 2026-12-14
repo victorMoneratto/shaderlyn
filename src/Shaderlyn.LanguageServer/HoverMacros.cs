@@ -74,12 +74,13 @@ internal static partial class HoverBuilder
                 continue;
             }
 
+            string kind = macro.IsFunctionLike ? SR.Hover_FunctionLikeMacro : SR.CompletionDetail_Macro;
+
             if (DescribeExpansionsByCondition(compilation, program, token) is { } byCondition)
             {
                 return new HoverResult(
                     $"```hlsl\n{token.Text}\n```\n\n"
-                    + (macro.IsFunctionLike ? "関数形式マクロ" : "マクロ")
-                    + "。**この位置の展開結果は構成によって変わります。**\n\n"
+                    + SR.FormatHover_MacroExpansionVariesByVariant(kind) + "\n\n"
                     + byCondition,
                     token.Span);
             }
@@ -89,16 +90,14 @@ internal static partial class HoverBuilder
             {
                 return new HoverResult(
                     $"```hlsl\n{token.Text}\n```\n\n"
-                    + (macro.IsFunctionLike ? "関数形式マクロ" : "マクロ")
-                    + "。**定義は構成によって変わります。**\n\n"
+                    + SR.FormatHover_MacroDefinitionVariesByVariant(kind) + "\n\n"
                     + definitions,
                     token.Span);
             }
 
             return new HoverResult(
                 $"```hlsl\n{FormatDefinition(macro)}\n```\n\n"
-                + (macro.IsFunctionLike ? "関数形式マクロ" : "マクロ")
-                + "。展開後のコードに名前は含まれない。",
+                + SR.FormatHover_MacroNotInExpandedCode(kind),
                 token.Span);
         }
 
@@ -139,19 +138,19 @@ internal static partial class HoverBuilder
                     continue;
                 }
 
-                string kind = definition.IsFunctionLike ? "関数形式マクロ" : "マクロ";
-                string where = condition.IsAlways
-                    ? string.Empty
+                string kind = definition.IsFunctionLike ? SR.Hover_FunctionLikeMacro : SR.CompletionDetail_Macro;
+                string summary = condition.IsAlways
+                    ? SR.FormatHover_MacroNotInExpandedCode(kind)
                     : condition.IsUnknown
-                        ? "この定義に至る `#ifdef` の条件は追えていません。"
-                        : $"`#if {condition}` のときの定義。";
+                        ? SR.FormatHover_MacroWrittenUntracked(kind)
+                        : SR.FormatHover_MacroWrittenConditional(kind, condition);
 
                 string others = DescribeDefinitionsByCondition(program, definition.Name) is { } listed
-                    ? $"\n\n---\n\n同じ名前の定義:\n\n{listed}"
+                    ? $"\n\n---\n\n{SR.Hover_MacroOtherDefinitions}\n\n{listed}"
                     : string.Empty;
 
                 return new HoverResult(
-                    $"```hlsl\n{FormatDefinition(definition)}\n```\n\n{kind}。{where}展開後のコードに名前は含まれない。{others}",
+                    $"```hlsl\n{FormatDefinition(definition)}\n```\n\n{summary}{others}",
                     token.Span);
             }
         }
@@ -186,8 +185,11 @@ internal static partial class HoverBuilder
         return string.Join(
             "\n",
             definitions.Select(d =>
-                $"- {(d.Condition.IsAlways ? "条件なし" : d.Condition.IsUnknown ? "条件を追えていない構成" : $"`{d.Condition}` のとき")}: "
-                + $"`{FormatDefinition(d.Definition)}`"));
+                d.Condition.IsAlways
+                    ? SR.FormatHover_MacroDefUnconditional(FormatDefinition(d.Definition))
+                    : d.Condition.IsUnknown
+                        ? SR.FormatHover_MacroDefUntracked(FormatDefinition(d.Definition))
+                        : SR.FormatHover_MacroDefConditional(d.Condition, FormatDefinition(d.Definition))));
     }
 
     /// <summary>
@@ -296,7 +298,9 @@ internal static partial class HoverBuilder
 
         return string.Join(
             "\n",
-            byCondition.Select(e => $"- `{(e.Condition.IsUnknown ? "条件を追えていない構成" : e.Condition.ToString())}` のとき **`{Shorten(e.Text)}`**"));
+            byCondition.Select(e => e.Condition.IsUnknown
+                ? SR.FormatHover_MacroExpansionUntracked(Shorten(e.Text))
+                : SR.FormatHover_MacroExpansionConditional(e.Condition, Shorten(e.Text))));
     }
 
     /// <summary>
@@ -320,13 +324,12 @@ internal static partial class HoverBuilder
 
         string note = compilation.GetUnity()?.Profile.MaterialConstantBufferName is { } material
                       && string.Equals(buffer.Name, material, StringComparison.Ordinal)
-            ? $"\n\n{compilation.GetUnity()?.Profile.DisplayName} がマテリアルの値に使用する定数バッファ。"
-              + "ここに入っていない uniform があると SRP Batcher が無効になる。"
+            ? "\n\n" + SR.FormatHover_MaterialConstantBufferNote(compilation.GetUnity()?.Profile.DisplayName)
             : string.Empty;
 
         return new HoverResult(
             $"```hlsl\nCBUFFER_START({buffer.Name})\n{members}\nCBUFFER_END\n```\n\n"
-            + $"定数バッファ ({buffer.Members.Length} 件の uniform){note}",
+            + $"{SR.FormatHover_ConstantBufferSummary(buffer.Members.Length)}{note}",
             span);
     }
 }

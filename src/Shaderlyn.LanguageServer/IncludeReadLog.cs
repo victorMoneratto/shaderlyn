@@ -74,24 +74,24 @@ internal sealed class IncludeReadLog
     {
         if (_changedWhileReading)
         {
-            return "読み込みの途中で取り込み先が書き換えられた";
+            return SR.IncludeCache_ModifiedWhileReading;
         }
 
         if (!_unresolved.IsEmpty)
         {
-            return "解決できなかった取り込みがある";
+            return SR.IncludeCache_UnresolvedIncludes;
         }
 
         if (savedPath is not null && _files.ContainsKey(savedPath))
         {
-            return "保存したファイルを取り込んでいる";
+            return SR.IncludeCache_SavedIncludedFile;
         }
 
         foreach ((string path, FileStamp? stamp) in _files)
         {
             if (FileStamp.Of(path) != stamp)
             {
-                return $"取り込み先が変わった ({path})";
+                return SR.FormatIncludeCache_IncludeChanged(path);
             }
         }
 

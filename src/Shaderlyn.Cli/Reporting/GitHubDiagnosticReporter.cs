@@ -57,8 +57,7 @@ internal sealed class GitHubDiagnosticReporter
         int warnings = diagnostics.Count(d => d.Severity == DiagnosticSeverity.Warning);
         int infos = diagnostics.Count(d => d.Severity == DiagnosticSeverity.Info);
 
-        builder.Append(CultureInfo.InvariantCulture,
-            $"{analyzedFileCount} ファイルを解析: エラー {errors} 件, 警告 {warnings} 件, 情報 {infos} 件");
+        builder.Append(SR.FormatReporterSummary(analyzedFileCount, errors, warnings, infos));
         builder.AppendLine();
 
         return builder.ToString();
@@ -98,8 +97,8 @@ internal sealed class GitHubDiagnosticReporter
         IEnumerable<IncludeRoute> shown = _includeTrace == IncludeTraceMode.All ? diagnostic.IncludeRoutes : diagnostic.IncludeRoutes.Take(1);
         int rest = diagnostic.IncludeRoutes.Length - shown.Count();
 
-        return string.Concat(shown.Select(route => $"\n取り込み元: {route.Describe(ToRelativePath)}"))
-               + (rest > 0 ? $"\nほかに {rest} 本の経路があります。" : string.Empty);
+        return string.Concat(shown.Select(route => $"\n{SR.ReporterIncludedFromPrefix}{route.Describe(ToRelativePath)}"))
+               + (rest > 0 ? $"\n{SR.FormatReporterMoreRoutesGitHub(rest)}" : string.Empty);
     }
 
     /// <summary>重要度に対応するワークフローコマンド名を返す。</summary>

@@ -71,15 +71,12 @@ internal static partial class HoverBuilder
 
             PropertiesBlockSyntax properties when Touches(properties.Keyword, offset)
                 => new HoverResult(
-                    $"```shaderlab\nProperties\n```\n\nマテリアルのインスペクタに出す値の宣言"
-                    + $" ({properties.Properties.Length} 件)。"
-                    + "\n\nここに書いただけでは反映されない。HLSL 側にも同じ名前の uniform が必要。",
+                    $"```shaderlab\nProperties\n```\n\n{SR.FormatHover_ShaderLabPropertiesBlock(properties.Properties.Length)}",
                     properties.Keyword.Span),
 
             TagsBlockSyntax tags when Touches(tags.Keyword, offset)
                 => new HoverResult(
-                    $"```shaderlab\nTags {{ {string.Join(" ", tags.Tags.Select(t => $"\"{t.Key}\" = \"{t.Value}\""))} }}\n```"
-                    + "\n\nUnity はタグのスペルミスをエラーにしない。",
+                    $"```shaderlab\nTags {{ {string.Join(" ", tags.Tags.Select(t => $"\"{t.Key}\" = \"{t.Value}\""))} }}\n```\n\n{SR.Hover_ShaderLabTagsNote}",
                     tags.Keyword.Span),
 
             // ブロックの中身は HLSL であり、ShaderLab として説明できるものは何も無い。
@@ -138,8 +135,8 @@ internal static partial class HoverBuilder
         if (Touches(tag.KeyToken, offset))
         {
             string known = ShaderLabKnownValues.TagKeys.Contains(tag.Key)
-                ? "既知のタグ"
-                : "このツールが知らないタグ。独自のタグであれば問題ない";
+                ? SR.Hover_ShaderLabKnownTag
+                : SR.Hover_ShaderLabUnknownTag;
 
             return new HoverResult($"```shaderlab\n\"{tag.Key}\"\n```\n\n{known}", tag.KeyToken.Span);
         }
@@ -162,19 +159,17 @@ internal static partial class HoverBuilder
     {
         if (string.Equals(key, "RenderType", StringComparison.OrdinalIgnoreCase))
         {
-            return "\n\nよく使用される値: " + Join(ShaderLabKnownValues.RenderTypes)
-                + "\n\n置き換え用に独自の値を付けてもよい。";
+            return "\n\n" + SR.FormatHover_ShaderLabRenderTypeValues(Join(ShaderLabKnownValues.RenderTypes));
         }
 
         if (string.Equals(key, "Queue", StringComparison.OrdinalIgnoreCase))
         {
-            return "\n\n指定できる値: " + Join(ShaderLabKnownValues.RenderQueues)
-                + " ('Geometry+1' のようにオフセットを指定可能 [queue name] [offset] )";
+            return "\n\n" + SR.FormatHover_ShaderLabQueueValues(Join(ShaderLabKnownValues.RenderQueues));
         }
 
         if (ShaderLabKnownValues.BooleanTagKeys.Contains(key))
         {
-            return "\n\n指定できる値: True, False";
+            return "\n\n" + SR.FormatHover_ShaderLabAllowedValues("True, False");
         }
 
         return string.Empty;
@@ -203,7 +198,7 @@ internal static partial class HoverBuilder
             " ", command.Arguments.OfType<LiteralArgumentSyntax>().Select(a => a.Token.Text));
 
         return new HoverResult(
-            $"```shaderlab\n{command.Name} {arguments}\n```\n\nレンダーステート命令{values}",
+            $"```shaderlab\n{command.Name} {arguments}\n```\n\n{SR.Hover_ShaderLabRenderStateCommand}{values}",
             command.NameToken.Span);
     }
 
@@ -223,7 +218,7 @@ internal static partial class HoverBuilder
             _ => null,
         };
 
-        return allowed is null ? string.Empty : "\n\n指定できる値: " + Join(allowed);
+        return allowed is null ? string.Empty : "\n\n" + SR.FormatHover_ShaderLabAllowedValues(Join(allowed));
     }
 
     /// <summary>値の一覧を読みやすく並べる。</summary>
@@ -256,12 +251,13 @@ internal static partial class HoverBuilder
         string name = property.NameToken.ValueText;
 
         string uniform = compilation.TryGetUniform(name, out UniformSymbol? found)
-            ? $"HLSL 側の宣言: **`{found.TypeName} {found.Name}`**"
-              + (found.ContainingBufferName is { } buffer ? $" (`{buffer}` の中)" : " (定数バッファの外)")
-            : "**HLSL 側に対応する宣言が見つかりません。**";
+            ? found.ContainingBufferName is { } buffer
+                ? SR.FormatHover_ShaderLabHlslDeclInBuffer(found.TypeName, found.Name, buffer)
+                : SR.FormatHover_ShaderLabHlslDeclOutsideBuffer(found.TypeName, found.Name)
+            : SR.Hover_ShaderLabHlslDeclNotFound;
 
         PropertySymbol? symbol = (compilation.GetUnity()?.Properties ?? []).FirstOrDefault(p => p.Name == name);
-        string kind = symbol is null ? string.Empty : $"プロパティの型: **`{symbol.Kind}`**\n\n";
+        string kind = symbol is null ? string.Empty : $"{SR.FormatHover_ShaderLabPropertyType(symbol.Kind)}\n\n";
 
         return new HoverResult(
             $"```shaderlab\n{name}\n```\n\n{kind}{uniform}", property.NameToken.Span);

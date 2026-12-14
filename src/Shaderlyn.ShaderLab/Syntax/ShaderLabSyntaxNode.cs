@@ -47,7 +47,7 @@ public readonly struct SyntaxNodeOrToken
 
     /// <summary>内容を表す文字列を返す。</summary>
     /// <returns>デバッグ用の文字列表現。</returns>
-    public override string ToString() => Node?.GetType().Name ?? Token?.ToString() ?? "<空>";
+    public override string ToString() => Node?.GetType().Name ?? Token?.ToString() ?? SR.EmptyNodeOrToken;
 }
 
 /// <summary>

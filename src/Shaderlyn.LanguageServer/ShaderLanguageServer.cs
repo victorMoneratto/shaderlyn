@@ -414,7 +414,7 @@ public sealed partial class ShaderLanguageServer
         // 読み込んだファイルが変わっていなければ捨てない (IncludeReadLog)。
         if (ReasonToForgetIncludedFiles(DocumentUri.ToFilePath(uri)) is { } reason)
         {
-            await LogAsync($"取り込みのキャッシュを捨てます ({reason})。").ConfigureAwait(false);
+            await LogAsync(SR.FormatLog_ClearingIncludeCache(reason)).ConfigureAwait(false);
             ForgetIncludedFiles();
         }
 
@@ -522,7 +522,7 @@ public sealed partial class ShaderLanguageServer
         catch (Exception e)
         {
             // 答えられないだけで、常駐は続ける。
-            await LogFailureAsync("ホバーの組み立て", e).ConfigureAwait(false);
+            await LogFailureAsync(SR.Operation_BuildHover, e).ConfigureAwait(false);
         }
 
         if (hover is not { } result)
@@ -600,7 +600,7 @@ public sealed partial class ShaderLanguageServer
         catch (Exception e)
         {
             // 飛べないだけで、常駐は続ける。
-            await LogFailureAsync("定義の検索", e).ConfigureAwait(false);
+            await LogFailureAsync(SR.Operation_FindDefinition, e).ConfigureAwait(false);
         }
 
         await _connection.WriteAsync(writer =>
@@ -716,7 +716,7 @@ public sealed partial class ShaderLanguageServer
                 }
                 catch (Exception e)
                 {
-                    await LogFailureAsync("要求の処理", e).ConfigureAwait(false);
+                    await LogFailureAsync(SR.Operation_HandleRequest, e).ConfigureAwait(false);
                 }
             },
             CancellationToken.None);
@@ -767,9 +767,9 @@ public sealed partial class ShaderLanguageServer
         /// <returns>処理の結果。</returns>
         public Task<T> UseAsync<T>(Func<ShaderCompilation, int, T> use, CancellationToken cancellationToken)
             => Failure is not null || Model is null
-                ? Task.FromException<T>(Failure ?? new InvalidOperationException("モデルがありません。"))
+                ? Task.FromException<T>(Failure ?? new InvalidOperationException(SR.Error_ModelNotAvailable))
                 : Model.UseAsync(
-                model => use(model.Compilation ?? throw new InvalidOperationException("この環境はセマンティックモデルを作りません。"), Offset),
+                model => use(model.Compilation ?? throw new InvalidOperationException(SR.Error_EnvironmentHasNoSemanticModel), Offset),
                 cancellationToken);
     }
 
@@ -799,7 +799,7 @@ public sealed partial class ShaderLanguageServer
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
-                await LogFailureAsync("Unreal の生成物の確認", exception).ConfigureAwait(false);
+                await LogFailureAsync(SR.Operation_CheckUnrealGeneration, exception).ConfigureAwait(false);
             }
         });
     }
@@ -829,7 +829,7 @@ public sealed partial class ShaderLanguageServer
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
-                await LogFailureAsync("--unity-generate で書き出したファイルの確認", exception).ConfigureAwait(false);
+                await LogFailureAsync(SR.Operation_CheckUnityGeneration, exception).ConfigureAwait(false);
             }
         });
     }
@@ -1208,7 +1208,7 @@ public sealed partial class ShaderLanguageServer
         catch (Exception e)
         {
             found = false;
-            await LogFailureAsync("条件のシンボルの収集", e).ConfigureAwait(false);
+            await LogFailureAsync(SR.Operation_CollectConditionSymbols, e).ConfigureAwait(false);
         }
 
         await _connection.WriteAsync(writer =>
@@ -1439,7 +1439,7 @@ public sealed partial class ShaderLanguageServer
         catch (Exception e)
         {
             html = null;
-            await LogFailureAsync("解析の中身の書き出し", e).ConfigureAwait(false);
+            await LogFailureAsync(SR.Operation_BuildInspectionHtml, e).ConfigureAwait(false);
         }
 
         await _connection.WriteAsync(writer =>
@@ -1580,7 +1580,7 @@ public sealed partial class ShaderLanguageServer
                 catch (Exception e)
                 {
                     // このファイルの指摘は出せないが、常駐は続ける。
-                    await LogFailureAsync($"'{document.Uri}' の解析", e).ConfigureAwait(false);
+                    await LogFailureAsync(SR.FormatOperation_AnalyzeDocument(document.Uri), e).ConfigureAwait(false);
                 }
             },
             CancellationToken.None);
@@ -1756,7 +1756,7 @@ public sealed partial class ShaderLanguageServer
     /// </para>
     /// </remarks>
     private Task LogFailureAsync(string operation, Exception exception)
-        => LogAsync(LogMessageTypeError, $"{operation}に失敗しました: {exception}");
+        => LogAsync(LogMessageTypeError, SR.FormatLog_OperationFailed(operation, exception));
 
     /// <summary>記録 (window/logMessage の Log) を送る。エディタの出力の欄に出る。</summary>
     /// <param name="message">記録する文。</param>
@@ -2170,8 +2170,10 @@ public sealed partial class ShaderLanguageServer
                     writer.WriteString(
                         "message",
                         i == 0
-                            ? $"{Path.GetFileName(route.FilePath)}{(route.Origin is { } origin ? " の " + origin : string.Empty)} から取り込んでいます"
-                            : "そこから取り込んでいます");
+                            ? route.Origin is { } origin
+                                ? SR.FormatRelatedInfo_IncludedFromFileOrigin(Path.GetFileName(route.FilePath), origin)
+                                : SR.FormatRelatedInfo_IncludedFromFile(Path.GetFileName(route.FilePath))
+                            : SR.RelatedInfo_IncludedFromHere);
                     writer.WriteEndObject();
                 }
             }

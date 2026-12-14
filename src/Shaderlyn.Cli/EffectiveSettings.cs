@@ -147,8 +147,7 @@ internal sealed class EffectiveSettings
                     .. configuration.Problems,
                     new ConfigurationProblem(
                         0,
-                        "symbols: と units: は Unity の環境では使用しません。Unity の構成の軸は #pragma multi_compile などから、"
-                        + "コンパイル単位は ShaderLab から読み取ります。ほかの環境で使用する場合は environment を指定してください。"),
+                        SR.UnityConfigSymbolsAndUnitsUnused),
                 ],
             };
         }
@@ -361,8 +360,8 @@ internal sealed class EffectiveSettings
                     -1);
 
             string message = id.StartsWith("HL", StringComparison.OrdinalIgnoreCase)
-                ? $"ルール {id} はありません。0.3.1 で、C 系の言語に共通のルールの ID を HL から CF に振り直しました (docs/guide/migration-0.3.1.md)。"
-                : $"ルール {id} はありません。ID の綴りを確認してください (shaderlyn --list-rules で一覧を表示できます)。";
+                ? SR.FormatUnknownRuleRenamedFromHlToCf(id)
+                : SR.FormatUnknownRuleCheckSpelling(id);
 
             diagnostics.Add(Diagnostic.Create(
                 WellKnownDescriptors.ConfigurationProblem,

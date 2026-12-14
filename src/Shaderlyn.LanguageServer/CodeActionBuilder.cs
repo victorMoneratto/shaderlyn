@@ -83,6 +83,6 @@ internal static class CodeActionBuilder
         string comment = $"{indent}// shaderlyn-disable-next-line {diagnostic.Id}{Environment.NewLine}";
 
         return new CodeActionEdit(
-            $"この行で {diagnostic.Id} を抑制する", [new TextReplacement(insertAt, comment)], IsPreferred: false);
+            SR.FormatSuppressDiagnosticOnLine(diagnostic.Id), [new TextReplacement(insertAt, comment)], IsPreferred: false);
     }
 }

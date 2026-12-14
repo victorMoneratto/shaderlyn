@@ -1,4 +1,5 @@
 using System.ComponentModel.Composition;
+using System.Globalization;
 using Microsoft.VisualStudio.LanguageServer.Client;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Threading;
@@ -23,7 +24,8 @@ internal sealed class ShaderlynLanguageClient : ShaderlynLanguageClientBase
     public override string Name => "Shaderlyn";
 
     /// <inheritdoc/>
-    public override object InitializationOptions => new JObject { ["hoverCodeBlocks"] = false };
+    protected override void ConfigureInitializationOptions(JObject options)
+        => options["hoverCodeBlocks"] = false;
 
     /// <inheritdoc/>
     protected override string LogName => "lsp";
@@ -45,7 +47,8 @@ internal sealed class HlslToolsLanguageClient : ShaderlynLanguageClientBase
     public override string Name => "Shaderlyn (HLSL Tools)";
 
     /// <inheritdoc/>
-    public override object InitializationOptions => new JObject { ["languageFeatures"] = false };
+    protected override void ConfigureInitializationOptions(JObject options)
+        => options["languageFeatures"] = false;
 
     /// <inheritdoc/>
     protected override string LogName => "hlsl-tools";
@@ -56,12 +59,14 @@ internal sealed class HlslToolsLanguageClient : ShaderlynLanguageClientBase
 /// </summary>
 internal abstract class ShaderlynLanguageClientBase : ILanguageClient
 {
+    private string _locale = CultureInfo.CurrentUICulture.Name;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="ShaderlynLanguageClientBase"/> class.
     /// </summary>
     protected ShaderlynLanguageClientBase()
     {
-        // 設定のページで実行ファイルを変えたら、言語サーバーを起動し直す。
+        // 設定のページで実行ファイルや表示言語を変えたら、言語サーバーを起動し直す。
         ShaderlynOptions.Changed += (_, _) =>
         {
             ServerProcess.ForgetReportedMissing();
@@ -82,7 +87,18 @@ internal abstract class ShaderlynLanguageClientBase : ILanguageClient
     public IEnumerable<string>? ConfigurationSections => null;
 
     /// <inheritdoc/>
-    public abstract object InitializationOptions { get; }
+    public object InitializationOptions
+    {
+        get
+        {
+            JObject options = new()
+            {
+                ["locale"] = _locale,
+            };
+            ConfigureInitializationOptions(options);
+            return options;
+        }
+    }
 
     /// <inheritdoc/>
     public IEnumerable<string>? FilesToWatch => null;
@@ -93,10 +109,15 @@ internal abstract class ShaderlynLanguageClientBase : ILanguageClient
     /// <summary>やり取りの記録のファイル名に付ける名前。</summary>
     protected abstract string LogName { get; }
 
+    /// <summary>クライアント固有の <c>initializationOptions</c> を書き加える。</summary>
+    /// <param name="options">初期化のオプション。</param>
+    protected abstract void ConfigureInitializationOptions(JObject options);
+
     /// <inheritdoc/>
     public async Task<Connection?> ActivateAsync(CancellationToken token)
     {
-        string? configuredPath = await ShaderlynOptions.GetServerPathAsync().ConfigureAwait(false);
+        (string? configuredPath, string? configuredLocale) = await ShaderlynOptions.GetSettingsAsync().ConfigureAwait(false);
+        _locale = ShaderlynOptions.ResolveLocale(configuredLocale);
 
         if (await ServerProcess.StartAsync(configuredPath).ConfigureAwait(false) is not { } process)
         {

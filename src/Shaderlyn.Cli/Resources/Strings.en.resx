@@ -1,0 +1,1068 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- AnalysisTimings -->
+  <data name="TimingsHeader" xml:space="preserve">
+    <value>Analysis timings (total CPU time; exceeds wall time due to parallel execution)</value>
+  </data>
+  <data name="TimingsShaderLabParse" xml:space="preserve">
+    <value>ShaderLab parsing</value>
+  </data>
+  <data name="TimingsExpandAndSemantics" xml:space="preserve">
+    <value>Expansion and semantics</value>
+  </data>
+  <data name="TimingsSubPreprocess" xml:space="preserve">
+    <value>  preprocessing</value>
+  </data>
+  <data name="TimingsSubParse" xml:space="preserve">
+    <value>  parsing</value>
+  </data>
+  <data name="TimingsSubWireParents" xml:space="preserve">
+    <value>  parent wiring</value>
+  </data>
+  <data name="TimingsBuildTarget" xml:space="preserve">
+    <value>Analysis target setup</value>
+  </data>
+  <data name="TimingsRules" xml:space="preserve">
+    <value>Rules</value>
+  </data>
+  <data name="TimingsTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="TimingsScaleSummary" xml:space="preserve">
+    <value>  Code blocks: {0:N0} / Variants: {1:N0} / Expanded tokens: {2:N0}</value>
+  </data>
+  <data name="TimingsIncludeCacheSummary" xml:space="preserve">
+    <value>  Include cache hits: {0:N0} / expansions: {1:N0} / entries: {2:N0}</value>
+  </data>
+  <data name="TimingsAnalysisCacheSummary" xml:space="preserve">
+    <value>  Analysis cache hits: {0:N0} / analyzed: {1:N0} / loaded: {2:N0}</value>
+  </data>
+  <data name="TimingsHeaviestRulesHeader" xml:space="preserve">
+    <value>Slowest rules (share of total rule time)</value>
+  </data>
+
+  <!-- CommandLineOptions -->
+  <data name="NoInputPaths" xml:space="preserve">
+    <value>No input paths specified. Specify at least one file or directory.</value>
+  </data>
+  <data name="OptionRequiresValue" xml:space="preserve">
+    <value>Option '{0}' requires a value.</value>
+  </data>
+  <data name="UnknownOption" xml:space="preserve">
+    <value>Unknown option '{0}'. Run with --help to see usage.</value>
+  </data>
+  <data name="FixRuleRequiresIds" xml:space="preserve">
+    <value>Specify at least one rule ID for --fix-rule (e.g. --fix-rule SG0102,GD0101).</value>
+  </data>
+  <data name="FixAndDryRunMutuallyExclusive" xml:space="preserve">
+    <value>--fix and --fix-dry-run cannot be used together.</value>
+  </data>
+  <data name="FixRuleRequiresFixOption" xml:space="preserve">
+    <value>--fix-rule requires --fix or --fix-dry-run.</value>
+  </data>
+  <data name="ConflictingOptions" xml:space="preserve">
+    <value>{0} cannot be used together with {1}.</value>
+  </data>
+  <data name="InvalidLangOption" xml:space="preserve">
+    <value>Invalid value '{0}' for --lang. Specify ja or en.</value>
+  </data>
+  <data name="InvalidFormatOption" xml:space="preserve">
+    <value>Invalid value '{0}' for --format. Specify text, json, sarif, or github.</value>
+  </data>
+  <data name="InvalidErrorOnOption" xml:space="preserve">
+    <value>Invalid value '{0}' for --error-on. Specify info, warning, or error.</value>
+  </data>
+  <data name="InvalidMinSeverityOption" xml:space="preserve">
+    <value>Invalid value '{0}' for --min-severity. Specify info, warning, or error.</value>
+  </data>
+  <data name="InvalidIncludeTraceOption" xml:space="preserve">
+    <value>Invalid value '{0}' for --include-trace. Specify none, first, or all.</value>
+  </data>
+  <data name="InvalidProfileOption" xml:space="preserve">
+    <value>Invalid value '{0}' for --profile. Specify one of: {1}.</value>
+  </data>
+  <data name="InvalidMaxSymbolVariantsOption" xml:space="preserve">
+    <value>Invalid value '{0}' for --max-symbol-variants. Specify a non-negative integer.</value>
+  </data>
+  <data name="Usage" xml:space="preserve">
+    <value>shaderlyn - Static analyzer for shaders (Unity ShaderLab / HLSL, Unreal Engine, GLSL, Godot, Slang, WGSL)
+
+Usage:
+  shaderlyn &lt;path...&gt; [options]
+
+Arguments:
+  &lt;path...&gt;              Files or directories to analyze.
+                         Directories are searched recursively for files matching the active
+                         environment (.shader and .compute for unity, .hlsl for hlsl, .usf for unreal)
+                         as well as GLSL (.vert / .frag, etc.), Godot, Slang, and WGSL files.
+                         Unity .hlsl and .cginc files are usually include files rather than standalone
+                         shaders, so they are skipped during directory search unless specified directly.
+
+Options:
+  --environment &lt;name&gt;   Target environment: unity (default), hlsl, unreal, glsl. Overrides environment in configuration.
+  --format &lt;format&gt;      Output format: text (default), json, sarif, github
+  --lang &lt;ja|en&gt;         Output language: ja (default), en. Overrides SHADERLYN_LANG.
+  --error-on &lt;severity&gt;  Return exit code 1 when diagnostics at or above this severity exist: info, warning (default), error
+  --min-severity &lt;severity&gt;
+                         Only output diagnostics at or above this severity: info (default), warning, error.
+                         Overrides report: min-severity in configuration.
+                         Exit code is still determined by --error-on across all diagnostics.
+  --include-trace &lt;mode&gt; Include trace showing which shader Pass and #include chain pulled in a header:
+                         first (default; first route plus count of remaining), all, none.
+                         json and sarif emit all routes unless set to none.
+                         Overrides report: include-trace in configuration.
+  -o, --output &lt;path&gt;    Write output to a file instead of standard output.
+  --base-path &lt;path&gt;     Base directory for relative paths in output. Defaults to the current directory.
+                         For sarif and github formats, this must point to the repository root so
+                         GitHub can map annotations to repository files.
+  --annotate             Also emit GitHub Actions workflow command annotations to standard output.
+                         Combine with --format sarif --output &lt;path&gt; --annotate to generate SARIF
+                         and PR annotations in a single run.
+  --fix                  Apply preferred fixes to analyzed files and re-analyze to report remaining diagnostics.
+                         Only target files are modified; included shader headers are not edited.
+                         Preserves BOM, encoding, and line endings.
+  --fix-dry-run          Preview fixes from --fix as a unified diff without modifying files.
+                         Returns exit code 1 if any fixes would be applied.
+  --fix-rule &lt;ID[,ID...]&gt;
+                         Restrict fixes to specific rule IDs. Can be specified multiple times.
+                         For specified rules, non-preferred fixes (such as SL1003 type fixes) are also
+                         applied when there is a single candidate.
+  --timings              Print analysis timing breakdown (parsing, expansion, rules) to standard error.
+  --list-rules           List all available rules.
+  --version              Show version information.
+  -h, --help             Show this help message.
+
+Semantic Analysis Options:
+  --unity-project &lt;path&gt; Unity project root. Used to resolve headers under Packages/ (Unity environment only).
+                         Must be specified explicitly (not auto-detected).
+  --unity-editor &lt;path&gt;  Unity Editor Data directory. Resolves headers bundled with Unity (Unity environment only).
+                         Defaults to matching ProjectSettings/ProjectVersion.txt, or the newest
+                         installed Editor when --unity-project is omitted.
+  --include-path &lt;path&gt;  Additional #include search directory. Can be specified multiple times.
+  --profile &lt;name&gt;       Render pipeline profile: urp (default), brp, hdrp (Unity environment only)
+  --define &lt;NAME[=VAL]&gt;  Predefined macro. Can be specified multiple times.
+  --max-symbol-variants &lt;count&gt;
+                         Maximum number of variants to expand individually for symbols declared with
+                         #pragma shader_feature / multi_compile (default 8).
+                         Higher values reduce missed paths at the cost of analysis time.
+                         Unexplored paths are reported as CF0102.
+
+Configuration and Baseline:
+  --config &lt;path&gt;        Configuration file path. Defaults to searching upward for .shaderlyn.yaml.
+  --no-config            Do not search for or load a configuration file.
+  --baseline &lt;path&gt;      Suppress diagnostics recorded in the baseline file.
+  --write-baseline &lt;path&gt;
+                         Write current diagnostics to a baseline file.
+                         Useful for freezing existing diagnostics when adopting Shaderlyn.
+
+Caching:
+  --cache &lt;path&gt;         Save analysis results to this file and reuse them on subsequent runs.
+                         Results are reused only when both the shader and all included headers are
+                         unchanged. Any change to configuration, rules, or tool version triggers
+                         full re-analysis. No cache file is created unless specified; deleting it
+                         restores full analysis. Machine-specific; do not commit to version control.
+
+Inspection and Troubleshooting:
+  --env                  Show the effective analysis environment without running analysis.
+                         Reports configuration file, Unity Editor resolution, #include search order,
+                         package resolution, and whether direct #include directives resolve.
+                         Useful when expected diagnostics do not appear due to missing headers.
+  --inspect &lt;path&gt;       Write syntax trees, tokens, and resolved expression types to a single HTML file.
+                         Accepts a single shader file only and does not print diagnostics.
+                         Useful for diagnosing whether an issue comes from parsing, macro expansion,
+                         or type resolution.
+
+Unity:
+  --unity-generate &lt;dir&gt; Extract required shader headers (package .hlsl files, UnityCG.cginc, etc.)
+                         and license notices from Library/PackageCache and Unity Editor into this
+                         directory without running analysis. Set unity: generated in your configuration
+                         file to analyze on machines without Library or Unity Editor (such as GitHub
+                         hosted runners). Displays packages and licenses for confirmation before writing.
+  --yes                  Answer yes to the --unity-generate confirmation prompt automatically.
+                         Use in non-interactive environments such as CI.
+
+Unreal Engine:
+  --unreal-generate &lt;dir&gt;
+                         Read C++ sources from unreal: engine and project in your configuration file
+                         and emit build-time generated includes (uniform buffer declarations, etc.)
+                         into this directory without running analysis. Set unreal: generated to load
+                         /Engine/Generated declarations during analysis. Regenerate after C++ changes.
+
+Property-to-HLSL checks (such as SL1001 and SL1003) require resolved embedded code
+dependencies. Skipped checks are reported as CF0101. If no headers can be resolved
+(for example, neither --unity-project nor Unity Editor is available), TOOL0004 is reported.
+
+Suppress individual diagnostics with comments in code:
+  // shaderlyn-disable-next-line SL1003
+  half _Color; // shaderlyn-disable-line SL1003
+  // shaderlyn-disable SL1003  ...  // shaderlyn-enable SL1003
+  // shaderlyn-disable-file SL1003
+Omit the rule ID to suppress all rules.
+
+Exit Codes:
+  0  No diagnostics at or above the threshold
+  1  Diagnostics found at or above the threshold
+  2  Tool execution failed (invalid arguments, file read failure, etc.)</value>
+  </data>
+
+  <!-- EffectiveSettings -->
+  <data name="UnityConfigSymbolsAndUnitsUnused" xml:space="preserve">
+    <value>symbols: and units: are not used in the Unity environment. Unity derives variant axes from #pragma multi_compile directives and compilation units from ShaderLab. Specify environment to use them in another environment.</value>
+  </data>
+  <data name="UnknownRuleRenamedFromHlToCf" xml:space="preserve">
+    <value>Unknown rule {0}. In 0.3.1, rule IDs shared across C-family shader languages were renamed from HL to CF (docs/en/guide/migration-0.3.1.md).</value>
+  </data>
+  <data name="UnknownRuleCheckSpelling" xml:space="preserve">
+    <value>Unknown rule {0}. Check the rule ID spelling (run shaderlyn --list-rules to list available rules).</value>
+  </data>
+
+  <!-- SemanticsSetup & Shared Source Labels -->
+  <data name="SourceConfiguration" xml:space="preserve">
+    <value>configuration file</value>
+  </data>
+  <data name="SourceUnityProject" xml:space="preserve">
+    <value>Unity project</value>
+  </data>
+  <data name="SourceDefault" xml:space="preserve">
+    <value>default</value>
+  </data>
+  <data name="SourceCommandLine" xml:space="preserve">
+    <value>command line</value>
+  </data>
+  <data name="UnresolvedIncludeUnityProjectHint" xml:space="preserve">
+    <value>To analyze as a Unity project, specify the project root with --unity-project.</value>
+  </data>
+  <data name="UnresolvedIncludeUnityProjectHintWithPath" xml:space="preserve">
+    <value>To analyze as a Unity project, specify --unity-project "{0}".</value>
+  </data>
+  <data name="UnresolvedIncludeOutsideBoundary" xml:space="preserve">
+    <value>Not loaded because it is outside the allowed include boundary. Add it to --include-path (or include-paths in the configuration file) to load it.</value>
+  </data>
+  <data name="UnresolvedIncludeMissingUnityEditor" xml:space="preserve">
+    <value>{0} is a shader header bundled with Unity Editor, but Unity Editor was not found. Specify the Editor Data directory (.../Editor/Data) with --unity-editor.</value>
+  </data>
+  <data name="UnresolvedIncludeMissingUnityEditorHeaders" xml:space="preserve">
+    <value>{0} is a shader header bundled with Unity Editor, but bundled headers were not found in the Editor Data directory ({1}). Specify the Editor Data directory (.../Editor/Data) with --unity-editor.</value>
+  </data>
+
+  <!-- EnvironmentReport -->
+  <data name="EnvHeader" xml:space="preserve">
+    <value>Shaderlyn {0} analysis environment (no analysis performed)</value>
+  </data>
+  <data name="EnvSettingGroupHeader" xml:space="preserve">
+    <value>== Analysis setting {0}/{1}: environment {2}, configuration file {3} ==</value>
+  </data>
+  <data name="EnvNone" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="EnvSectionInputs" xml:space="preserve">
+    <value>Inputs</value>
+  </data>
+  <data name="EnvInputsNotSpecified" xml:space="preserve">
+    <value>  (none specified)</value>
+  </data>
+  <data name="EnvPathKindDirectory" xml:space="preserve">
+    <value>directory</value>
+  </data>
+  <data name="EnvPathKindFile" xml:space="preserve">
+    <value>file</value>
+  </data>
+  <data name="EnvPathKindMissing" xml:space="preserve">
+    <value>missing</value>
+  </data>
+  <data name="EnvDiscoveredShaders" xml:space="preserve">
+    <value>  Shaders found: {0} ({1})</value>
+  </data>
+  <data name="EnvNoFilesToAnalyzeUnity" xml:space="preserve">
+    <value>  {0}No files to analyze. .hlsl and .cginc files are not discovered from directories.</value>
+  </data>
+  <data name="EnvNoFilesToAnalyzeOther" xml:space="preserve">
+    <value>  {0}No files to analyze. .hlsli files are not discovered from directories.</value>
+  </data>
+  <data name="EnvSectionConfiguration" xml:space="preserve">
+    <value>Configuration file ({0})</value>
+  </data>
+  <data name="EnvConfigDisabled" xml:space="preserve">
+    <value>  Skipped because --no-config was specified.</value>
+  </data>
+  <data name="EnvConfigExplicit" xml:space="preserve">
+    <value>  Specified with --config: {0}</value>
+  </data>
+  <data name="EnvConfigExplicitMissing" xml:space="preserve">
+    <value>  {0}File specified with --config does not exist: {1}</value>
+  </data>
+  <data name="EnvConfigSearchStart" xml:space="preserve">
+    <value>  Search start: {0} (searching parent directories upward)</value>
+  </data>
+  <data name="EnvConfigFound" xml:space="preserve">
+    <value>  Found: {0}</value>
+  </data>
+  <data name="EnvConfigNotFound" xml:space="preserve">
+    <value>  Not found. Using default settings.</value>
+  </data>
+  <data name="EnvConfigProblemLine" xml:space="preserve">
+    <value>  {0}Line {1}: {2}</value>
+  </data>
+  <data name="EnvEnvironmentLine" xml:space="preserve">
+    <value>  Environment: {0} ({1})</value>
+  </data>
+  <data name="EnvProfileLine" xml:space="preserve">
+    <value>  Profile: {0} ({1})</value>
+  </data>
+  <data name="EnvExtraDefineLine" xml:space="preserve">
+    <value>  Extra macro: {0} ({1})</value>
+  </data>
+  <data name="EnvMinSeverityLine" xml:space="preserve">
+    <value>  Reported diagnostics ({0}): {1} and above ({2})</value>
+  </data>
+  <data name="EnvRuleSeveritiesLine" xml:space="preserve">
+    <value>  Rule severity overrides: {0}</value>
+  </data>
+  <data name="EnvRuleSeverityPatternsLine" xml:space="preserve">
+    <value>  Regex rule severity overrides: {0}</value>
+  </data>
+  <data name="EnvRuleOptionsLine" xml:space="preserve">
+    <value>  Rules with custom options: {0}</value>
+  </data>
+  <data name="EnvSectionUnityProject" xml:space="preserve">
+    <value>Unity project</value>
+  </data>
+  <data name="EnvUnityProjectNotSpecified" xml:space="preserve">
+    <value>  --unity-project: not specified (resolving only Editor-bundled packages)</value>
+  </data>
+  <data name="EnvUnityProjectDetectedAbove" xml:space="preserve">
+    <value>  {0}Input is inside a Unity project: {1}</value>
+  </data>
+  <data name="EnvUnityProjectHintLine1" xml:space="preserve">
+    <value>     Without --unity-project "{0}", #include paths under Assets/... and Packages/...</value>
+  </data>
+  <data name="EnvUnityProjectHintLine2" xml:space="preserve">
+    <value>     and relative #include paths above the input directory (../...) cannot be resolved.</value>
+  </data>
+  <data name="EnvDirectoryNotFound" xml:space="preserve">
+    <value>  {0}Directory does not exist.</value>
+  </data>
+  <data name="EnvExists" xml:space="preserve">
+    <value>present</value>
+  </data>
+  <data name="EnvMissing" xml:space="preserve">
+    <value>missing</value>
+  </data>
+  <data name="EnvPackageCacheHint" xml:space="preserve">
+    <value>     Library/PackageCache is created after opening the project once in Unity. Without it, package headers cannot be resolved.</value>
+  </data>
+  <data name="EnvSectionShaderCompiler" xml:space="preserve">
+    <value>Shader compiler</value>
+  </data>
+  <data name="EnvUnknownVersion" xml:space="preserve">
+    <value>unknown version</value>
+  </data>
+  <data name="EnvUnityVersionKnown" xml:space="preserve">
+    <value>  Unity version: {0} ({1} rules, {2})</value>
+  </data>
+  <data name="EnvUnityVersionUnknown" xml:space="preserve">
+    <value>  Unity version: unknown (version-dependent checks report all possible outcomes; set unity: version to specify)</value>
+  </data>
+  <data name="EnvGraphicsApis" xml:space="preserve">
+    <value>  Graphics APIs: {0} ({1})</value>
+  </data>
+  <data name="EnvBackendFxc" xml:space="preserve">
+    <value>  Shader Compiler Backend: FXC ({0})</value>
+  </data>
+  <data name="EnvBackendDxc" xml:space="preserve">
+    <value>  Shader Compiler Backend: DXC ({0}, {1})</value>
+  </data>
+  <data name="EnvBackendFxcNote1" xml:space="preserve">
+    <value>  Defaults to FXC. Passes with #pragma use_dxc, DXC-requiring #pragma require, or UNITY_DEVICE_SUPPORTS_NATIVE_16BIT</value>
+  </data>
+  <data name="EnvBackendDxcNote1" xml:space="preserve">
+    <value>  APIs using the DXC backend compile passes without #pragma never_use_dxc with DXC. Other APIs default to FXC and with #pragma use_dxc etc.</value>
+  </data>
+  <data name="EnvBackendNote2" xml:space="preserve">
+    <value>  use DXC (HLSL 2018). Passes compiled with DXC cannot be used on DX11.</value>
+  </data>
+  <data name="EnvUnrealAutoDetect" xml:space="preserve">
+    <value>  Auto-detected engine and project: {0}</value>
+  </data>
+  <data name="EnvUnrealNoVirtualPaths" xml:space="preserve">
+    <value>  {0}No virtual path mappings. To resolve /Engine/..., set unreal: engine or analyze a file inside the engine or a project containing a .uproject file.</value>
+  </data>
+  <data name="EnvNotFoundSuffix" xml:space="preserve">
+    <value> (not found)</value>
+  </data>
+  <data name="EnvUnrealVirtualPathMapping" xml:space="preserve">
+    <value>  {0}{1} -&gt; {2}{3}</value>
+  </data>
+  <data name="EnvUnrealGeneratedIncludes" xml:space="preserve">
+    <value>  Generated include files (not resolved, excluded from CF0021): {0}</value>
+  </data>
+  <data name="EnvUnrealPredefinedMacros" xml:space="preserve">
+    <value>  Predefined macros: {0} (plus COMPILER_SUPPORTS_HLSL2021=1 for shaders analyzed as HLSL 2021)</value>
+  </data>
+  <data name="EnvUnrealHlslVersionFallback" xml:space="preserve">
+    <value>{0} (default, could not read engine configuration)</value>
+  </data>
+  <data name="EnvUnrealHlslVersionGlobal2021" xml:space="preserve">
+    <value>2021 for global shaders, 2018 for material shaders (those including Material.ush)</value>
+  </data>
+  <data name="EnvUnrealHlslVersionAll2021" xml:space="preserve">
+    <value>2021 for all shaders</value>
+  </data>
+  <data name="EnvUnrealHlslVersionAll2018" xml:space="preserve">
+    <value>2018 for all shaders</value>
+  </data>
+  <data name="EnvUnrealLanguageVersion" xml:space="preserve">
+    <value>  Language version: {0} (from EnablesHLSL2021ByDefault for engine platform {1}; override with hlsl: version)</value>
+  </data>
+  <data name="EnvDefaultSuffix" xml:space="preserve">
+    <value> (default)</value>
+  </data>
+  <data name="EnvHlslCompiler" xml:space="preserve">
+    <value>  Compiler: {0}{1}</value>
+  </data>
+  <data name="EnvHlslVersionNoneForFxc" xml:space="preserve">
+    <value>  Language version: (not applicable to FXC)</value>
+  </data>
+  <data name="EnvHlslVersionFollowsUnreal" xml:space="preserve">
+    <value>  Language version: follows Unreal Engine configuration (see below)</value>
+  </data>
+  <data name="EnvHlslVersionValue" xml:space="preserve">
+    <value>  Language version: {0}{1}</value>
+  </data>
+  <data name="EnvHlsl16BitEnabled" xml:space="preserve">
+    <value>enabled (__HLSL_ENABLE_16_BIT=1)</value>
+  </data>
+  <data name="EnvHlsl16BitDisabled" xml:space="preserve">
+    <value>disabled</value>
+  </data>
+  <data name="EnvHlsl16BitLine" xml:space="preserve">
+    <value>  16-bit types (enable-16bit-types): {0}</value>
+  </data>
+  <data name="EnvCompilationUnitsNone" xml:space="preserve">
+    <value>  Compilation units (units): (none; analyzing each file as a single unit)</value>
+  </data>
+  <data name="EnvCompilationUnitsHeader" xml:space="preserve">
+    <value>  Compilation units (units):</value>
+  </data>
+  <data name="EnvGlslStage" xml:space="preserve">
+    <value>  Stage: determined from file extension (.vert / .frag, etc.; .glsl is an include file)</value>
+  </data>
+  <data name="EnvGlslVersion" xml:space="preserve">
+    <value>  Language version: determined from #version in the file (defaults to ES 100, matching glslang)</value>
+  </data>
+  <data name="EnvGodotShaderType" xml:space="preserve">
+    <value>  Shader type: determined from shader_type in the file (.gdshaderinc is an include file)</value>
+  </data>
+  <data name="EnvGodotRootFoundAbove" xml:space="preserve">
+    <value>project.godot found by searching upward from input file</value>
+  </data>
+  <data name="EnvGodotRootNotFound" xml:space="preserve">
+    <value>project.godot not found</value>
+  </data>
+  <data name="EnvGodotProjectLine" xml:space="preserve">
+    <value>  Project (res://): {0} ({1})</value>
+  </data>
+  <data name="EnvGodotRendererFromProject" xml:space="preserve">
+    <value>rendering/renderer/rendering_method in project.godot</value>
+  </data>
+  <data name="EnvGodotRendererLine" xml:space="preserve">
+    <value>  Renderer: {0} ({1})</value>
+  </data>
+  <data name="EnvSymbolsLine" xml:space="preserve">
+    <value>  Variant axes (symbols): {0}</value>
+  </data>
+  <data name="EnvEditorDataDirectory" xml:space="preserve">
+    <value>  Data directory: {0}</value>
+  </data>
+  <data name="EnvEditorSourceGenerated" xml:space="preserve">
+    <value>  Resolution: using Editor headers from unity: generated because no installed Editor matches the project version</value>
+  </data>
+  <data name="EnvEditorHubRoots" xml:space="preserve">
+    <value>  Searched install roots: {0}</value>
+  </data>
+  <data name="EnvEditorInstalledVersions" xml:space="preserve">
+    <value>  Installed versions: {0}</value>
+  </data>
+  <data name="EnvEditorSourceExplicit" xml:space="preserve">
+    <value>specified with --unity-editor</value>
+  </data>
+  <data name="EnvEditorSourceProjectVersion" xml:space="preserve">
+    <value>matches project ProjectVersion.txt ({0})</value>
+  </data>
+  <data name="EnvEditorSourceFallbackWithVersion" xml:space="preserve">
+    <value>{0}project version {1} not found; falling back to newest installed version</value>
+  </data>
+  <data name="EnvEditorSourceFallbackUnknown" xml:space="preserve">
+    <value>{0}could not read project version; falling back to newest installed version</value>
+  </data>
+  <data name="EnvEditorSourceNewestInstalled" xml:space="preserve">
+    <value>newest installed version</value>
+  </data>
+  <data name="EnvEditorSourceNotFound" xml:space="preserve">
+    <value>{0}not found</value>
+  </data>
+  <data name="EnvEditorSourceLine" xml:space="preserve">
+    <value>  Resolution: {0}</value>
+  </data>
+  <data name="EnvCgIncludesMissing" xml:space="preserve">
+    <value>missing (this may not be a Unity Editor Data directory)</value>
+  </data>
+  <data name="EnvSectionUnityGenerated" xml:space="preserve">
+    <value>Files generated by --unity-generate (unity: generated)</value>
+  </data>
+  <data name="EnvUnityGeneratedMissingSuffix" xml:space="preserve">
+    <value> (no generated files found; run --unity-generate)</value>
+  </data>
+  <data name="EnvUnityGeneratedDirectoryLine" xml:space="preserve">
+    <value>  {0}Directory: {1}{2}</value>
+  </data>
+  <data name="EnvUnityGeneratedUsageNote" xml:space="preserve">
+    <value>  Used as a fallback when the project's Library/PackageCache or matching Unity Editor version is not available.</value>
+  </data>
+  <data name="EnvSectionIncludeSearchOrder" xml:space="preserve">
+    <value>#include search order</value>
+  </data>
+  <data name="EnvIncludeOrderRelativeToCurrent" xml:space="preserve">
+    <value>  {0}. Relative to the file containing the #include</value>
+  </data>
+  <data name="EnvIncludeOrderPackagesUnavailable" xml:space="preserve">
+    <value>  {0}. {1}Packages/&lt;name&gt;/... cannot be resolved (neither --unity-project nor Editor found)</value>
+  </data>
+  <data name="EnvIncludeOrderPackagesFrom" xml:space="preserve">
+    <value>  {0}. Packages/&lt;name&gt;/... from package roots: {1}</value>
+  </data>
+  <data name="EnvIncludeOrderRelativeToShader" xml:space="preserve">
+    <value>  {0}. For #include inside headers, falls back to relative to the shader being analyzed</value>
+  </data>
+  <data name="EnvSectionPackages" xml:space="preserve">
+    <value>Package resolution</value>
+  </data>
+  <data name="EnvPackagesNoneReferenced" xml:space="preserve">
+    <value>  Inputs do not reference any headers under Packages/.</value>
+  </data>
+  <data name="EnvPackageOriginReferenced" xml:space="preserve">
+    <value>referenced</value>
+  </data>
+  <data name="EnvPackageNotFound" xml:space="preserve">
+    <value>  {0}{1} -&gt; not found ({2})</value>
+  </data>
+  <data name="EnvPackageFound" xml:space="preserve">
+    <value>  {0} -&gt; {1} ({2}, {3})</value>
+  </data>
+  <data name="EnvPackageRootEmbedded" xml:space="preserve">
+    <value>Packages (embedded)</value>
+  </data>
+  <data name="EnvPackageRootBuiltIn" xml:space="preserve">
+    <value>Editor built-in</value>
+  </data>
+  <data name="EnvSectionIncludes" xml:space="preserve">
+    <value>Direct #include directives in inputs (#if conditions are not evaluated)</value>
+  </data>
+  <data name="EnvIncludesNone" xml:space="preserve">
+    <value>  None.</value>
+  </data>
+  <data name="EnvIncludesResolvedCount" xml:space="preserve">
+    <value>  Resolved: {0} / {1}</value>
+  </data>
+  <data name="EnvIncludesMoreUnresolved" xml:space="preserve">
+    <value>  ... and {0} more</value>
+  </data>
+  <data name="EnvSectionPredefinedMacros" xml:space="preserve">
+    <value>Predefined macros (values used during preprocessing)</value>
+  </data>
+
+  <!-- Program -->
+  <data name="BasePathNotFound" xml:space="preserve">
+    <value>Directory specified for --base-path does not exist: {0}</value>
+  </data>
+  <data name="UnityOnlyOptionsError" xml:space="preserve">
+    <value>{0} can only be used in the Unity environment (current environment: {1}).</value>
+  </data>
+  <data name="InputPathNotFound" xml:space="preserve">
+    <value>Specified path does not exist: {0}</value>
+  </data>
+  <data name="InspectSkippedSetting" xml:space="preserve">
+    <value>--inspect only outputs files from a single analysis setting. Skipping: environment {0}, configuration file {1}, {2} file(s)</value>
+  </data>
+  <data name="UnknownFixRuleId" xml:space="preserve">
+    <value>Rule ID '{0}' for --fix-rule does not exist. Run --list-rules to see available rules.</value>
+  </data>
+  <data name="BaselineLoadFailed" xml:space="preserve">
+    <value>Failed to load baseline ({0}): {1}</value>
+  </data>
+  <data name="FixWriteSkipped" xml:space="preserve">
+    <value>{0}: skipping fix ({1}).</value>
+  </data>
+  <data name="FixSummaryZeroDryRun" xml:space="preserve">
+    <value>Fixes to apply: 0</value>
+  </data>
+  <data name="FixSummaryZeroApplied" xml:space="preserve">
+    <value>Fixes applied: 0</value>
+  </data>
+  <data name="FixSummaryDryRun" xml:space="preserve">
+    <value>Fixes to apply: {0} ({1} file(s); {2})</value>
+  </data>
+  <data name="FixSummaryApplied" xml:space="preserve">
+    <value>Fixes applied: {0} ({1} file(s); {2})</value>
+  </data>
+  <data name="FixSkippedAmbiguous" xml:space="preserve">
+    <value>Skipped {0} fix(es) without a single preferred candidate. Apply them via editor quick fixes, or specify the rule with --fix-rule for single-candidate fixes.</value>
+  </data>
+  <data name="FixSkippedConflicting" xml:space="preserve">
+    <value>Skipped {0} fix(es) overlapping with another fix. Running again may apply them.</value>
+  </data>
+  <data name="FixSkippedOutsideTarget" xml:space="preserve">
+    <value>Skipped {0} fix(es) in files outside the analysis target (included headers). Pass those files as inputs to fix them.</value>
+  </data>
+  <data name="CacheLoadWarning" xml:space="preserve">
+    <value>Could not load cache ({0}): {1}</value>
+  </data>
+  <data name="CacheNotWritableWarning" xml:space="preserve">
+    <value>Cannot write cache ({0}): {1} Continuing analysis without saving cache.</value>
+  </data>
+  <data name="CacheSaveWarning" xml:space="preserve">
+    <value>Could not save cache ({0}): {1}</value>
+  </data>
+  <data name="InspectRequiresSingleFile" xml:space="preserve">
+    <value>--inspect requires a single shader file ({0} specified).</value>
+  </data>
+  <data name="FileReadFailedMessage" xml:space="preserve">
+    <value>Could not read file ({0}): {1}</value>
+  </data>
+  <data name="InspectUnsupportedEnvironment" xml:space="preserve">
+    <value>--inspect is not yet supported for files in the '{0}' environment.</value>
+  </data>
+  <data name="InspectWritten" xml:space="preserve">
+    <value>Wrote analysis inspector HTML: {0}</value>
+  </data>
+  <data name="UnityGenerateRequiresProject" xml:space="preserve">
+    <value>Specify the Unity project root with --unity-project (or unity: project in the configuration file) for --unity-generate.</value>
+  </data>
+  <data name="UnityGenerateEditorVersionMismatch" xml:space="preserve">
+    <value>Unity Editor matching project version ({0}) was not found. Install that version or specify its Editor Data directory (.../Editor/Data) with --unity-editor.</value>
+  </data>
+  <data name="UnityGenerateNothingToWrite" xml:space="preserve">
+    <value>Nothing to generate. Open the project in Unity to populate Library/PackageCache and specify Unity Editor with --unity-editor. Project: {0}</value>
+  </data>
+  <data name="UnityGenerateConfirmPrompt" xml:space="preserve">
+    <value>Proceed with generation? [y/n] </value>
+  </data>
+  <data name="UnityGenerateNonInteractiveError" xml:space="preserve">
+    <value>Cannot prompt for confirmation in a non-interactive environment. Review the list above and pass --yes to proceed.</value>
+  </data>
+  <data name="UnityGenerateCancelled" xml:space="preserve">
+    <value>Generation cancelled.</value>
+  </data>
+  <data name="WriteFailedMessage" xml:space="preserve">
+    <value>Write failed: {0}</value>
+  </data>
+  <data name="UnityGenerateCompleted" xml:space="preserve">
+    <value>Generated {0} file(s) ({1}): {2}</value>
+  </data>
+  <data name="UnityGenerateConfigHint" xml:space="preserve">
+    <value>To use these files during analysis, add the following under unity: in your configuration file (a path relative to the configuration file also works):</value>
+  </data>
+  <data name="UnityGenerateRegenerateHint" xml:space="preserve">
+    <value>Regenerate if you change the Unity version or packages.</value>
+  </data>
+  <data name="UnityGeneratePlanHeader" xml:space="preserve">
+    <value>Shader files from the following packages will be generated:</value>
+  </data>
+  <data name="UnityGenerateUnknownLicense" xml:space="preserve">
+    <value>Unknown license</value>
+  </data>
+  <data name="UnityGenerateLicenseGroup" xml:space="preserve">
+    <value>  {0} ({1}):</value>
+  </data>
+  <data name="UnityGenerateNoEditorHeaders" xml:space="preserve">
+    <value>  Unity Editor was not found; Editor headers (CGIncludes) and built-in packages will be skipped. Specify --unity-editor to include them.</value>
+  </data>
+  <data name="UnityGenerateEditorHeaders" xml:space="preserve">
+    <value>  Unity Editor headers (CGIncludes; {0})</value>
+  </data>
+  <data name="UnityGenerateMissingPackages" xml:space="preserve">
+    <value>Packages in packages-lock.json not found locally: {0}</value>
+  </data>
+  <data name="UnityGenerateMissingPackagesHint" xml:space="preserve">
+    <value>  Reopen the project in Unity to populate Library/PackageCache.</value>
+  </data>
+  <data name="UnityGeneratePlanTotal" xml:space="preserve">
+    <value>Total: {0} file(s) ({1}).</value>
+  </data>
+  <data name="UnityGenerateLicenseWarning" xml:space="preserve">
+    <value>Check each package's license before committing generated files to a repository. Do not commit them to a public repository.</value>
+  </data>
+  <data name="UnrealGenerateRequiresEngine" xml:space="preserve">
+    <value>Set unreal: engine to the engine directory (.../UE_5.5/Engine) in your configuration file for --unreal-generate.</value>
+  </data>
+  <data name="UnrealGenerateSummaryCpp" xml:space="preserve">
+    <value>Read {1} uniform buffer(s) and {2} engine-defined macro(s) from {0} C++ file(s).</value>
+  </data>
+  <data name="UnrealGenerateSummaryRegistrations" xml:space="preserve">
+    <value>Read {0} shader registration(s) (entry points and stages).</value>
+  </data>
+  <data name="UnrealGenerateSummaryClasses" xml:space="preserve">
+    <value>Read macros and permutations from {0} registered shader class(es).</value>
+  </data>
+  <data name="UnrealGenerateMissingClasses" xml:space="preserve">
+    <value>{0} class declaration(s) were not found. Shaders registered by those classes will be analyzed without class-defined macros.</value>
+  </data>
+  <data name="UnrealGenerateMaterialSkipped" xml:space="preserve">
+    <value>Skipped generating fallback Material.ush because MaterialTemplate.ush or C++ material property definitions were not found.</value>
+  </data>
+  <data name="UnrealGenerateMaterialWritten" xml:space="preserve">
+    <value>Generated fallback Material.ush for material shaders (populated with default values rather than actual material graphs).</value>
+  </data>
+  <data name="UnrealGenerateOutputDirectory" xml:space="preserve">
+    <value>Output directory: {0}</value>
+  </data>
+  <data name="UnrealGenerateUnreadRegistrationsHeader" xml:space="preserve">
+    <value>Unrecognized shader registrations ({0}; entry points for these .usf files could not be inferred, configure them under units: if needed):</value>
+  </data>
+  <data name="UnrealGenerateUnreadRegistrationCount" xml:space="preserve">
+    <value>  {0}: {1}</value>
+  </data>
+  <data name="UnrealGenerateIncompleteUniformBuffers" xml:space="preserve">
+    <value>Uniform buffers with unreadable members:</value>
+  </data>
+  <data name="UnrealGenerateUnknownTypes" xml:space="preserve">
+    <value>Unrecognized C++ types (emitted as float4): {0}</value>
+  </data>
+  <data name="UnrealGenerateConfigHint" xml:space="preserve">
+    <value>To use these files during analysis, add the following under unreal: in your configuration file:</value>
+  </data>
+  <data name="BaselineWritten" xml:space="preserve">
+    <value>Recorded {0} diagnostic(s) to baseline: {1}</value>
+  </data>
+  <data name="RuleListTotal" xml:space="preserve">
+    <value>{0} rule(s) available.</value>
+  </data>
+  <data name="UnsupportedFileDirect" xml:space="preserve">
+    <value>Not a supported analysis target: {0}</value>
+  </data>
+  <data name="UnsupportedFileExtensionCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="UnsupportedFilesSummary" xml:space="preserve">
+    <value>Skipped unsupported files: {0}</value>
+  </data>
+
+  <!-- Baseline -->
+  <data name="BaselineEmpty" xml:space="preserve">
+    <value>Baseline file is empty.</value>
+  </data>
+  <data name="BaselineUnsupportedVersion" xml:space="preserve">
+    <value>Baseline version {0} is newer than this tool supports (supported version: {1}).</value>
+  </data>
+  <data name="BaselineCorrupt" xml:space="preserve">
+    <value>File is corrupted or not in baseline format.</value>
+  </data>
+
+  <!-- Caching -->
+  <data name="CacheCorrupt" xml:space="preserve">
+    <value>File is corrupted or not in cache format.</value>
+  </data>
+  <data name="CachePathIsDirectory" xml:space="preserve">
+    <value>The path is a directory. Specify a file path.</value>
+  </data>
+  <data name="CachePathIsDeviceName" xml:space="preserve">
+    <value>'{0}' is a Windows device name and cannot be saved as a file. Choose a different name.</value>
+  </data>
+
+  <!-- Environments -->
+  <data name="InvalidHostEnvironmentName" xml:space="preserve">
+    <value>Environment name '{0}' cannot be used. Choose a name that does not conflict with built-in environments ({1}) or other environments.</value>
+  </data>
+  <data name="UnknownEnvironment" xml:space="preserve">
+    <value>Unknown environment '{0}'. Available environments: {1}</value>
+  </data>
+  <data name="ConfigEntryOrigin" xml:space="preserve">
+    <value>configuration file entry</value>
+  </data>
+
+  <!-- Fixing -->
+  <data name="ReplaceWithFixTitle" xml:space="preserve">
+    <value>Replace with {0}</value>
+  </data>
+  <data name="FixFileChangedAfterAnalysis" xml:space="preserve">
+    <value>file changed after analysis</value>
+  </data>
+  <data name="FixFileInvalidUtf8" xml:space="preserve">
+    <value>file contains invalid UTF-8 bytes</value>
+  </data>
+
+  <!-- Inspection -->
+  <data name="InspectorHtmlLang" xml:space="preserve">
+    <value>en</value>
+  </data>
+  <data name="InspectorPageTitle" xml:space="preserve">
+    <value>Shader Analysis Inspector</value>
+  </data>
+  <data name="InspectorAndSeparator" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="InspectorReexpandedProgram" xml:space="preserve">
+    <value>{0} - re-expanded with {1} enabled</value>
+  </data>
+  <data name="InspectorDeclineRegionNotSelfContained" xml:space="preserve">
+    <value>Branch body does not align with statement or declaration boundaries</value>
+  </data>
+  <data name="InspectorDeclineRegionDefinesMacros" xml:space="preserve">
+    <value>Branch defines a macro used in code (could not be handled by per-definition duplication)</value>
+  </data>
+  <data name="InspectorDeclineRegionSwitchesIncludes" xml:space="preserve">
+    <value>Branch switches included files</value>
+  </data>
+  <data name="InspectorDeclineRegionUnterminated" xml:space="preserve">
+    <value>Missing #endif</value>
+  </data>
+  <data name="InspectorDeclineCallsConfigMacro" xml:space="preserve">
+    <value>Branch uses a macro whose definition varies by variant</value>
+  </data>
+  <data name="InspectorDeclineUnreadableCondition" xml:space="preserve">
+    <value>Condition expression cannot be analyzed as a symbol condition (evaluated by value)</value>
+  </data>
+  <data name="InspectorDeclineOuterNotMerged" xml:space="preserve">
+    <value>Enclosing #if was not merged</value>
+  </data>
+  <data name="InspectorDeclineFollowsUnmergedBranch" xml:space="preserve">
+    <value>#elif following an unmerged #if</value>
+  </data>
+  <data name="InspectorDeclineNotInFile" xml:space="preserve">
+    <value>Directive originated from macro expansion</value>
+  </data>
+  <data name="InspectorDeclineOutsideDefaultMergedRegions" xml:space="preserve">
+    <value>Region not merged in the default variant</value>
+  </data>
+  <data name="InspectorSymbolStateVariant" xml:space="preserve">
+    <value>Method B: expanded as separate variant</value>
+  </data>
+  <data name="InspectorSymbolStateUnexplored" xml:space="preserve">
+    <value>Requires Method B, skipped due to variant limit (CF0102)</value>
+  </data>
+  <data name="InspectorSymbolStateDefault" xml:space="preserve">
+    <value>Enabled in default variant; disabled side analyzed via sibling symbol variant</value>
+  </data>
+  <data name="InspectorSymbolStateDeclined" xml:space="preserve">
+    <value>Could not merge, no separate variant created</value>
+  </data>
+  <data name="InspectorSymbolStateMerged" xml:space="preserve">
+    <value>Method A: merged both branches into one tree</value>
+  </data>
+  <data name="InspectorSymbolStateUnused" xml:space="preserve">
+    <value>Not referenced in conditions</value>
+  </data>
+  <data name="InspectorMacroConflictReason" xml:space="preserve">
+    <value>Macro defined in a merged branch is used in code (e.g., switching included files)</value>
+  </data>
+  <data name="InspectorMacroExpandedTag" xml:space="preserve">
+    <value> (macro expansion)</value>
+  </data>
+  <data name="InspectorMacroBodyPrefix" xml:space="preserve">
+    <value> body </value>
+  </data>
+  <data name="InspectorTabShaderLabTree" xml:space="preserve">
+    <value>ShaderLab Tree</value>
+  </data>
+  <data name="InspectorEmptySyntaxTree" xml:space="preserve">
+    <value>No syntax tree.</value>
+  </data>
+  <data name="InspectorProgramDeclarationsNote" xml:space="preserve">
+    <value>{0} - showing only declarations written in this file. Included headers are omitted.</value>
+  </data>
+  <data name="InspectorMacroExpansionNote" xml:space="preserve">
+    <value>Nodes marked "(macro expansion)" come from macro expansion. Their location points to the macro call site, so multiple nodes may share the same line. Nodes marked "body" come from macros defined in this file, and that line is used for diagnostics.</value>
+  </data>
+  <data name="InspectorHoistedNote" xml:space="preserve">
+    <value>Duplicated {0} statement(s) containing variant-dependent macros or mid-statement #if branches per definition/branch with attached conditions. This is why multiple forms appear at the same location.</value>
+  </data>
+  <data name="InspectorHoistedNoteWithGiveUps" xml:space="preserve">
+    <value>Duplicated {0} statement(s) containing variant-dependent macros or mid-statement #if branches per definition/branch with attached conditions. This is why multiple forms appear at the same location. {1} location(s) could not form valid statements and were skipped.</value>
+  </data>
+  <data name="InspectorTruncatedNote" xml:space="preserve">
+    <value>Truncated because the node limit was reached.</value>
+  </data>
+  <data name="InspectorEmptyDeclarations" xml:space="preserve">
+    <value>No declarations in this block.</value>
+  </data>
+  <data name="InspectorTabSymbols" xml:space="preserve">
+    <value>Symbols</value>
+  </data>
+  <data name="InspectorSymbolsNote" xml:space="preserve">
+    <value>Shows for each #pragma-declared symbol whether both #if branches were merged into one tree (Method A) or expanded as a separate variant (Method B). Method B slows down analysis and triggers CF0102 when the limit (--max-symbol-variants) is reached. Click a reason row to highlight the triggering #if in source.</value>
+  </data>
+  <data name="InspectorColSymbol" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="InspectorColHandling" xml:space="preserve">
+    <value>Handling</value>
+  </data>
+  <data name="InspectorColDeclineReason" xml:space="preserve">
+    <value>Reason not merged</value>
+  </data>
+  <data name="InspectorColLocation" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="InspectorEmptySymbols" xml:space="preserve">
+    <value>No declared symbols.</value>
+  </data>
+  <data name="InspectorExpandedConfigsPrefix" xml:space="preserve">
+    <value>Expanded variants: </value>
+  </data>
+  <data name="InspectorExpandedConfigsLegend" xml:space="preserve">
+    <value> (A+B enables both together, {A,B} packs independent symbols into one pass)</value>
+  </data>
+  <data name="InspectorUnexploredHeading" xml:space="preserve">
+    <value>Combinations skipped due to variant limit (CF0102)</value>
+  </data>
+  <data name="InspectorColCombination" xml:space="preserve">
+    <value>Combination</value>
+  </data>
+  <data name="InspectorUniformsNote" xml:space="preserve">
+    <value>Showing only declarations written in this file.</value>
+  </data>
+  <data name="InspectorColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="InspectorColType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="InspectorColConstantBuffer" xml:space="preserve">
+    <value>Constant Buffer</value>
+  </data>
+  <data name="InspectorColBlock" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="InspectorEmptyUniforms" xml:space="preserve">
+    <value>No uniforms.</value>
+  </data>
+  <data name="InspectorTabExpressionTypes" xml:space="preserve">
+    <value>Expression Types</value>
+  </data>
+  <data name="InspectorExpressionsNote" xml:space="preserve">
+    <value>Shows how rules resolved the type of each expression. Expressions with a blank type could not be resolved, and type-based rules will not report on them.</value>
+  </data>
+  <data name="InspectorResolvedExpressionsCount" xml:space="preserve">
+    <value>Typed expressions: {0} / {1}</value>
+  </data>
+  <data name="InspectorColExpression" xml:space="preserve">
+    <value>Expression</value>
+  </data>
+  <data name="InspectorColSyntax" xml:space="preserve">
+    <value>Syntax</value>
+  </data>
+  <data name="InspectorEmptyExpressions" xml:space="preserve">
+    <value>No expressions.</value>
+  </data>
+  <data name="InspectorTabMacros" xml:space="preserve">
+    <value>Macros</value>
+  </data>
+  <data name="InspectorMacrosNote" xml:space="preserve">
+    <value>Macros defined at expansion time. Whether a call is matched in tokens or the syntax tree depends on whether the name is defined as a function-like macro.</value>
+  </data>
+  <data name="InspectorColForm" xml:space="preserve">
+    <value>Form</value>
+  </data>
+  <data name="InspectorColBody" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="InspectorMacroFunctionLike" xml:space="preserve">
+    <value>function-like ({0})</value>
+  </data>
+  <data name="InspectorMacroObjectLike" xml:space="preserve">
+    <value>object-like</value>
+  </data>
+  <data name="InspectorEmptyMacros" xml:space="preserve">
+    <value>No macros.</value>
+  </data>
+  <data name="InspectorColKind" xml:space="preserve">
+    <value>Kind</value>
+  </data>
+  <data name="InspectorEmptyProperties" xml:space="preserve">
+    <value>No Properties.</value>
+  </data>
+  <data name="InspectorTabTokens" xml:space="preserve">
+    <value>Tokens</value>
+  </data>
+  <data name="InspectorTokensNote" xml:space="preserve">
+    <value>Tokens before macro expansion. Rules that ban specific identifiers inspect this stream.</value>
+  </data>
+  <data name="InspectorColTokenKind" xml:space="preserve">
+    <value>Kind</value>
+  </data>
+  <data name="InspectorColText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="InspectorEmptyTokens" xml:space="preserve">
+    <value>No tokens.</value>
+  </data>
+  <data name="InspectorIncludesCompleteNote" xml:space="preserve">
+    <value>All dependencies were resolved.</value>
+  </data>
+  <data name="InspectorIncludesIncompleteNote" xml:space="preserve">
+    <value>Some dependencies could not be resolved. Certain checks are skipped in this state (CF0101).</value>
+  </data>
+  <data name="InspectorIncludeUnresolved" xml:space="preserve">
+    <value>Unresolved</value>
+  </data>
+  <data name="InspectorIncludeResolved" xml:space="preserve">
+    <value>Resolved</value>
+  </data>
+  <data name="InspectorColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="InspectorColPath" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="InspectorEmptyIncludes" xml:space="preserve">
+    <value>No includes.</value>
+  </data>
+  <data name="InspectorTabDiagnostics" xml:space="preserve">
+    <value>Diagnostics ({0})</value>
+  </data>
+  <data name="InspectorColSeverity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="InspectorColMessage" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="InspectorEmptyDiagnostics" xml:space="preserve">
+    <value>No diagnostics.</value>
+  </data>
+  <data name="InspectorMetaLine" xml:space="preserve">
+    <value>{0} / {1} / {2} embedded block(s)</value>
+  </data>
+
+  <!-- Reporting -->
+  <data name="ReporterSummary" xml:space="preserve">
+    <value>Analyzed {0} file(s): {1} error(s), {2} warning(s), {3} info(s)</value>
+  </data>
+  <data name="ReporterHiddenSummarySuffix" xml:space="preserve">
+    <value> ({0} more hidden by minimum severity filter)</value>
+  </data>
+  <data name="ReporterIncludedFromPrefix" xml:space="preserve">
+    <value>Included from: </value>
+  </data>
+  <data name="ReporterMoreRoutesText" xml:space="preserve">
+    <value>{0} more include path(s) (use --include-trace all to show all).</value>
+  </data>
+  <data name="ReporterMoreRoutesGitHub" xml:space="preserve">
+    <value>{0} more include path(s).</value>
+  </data>
+  <data name="SarifIncludedFromStep" xml:space="preserve">
+    <value>Included from (path {0}, step {1}){2}</value>
+  </data>
+</root>

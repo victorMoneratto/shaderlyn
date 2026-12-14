@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using Shaderlyn.CFamily.Syntax;
 
 namespace Shaderlyn.LanguageServer;
@@ -28,45 +29,37 @@ internal static partial class HoverBuilder
     /// <c>TEXCOORD0</c> と <c>TEXCOORD7</c> を別々に並べても、説明の中身は変わらない。
     /// 末尾の数字を落とした名前で引く。
     /// </remarks>
-    private static readonly Dictionary<string, string> SemanticDescriptions =
-        new(StringComparer.OrdinalIgnoreCase)
+    private static readonly FrozenDictionary<string, Func<string>> SemanticDescriptions =
+        new Dictionary<string, Func<string>>(StringComparer.OrdinalIgnoreCase)
         {
-            ["SV_POSITION"] =
-                "頂点シェーダーの出力位置 (クリップ空間)。ラスタライザがこれを使用して画面上の位置を決める。"
-                + "フラグメントシェーダーの入力として受け取ると、ピクセルの画面座標が入る。",
-            ["POSITION"] = "頂点のオブジェクト空間での位置。メッシュの頂点座標がそのまま入る。",
-            ["NORMAL"] = "頂点の法線 (オブジェクト空間)。",
-            ["TANGENT"] = "頂点の接線 (オブジェクト空間)。w に従法線の向きが入る。",
-            ["TEXCOORD"] =
-                "UV 座標。番号は何番目の UV セットかを表す。"
-                + "頂点とフラグメントの間で任意の値を渡す入れ物としても使用する。",
-            ["COLOR"] = "頂点カラー。フラグメントの出力に使用すると描画先へ書き込む色になる。",
-            ["SV_TARGET"] =
-                "フラグメントシェーダーの出力先。番号は何番目のレンダーターゲットかを表す。"
-                + "**これを付け忘れると、色を返しても画面には何も出ない。**",
-            ["SV_DEPTH"] = "フラグメントが書き込む深度値。書き換えると早期深度テストが無効になる。",
-            ["SV_VERTEXID"] = "頂点の通し番号。頂点バッファを使用しない描画で位置を計算するのに使用する。",
-            ["SV_INSTANCEID"] = "インスタンスの通し番号。GPU インスタンシングで個体を見分けるのに使用する。",
-            ["SV_PRIMITIVEID"] = "プリミティブ (三角形など) の通し番号。",
-            ["SV_ISFRONTFACE"] = "表面から見ているかどうか。両面描画で裏面の法線を反転するのに使用する。",
-            ["SV_DISPATCHTHREADID"] = "コンピュートシェーダーのスレッドの通し番号 (ディスパッチ全体で一意)。",
-            ["SV_GROUPTHREADID"] = "コンピュートシェーダーのスレッドの、グループ内での番号。",
-            ["SV_GROUPID"] = "コンピュートシェーダーのスレッドグループの番号。",
-            ["SV_GROUPINDEX"] = "コンピュートシェーダーのスレッドの、グループ内での通し番号 (1 次元)。",
-            ["BLENDWEIGHT"] = "スキニングのボーンの重み。",
-            ["BLENDINDICES"] = "スキニングのボーンの番号。",
-            ["PSIZE"] = "点の大きさ。",
-        };
+            ["SV_POSITION"] = static () => SR.Semantic_SvPosition,
+            ["POSITION"] = static () => SR.Semantic_Position,
+            ["NORMAL"] = static () => SR.Semantic_Normal,
+            ["TANGENT"] = static () => SR.Semantic_Tangent,
+            ["TEXCOORD"] = static () => SR.Semantic_Texcoord,
+            ["COLOR"] = static () => SR.Semantic_Color,
+            ["SV_TARGET"] = static () => SR.Semantic_SvTarget,
+            ["SV_DEPTH"] = static () => SR.Semantic_SvDepth,
+            ["SV_VERTEXID"] = static () => SR.Semantic_SvVertexId,
+            ["SV_INSTANCEID"] = static () => SR.Semantic_SvInstanceId,
+            ["SV_PRIMITIVEID"] = static () => SR.Semantic_SvPrimitiveId,
+            ["SV_ISFRONTFACE"] = static () => SR.Semantic_SvIsFrontFace,
+            ["SV_DISPATCHTHREADID"] = static () => SR.Semantic_SvDispatchThreadId,
+            ["SV_GROUPTHREADID"] = static () => SR.Semantic_SvGroupThreadId,
+            ["SV_GROUPID"] = static () => SR.Semantic_SvGroupId,
+            ["SV_GROUPINDEX"] = static () => SR.Semantic_SvGroupIndex,
+            ["BLENDWEIGHT"] = static () => SR.Semantic_BlendWeight,
+            ["BLENDINDICES"] = static () => SR.Semantic_BlendIndices,
+            ["PSIZE"] = static () => SR.Semantic_Psize,
+        }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>レジスタ指定などの名前と、その説明。</summary>
-    private static readonly Dictionary<string, string> BindingDescriptions =
-        new(StringComparer.OrdinalIgnoreCase)
+    private static readonly FrozenDictionary<string, Func<string>> BindingDescriptions =
+        new Dictionary<string, Func<string>>(StringComparer.OrdinalIgnoreCase)
         {
-            ["register"] =
-                "リソースを置くレジスタの指定。`t` はテクスチャ、`s` はサンプラ、"
-                + "`b` は定数バッファ、`u` は読み書きできるリソースを表す。",
-            ["packoffset"] = "定数バッファの中での配置の指定。",
-        };
+            ["register"] = static () => SR.Binding_Register,
+            ["packoffset"] = static () => SR.Binding_PackOffset,
+        }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// セマクティクスまたはレジスタ指定を説明する。
@@ -80,8 +73,8 @@ internal static partial class HoverBuilder
             ? $"{name}({string.Join(string.Empty, semantic.ArgumentTokens.Select(t => t.Text))})"
             : name;
 
-        string body = semantic.HasArguments && BindingDescriptions.TryGetValue(name, out string? binding)
-            ? binding
+        string body = semantic.HasArguments && BindingDescriptions.TryGetValue(name, out Func<string>? binding)
+            ? binding()
             : DescribeSemanticName(name);
 
         return new HoverResult($"```hlsl\n: {signature}\n```\n\n{body}", semantic.NameToken.Span);
@@ -100,14 +93,13 @@ internal static partial class HoverBuilder
         string stem = name.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
 
         // 全部が数字だった場合に空文字で引かない。
-        if (stem.Length > 0 && SemanticDescriptions.TryGetValue(stem, out string? described))
+        if (stem.Length > 0 && SemanticDescriptions.TryGetValue(stem, out Func<string>? described))
         {
-            return described;
+            return described();
         }
 
-        return SemanticDescriptions.TryGetValue(name, out string? exact)
-            ? exact
-            : "セマンティクス。このツールは意味を知らないが、"
-              + "プラットフォーム固有のものか、新しく増えたものである可能性がある。";
+        return SemanticDescriptions.TryGetValue(name, out Func<string>? exact)
+            ? exact()
+            : SR.Semantic_Unknown;
     }
 }

@@ -102,7 +102,7 @@ internal static class MinimalYamlParser
                 // 「書いたのに効かない設定」という形で現れる。
                 if (indent < raw.Length && raw[indent] == '\t')
                 {
-                    _errors.Add(new YamlError(number, "字下げにタブを使用することはできません。空白を使用してください。"));
+                    _errors.Add(new YamlError(number, SR.YamlTabsNotAllowed));
                     continue;
                 }
 
@@ -182,7 +182,7 @@ internal static class MinimalYamlParser
 
             if (Current is { } leftover)
             {
-                _errors.Add(new YamlError(leftover.Number, "字下げの深さが揃っていません。"));
+                _errors.Add(new YamlError(leftover.Number, SR.YamlInconsistentIndentation));
             }
 
             return root;
@@ -226,7 +226,7 @@ internal static class MinimalYamlParser
 
                 if (separator < 0)
                 {
-                    _errors.Add(new YamlError(line.Number, $"'{line.Text}' はキーと値の対になっていません。"));
+                    _errors.Add(new YamlError(line.Number, SR.FormatYamlExpectedKeyValuePair(line.Text)));
                     _index++;
                     continue;
                 }
@@ -244,7 +244,7 @@ internal static class MinimalYamlParser
                 {
                     // 同じキーを 2 度書いた場合、どちらが効くかは実装依存になる。
                     // 何も伝えずに一方を採用すると、設定したつもりの値が効かない。
-                    _errors.Add(new YamlError(keyLine, $"キー '{key}' が重複しています。"));
+                    _errors.Add(new YamlError(keyLine, SR.FormatYamlDuplicateKey(key)));
                     continue;
                 }
 
@@ -406,7 +406,7 @@ internal static class MinimalYamlParser
 
             if (_position < text.Length)
             {
-                errors.Add(new YamlError(lineNumber, $"'{text[_position..]}' を解釈できません。"));
+                errors.Add(new YamlError(lineNumber, SR.FormatYamlUnexpectedTrailingContent(text[_position..])));
             }
 
             return node;
@@ -440,7 +440,7 @@ internal static class MinimalYamlParser
 
                 if (_position >= text.Length)
                 {
-                    errors.Add(new YamlError(lineNumber, "']' が閉じられていません。"));
+                    errors.Add(new YamlError(lineNumber, SR.YamlUnclosedBracket));
                     break;
                 }
 
@@ -475,7 +475,7 @@ internal static class MinimalYamlParser
 
                 if (_position >= text.Length)
                 {
-                    errors.Add(new YamlError(lineNumber, "'}' が閉じられていません。"));
+                    errors.Add(new YamlError(lineNumber, SR.YamlUnclosedBrace));
                     break;
                 }
 
@@ -494,7 +494,7 @@ internal static class MinimalYamlParser
                 }
                 else
                 {
-                    errors.Add(new YamlError(lineNumber, $"キー '{key}' に ':' が存在しません。"));
+                    errors.Add(new YamlError(lineNumber, SR.FormatYamlMissingColon(key)));
                 }
 
                 YamlNode value = ParseValue();
@@ -506,7 +506,7 @@ internal static class MinimalYamlParser
                 }
                 else
                 {
-                    errors.Add(new YamlError(lineNumber, $"キー '{key}' が重複しています。"));
+                    errors.Add(new YamlError(lineNumber, SR.FormatYamlDuplicateKey(key)));
                 }
 
                 SkipWhitespace();
@@ -583,7 +583,7 @@ internal static class MinimalYamlParser
                 builder.Append(c);
             }
 
-            errors.Add(new YamlError(lineNumber, "引用符が閉じられていません。"));
+            errors.Add(new YamlError(lineNumber, SR.YamlUnclosedQuote));
             return builder.ToString();
         }
 
