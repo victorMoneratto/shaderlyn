@@ -21,15 +21,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor DuplicateSemantic { get; } = new(
         id: "HL0210",
-        title: "セマンティクスが重複しています",
-        messageFormat: "セマンティクス '{0}' が構造体 '{1}' の中で重複しています。",
+        title: () => SR.HL0210_Title,
+        messageFormat: () => SR.HL0210_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "同じ構造体の複数のメンバーに同じセマンティクスが付いています。"
-            + "どのメンバーに値が入るかは保証されず、"
-            + "シェーダーコンパイラによってはコンパイルエラーになります。"
-            + "TEXCOORD の番号の付け間違いで起きることがほとんどです。",
-        helpLinkUri: DocumentationLinks.For("HL0210"));
+        description: () => SR.HL0210_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0210"));
 
     /// <summary>環境が指定したエントリポイントが存在しない。</summary>
     /// <remarks>
@@ -38,15 +35,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor EntryPointNotFound { get; } = new(
         id: "CF0301",
-        title: "エントリポイントが見つかりません",
-        messageFormat: "{0} が指定する関数 '{1}' が見つかりません。{2}",
+        title: () => SR.CF0301_Title,
+        messageFormat: () => SR.CF0301_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "エントリポイントに指定した名前の関数が定義されていません"
-            + " (Unity の場合は #pragma vertex や #pragma fragment、設定ファイルでコンパイル単位を書く環境の場合は units の entry)。"
-            + "関数名のスペルミスか、共通コード片の取り込み漏れです。"
-            + "このコンパイル単位はコンパイルできず、シェーダー全体が使用できなくなります。",
-        helpLinkUri: DocumentationLinks.For("CF0301"));
+        description: () => SR.CF0301_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0301"));
 
     /// <summary>システム値のセマンティクスを、そのステージの入力または出力に使用できない。</summary>
     /// <remarks>
@@ -55,14 +49,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor SystemValueSemanticNotAllowed { get; } = new(
         id: "CF0302",
-        title: "システム値のセマンティクスをそのステージで使用できません",
-        messageFormat: "{0} ({1} がエラーにします)",
+        title: () => SR.CF0302_Title,
+        messageFormat: () => SR.CF0302_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "SV_ で始まるセマンティクス (システム値) は、使用できるステージと向き (入力か出力か) が決まっています。"
-            + "SV_Depth はピクセルシェーダーの出力、SV_VertexID は頂点シェーダーの入力、SV_DispatchThreadID はコンピュートシェーダーなどの入力にだけ使用できます。"
-            + "エントリポイントの仮引数・戻り値と、そこで受け渡す構造体のフィールドを検査します。",
-        helpLinkUri: DocumentationLinks.For("CF0302"));
+        description: () => SR.CF0302_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0302"));
 
     /// <summary>メッシュシェーダーのエントリポイントに、必要な属性か出力が欠けている。</summary>
     /// <remarks>
@@ -71,14 +63,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor MeshShaderSignature { get; } = new(
         id: "CF0303",
-        title: "メッシュシェーダーのエントリポイントに必要なものが欠けています",
-        messageFormat: "{0} ({1} がエラーにします)",
+        title: () => SR.CF0303_Title,
+        messageFormat: () => SR.CF0303_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "メッシュシェーダーのエントリポイントには、[outputtopology(\"triangle\")] などの属性と、"
-            + "頂点の出力 (out vertices V verts[3] / OutputVertices<V, 3>) とインデックスの出力 (out indices uint3 tris[1] / OutputIndices<uint3, 1>) が必要です。"
-            + "out vertices などは、大きさを書いた配列にします。",
-        helpLinkUri: DocumentationLinks.For("CF0303"));
+        description: () => SR.CF0303_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0303"));
 
     /// <summary>cbuffer の中の関数をエントリポイントにしていて、FXC でコンパイルされる。</summary>
     /// <remarks>
@@ -87,52 +77,42 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor EntryPointInConstantBuffer { get; } = new(
         id: "HL0303",
-        title: "cbuffer の中の関数をエントリポイントにしています",
-        messageFormat: "{0} が指定する関数 '{1}' は cbuffer '{2}' の中にあります。{3} ではコンパイルできますが、DXC ではエントリポイントにできません。関数を cbuffer の外へ出してください。",
+        title: () => SR.HL0303_Title,
+        messageFormat: () => SR.HL0303_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "cbuffer (CBUFFER_START / CBUFFER_END) の中に関数を書き、それをエントリポイントにしています。"
-            + "FXC はこれをコンパイルできますが、DXC はエントリポイントを見つけられません (Unity の DXC はコンパイラが落ちます)。"
-            + "DX12 などで DXC に切り替えたときに壊れるので、関数は cbuffer の外に書いてください。"
-            + "cbuffer の中に #include を書き、取り込んだファイルに関数があると、こうなります。",
-        helpLinkUri: DocumentationLinks.For("HL0303"));
+        description: () => SR.HL0303_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0303"));
 
     /// <summary>cbuffer の中の関数をエントリポイントにしていて、DXC でコンパイルされる。</summary>
     public static DiagnosticDescriptor EntryPointInConstantBufferWithDxc { get; } = new(
         id: "HL0304",
-        title: "cbuffer の中の関数は DXC でエントリポイントにできません",
-        messageFormat: "{0} が指定する関数 '{1}' は cbuffer '{2}' の中にあります。{3} では DXC がエントリポイントを見つけられず、コンパイルできません (Unity ではコンパイラが落ちます)。関数を cbuffer の外へ出してください。",
+        title: () => SR.HL0304_Title,
+        messageFormat: () => SR.HL0304_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "cbuffer (CBUFFER_START / CBUFFER_END) の中の関数をエントリポイントにしています。"
-            + "DXC はこれをエントリポイントとして扱えず、「cannot find entry function」になります。"
-            + "Unity では、エラーの行も出ずに「Lost connection with shader compiler process. Suspected crash in DXC.」になります (Unity 6.6 で確認しました)。"
-            + "関数は cbuffer の外に書いてください。",
-        helpLinkUri: DocumentationLinks.For("HL0304"));
+        description: () => SR.HL0304_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0304"));
 
     /// <summary>GetAttributeAtVertex に、補間しない頂点の入力でない値を渡している。</summary>
     public static DiagnosticDescriptor AttributeAtVertexInput { get; } = new(
         id: "HL0355",
-        title: "GetAttributeAtVertex に nointerpolation の入力でない値を渡しています",
-        messageFormat: "{0}",
+        title: () => SR.HL0355_Title,
+        messageFormat: static () => "{0}",
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "GetAttributeAtVertex は、ピクセルシェーダーの入力のうち nointerpolation を付けたものの、頂点ごとの値を読みます。"
-            + "nointerpolation のない入力やグローバル変数を渡すと、DXC はコンパイルの誤り (Attribute ... must have nointerpolation mode) にします。"
-            + "入力の宣言に nointerpolation を付けてください。",
-        helpLinkUri: DocumentationLinks.For("HL0355"));
+        description: () => SR.HL0355_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0355"));
 
     /// <summary>そのステージで使用できない機能に、エントリポイントから届く。</summary>
     public static DiagnosticDescriptor StageRestrictedFeature { get; } = new(
         id: "HL0356",
-        title: "そのステージでは使用できない機能を使用しています",
-        messageFormat: "{0}",
+        title: () => SR.HL0356_Title,
+        messageFormat: static () => "{0}",
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "discard と clip はピクセルシェーダーでしか使用できません。微分 (ddx など) と LOD を指定しないサンプリング (Sample・tex2D など) は、"
-            + "頂点・ジオメトリ・ハル・ドメインのシェーダーでは使用できません (FXC はコンピュートシェーダーでも使用できません)。"
-            + "FXC は X4532、DXC は「Opcode ... not valid in shader model」でコンパイルの誤りにします。SampleLevel や tex2Dlod で LOD を指定してください。",
-        helpLinkUri: DocumentationLinks.For("HL0356"));
+        description: () => SR.HL0356_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0356"));
 
     /// <summary>呼んでいる関数の定義が、その構成には存在しない。</summary>
     /// <remarks>
@@ -144,15 +124,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor FunctionDefinitionNotFound { get; } = new(
         id: "CF0311",
-        title: "関数の定義が見つかりません",
-        messageFormat: "関数 '{0}' の定義が{1}存在しません。",
+        title: () => SR.CF0311_Title,
+        messageFormat: () => SR.CF0311_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "呼んでいる関数の定義が、その構成には存在しません。"
-            + "宣言だけを書いて定義を #ifdef の中に置き、"
-            + "条件の付け方が呼ぶ側とずれている場合に起きます。"
-            + "その構成ではリンクに失敗し、シェーダーが使用できなくなります。",
-        helpLinkUri: DocumentationLinks.For("CF0311"));
+        description: () => SR.CF0311_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0311"));
 
     /// <summary>使っている変数の宣言が、その構成には存在しない。</summary>
     /// <remarks>
@@ -162,26 +139,23 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor VariableDeclarationNotPresent { get; } = new(
         id: "CF0315",
-        title: "変数の宣言がその構成に存在しません",
-        messageFormat: "{1}変数 '{0}' の宣言が{2}存在しません。",
+        title: () => SR.CF0315_Title,
+        messageFormat: () => SR.CF0315_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "使用している変数の宣言が、その構成には存在しません。"
-            + "宣言を #ifdef の中に置き、使用する側をその条件の外に書いた場合に起きます。"
-            + "その構成ではコンパイルに失敗し、シェーダーが使用できなくなります。",
-        helpLinkUri: DocumentationLinks.For("CF0315"));
+        description: () => SR.CF0315_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0315"));
 
     /// <summary>既定値のある仮引数の後ろに、既定値の無い仮引数がある。</summary>
     /// <remarks>FXC (X3044)・DXC 1.8・slangc 2026.19 (E30704) がエラーにする。</remarks>
     public static DiagnosticDescriptor MissingDefaultValue { get; } = new(
         id: "CF0316",
-        title: "既定値のある仮引数の後ろに、既定値のない仮引数があります",
-        messageFormat: "仮引数 '{0}' に既定値がありません。前の仮引数 '{1}' に既定値があるので、後ろの仮引数にもすべて既定値が必要です。",
+        title: () => SR.CF0316_Title,
+        messageFormat: () => SR.CF0316_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "関数の仮引数に既定値 (= 1.0 など) を書いた場合、その後ろの仮引数にもすべて既定値が必要です。"
-            + "呼び出しで省略できるのは後ろの実引数だけだからです。FXC・DXC・slangc はコンパイルエラーにします。",
-        helpLinkUri: DocumentationLinks.For("CF0316"));
+        description: () => SR.CF0316_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0316"));
 
     /// <summary>参照している構造体のメンバーが、その構成には存在しない。</summary>
     /// <remarks>
@@ -192,15 +166,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor StructMemberNotPresent { get; } = new(
         id: "CF0313",
-        title: "その構成に存在しない構造体メンバー",
-        messageFormat: "構造体 '{0}' のメンバー '{1}' は、{2}存在しません。",
+        title: () => SR.CF0313_Title,
+        messageFormat: () => SR.CF0313_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "参照している構造体のメンバーが、その構成には宣言されていません。"
-            + "メンバーを #ifdef で囲んだのに、"
-            + "参照する側に同じ条件を付け忘れた場合に起きます。"
-            + "その構成ではコンパイルに失敗し、シェーダーが使用できなくなります。",
-        helpLinkUri: DocumentationLinks.For("CF0313"));
+        description: () => SR.CF0313_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0313"));
 
     /// <summary>実引数を仮引数の型へ変換できない。</summary>
     /// <remarks>
@@ -211,16 +182,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ArgumentNotConvertible { get; } = new(
         id: "CF0401",
-        title: "実引数を仮引数の型へ変換できません",
-        messageFormat: "関数 '{0}' の第 {1} 引数に {2} を指定できません (仮引数は {3})。{4}",
+        title: () => SR.CF0401_Title,
+        messageFormat: () => SR.CF0401_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "渡している値の成分が、仮引数の型より少なくなっています。"
-            + "HLSL は成分を減らす変換は許しますが、増やす変換は許しません。"
-            + "#ifdef で仮引数の型が切り替わる関数を呼んでいる場合、"
-            + "片方の構成でだけ成り立たないことがあります。"
-            + "その構成ではコンパイルに失敗します。",
-        helpLinkUri: DocumentationLinks.For("CF0401"));
+        description: () => SR.CF0401_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0401"));
 
     /// <summary>引数の個数が、その構成に存在するどの宣言とも合わない。</summary>
     /// <remarks>
@@ -229,14 +196,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ArgumentCountMismatch { get; } = new(
         id: "CF0402",
-        title: "引数の個数が一致しません",
-        messageFormat: "関数 '{0}' に引数を {1} 個渡していますが、{2}。{3}",
+        title: () => SR.CF0402_Title,
+        messageFormat: () => SR.CF0402_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "呼び出しの引数の個数が、その構成に存在するどの宣言とも合っていません。"
-            + "既定値のある仮引数は省略できるものとして数えています。"
-            + "その構成ではコンパイルに失敗します。",
-        helpLinkUri: DocumentationLinks.For("CF0402"));
+        description: () => SR.CF0402_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0402"));
 
     /// <summary>参照しているメンバーが存在しない。</summary>
     /// <remarks>
@@ -246,16 +211,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor MemberNotFound { get; } = new(
         id: "CF0312",
-        title: "存在しないメンバー",
-        messageFormat: "{0} に{1}は存在しません。{2}",
+        title: () => SR.CF0312_Title,
+        messageFormat: () => SR.CF0312_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "参照しているメンバーが存在しません。"
-            + "構造体のメンバー名のスペルミスか、"
-            + "成分の数を超えたスウィズル (float2 に対する .z など) です。"
-            + "位置 (xyzw) と色 (rgba) の成分名を混ぜることもできません。"
-            + "いずれもコンパイルに失敗します。",
-        helpLinkUri: DocumentationLinks.For("CF0312"));
+        description: () => SR.CF0312_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0312"));
 
     /// <summary><c>out</c> の引数に、書き戻せない式を渡している。</summary>
     /// <remarks>
@@ -264,14 +225,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ArgumentNotAssignable { get; } = new(
         id: "CF0403",
-        title: "out の引数に書き戻せません",
-        messageFormat: "関数 '{0}' の第 {1} 引数は {2} です。{2} 引数には変数を指定してください。{3}",
+        title: () => SR.CF0403_Title,
+        messageFormat: () => SR.CF0403_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "out / inout の仮引数は、呼び出し側の変数へ値を書き戻します。"
-            + "リテラルや関数の戻り値のように、書き戻す先が存在しない式は渡せません。"
-            + "その構成ではコンパイルに失敗します。",
-        helpLinkUri: DocumentationLinks.For("CF0403"));
+        description: () => SR.CF0403_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0403"));
 
     /// <summary>代入や初期化で、値を代入先の型へ変換できない。</summary>
     /// <remarks>
@@ -280,32 +239,26 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ValueNotConvertible { get; } = new(
         id: "CF0410",
-        title: "値を代入先の型へ変換できません",
+        title: () => SR.CF0410_Title,
 
         // {2} は「どの構成でそうなるか」の注記。構成によらず型が決まる場合は空になる。
-        messageFormat: "{1} を {0} に変換できません。{2}",
+        messageFormat: () => SR.CF0410_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "代入や初期化において、右辺の成分数が左辺より不足しています"
-            + "（例: float2 を float3 に代入）。"
-            + "HLSL ではスカラー（1成分）から複数成分への拡張（全成分への複製）のみ許されており、"
-            + "それ以外の成分不足はコンパイルエラーになります。",
-        helpLinkUri: DocumentationLinks.For("CF0410"));
+        description: () => SR.CF0410_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0410"));
 
     /// <summary><c>return</c> の値が関数の戻り値の型と合わない。</summary>
     public static DiagnosticDescriptor ReturnNotConvertible { get; } = new(
         id: "CF0411",
-        title: "return の値が戻り値の型と一致しません",
+        title: () => SR.CF0411_Title,
 
         // {3} は「どの構成でそうなるか」の注記。構成によらず型が決まる場合は空になる。
-        messageFormat: "関数 '{0}' の戻り値は {1} ですが、{2}。{3}",
+        messageFormat: () => SR.CF0411_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "return が返している値が、関数の戻り値の型と一致しません。"
-            + "成分が不足している、void の関数が値を返している、"
-            + "値を返す関数が値なしで return している、のいずれかです。"
-            + "いずれもコンパイルに失敗します。",
-        helpLinkUri: DocumentationLinks.For("CF0411"));
+        description: () => SR.CF0411_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0411"));
 
     /// <summary>構成によっては、渡すときに成分が落ちる。</summary>
     /// <remarks>
@@ -328,16 +281,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ConditionalTruncation { get; } = new(
         id: "CF0413",
-        title: "一部構成で成分が切り捨てられます",
-        messageFormat: "{0}、{1} は {2} です。{3} へ渡すと成分が切り捨てられます。",
+        title: () => SR.CF0413_Title,
+        messageFormat: () => SR.CF0413_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "同じ名前を条件ごとに違う型で宣言していて、"
-            + "一部の構成でだけ成分の落ちる変換になっています。"
-            + "HLSL は成分を減らす変換を警告 (X3206) 付きで通すため、コンパイルは成功します。"
-            + "書き分けた構成の片方でだけ値が落ちるため、"
-            + "その構成でのみ現れる不具合になります。",
-        helpLinkUri: DocumentationLinks.For("CF0413"));
+        description: () => SR.CF0413_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0413"));
 
     /// <summary>値を返さずに関数を抜ける経路がある。</summary>
     /// <remarks>
@@ -347,25 +296,22 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor MissingReturn { get; } = new(
         id: "CF0501",
-        title: "値を返さずに終わる経路があります",
-        messageFormat: "関数 '{0}' は {1} を返しますが、値を返さない経路が存在します。{2}",
+        title: () => SR.CF0501_Title,
+        messageFormat: () => SR.CF0501_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "値を返す関数に、return を経由せずに末尾へ到達する経路があります。",
-        helpLinkUri: DocumentationLinks.For("CF0501"));
+        description: () => SR.CF0501_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0501"));
 
     /// <summary>波括弧による初期化の要素の個数が合わない。</summary>
     public static DiagnosticDescriptor InitializerCountMismatch { get; } = new(
         id: "CF0412",
-        title: "初期化の要素の個数が一致しません",
-        messageFormat: "{0} の初期化に要素を {1} 個書いていますが、{2} 個必要です。{3}",
+        title: () => SR.CF0412_Title,
+        messageFormat: () => SR.CF0412_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "波括弧による初期化で、書いた要素の個数が代入先と合っていません。"
-            + "ベクトルや行列では成分の数と、配列では要素の数と一致していなければなりません。"
-            + "数えるのは書いた項目の個数ではなく、展開した成分の個数です。"
-            + "float4 v = { float2(1, 2), 3, 4 }; は項目 3 個ですが成分 4 個なので正しい書き方です。",
-        helpLinkUri: DocumentationLinks.For("CF0412"));
+        description: () => SR.CF0412_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0412"));
 
     /// <summary>宣言されていない識別子を使っている。</summary>
     /// <remarks>
@@ -375,16 +321,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor UndeclaredIdentifier { get; } = new(
         id: "CF0310",
-        title: "宣言されていない識別子です",
-        messageFormat: "'{0}' は{1}宣言されていません。",
+        title: () => SR.CF0310_Title,
+        messageFormat: () => SR.CF0310_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "使用している名前が、変数・仮引数・関数・構造体・マクロ・"
-            + "シェーダーシンボルのいずれとしても宣言されていません。"
-            + "一部の構成でだけ宣言されていない場合は、その構成を添えます。"
-            + "スペルミスか、宣言しているヘッダの取り込み漏れです。"
-            + "取り込めなかったヘッダがある場合、この検査は行いません。",
-        helpLinkUri: DocumentationLinks.For("CF0310"));
+        description: () => SR.CF0310_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0310"));
 
     /// <summary>同じ名前を 2 回宣言している。</summary>
     /// <remarks>
@@ -403,15 +345,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor Redeclaration { get; } = new(
         id: "CF0314",
-        title: "シンボル宣言の重複",
-        messageFormat: "'{0}' は {1} 行目にも宣言されています。",
+        title: () => SR.CF0314_Title,
+        messageFormat: () => SR.CF0314_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "同じ範囲に同じ名前の宣言が 2 つあります (FXC の X3003)。"
-            + "#ifdef で分けて宣言している形は、同時に成り立つ構成があるときだけ報告します。"
-            + "関数は仮引数の型まで同じで、どちらも実装を持つ場合だけ報告します。"
-            + "関数の中で宣言された名前は、名前の範囲を追っていないため対象にしません。",
-        helpLinkUri: DocumentationLinks.For("CF0314"));
+        description: () => SR.CF0314_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0314"));
 
     /// <summary>数値型コンストラクタの引数の個数が合わない。</summary>
     /// <remarks>
@@ -420,14 +359,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ConstructorArgumentMismatch { get; } = new(
         id: "CF0404",
-        title: "コンストラクタに渡す成分の数が一致しません",
-        messageFormat: "{0} のコンストラクタには成分を {1} 個渡してください (渡している成分は {2} 個です)。",
+        title: () => SR.CF0404_Title,
+        messageFormat: () => SR.CF0404_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "数値型のコンストラクタに渡した値の成分の数が、その型と合っていません。"
-            + "入れ子のベクトルは平らにして数えます。"
-            + "値を 1 つだけ渡す場合は、スカラーの複製と成分の切り捨てが許されます。",
-        helpLinkUri: DocumentationLinks.For("CF0404"));
+        description: () => SR.CF0404_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0404"));
 
     /// <summary>同じレジスタを 2 つ以上の宣言が使っている。</summary>
     /// <remarks>
@@ -436,14 +373,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor DuplicateRegister { get; } = new(
         id: "HL0211",
-        title: "レジスタが重複しています",
-        messageFormat: "レジスタ '{0}' は '{1}' でも使用されています。",
+        title: () => SR.HL0211_Title,
+        messageFormat: () => SR.HL0211_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "同じレジスタを 2 つ以上の宣言が指定しています。"
-            + "どちらが使用されるかは保証されず、コンパイルに失敗します。"
-            + "レジスタの番号を振り直してください。",
-        helpLinkUri: DocumentationLinks.For("HL0211"));
+        description: () => SR.HL0211_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0211"));
 
     /// <summary>配列の添字が範囲を超えている。</summary>
     /// <remarks>
@@ -452,13 +387,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ArrayIndexOutOfBounds { get; } = new(
         id: "CF0510",
-        title: "配列の添字が範囲を超えています",
-        messageFormat: "'{0}' の長さは {1} ですが、要素 {2} を指定しています。",
+        title: () => SR.CF0510_Title,
+        messageFormat: () => SR.CF0510_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "配列の長さを超えた添字を書いています。"
-            + "添字は 0 始まりであることに注意してください。",
-        helpLinkUri: DocumentationLinks.For("CF0510"));
+        description: () => SR.CF0510_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0510"));
 
     /// <summary>整数のリテラルが 32 ビットに収まらない。</summary>
     /// <remarks>
@@ -467,14 +401,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor LiteralTruncated { get; } = new(
         id: "CF0511",
-        title: "整数のリテラルが 32 ビットに収まりません",
-        messageFormat: "'{0}' は 32 bit に収まりません。下位 32 bit が使用されます。",
+        title: () => SR.CF0511_Title,
+        messageFormat: () => SR.CF0511_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "整数のリテラルが 32 ビットで表せる範囲を超えています。"
-            + "上位の桁が捨てられ、書いた値とは違う値になります。"
-            + "16 進・8 進・10 進のいずれも同じです。",
-        helpLinkUri: DocumentationLinks.For("CF0511"));
+        description: () => SR.CF0511_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0511"));
 
     /// <summary>配列の仮引数に、形の合わない実引数を渡している。</summary>
     /// <remarks>
@@ -483,14 +415,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ArrayArgumentMismatch { get; } = new(
         id: "CF0405",
-        title: "関数の配列型の引数が一致しません",
-        messageFormat: "関数 '{0}' の第 {1} 引数は {2} ですが、{3}。",
+        title: () => SR.CF0405_Title,
+        messageFormat: () => SR.CF0405_MessageFormat,
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "配列の仮引数に、形の合わない実引数を渡しています。"
-            + "配列は要素の型と長さの両方が一致していなければなりません。"
-            + "配列でない値を渡すこともできません。",
-        helpLinkUri: DocumentationLinks.For("CF0405"));
+        description: () => SR.CF0405_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0405"));
 
     /// <summary>template の型引数を、実引数から 1 つに決められない (HLSL 2021)。</summary>
     /// <remarks>
@@ -499,15 +429,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor TemplateArgumentConflict { get; } = new(
         id: "HL0345",
-        title: "template の型引数を実引数から決められません",
-        messageFormat: "{0}",
+        title: () => SR.HL0345_Title,
+        messageFormat: static () => "{0}",
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "template の関数を型引数を書かずに呼ぶと、型引数は実引数の型から決まります (推論)。"
-            + "同じ型引数に当たる実引数の型は完全に一致しなければならず、"
-            + "float と half、float3 と float のような違いがあると呼び出せません。"
-            + "接尾辞が存在しない数 (1.0 / 1) は float / int とは別の型として扱われます。",
-        helpLinkUri: DocumentationLinks.For("HL0345"));
+        description: () => SR.HL0345_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0345"));
 
     /// <summary>構造体の値に、使えない演算子を使っている。または多重定義できない演算子を定義している。</summary>
     /// <remarks>
@@ -517,38 +444,34 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor StructOperatorNotAvailable { get; } = new(
         id: "CF0406",
-        title: "構造体に使用できない演算子です",
-        messageFormat: "{0}",
+        title: () => SR.CF0406_Title,
+        messageFormat: static () => "{0}",
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "HLSL の演算子は数値型 (スカラー・ベクトル・行列) の値にしか使用できません。"
-            + "HLSL 2021 では、構造体の中で operator+ などを定義すると、その構造体を左辺にして使用できます。"
-            + "条件演算子 (?:) は構造体の値を選べず、++ / -- / 複合代入 (+= など) / << / >> は多重定義できません。",
-        helpLinkUri: DocumentationLinks.For("CF0406"));
+        description: () => SR.CF0406_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0406"));
 
     /// <summary><c>for</c> の初期化で宣言した変数を、ループの外で使っている (HLSL 2021 へ移せない)。</summary>
     /// <remarks>FXC と DXC 2021 より前は通るが、DXC 2021 はエラーにする。手元の FXC / DXC 1.8 で確かめた。</remarks>
     public static DiagnosticDescriptor LoopVariableOutsideLoop { get; } = new(
         id: "HL0354",
-        title: "HLSL 2021 では for の変数をループの外で使用できません",
-        messageFormat: "'{0}' は for 文の初期化で宣言した変数です。HLSL 2021 ではエラーになります。",
+        title: () => SR.HL0354_Title,
+        messageFormat: () => SR.HL0354_MessageFormat,
         category: "Portability",
         defaultSeverity: DiagnosticSeverity.Info,
-        description: "for (int i = 0; ...) の i は、FXC と DXC 2021 より前ではループの後でも参照できますが、HLSL 2021 では C++ と同じくループの中でだけ参照できます。"
-            + "DXC の HLSL 2021 へ移すとき (Unity の DXC が 2021 になったときを含む) にエラーになるので、ループの前で宣言してください。",
-        helpLinkUri: DocumentationLinks.For("HL0354"));
+        description: () => SR.HL0354_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0354"));
 
     /// <summary>HLSL 2021 で、ベクトルや行列に <c>&amp;&amp;</c> / <c>||</c> / <c>?:</c> を使っている。</summary>
     /// <remarks>HLSL 2021 ではこれらが短絡評価になり、スカラーにしか使えない。DXC 1.8 で確かめた。</remarks>
     public static DiagnosticDescriptor VectorLogicalOperator { get; } = new(
         id: "HL0349",
-        title: "ベクトルに使用できない演算子です (HLSL 2021)",
-        messageFormat: "{0}",
+        title: () => SR.HL0349_Title,
+        messageFormat: static () => "{0}",
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "HLSL 2021 の && / || / ?: は短絡評価になり、スカラーにしか使用できません。"
-            + "成分ごとに計算する場合は and() / or() / select() を使用してください。FXC と DXC 2021 より前は成分ごとに計算します。",
-        helpLinkUri: DocumentationLinks.For("HL0349"));
+        description: () => SR.HL0349_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0349"));
 
     /// <summary>構造体の値を増減している (FXC では何もしない)。</summary>
     /// <remarks>
@@ -557,13 +480,12 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor StructIncrementIgnored { get; } = new(
         id: "HL0348",
-        title: "構造体の ++ / -- は無視されます",
-        messageFormat: "{0}",
+        title: () => SR.HL0348_Title,
+        messageFormat: static () => "{0}",
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "FXC は構造体の値への ++ / -- をエラーにせず、何もしません。値は変わらないので、意図した計算になりません。"
-            + "DXC ではエラーになります (CF0406)。メンバーごとに増減してください。",
-        helpLinkUri: DocumentationLinks.For("HL0348"));
+        description: () => SR.HL0348_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0348"));
 
     /// <summary>enum の値を、変換できない型との間でやり取りしている。または使えない演算子を使っている (HLSL 2021)。</summary>
     /// <remarks>
@@ -572,13 +494,10 @@ internal static class HlslRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor EnumValueMismatch { get; } = new(
         id: "HL0347",
-        title: "enum の値の型が一致しません",
-        messageFormat: "{0}",
+        title: () => SR.HL0347_Title,
+        messageFormat: static () => "{0}",
         category: CorrectnessCategory,
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "enum の型の変数や仮引数へ入れられるのは、同じ enum の値 (か、その型へ変換したもの) だけです。"
-            + "数や別の enum の値は、型変換 ((Mode)1) を書かないと入れられません。"
-            + "enum class の値は数へ暗黙に変換されず、== / != (同じ enum どうし) のほかに演算子を使用できません。"
-            + "ふつうの enum の値は数として使用できますが、++ / -- は使用できません。",
-        helpLinkUri: DocumentationLinks.For("HL0347"));
+        description: () => SR.HL0347_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("HL0347"));
 }

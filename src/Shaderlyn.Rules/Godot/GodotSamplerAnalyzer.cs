@@ -153,7 +153,7 @@ internal sealed class GodotSamplerAnalyzer : SemanticRuleAnalyzer
                         when binder.GetTypesByConfiguration(name) is [{ Type: { } type }] && type.Contains("sampler", StringComparison.Ordinal):
                         if (name.Name == "RADIANCE")
                         {
-                            report(name.Identifier, "RADIANCE は利用者の関数に渡せません。関数の外でサンプリングして、結果を渡してください。");
+                            report(name.Identifier, SR.Godot_Sampler_RadianceNotAllowed);
                             break;
                         }
 
@@ -183,14 +183,14 @@ internal sealed class GodotSamplerAnalyzer : SemanticRuleAnalyzer
 
             if (argument.Builtin is not null)
             {
-                return $"関数 '{function}' の {index + 1} 番目のサンプラーの仮引数に、組み込みのテクスチャと uniform の両方を渡しています。";
+                return SR.FormatGodot_Sampler_MixedBuiltinAndUniform(function, index + 1);
             }
 
             if (argument.Settings is not null)
             {
                 return argument.Settings == settings
                     ? null
-                    : $"関数 '{function}' の {index + 1} 番目のサンプラーの仮引数に、フィルター・繰り返し・ヒントの違うテクスチャを渡しています。";
+                    : SR.FormatGodot_Sampler_MismatchedUniformSettings(function, index + 1);
             }
 
             argument.Settings = settings;
@@ -212,14 +212,14 @@ internal sealed class GodotSamplerAnalyzer : SemanticRuleAnalyzer
 
             if (argument.Settings is not null)
             {
-                return $"関数 '{function}' の {index + 1} 番目のサンプラーの仮引数に、組み込みのテクスチャと uniform の両方を渡しています。";
+                return SR.FormatGodot_Sampler_MixedBuiltinAndUniform(function, index + 1);
             }
 
             if (argument.Builtin is not null)
             {
                 return argument.Builtin == builtin
                     ? null
-                    : $"関数 '{function}' の {index + 1} 番目のサンプラーの仮引数に、違う組み込みのテクスチャを渡しています。";
+                    : SR.FormatGodot_Sampler_DifferentBuiltins(function, index + 1);
             }
 
             argument.Builtin = builtin;

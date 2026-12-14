@@ -90,9 +90,14 @@ internal sealed class SlangRemovedDeclarationAnalyzer : SemanticRuleAnalyzer
                     continue;
                 }
 
-                string since = entry.Since < 0 ? "取り除かれています" : $"言語のバージョン {entry.Since} から取り除かれています";
-                context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.RemovedDeclaration, location,
-                    $"'{token.Text}' は{since}{(entry.Reason is { Length: > 0 } reason ? $": {reason}" : "")}。"));
+                string message = (entry.Since < 0, entry.Reason) switch
+                {
+                    (true, { Length: > 0 } reason) => SR.FormatSlang_Removed_AlwaysWithReason(token.Text, reason),
+                    (true, _) => SR.FormatSlang_Removed_Always(token.Text),
+                    (false, { Length: > 0 } reason) => SR.FormatSlang_Removed_SinceVersionWithReason(token.Text, entry.Since, reason),
+                    (false, _) => SR.FormatSlang_Removed_SinceVersion(token.Text, entry.Since),
+                };
+                context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.RemovedDeclaration, location, message));
             }
         }
     }

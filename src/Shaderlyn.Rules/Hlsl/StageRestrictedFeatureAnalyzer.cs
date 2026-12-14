@@ -84,7 +84,7 @@ internal sealed class StageRestrictedFeatureAnalyzer : SemanticRuleAnalyzer
                         && reported.Add(entryLocation))
                     {
                         context.ReportDiagnostic(Diagnostic.Create(Slang.SlangRuleDescriptors.StageRestrictedFeature, entryLocation,
-                            $"{StageName(stage)}のエントリポイント '{entry.Name}' から、[require({required.Text})] の関数 '{function.Name}' に届きます ({StageName(requiredStage)}でしか使用できません)。"));
+                            SR.FormatHlsl_Stage_SlangRequireViolation(StageName(stage), entry.Name, required.Text, function.Name, StageName(requiredStage))));
                     }
 
                     if (function.Body is null)
@@ -231,22 +231,25 @@ internal sealed class StageRestrictedFeatureAnalyzer : SemanticRuleAnalyzer
 
         string what = feature.Kind switch
         {
-            Feature.Discard => $"{feature.Name} はピクセルシェーダーでしか使用できません",
-            Feature.Derivative => $"{feature.Name} (微分) は{StageName(stage)}では使用できません",
-            _ => $"{feature.Name} (LOD を指定しないサンプリング) は{StageName(stage)}では使用できません",
+            Feature.Discard => SR.FormatHlsl_Stage_DiscardOnlyPixel(feature.Name),
+            Feature.Derivative => SR.FormatHlsl_Stage_DerivativeNotAllowed(feature.Name, StageName(stage)),
+            _ => SR.FormatHlsl_Stage_ImplicitLodNotAllowed(feature.Name, StageName(stage)),
         };
 
         string fix = feature.Kind switch
         {
-            Feature.ImplicitLod when feature.Name.StartsWith("tex", StringComparison.Ordinal) => $"LOD を指定する {feature.Name.Replace("bias", string.Empty, StringComparison.Ordinal).Replace("proj", string.Empty, StringComparison.Ordinal)}lod を使用してください。",
-            Feature.ImplicitLod when feature.Name.StartsWith("SampleCmp", StringComparison.Ordinal) => "SampleCmpLevelZero を使用してください。",
+            Feature.ImplicitLod when feature.Name.StartsWith("tex", StringComparison.Ordinal) => SR.FormatHlsl_Stage_FixTexLod(feature.Name.Replace("bias", string.Empty, StringComparison.Ordinal).Replace("proj", string.Empty, StringComparison.Ordinal)),
+            Feature.ImplicitLod when feature.Name.StartsWith("SampleCmp", StringComparison.Ordinal) => SR.Hlsl_Stage_FixSampleCmpLevelZero,
             Feature.ImplicitLod when feature.Name.StartsWith("Calculate", StringComparison.Ordinal) => string.Empty,
-            Feature.ImplicitLod => "LOD を指定する SampleLevel を使用してください。",
+            Feature.ImplicitLod => SR.Hlsl_Stage_FixSampleLevel,
             _ => string.Empty,
         };
 
-        context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.StageRestrictedFeature, location,
-            $"{what}。{StageName(stage)}のエントリポイント '{entry.Name}' から届きます ({string.Join("・", rejecting)} がコンパイルの誤りにします)。{fix}".TrimEnd()));
+        string compilersText = string.Join(SR.Hlsl_CompilerListSeparator, rejecting);
+        string message = fix.Length > 0
+            ? SR.FormatHlsl_Stage_HlslMessageWithFix(what, StageName(stage), entry.Name, compilersText, fix)
+            : SR.FormatHlsl_Stage_HlslMessage(what, StageName(stage), entry.Name, compilersText);
+        context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.StageRestrictedFeature, location, message));
     }
 
     /// <summary>Slang: slangc と同じく、エントリポイントの名前に報告する。</summary>
@@ -274,13 +277,14 @@ internal sealed class StageRestrictedFeatureAnalyzer : SemanticRuleAnalyzer
         }
 
         string where = ReferenceEquals(function, entry)
-            ? $"{Line(node)} 行目"
-            : $"'{function.Name}' の {Line(node)} 行目";
+            ? SR.FormatHlsl_Stage_SlangLineHere(Line(node))
+            : SR.FormatHlsl_Stage_SlangLineInFunction(function.Name, Line(node));
 
-        string what = feature.Kind == Feature.Discard ? "フラグメントシェーダーでしか使用できない" : $"{StageName(stage)}では使用できない微分の";
+        string message = feature.Kind == Feature.Discard
+            ? SR.FormatHlsl_Stage_SlangDiscardMessage(StageName(stage), entry.Name, feature.Name, where)
+            : SR.FormatHlsl_Stage_SlangDerivativeMessage(StageName(stage), entry.Name, feature.Name, where);
 
-        context.ReportDiagnostic(Diagnostic.Create(Slang.SlangRuleDescriptors.StageRestrictedFeature, location,
-            $"{StageName(stage)}のエントリポイント '{entry.Name}' から、{what} {feature.Name} ({where}) に届きます。"));
+        context.ReportDiagnostic(Diagnostic.Create(Slang.SlangRuleDescriptors.StageRestrictedFeature, location, message));
     }
 
     private static Location? Location(SyntaxNode node) => node switch
@@ -301,14 +305,14 @@ internal sealed class StageRestrictedFeatureAnalyzer : SemanticRuleAnalyzer
 
     private static string StageName(string stage) => stage switch
     {
-        "vertex" => "頂点シェーダー",
-        "pixel" => "ピクセルシェーダー",
-        "compute" => "コンピュートシェーダー",
-        "geometry" => "ジオメトリシェーダー",
-        "hull" => "ハルシェーダー",
-        "domain" => "ドメインシェーダー",
-        "mesh" => "メッシュシェーダー",
-        "amplification" => "増幅シェーダー",
-        _ => $"{stage} シェーダー",
+        "vertex" => SR.Hlsl_Stage_Vertex,
+        "pixel" => SR.Hlsl_Stage_Pixel,
+        "compute" => SR.Hlsl_Stage_Compute,
+        "geometry" => SR.Hlsl_Stage_Geometry,
+        "hull" => SR.Hlsl_Stage_Hull,
+        "domain" => SR.Hlsl_Stage_Domain,
+        "mesh" => SR.Hlsl_Stage_Mesh,
+        "amplification" => SR.Hlsl_Stage_Amplification,
+        _ => SR.FormatHlsl_Stage_Other(stage),
     };
 }

@@ -72,8 +72,7 @@ internal sealed class SlangLanguageDirectiveAnalyzer : SemanticRuleAnalyzer
                 if (firstLanguage is { } first && firstIsSlang != isSlang)
                 {
                     Report(directive.Directive,
-                        $"1 つの翻訳単位に、Slang を選ぶ #language と GLSL を選ぶ #version を両方書けません ({Describe(first)} と食い違います)。"
-                        + "Slang のファイルでは #version を消してください。");
+                        SR.FormatSlang_LangDirective_MixLanguageAndVersion(Describe(first)));
                     continue;
                 }
 
@@ -91,7 +90,7 @@ internal sealed class SlangLanguageDirectiveAnalyzer : SemanticRuleAnalyzer
                 if (firstVersion is { } previous && previous.Version != version)
                 {
                     Report(directive.Directive,
-                        $"1 つの翻訳単位に、違うバージョンの #language を書けません ({Describe(previous.Directive)} と食い違います)。");
+                        SR.FormatSlang_LangDirective_ConflictingVersion(Describe(previous.Directive)));
                 }
                 else
                 {
@@ -112,8 +111,8 @@ internal sealed class SlangLanguageDirectiveAnalyzer : SemanticRuleAnalyzer
     /// <summary>指令の位置の説明 (「3 行目の #language」)。</summary>
     private static string Describe(RecordedDirective directive)
         => directive.Directive.GetLocation() is { } location
-            ? $"{(location.LineSpan.Start.Line + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)} 行目の #{directive.Directive.Text}"
-            : $"前の #{directive.Directive.Text}";
+            ? SR.FormatSlang_LangDirective_DirectiveAtLine((location.LineSpan.Start.Line + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), directive.Directive.Text)
+            : SR.FormatSlang_LangDirective_EarlierDirective(directive.Directive.Text);
 
     /// <summary><c>#language</c> の後ろを読み、バージョン (legacy・latest は数に直す) を返す。誤りならその説明を返す。</summary>
     private static string? ParseVersion(ImmutableArray<ShaderSyntaxToken> tokens, out string? version)
@@ -129,13 +128,13 @@ internal sealed class SlangLanguageDirectiveAnalyzer : SemanticRuleAnalyzer
             }
             else if (tokens[0].Text is not ("latest" or "legacy"))
             {
-                return $"#language に書けるのは Slang のバージョンだけです ('{tokens[0].Text}' は知らない言語です)。#language 2026 のように書いてください。";
+                return SR.FormatSlang_LangDirective_UnknownLanguage(tokens[0].Text);
             }
         }
 
         if (index >= tokens.Length)
         {
-            return "#language にバージョンを書いてください (#language 2026 など)。";
+            return SR.Slang_LangDirective_MissingVersion;
         }
 
         ShaderSyntaxToken value = tokens[index];
@@ -168,7 +167,7 @@ internal sealed class SlangLanguageDirectiveAnalyzer : SemanticRuleAnalyzer
 
         return value.Kind == ShaderSyntaxKind.IdentifierToken
                || (value.Kind == ShaderSyntaxKind.NumericLiteralToken && (value.Text.All(char.IsAsciiDigit) || value.Text.StartsWith("0x", StringComparison.OrdinalIgnoreCase)))
-            ? $"'{value.Text}' は Slang のバージョンではありません。2018・2025・2026・legacy・latest のどれかを書いてください。"
-            : "#language のバージョンは整数で書いてください (#language 2026 など)。";
+            ? SR.FormatSlang_LangDirective_UnknownVersion(value.Text)
+            : SR.Slang_LangDirective_VersionMustBeInt;
     }
 }

@@ -203,7 +203,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                 if (left is not null && right is not null && unconstrained.Contains(left) && left == right)
                 {
                     Report(SlangRuleDescriptors.WrongOperandTypes, tokens[i],
-                        $"制約が存在しないジェネリックの型 {left} の値に、{tokens[i].Text} は使用できません。{left} に IArithmetic などの制約を付けてください。");
+                        SR.FormatSlang_TypeDecl_OperatorOnUnconstrainedGeneric(left, tokens[i].Text));
                 }
             }
         }
@@ -264,7 +264,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (cyclic && type.NameToken is { } at)
             {
-                report(SlangRuleDescriptors.InvalidDeclarationType, at, $"構造体 {start} は、フィールドを通して自分を値として含みます。どこかをポインターにするか、フィールドを外してください。");
+                report(SlangRuleDescriptors.InvalidDeclarationType, at, SR.FormatSlang_TypeDecl_CyclicStructValue(start));
             }
         }
     }
@@ -346,7 +346,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
             if (j < tokens.Length && tokens[j].Kind is ShaderSyntaxKind.EqualsToken or ShaderSyntaxKind.PlusEqualsToken or ShaderSyntaxKind.MinusEqualsToken
                     or ShaderSyntaxKind.AsteriskEqualsToken or ShaderSyntaxKind.SlashEqualsToken or ShaderSyntaxKind.PlusPlusToken or ShaderSyntaxKind.MinusMinusToken)
             {
-                report(SlangRuleDescriptors.NotWritable, tokens[i], $"property '{tokens[i].Text}' には get しか無いので、書き込めません。set を書いてください。");
+                report(SlangRuleDescriptors.NotWritable, tokens[i], SR.FormatSlang_TypeDecl_ReadOnlyPropertyWrite(tokens[i].Text));
             }
         }
     }
@@ -384,8 +384,8 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                     reportFix(
                         SlangRuleDescriptors.ClassWithoutNew,
                         token,
-                        $"class の {token.Text} の値は new で作ってください (new {token.Text}(…))。",
-                        call ? TokenFixes.InsertBefore(token, "new ", "new を付ける") : null);
+                        SR.FormatSlang_TypeDecl_ClassRequiresNew(token.Text),
+                        call ? TokenFixes.InsertBefore(token, "new ", SR.Slang_TypeDecl_FixAddNew) : null);
                 }
             }
 
@@ -400,7 +400,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                 && Matching(tokens, i + 1) is { } close && close + 1 < tokens.Length
                 && tokens[close + 1].Kind == ShaderSyntaxKind.OpenBraceToken)
             {
-                report(SlangRuleDescriptors.AccessorForm, token, "__subscript には、-> で戻り値の型を書いてください (__subscript(int i) -> float)。");
+                report(SlangRuleDescriptors.AccessorForm, token, SR.Slang_TypeDecl_SubscriptMissingReturnArrow);
             }
 
             if (token.Text == "property")
@@ -416,13 +416,13 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 if (token.Text == "as")
                 {
-                    report(SlangRuleDescriptors.WrongOperandTypes, token, $"as の右に、インターフェイス ({target.Text}) は書けません。値をインターフェイスの型の変数に入れてください。");
+                    report(SlangRuleDescriptors.WrongOperandTypes, token, SR.FormatSlang_TypeDecl_AsRightInterface(target.Text));
                 }
                 else if (before.Kind == ShaderSyntaxKind.IdentifierToken && !(i > 1 && tokens[i - 2].Kind is ShaderSyntaxKind.DotToken or ShaderSyntaxKind.ColonColonToken)
                          && unconstrainedAt(token) is { Count: > 0 } unconstrained
                          && (unconstrained.Contains(before.Text) || (variablesAt(token) is { } known && known.TryGetValue(before.Text, out string? declaredType) && declaredType is not null && unconstrained.Contains(declaredType))))
                 {
-                    report(SlangRuleDescriptors.WrongOperandTypes, token, $"制約が存在しないジェネリックの型の値に、is でインターフェイス ({target.Text}) を調べられません。");
+                    report(SlangRuleDescriptors.WrongOperandTypes, token, SR.FormatSlang_TypeDecl_IsOnUnconstrainedGeneric(target.Text));
                 }
             }
 
@@ -438,7 +438,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                 && leftType != right.Text
                 && !related(leftType, right.Text))
             {
-                report(SlangRuleDescriptors.WrongOperandTypes, token, $"{token.Text} は、関わりがない具体的な型どうし ({leftType} と {right.Text}) には使用できません (どちらかがインターフェイスの型でなければなりません)。");
+                report(SlangRuleDescriptors.WrongOperandTypes, token, SR.FormatSlang_TypeDecl_IsAsUnrelatedConcrete(token.Text, leftType, right.Text));
             }
         }
     }
@@ -492,7 +492,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 if (tokens[j].Text == "associatedtype")
                 {
-                    report(SlangRuleDescriptors.DeclarationNotAllowed, tokens[j], "[COM] のインターフェイスに、associatedtype の要件は書けません。");
+                    report(SlangRuleDescriptors.DeclarationNotAllowed, tokens[j], SR.Slang_TypeDecl_ComInterfaceAssocType);
                 }
             }
         }
@@ -510,8 +510,8 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                 if (tokens[j].Kind == ShaderSyntaxKind.IdentifierToken && com.Contains(tokens[j].Text))
                 {
                     report(SlangRuleDescriptors.InheritanceAndOverride, tokens[j], tokens[i].Text == "struct"
-                        ? $"構造体は、[COM] のインターフェイス {tokens[j].Text} に適合できません。class にしてください。"
-                        : $"[COM] のインターフェイス {tokens[j].Text} を継承するインターフェイス {tokens[i + 1].Text} にも、[COM] を付けてください。");
+                        ? SR.FormatSlang_TypeDecl_StructCannotConformCom(tokens[j].Text)
+                        : SR.FormatSlang_TypeDecl_DerivedComNeedsCom(tokens[j].Text, tokens[i + 1].Text));
                     break;
                 }
             }
@@ -568,13 +568,13 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
 
                 if (token.Text == "override" && tokens[j - 1].Kind is ShaderSyntaxKind.SemicolonToken or ShaderSyntaxKind.CloseBraceToken or ShaderSyntaxKind.OpenBraceToken or ShaderSyntaxKind.CloseBracketToken)
                 {
-                    report(SlangRuleDescriptors.InheritanceAndOverride, token, "インターフェイスの要件に override は書けません。");
+                    report(SlangRuleDescriptors.InheritanceAndOverride, token, SR.Slang_TypeDecl_OverrideInInterface);
                 }
 
                 if (token.Text == "__init" && tokens[j + 1].Kind == ShaderSyntaxKind.OpenParenToken && Matching(tokens, j + 1) is { } parenClose
                     && parenClose + 1 < close && tokens[parenClose + 1].Kind == ShaderSyntaxKind.OpenBraceToken)
                 {
-                    report(SlangRuleDescriptors.DeclarationNotAllowed, token, "インターフェイスの __init の要件に、本体は書けません。");
+                    report(SlangRuleDescriptors.DeclarationNotAllowed, token, SR.Slang_TypeDecl_InitBodyInInterface);
                 }
 
                 // property … { get; set { } } と __subscript(…) -> T { get { … } set; }
@@ -621,13 +621,13 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                     if (accessors.Any(a => a.HasBody) && accessors.FirstOrDefault(a => !a.HasBody) is { Accessor: { } missing })
                     {
                         report(SlangRuleDescriptors.AccessorForm, accessors.First(a => a.HasBody).Accessor,
-                            $"インターフェイスの {token.Text} の accessor に既定の実装を書く場合は、すべての accessor に書いてください ({missing.Text} に本体がありません)。");
+                            SR.FormatSlang_TypeDecl_InterfacePartialAccessorDefault(token.Text, missing.Text));
                     }
                     else if (token.Text == "property" && accessors.Count > 0 && accessors.All(a => a.HasBody))
                     {
                         foreach ((ShaderSyntaxToken accessor, bool _) in accessors)
                         {
-                            report(SlangRuleDescriptors.DeclarationNotAllowed, accessor, $"インターフェイスの {token.Text} の要件 ({accessor.Text}) に、本体は書けません。");
+                            report(SlangRuleDescriptors.DeclarationNotAllowed, accessor, SR.FormatSlang_TypeDecl_InterfacePropertyBodyNotAllowed(token.Text, accessor.Text));
                         }
                     }
 
@@ -746,7 +746,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                 if (allowed.Concat(used).All(a => a.StartsWith("spv", StringComparison.Ordinal)) && used.FirstOrDefault(a => !allowed.Contains(a)) is { } extra)
                 {
                     report(SlangRuleDescriptors.InterfaceRequirement, implementation.NameToken,
-                        $"'{implementation.Name}' は、インターフェイスの要件で許されない機能 {extra} を使用しています ({string.Join("・", allowed)} だけを使用できます)。");
+                        SR.FormatSlang_TypeDecl_CapabilityNotAllowed(implementation.Name, extra, string.Join(SR.Slang_ListSeparator, allowed)));
                 }
             }
         }
@@ -968,10 +968,10 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 report(SlangRuleDescriptors.InheritanceAndOverride, bases[b],
                     isClass
-                        ? $"class が継承できるのは class かインターフェイスです ({bases[b].Text} は構造体です)。"
+                        ? SR.FormatSlang_TypeDecl_ClassInheritsStruct(bases[b].Text)
                         : kind == 1
-                            ? $"構造体は class ({bases[b].Text}) を継承できません。"
-                            : $"#lang 2026 の構造体は、インターフェイスでない型 ({bases[b].Text}) を継承できません。");
+                            ? SR.FormatSlang_TypeDecl_StructInheritsClass(bases[b].Text)
+                            : SR.FormatSlang_TypeDecl_StructInheritsNonInterface2026(bases[b].Text));
                 return;
             }
 
@@ -979,8 +979,8 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 report(SlangRuleDescriptors.InheritanceAndOverride, bases[b],
                     structs > 1
-                        ? $"構造体が継承できる構造体は 1 つだけです ({bases[b].Text} は 2 つ目の構造体です)。"
-                        : $"基底の構造体 {bases[b].Text} は、継承の並びの最初に書いてください。");
+                        ? SR.FormatSlang_TypeDecl_MultipleBaseStructs(bases[b].Text)
+                        : SR.FormatSlang_TypeDecl_BaseStructMustBeFirst(bases[b].Text));
                 return;
             }
         }
@@ -1033,11 +1033,11 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (tokens[i].Text != "set" && parameters.Count > 0)
             {
-                report(SlangRuleDescriptors.AccessorForm, tokens[i], $"{tokens[i].Text} には仮引数を書けません (仮引数を書けるのは set だけです)。");
+                report(SlangRuleDescriptors.AccessorForm, tokens[i], SR.FormatSlang_TypeDecl_AccessorParamsOnlySet(tokens[i].Text));
             }
             else if (tokens[i].Text == "set" && parameters.Count > 1)
             {
-                report(SlangRuleDescriptors.AccessorForm, tokens[i], "set の仮引数は 1 つだけです。");
+                report(SlangRuleDescriptors.AccessorForm, tokens[i], SR.Slang_TypeDecl_SetSingleParam);
             }
 
             foreach (ShaderSyntaxToken[] parameter in parameters)
@@ -1045,7 +1045,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                 // set(v) の 1 つの仮引数は、property の型になる。
                 if (parameter is [{ Kind: ShaderSyntaxKind.IdentifierToken } bare] && !(tokens[i].Text == "set" && parameters.Count == 1))
                 {
-                    report(SlangRuleDescriptors.AccessorForm, bare, $"仮引数 '{bare.Text}' には型を書いてください (set(float v) か set(v : float))。");
+                    report(SlangRuleDescriptors.AccessorForm, bare, SR.FormatSlang_TypeDecl_AccessorParamNeedsType(bare.Text));
                 }
                 else if (tokens[i].Text == "set" && parameters.Count == 1 && type is not null
                          && (parameter is [_, { Kind: ShaderSyntaxKind.ColonToken }, { Kind: ShaderSyntaxKind.IdentifierToken } given] ? given
@@ -1053,7 +1053,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
                              : null) is { } written
                          && written.Text != type)
                 {
-                    report(SlangRuleDescriptors.AccessorForm, tokens[i], $"set の仮引数の型 ({written.Text}) が、property の型 ({type}) と違います。");
+                    report(SlangRuleDescriptors.AccessorForm, tokens[i], SR.FormatSlang_TypeDecl_SetParamTypeMismatch(written.Text, type));
                 }
             }
 
@@ -1146,7 +1146,7 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
 
                     if (candidates.Length == 0)
                     {
-                        report(SlangRuleDescriptors.InterfaceRequirement, MissingAt(requirement), $"{type.Name} に、インターフェイスの要件 '{requirement.Name}' がありません。");
+                        report(SlangRuleDescriptors.InterfaceRequirement, MissingAt(requirement), SR.FormatSlang_TypeDecl_MissingInterfaceReq(type.Name, requirement.Name));
                         continue;
                     }
 
@@ -1160,30 +1160,32 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
 
                     if (Mutating(implementation) && !Mutating(requirement))
                     {
-                        report(SlangRuleDescriptors.InterfaceRequirement, implementation.NameToken, $"インターフェイスの要件 '{requirement.Name}' は [mutating] でないので、[mutating] のメソッドで満たせません。");
+                        report(SlangRuleDescriptors.InterfaceRequirement, implementation.NameToken, SR.FormatSlang_TypeDecl_MutatingMismatch(requirement.Name));
                     }
                     else if (Static(implementation) != Static(requirement))
                     {
                         report(SlangRuleDescriptors.InterfaceRequirement, implementation.NameToken,
-                            Static(requirement) ? $"インターフェイスの要件 '{requirement.Name}' は static なので、static でないメソッドで満たせません。" : $"インターフェイスの要件 '{requirement.Name}' は static でないので、static のメソッドで満たせません。");
+                            Static(requirement)
+                                ? SR.FormatSlang_TypeDecl_StaticReqMismatch(requirement.Name)
+                                : SR.FormatSlang_TypeDecl_NonStaticReqMismatch(requirement.Name));
                     }
                     else if (Signature(tokens, implementation) is { } actual && Signature(tokens, requirement) is { } expected)
                     {
                         // throws を書いた実装は、throws の無い要件を満たせない。nonempty の制約は合わせる。型の仮引数の制約は、要件より強くできない。
                         if (actual.Throws && !expected.Throws)
                         {
-                            report(SlangRuleDescriptors.InterfaceRequirement, implementation.NameToken, $"インターフェイスの要件 '{requirement.Name}' は throws でないので、throws のメソッドで満たせません。");
+                            report(SlangRuleDescriptors.InterfaceRequirement, implementation.NameToken, SR.FormatSlang_TypeDecl_ThrowsMismatch(requirement.Name));
                         }
                         else if (actual.NonEmpty != expected.NonEmpty)
                         {
                             report(SlangRuleDescriptors.InterfaceRequirement, implementation.NameToken,
-                                $"インターフェイスの要件 '{requirement.Name}' と、where nonempty(…) の制約が合いません。要件と同じ制約を書いてください。");
+                                SR.FormatSlang_TypeDecl_NonEmptyMismatch(requirement.Name));
                         }
                         else if (actual.Constraints.Count == expected.Constraints.Count
                                  && actual.Constraints.Select((c, i) => c.FirstOrDefault(x => !model.ConformsThrough(expected.Constraints[i], x))).FirstOrDefault(x => x is not null) is { } stronger)
                         {
                             report(SlangRuleDescriptors.InterfaceRequirement, implementation.NameToken,
-                                $"インターフェイスの要件 '{requirement.Name}' に無い制約 ({stronger}) を、型の仮引数に書いています。要件より強い制約では満たせません。");
+                                SR.FormatSlang_TypeDecl_StrongerConstraint(requirement.Name, stronger));
                         }
                     }
                 }
@@ -1196,14 +1198,14 @@ internal sealed class SlangTypeDeclarationAnalyzer : SemanticRuleAnalyzer
 
                 if (marked && !required.Any(r => r.Name == method.Name && r.ParameterList.Count() == count))
                 {
-                    report(SlangRuleDescriptors.InheritanceAndOverride, method.NameToken, $"override の '{method.Name}' に当たるメソッド (同じ名前と仮引数の数) が、基底にありません。");
+                    report(SlangRuleDescriptors.InheritanceAndOverride, method.NameToken, SR.FormatSlang_TypeDecl_OverrideNoBase(method.Name));
                 }
                 else if (!marked && required.Any(r => r.Name == method.Name && r.Body is not null && r.ParameterList.Count() == count))
                 {
                     // 戻り値の型 (その修飾子を含む) の前に書く。関数の修飾子 (public など) の後ろになる。
                     ShaderSyntaxToken returnType = method.ReturnType.ModifierTokens.FirstOrDefault() ?? method.ReturnType.NameToken;
-                    reportFix(SlangRuleDescriptors.InheritanceAndOverride, method.NameToken, $"'{method.Name}' はインターフェイスの既定の実装を置き換えるので、override を書いてください。",
-                        TokenFixes.InsertBefore(returnType, "override ", "override を付ける"));
+                    reportFix(SlangRuleDescriptors.InheritanceAndOverride, method.NameToken, SR.FormatSlang_TypeDecl_MissingOverride(method.Name),
+                        TokenFixes.InsertBefore(returnType, "override ", SR.Slang_TypeDecl_FixAddOverride));
                 }
             }
         }

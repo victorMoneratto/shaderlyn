@@ -100,7 +100,7 @@ internal sealed class SlangMutatingCallAnalyzer : SemanticRuleAnalyzer
                              && !method.Attributes.Any(a => a.Name == "mutating") && !method.ModifierTokens.Any(t => t.Text is "mutating" or "static")
                              && method.Name != "__init"
                              && binder.ResolveName(identifier).Kind == DeclaredNameKind.NotFound:
-                        Report(identifier.Identifier, $"[mutating] でないメソッド '{method.Name}' の中では、自分を書き換える [mutating] のメソッド '{name}' を呼べません。");
+                        Report(identifier.Identifier, SR.FormatSlang_MutatingCall_FromNonMutating(method.Name, name));
                         break;
 
                     // gCounter.increment() (定数バッファーのメンバー・uniform・ParameterBlock の値)
@@ -108,7 +108,7 @@ internal sealed class SlangMutatingCallAnalyzer : SemanticRuleAnalyzer
                         when binder.ResolveName(receiver).Candidates is [{ Declarator: var declarator }]
                              && DescribeImmutable(declarator, nonCopyable) is ({ } what, { } typeName)
                              && mutating.TryGetValue(typeName, out HashSet<string>? methods) && methods.Contains(access.Name):
-                        Report(access.NameToken, $"{what} '{receiver.Name}' は書き換えられないので、[mutating] のメソッド '{access.Name}' を呼べません。");
+                        Report(access.NameToken, SR.FormatSlang_MutatingCall_ImmutableReceiver(what, receiver.Name, access.Name));
                         break;
                 }
             }
@@ -144,13 +144,13 @@ internal sealed class SlangMutatingCallAnalyzer : SemanticRuleAnalyzer
     {
         (TypeSyntax? type, string? what) = declarator switch
         {
-            VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: ConstantBufferDeclarationSyntax } declaration } => (declaration.Type, "定数バッファーのメンバー"),
+            VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: ConstantBufferDeclarationSyntax } declaration } => (declaration.Type, SR.Slang_MutatingCall_KindCBufferMember),
             VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: CompilationUnitSyntax or NamespaceDeclarationSyntax } declaration }
-                when !declaration.ModifierTokens.Any(t => t.Text is "static" or "groupshared") => (declaration.Type, "uniform の値"),
+                when !declaration.ModifierTokens.Any(t => t.Text is "static" or "groupshared") => (declaration.Type, SR.Slang_MutatingCall_KindUniform),
             VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax declaration } => (declaration.Type, null),
             ParameterSyntax parameter when nonCopyable.Contains(parameter.Type.NameToken.Text)
                 && !parameter.ModifierTokens.Concat(parameter.Type.ModifierTokens).Any(t => t.Text is "out" or "inout" or "ref" or "__ref" or "borrow")
-                => (parameter.Type, "コピーできない型 ([__NonCopyableType]) の in の仮引数"),
+                => (parameter.Type, SR.Slang_MutatingCall_KindNonCopyableInParam),
             ParameterSyntax parameter => (parameter.Type, null),
             _ => (null, null),
         };
@@ -163,7 +163,7 @@ internal sealed class SlangMutatingCallAnalyzer : SemanticRuleAnalyzer
         // ParameterBlock<T> と ConstantBuffer<T> の値は、どこにあっても書き換えられない。
         if (type.NameToken.Text is "ParameterBlock" or "ConstantBuffer" && type.TemplateArguments is [{ Kind: ShaderSyntaxKind.IdentifierToken } element])
         {
-            return ($"{type.NameToken.Text} の値", element.Text);
+            return (SR.FormatSlang_MutatingCall_KindWrapperValue(type.NameToken.Text), element.Text);
         }
 
         return what is null || type.OpenAngle is not null ? (null, null) : (what, type.NameToken.Text);

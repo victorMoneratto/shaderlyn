@@ -77,21 +77,21 @@ internal sealed class GodotExpressionAnalyzer : SemanticRuleAnalyzer
                     break;
 
                 case IdentifierExpressionSyntax identifier when IsFunctionName(identifier, binder, root) && !IsCallTarget(identifier):
-                    Report(GodotRuleDescriptors.FunctionAsValue, identifier.Identifier, $"関数 '{identifier.Name}' は、呼び出しの外では使用できません。");
+                    Report(GodotRuleDescriptors.FunctionAsValue, identifier.Identifier, SR.FormatGodot_Expr_FunctionAsValue(identifier.Name));
                     break;
 
                 case InvocationExpressionSyntax { Target: IdentifierExpressionSyntax callee }
                     when callee.Ancestors().OfType<FunctionDeclarationSyntax>().FirstOrDefault() is { } function
                          && function.Name == callee.Name
                          && binder.ResolveName(callee).Kind == DeclaredNameKind.NotFound:
-                    Report(GodotRuleDescriptors.Recursion, callee.Identifier, $"関数 '{callee.Name}' は自分自身を呼べません (再帰は使用できません)。");
+                    Report(GodotRuleDescriptors.Recursion, callee.Identifier, SR.FormatGodot_Expr_RecursiveCall(callee.Name));
                     break;
 
                 case BinaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.SlashToken or ShaderSyntaxKind.PercentToken } binary
                     when IsDivisionByZero(binary, binder):
                     Report(GodotRuleDescriptors.DivisionByZero, binary.OperatorToken, binary.OperatorToken.Kind == ShaderSyntaxKind.SlashToken
-                        ? "整数のベクトルを 0 の成分で割っています。"
-                        : "整数のベクトルの剰余を 0 の成分で求めています。");
+                        ? SR.Godot_Expr_IntVectorDivisionByZero
+                        : SR.Godot_Expr_IntVectorModuloByZero);
                     break;
             }
         }
@@ -107,7 +107,7 @@ internal sealed class GodotExpressionAnalyzer : SemanticRuleAnalyzer
                 case InvocationExpressionSyntax { Target: IdentifierExpressionSyntax callee }
                     when root.Declarations.OfType<FunctionDeclarationSyntax>().Any(f => f.Name == callee.Name)
                          && binder.ResolveName(callee).Kind == DeclaredNameKind.NotFound:
-                    return (callee.Identifier, $"定数の初期値では、利用者の関数 '{callee.Name}' を呼べません。");
+                    return (callee.Identifier, SR.FormatGodot_Expr_ConstantInitUserFunctionCall(callee.Name));
 
                 case IdentifierExpressionSyntax identifier when !IsCallTarget(identifier):
                     NameResolution resolution = binder.ResolveName(identifier);
@@ -116,7 +116,7 @@ internal sealed class GodotExpressionAnalyzer : SemanticRuleAnalyzer
                         && resolution.Candidates.Length > 0
                         && resolution.Candidates.All(c => !IsConstant(c.Declarator)))
                     {
-                        return (identifier.Identifier, $"定数の初期値に、定数でない '{identifier.Name}' は書けません。");
+                        return (identifier.Identifier, SR.FormatGodot_Expr_ConstantInitNonConstant(identifier.Name));
                     }
 
                     break;

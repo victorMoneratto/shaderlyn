@@ -82,7 +82,7 @@ internal sealed class GlslFunctionNameAnalyzer : SemanticRuleAnalyzer
                         GlslRuleDescriptors.BuiltinRedeclared,
                         variable.NameToken,
                         variable.Name,
-                        "ES の 3.00 以降では、関数の外の変数に組み込み関数の名前を使用できません。");
+                        SR.GlslA_FuncName_Es300GlobalVarBuiltin);
                     break;
 
                 default:
@@ -121,7 +121,7 @@ internal sealed class GlslFunctionNameAnalyzer : SemanticRuleAnalyzer
                 GlslRuleDescriptors.BuiltinRedeclared,
                 function.NameToken,
                 function.Name,
-                "ES の 3.00 以降では、組み込み関数と同じ名前の関数を宣言できません。");
+                SR.GlslA_FuncName_Es300FunctionBuiltin);
             return;
         }
 
@@ -139,7 +139,7 @@ internal sealed class GlslFunctionNameAnalyzer : SemanticRuleAnalyzer
             GlslRuleDescriptors.BuiltinRedeclared,
             function.NameToken,
             function.Name,
-            "ES では、組み込み関数と同じ形の関数を宣言できません。");
+            SR.GlslA_FuncName_EsSameSignatureBuiltin);
     }
 
     /// <summary>2 つの型の名前が同じ型を指すか (<c>mat3</c> と <c>mat3x3</c> など)。</summary>

@@ -1,0 +1,1209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Slang_ListSeparator" xml:space="preserve">
+    <value>・</value>
+  </data>
+  <data name="Slang_BuiltinForm_BitCastInterface" xml:space="preserve">
+    <value>bit_cast では、インターフェイスの型 {0} (具体的な型の決まらない型) の値を作れません。具体的な型にしてください。</value>
+  </data>
+  <data name="Slang_BuiltinForm_RegisterMissingNumber" xml:space="preserve">
+    <value>register({0}) にはレジスタの番号を書いてください ({0}0 など)。</value>
+  </data>
+  <data name="Slang_BuiltinForm_RegisterSecondNotSpace" xml:space="preserve">
+    <value>register の 2 つ目には space と番号を書いてください (space0 など。{0} は space ではありません)。</value>
+  </data>
+  <data name="Slang_BuiltinForm_SpaceMissingNumber" xml:space="preserve">
+    <value>space の後ろに番号を書いてください (space0 など)。</value>
+  </data>
+  <data name="Slang_BuiltinForm_SizeofLayout" xml:space="preserve">
+    <value>{0} の 2 つ目には、データの並べ方の型 (DefaultDataLayout・Std430DataLayout など、IBufferDataLayout の型) を書いてください。</value>
+  </data>
+  <data name="Slang_BuiltinForm_BitCastSizeMismatch" xml:space="preserve">
+    <value>bit_cast の型の大きさが違います ({0} は {1} バイト、{2} は {3} バイト)。</value>
+  </data>
+  <data name="Slang_BuiltinForm_UnknownShaderStage" xml:space="preserve">
+    <value>[shader("{0}")] のステージの名前がありません (compute・vertex・fragment など)。</value>
+  </data>
+  <data name="Slang_BuiltinForm_EntryPointThrows" xml:space="preserve">
+    <value>エントリポイント '{0}' には throws を書けません。誤りは関数の中で受けてください (try … catch)。</value>
+  </data>
+  <data name="Slang_BuiltinForm_ThreadIdSemanticType" xml:space="preserve">
+    <value>{0} の仮引数の型は、int か uint の 1 から 3 個の成分にしてください ({1} は使用できません)。</value>
+  </data>
+  <data name="Slang_ConformanceCycle_Struct" xml:space="preserve">
+    <value>構造体 '{0}' のフィールドが、適合するインターフェイス ({1}) へ循環して戻ります。</value>
+  </data>
+  <data name="Slang_ConformanceCycle_Interface" xml:space="preserve">
+    <value>インターフェイス '{0}' に適合する型のフィールドをたどると、どれも '{0}' に戻ります。値の大きさが決まりません。</value>
+  </data>
+  <data name="Slang_ConstArg_FloatAsIntNotFloat" xml:space="preserve">
+    <value>__floatAsInt の実引数は、浮動小数のリテラルでなければなりません (浮動小数でない値を渡しています)。</value>
+  </data>
+  <data name="Slang_ConstArg_FloatAsIntNotConstant" xml:space="preserve">
+    <value>__floatAsInt の実引数は、浮動小数のリテラルでなければなりません (コンパイル時の定数でない値を渡しています)。</value>
+  </data>
+  <data name="Slang_ConstArg_RoleAlignment" xml:space="preserve">
+    <value>揃え (alignment)</value>
+  </data>
+  <data name="Slang_ConstArg_RoleMustBeConstant" xml:space="preserve">
+    <value>{0} の {1} の実引数は、コンパイル時の定数でなければなりません ({2}を使用しています)。</value>
+  </data>
+  <data name="Slang_ConstArg_ForceUnrollNegative" xml:space="preserve">
+    <value>[ForceUnroll] の回数 (-{0}) が負の数なので、ループを展開できません。</value>
+  </data>
+  <data name="Slang_ConstArg_ForceUnrollNonConstant" xml:space="preserve">
+    <value>[ForceUnroll] のループの回数が決まらないので、展開できません (条件で比較する値に{0}を使用しています)。回数が決まらない場合は [ForceUnroll] を外してください。</value>
+  </data>
+  <data name="Slang_ConstArg_ConstexprParam" xml:space="preserve">
+    <value>'{0}' の {1} 番目の仮引数は constexpr なので、実引数はコンパイル時の定数でなければなりません ({2}を使用しています)。</value>
+  </data>
+  <data name="Slang_ConstArg_NonConstexprParam" xml:space="preserve">
+    <value>constexpr でない仮引数 '{0}' </value>
+  </data>
+  <data name="Slang_ConstArg_EntryPointParam" xml:space="preserve">
+    <value>エントリポイントの仮引数 '{0}' </value>
+  </data>
+  <data name="Slang_ConstArg_CBufferMember" xml:space="preserve">
+    <value>定数バッファーのメンバー '{0}' </value>
+  </data>
+  <data name="Slang_ConstArg_UniformVar" xml:space="preserve">
+    <value>uniform の '{0}' </value>
+  </data>
+  <data name="Slang_ConstArg_LoopVar" xml:space="preserve">
+    <value>ループの変数 '{0}' </value>
+  </data>
+  <data name="Slang_ConstArg_ReassignedVar" xml:space="preserve">
+    <value>代入し直す変数 '{0}' </value>
+  </data>
+  <data name="Slang_ControlFlow_AssignmentInCondition" xml:space="preserve">
+    <value>条件に代入は書けません。比較する場合は '==' を、代入した値を使用する場合は括弧で包んでください ((a = b))。</value>
+  </data>
+  <data name="Slang_ControlFlow_BreakOutside" xml:space="preserve">
+    <value>break はループか switch の中にだけ書けます。</value>
+  </data>
+  <data name="Slang_ControlFlow_ContinueOutside" xml:space="preserve">
+    <value>continue はループの中にだけ書けます。</value>
+  </data>
+  <data name="Slang_ControlFlow_SwitchType" xml:space="preserve">
+    <value>switch の値は整数か列挙型でなければなりません (今は {0})。</value>
+  </data>
+  <data name="Slang_ControlFlow_DuplicateDefault" xml:space="preserve">
+    <value>1 つの switch に default は 1 つしか書けません。</value>
+  </data>
+  <data name="Slang_ControlFlow_DuplicateCase" xml:space="preserve">
+    <value>case の値 {0} が、同じ switch の前の case と重なっています。</value>
+  </data>
+  <data name="Slang_ControlFlow_CaseNotConstant" xml:space="preserve">
+    <value>case の値は、コンパイル時の定数でなければなりません ({0} '{1}' は定数ではありません)。</value>
+  </data>
+  <data name="Slang_ControlFlow_KindParameter" xml:space="preserve">
+    <value>仮引数</value>
+  </data>
+  <data name="Slang_ControlFlow_KindUniform" xml:space="preserve">
+    <value>uniform の変数</value>
+  </data>
+  <data name="Slang_ControlFlow_KindLocal" xml:space="preserve">
+    <value>局所変数</value>
+  </data>
+  <data name="Slang_CustomDeriv_NonDiffCallBackward" xml:space="preserve">
+    <value>後ろ向きに微分する関数 '{0}' の戻り値に、後ろ向きに微分しない関数 '{1}' の結果が流れ込みます。'{1}' に [Differentiable] を書くか、微分しない場合は no_diff {1}(…) と書いてください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_NonDiffCallForward" xml:space="preserve">
+    <value>前向きに微分する関数 '{0}' の戻り値に、前向きに微分しない関数 '{1}' の結果が流れ込みます。'{1}' に [ForwardDifferentiable] を書くか、微分しない場合は no_diff {1}(…) と書いてください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_PrimalSubstituteBackward" xml:space="preserve">
+    <value>'{0}' は後ろ向きに微分する関数なので、置き換える関数 '{1}' にも [Differentiable] を書いてください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_PrimalSubstituteForward" xml:space="preserve">
+    <value>'{0}' は前向きに微分する関数なので、置き換える関数 '{1}' にも [ForwardDifferentiable] を書いてください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_StaticMethodMustBeStatic" xml:space="preserve">
+    <value>static のメソッド '{0}' の微分 '{1}' も、static にしてください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_SignatureMismatch" xml:space="preserve">
+    <value>微分の関数 '{0}' の形が、'{1}' から決まる形と合いません。{2}</value>
+  </data>
+  <data name="Slang_CustomDeriv_RequirementCannotHaveDerivative" xml:space="preserve">
+    <value>インターフェイスの要件に、微分の関数を当てられません。微分は、要件を満たす型の側で書いてください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_RequirementCannotBeDerivative" xml:space="preserve">
+    <value>インターフェイスの要件を、微分の関数にはできません。</value>
+  </data>
+  <data name="Slang_CustomDeriv_ConstRefParam" xml:space="preserve">
+    <value>微分する関数の微分する仮引数 '{0}' に、__constref は書けません。</value>
+  </data>
+  <data name="Slang_CustomDeriv_ConstRefMethod" xml:space="preserve">
+    <value>IDifferentiable の型の微分するメソッドに、[constref] は書けません。</value>
+  </data>
+  <data name="Slang_CustomDeriv_BackwardInDifferentiable" xml:space="preserve">
+    <value>微分する関数 '{0}' の中では、後ろ向きの微分 ({1}) を呼べません。後ろ向きの微分の結果は、さらに微分できません。</value>
+  </data>
+  <data name="Slang_CustomDeriv_BackwardLetArgument" xml:space="preserve">
+    <value>後ろ向きの微分の実引数 '{0}' は let の値なので、微分を書き込めません。var で宣言してください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_NonExportedDerivative" xml:space="preserve">
+    <value>'{0}' は __exported import でなく取り込んだモジュールの関数なので、公開する関数 '{1}' の微分にできません。そのモジュールを __exported import で取り込むか、微分の関数をこのモジュールで定義してください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_InterfaceReqBackward" xml:space="preserve">
+    <value>'{0}' は後ろ向きに微分するインターフェイスの要件なので、[Differentiable] を書いてください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_InterfaceReqForward" xml:space="preserve">
+    <value>'{0}' は前向きに微分するインターフェイスの要件なので、[ForwardDifferentiable] 以上の微分の属性を書いてください。</value>
+  </data>
+  <data name="Slang_CustomDeriv_ParamCountMismatch" xml:space="preserve">
+    <value>仮引数は {0} 個 ({1}) ですが、{2} 個あります。</value>
+  </data>
+  <data name="Slang_CustomDeriv_ParamTypeMismatch" xml:space="preserve">
+    <value>{0} 番目の仮引数は {1} ですが、{2} です。</value>
+  </data>
+  <data name="Slang_CustomDeriv_ParamTypeMismatchOrDiff" xml:space="preserve">
+    <value>{0} 番目の仮引数は {1} (か {2}.Differential) ですが、{3} です。</value>
+  </data>
+  <data name="Slang_CustomDeriv_NoDiffOnlyCalls" xml:space="preserve">
+    <value>no_diff は、関数の呼び出しにだけ書けます (no_diff f(x))。</value>
+  </data>
+  <data name="Slang_CustomDeriv_NoDiffInNonDiffFunc" xml:space="preserve">
+    <value>微分しない関数 '{0}' の中では、no_diff は使用できません。</value>
+  </data>
+  <data name="Slang_DiffType_BothValueAndPtr" xml:space="preserve">
+    <value>{0} は、IDifferentiable と IDifferentiablePtrType のどちらか一方にだけ適合させてください。</value>
+  </data>
+  <data name="Slang_DiffType_DifferentialNotSelf" xml:space="preserve">
+    <value>{0} の微分の型 {1} の微分は、{1} 自身でなければなりません ({1} の Differential は {2} です)。</value>
+  </data>
+  <data name="Slang_DiffType_DerivativeMemberNonDiffField" xml:space="preserve">
+    <value>[DerivativeMember] を書いたフィールドの型 ({0}) は、微分しない型です。</value>
+  </data>
+  <data name="Slang_DiffType_DerivativeMemberNotFound" xml:space="preserve">
+    <value>[DerivativeMember] には、微分の型 {0} のフィールドを書いてください ({1} は {0} のフィールドではありません)。</value>
+  </data>
+  <data name="Slang_DiffType_FieldNeedsDerivativeMember" xml:space="preserve">
+    <value>微分するフィールド '{0}' に、微分の型 {1} の当たるフィールドを [DerivativeMember({1}.…)] で書くか、no_diff を付けてください。</value>
+  </data>
+  <data name="Slang_DiffType_DerivativeMemberOnlyOnFields" xml:space="preserve">
+    <value>[DerivativeMember] は、型のフィールドにだけ書けます。</value>
+  </data>
+  <data name="Slang_DiffType_ExtensionSynthesisField" xml:space="preserve">
+    <value>フィールド '{0}' は extension の制約では微分しますが、{1} の定義の側では微分しないので、slangc が合成する dzero・dadd に入りません。extension に dzero と dadd を書くか、フィールドに no_diff を書いてください。</value>
+  </data>
+  <data name="Slang_EntryVarying_Param" xml:space="preserve">
+    <value>仮引数 '{0}' の{1}</value>
+  </data>
+  <data name="Slang_EntryVarying_Return" xml:space="preserve">
+    <value>エントリポイント '{0}' の戻り値の{1}</value>
+  </data>
+  <data name="Slang_EntryVarying_StructField" xml:space="preserve">
+    <value>構造体 {0} のフィールド '{1}' の{2}</value>
+  </data>
+  <data name="Slang_EntryVarying_NeverVarying" xml:space="preserve">
+    <value>型 {0} は、エントリポイントの入力と出力には使用できません。</value>
+  </data>
+  <data name="Slang_EntryVarying_NoVertexOrPixel" xml:space="preserve">
+    <value>型 {0} は、頂点シェーダーとピクセルシェーダーの入力と出力には使用できません。</value>
+  </data>
+  <data name="Slang_EntryVarying_MeshOnly" xml:space="preserve">
+    <value>型 {0} は、メッシュシェーダーの出力にだけ使用できます。</value>
+  </data>
+  <data name="Slang_EntryVarying_GeometryOnly" xml:space="preserve">
+    <value>型 {0} は、ジオメトリシェーダーの出力にだけ使用できます。</value>
+  </data>
+  <data name="Slang_EntryVarying_OutputIndicesElement" xml:space="preserve">
+    <value>型 OutputIndices の要素は uint・uint2・uint3 にしてください ({0} は使用できません)。</value>
+  </data>
+  <data name="Slang_EntryVarying_MatrixDims" xml:space="preserve">
+    <value>行列の行と列は 1 から 4 にしてください (matrix&lt;…, {0}, {1}&gt; は入力と出力に使用できません)。</value>
+  </data>
+  <data name="Slang_ErrorHandling_ThrowInDefer" xml:space="preserve">
+    <value>defer の中の throw は、defer の中の catch で受けなければなりません (defer から誤りを外へ投げられません)。</value>
+  </data>
+  <data name="Slang_ErrorHandling_TryInDefer" xml:space="preserve">
+    <value>defer の中の try は、defer の中の catch で受けなければなりません (defer から誤りを外へ投げられません)。</value>
+  </data>
+  <data name="Slang_ErrorHandling_UncaughtThrow" xml:space="preserve">
+    <value>throws を書いていない関数で、catch で受けない throw を書いています。関数に throws を書くか、do { … } catch で受けてください。</value>
+  </data>
+  <data name="Slang_ErrorHandling_UncaughtTry" xml:space="preserve">
+    <value>throws を書いていない関数で、catch で受けない try を書いています。関数に throws を書くか、do { … } catch で受けてください。</value>
+  </data>
+  <data name="Slang_ErrorHandling_WrongThrownType" xml:space="preserve">
+    <value>関数は {0} を投げると書いていますが、{1} の値を投げています。</value>
+  </data>
+  <data name="Slang_GenericConv_NumberToStruct" xml:space="preserve">
+    <value>数は構造体へ暗黙に変換されません。</value>
+  </data>
+  <data name="Slang_GenericConv_GenericToConcrete" xml:space="preserve">
+    <value>ジェネリックの型 {0} の値は、具体的な型へ暗黙に変換されません ({1}(x) と書いても、{0} の制約に変換の要件が必要です)。</value>
+  </data>
+  <data name="Slang_GenericConv_HeapElement" xml:space="preserve">
+    <value>{0} の要素</value>
+  </data>
+  <data name="Slang_GenericConv_SamplerHeapOnly" xml:space="preserve">
+    <value>SamplerDescriptorHeap からはサンプラーだけを作れます。資源は ResourceDescriptorHeap から作ってください。</value>
+  </data>
+  <data name="Slang_GenericConv_ResourceHeapOnly" xml:space="preserve">
+    <value>ResourceDescriptorHeap からは資源だけを作れます。サンプラーは SamplerDescriptorHeap から作ってください。</value>
+  </data>
+  <data name="Slang_GenericConv_TextureDimensionMismatch" xml:space="preserve">
+    <value>テクスチャの種類 (次元) の違う値は代入できません。</value>
+  </data>
+  <data name="Slang_GenericConv_DifferentTypeArgs" xml:space="preserve">
+    <value>型引数の違うジェネリックの型どうしは、暗黙に変換されません。</value>
+  </data>
+  <data name="Slang_ImportScope_NotInNamespace" xml:space="preserve">
+    <value>名前空間 {0} の中に</value>
+  </data>
+  <data name="Slang_ImportScope_OnlyInIndirectModule" xml:space="preserve">
+    <value>、このモジュールが直接 import していないモジュール ({0}) にしか</value>
+  </data>
+  <data name="Slang_ImportScope_OnlyInNamespace" xml:space="preserve">
+    <value>名前空間 {0} の中にしか</value>
+  </data>
+  <data name="Slang_InitList_RemovedVectorShort2026" xml:space="preserve">
+    <value>{0} の並びで、ベクトルを含んで成分が不足している形 (成分は {1} 個で、{2} 個が必要です) は、言語のバージョン 2026 で取り除かれています。不足している成分を書いてください。</value>
+  </data>
+  <data name="Slang_InitList_ResourceVariable" xml:space="preserve">
+    <value>資源の型 {0} の変数には、初期化子の並びを使用できません。</value>
+  </data>
+  <data name="Slang_InitList_InheritsBaseWithInit" xml:space="preserve">
+    <value>{0} は __init を持つ構造体 {1} を継承しているので、初期化子の並びを使用できません。__init を書いて呼んでください。</value>
+  </data>
+  <data name="Slang_InitList_NoMatchingInit" xml:space="preserve">
+    <value>{0} の初期化子の並びは __init の呼び出しになりますが、要素の数 ({1}) を受け取る __init がありません (仮引数の数は {2})。</value>
+  </data>
+  <data name="Slang_InitList_ExceedsVisibleFields" xml:space="preserve">
+    <value>{0} の初期化子の並びで書けるのは、{0} と同じかそれより広い可視性のフィールドの {1} 個だけです (private / internal のフィールドは、作られる __init の仮引数になりません)。</value>
+  </data>
+  <data name="Slang_InitList_ResourceFieldMissing" xml:space="preserve">
+    <value>{0} の資源の型のフィールド '{1}' ({2}) には既定の値が存在しないので、初期化子の並びで埋めてください。</value>
+  </data>
+  <data name="Slang_InitList_ScalarInitTooMany" xml:space="preserve">
+    <value>{0} の __init はスカラーを 1 つ受け取るので、要素が {1} 個の並びは渡せません。</value>
+  </data>
+  <data name="Slang_Lambda_CapturedNotWritable" xml:space="preserve">
+    <value>ラムダ式に取り込んだ '{0}' は書き換えられません。</value>
+  </data>
+  <data name="Slang_Lambda_CannotCaptureNonCopyable" xml:space="preserve">
+    <value>コピーできない型 ({0}) の '{1}' は、ラムダ式に取り込めません。</value>
+  </data>
+  <data name="Slang_Lambda_ReturnTypeMismatch" xml:space="preserve">
+    <value>ラムダ式の return の値の型 (整数と浮動小数) が一致しません。どちらかにそろえてください。</value>
+  </data>
+  <data name="Slang_LangDirective_MixLanguageAndVersion" xml:space="preserve">
+    <value>1 つの翻訳単位に、Slang を選ぶ #language と GLSL を選ぶ #version を両方書けません ({0} と食い違います)。Slang のファイルでは #version を消してください。</value>
+  </data>
+  <data name="Slang_LangDirective_ConflictingVersion" xml:space="preserve">
+    <value>1 つの翻訳単位に、違うバージョンの #language を書けません ({0} と食い違います)。</value>
+  </data>
+  <data name="Slang_LangDirective_DirectiveAtLine" xml:space="preserve">
+    <value>{0} 行目の #{1}</value>
+  </data>
+  <data name="Slang_LangDirective_EarlierDirective" xml:space="preserve">
+    <value>前の #{0}</value>
+  </data>
+  <data name="Slang_LangDirective_UnknownLanguage" xml:space="preserve">
+    <value>#language に書けるのは Slang のバージョンだけです ('{0}' は知らない言語です)。#language 2026 のように書いてください。</value>
+  </data>
+  <data name="Slang_LangDirective_MissingVersion" xml:space="preserve">
+    <value>#language にバージョンを書いてください (#language 2026 など)。</value>
+  </data>
+  <data name="Slang_LangDirective_UnknownVersion" xml:space="preserve">
+    <value>'{0}' は Slang のバージョンではありません。2018・2025・2026・legacy・latest のどれかを書いてください。</value>
+  </data>
+  <data name="Slang_LangDirective_VersionMustBeInt" xml:space="preserve">
+    <value>#language のバージョンは整数で書いてください (#language 2026 など)。</value>
+  </data>
+  <data name="Slang_Literal_InvalidUtf8" xml:space="preserve">
+    <value>UTF-8 として認識できないバイトがあります。ファイルを UTF-8 で保存し直してください。</value>
+  </data>
+  <data name="Slang_Literal_IntegerOverflow64" xml:space="preserve">
+    <value>整数のリテラル {0} は大きすぎて、64 ビットの整数にも収まりません。</value>
+  </data>
+  <data name="Slang_Literal_TrailingBackslash" xml:space="preserve">
+    <value>エスケープ '\' の後ろに文字がありません。</value>
+  </data>
+  <data name="Slang_Literal_InvalidBracedEscape" xml:space="preserve">
+    <value>エスケープ '{0}' が正しくありません。{{ }} の中に 16 進の数を書いてください。</value>
+  </data>
+  <data name="Slang_Literal_EscapeOverflow32" xml:space="preserve">
+    <value>エスケープ '{0}' の値が 32 ビットに収まりません。</value>
+  </data>
+  <data name="Slang_Literal_HexEscapeMissingDigits" xml:space="preserve">
+    <value>エスケープ '\x' の後ろに 16 進の数がありません。</value>
+  </data>
+  <data name="Slang_Literal_UnicodeEscapeDigitCount" xml:space="preserve">
+    <value>エスケープ '\{0}' の後ろには、16 進の数をちょうど {1} 桁書いてください。</value>
+  </data>
+  <data name="Slang_Literal_UnknownEscape" xml:space="preserve">
+    <value>エスケープ '\{0}' は使用できません。</value>
+  </data>
+  <data name="Slang_Literal_EmptyChar" xml:space="preserve">
+    <value>文字のリテラルの中身がありません。</value>
+  </data>
+  <data name="Slang_Literal_MultiChar" xml:space="preserve">
+    <value>文字のリテラルには、ちょうど 1 文字を書いてください (文字列の場合は " " で囲みます)。</value>
+  </data>
+  <data name="Slang_Literal_HexEscapeOutOfByte" xml:space="preserve">
+    <value>文字列の中のエスケープ '{0}' の値 {1} (0x{2}) は、1 バイト (0～255) に収まりません。</value>
+  </data>
+  <data name="Slang_Literal_UnicodeOutOfUtf8" xml:space="preserve">
+    <value>文字列の中のエスケープ '{0}' の符号位置 {1} (0x{2}) は、UTF-8 にできません。</value>
+  </data>
+  <data name="Slang_MemberUse_NonStaticFieldViaType" xml:space="preserve">
+    <value>型の名前 {0} からは、static でないフィールド '{1}' を使用できません。値 (変数) から使用してください。</value>
+  </data>
+  <data name="Slang_MemberUse_ArrowRequiresPointer" xml:space="preserve">
+    <value>-&gt; はポインターにだけ使用できます ({0} はポインターではありません。'.' を使用してください)。</value>
+  </data>
+  <data name="Slang_MemberUse_SizeofFunction" xml:space="preserve">
+    <value>sizeof には型か値を渡してください (関数 '{0}' は渡せません)。</value>
+  </data>
+  <data name="Slang_MemberUse_SubscriptOnScalar" xml:space="preserve">
+    <value>スカラーの値 '{0}' ({1}) に添字は使用できません。</value>
+  </data>
+  <data name="Slang_MemberUse_ThisInStaticMethod" xml:space="preserve">
+    <value>static のメソッド '{0}' の中では this を使用できません。</value>
+  </data>
+  <data name="Slang_MemberUse_NonStaticMethodFromStatic" xml:space="preserve">
+    <value>static のメソッド '{0}' からは、static でないメソッド '{1}' を使用できません。</value>
+  </data>
+  <data name="Slang_MemberUse_NonStaticFieldFromStatic" xml:space="preserve">
+    <value>static のメソッド '{0}' からは、static でないフィールド '{1}' を使用できません。</value>
+  </data>
+  <data name="Slang_ModuleError_ExportImport" xml:space="preserve">
+    <value>import には export を書けません。取り込んだモジュールの宣言を公開する場合は __exported import と書いてください。</value>
+  </data>
+  <data name="Slang_ModuleError_ExperimentalModule" xml:space="preserve">
+    <value>{0} は実験中のモジュールです。slangc に -experimental-feature を渡す場合は、設定ファイルの slang: experimental-features を true にしてください。</value>
+  </data>
+  <data name="Slang_ModuleError_ImportedModuleSyntaxError" xml:space="preserve">
+    <value>取り込んだモジュール ({0}) に構文の誤りがあるので、取り込めません。</value>
+  </data>
+  <data name="Slang_MutatingCall_FromNonMutating" xml:space="preserve">
+    <value>[mutating] でないメソッド '{0}' の中では、自分を書き換える [mutating] のメソッド '{1}' を呼べません。</value>
+  </data>
+  <data name="Slang_MutatingCall_ImmutableReceiver" xml:space="preserve">
+    <value>{0} '{1}' は書き換えられないので、[mutating] のメソッド '{2}' を呼べません。</value>
+  </data>
+  <data name="Slang_MutatingCall_KindCBufferMember" xml:space="preserve">
+    <value>定数バッファーのメンバー</value>
+  </data>
+  <data name="Slang_MutatingCall_KindUniform" xml:space="preserve">
+    <value>uniform の値</value>
+  </data>
+  <data name="Slang_MutatingCall_KindNonCopyableInParam" xml:space="preserve">
+    <value>コピーできない型 ([__NonCopyableType]) の in の仮引数</value>
+  </data>
+  <data name="Slang_MutatingCall_KindWrapperValue" xml:space="preserve">
+    <value>{0} の値</value>
+  </data>
+  <data name="Slang_Mutation_FieldInNonMutatingMethod" xml:space="preserve">
+    <value>メソッド '{0}' は [mutating] でないので、フィールド '{1}' を書き換えられません。書き換える場合は、メソッドに [mutating] を付けてください。</value>
+  </data>
+  <data name="Slang_Mutation_ReadOnlyResource" xml:space="preserve">
+    <value>'{0}' は読み取り専用の資源 ({1}) なので、その要素には{2}。書き込む場合は RW{1} にしてください。</value>
+  </data>
+  <data name="Slang_Mutation_HowWrite" xml:space="preserve">
+    <value>書き込めません</value>
+  </data>
+  <data name="Slang_Mutation_HowAddress" xml:space="preserve">
+    <value>アドレスを取れません</value>
+  </data>
+  <data name="Slang_Mutation_HowInterlocked" xml:space="preserve">
+    <value>Interlocked の関数で書き込めません</value>
+  </data>
+  <data name="Slang_Mutation_HowOutInoutArg" xml:space="preserve">
+    <value>'{0}' の out / inout の実引数に渡せません</value>
+  </data>
+  <data name="Slang_Operator_ScalarCondNot" xml:space="preserve">
+    <value>演算子 '!' の値はスカラーでなければなりません (今は{0})。</value>
+  </data>
+  <data name="Slang_Operator_ScalarCondTernary" xml:space="preserve">
+    <value>?: の条件はスカラーでなければなりません (今は{0})。</value>
+  </data>
+  <data name="Slang_Operator_ScalarCondKeyword" xml:space="preserve">
+    <value>{0} の条件はスカラーでなければなりません (今は{1})。</value>
+  </data>
+  <data name="Slang_Operator_TernaryBranchMismatch" xml:space="preserve">
+    <value>?: の 2 つの枝の型 ({0}) が合いません。片方をもう片方の型へ変換してください。</value>
+  </data>
+  <data name="Slang_Operator_StructOperator" xml:space="preserve">
+    <value>演算子 '{0}' は構造体 {1} の値に使用できません。使用する場合は、operator{2} を定義してください。</value>
+  </data>
+  <data name="Slang_Operator_BitwiseFloat" xml:space="preserve">
+    <value>演算子 '{0}' (ビット演算とシフト) には整数の値が必要ですが、{1} の値を使用しています。</value>
+  </data>
+  <data name="Slang_Operator_ComplementFloat" xml:space="preserve">
+    <value>演算子 '~' には整数の値が必要ですが、{0} の値を使用しています。</value>
+  </data>
+  <data name="Slang_Operator_ShapeMismatch" xml:space="preserve">
+    <value>演算子 '{0}' は {1} と {2} に使用できません。形 (成分の数) をそろえてください。</value>
+  </data>
+  <data name="Slang_Operator_ShapeMismatchMatrixMul" xml:space="preserve">
+    <value>演算子 '{0}' は {1} と {2} に使用できません。形 (成分の数) をそろえてください (行列の積は mul で書きます)。</value>
+  </data>
+  <data name="Slang_Operator_Pair" xml:space="preserve">
+    <value>{0} と {1}</value>
+  </data>
+  <data name="Slang_Operator_NonScalarNumeric" xml:space="preserve">
+    <value> {0}</value>
+  </data>
+  <data name="Slang_Operator_NonScalarStruct" xml:space="preserve">
+    <value>構造体 {0}</value>
+  </data>
+  <data name="Slang_Operator_NonScalarResource" xml:space="preserve">
+    <value>資源の型 {0}</value>
+  </data>
+  <data name="Slang_Pack_EachOnNonPack" xml:space="preserve">
+    <value>型の仮引数 {0} は可変長の並び (each {0}) ではないので、each を付けられません。</value>
+  </data>
+  <data name="Slang_Pack_NonEmptyOptional" xml:space="preserve">
+    <value>nonempty の制約は optional にできません。</value>
+  </data>
+  <data name="Slang_Pack_FirstLastMayBeEmpty" xml:space="preserve">
+    <value>並び {0} は空でありうるので、{1} を使用できません。関数に where nonempty({0}) を書いてください。</value>
+  </data>
+  <data name="Slang_Pack_CallEmptyArgs" xml:space="preserve">
+    <value>'{0}' は where nonempty(…) を求めるので、並びが空になる実引数では呼べません。</value>
+  </data>
+  <data name="Slang_Pack_ExpandWithoutEach" xml:space="preserve">
+    <value>expand の式に each が存在しないので、何を広げるか決まりません。</value>
+  </data>
+  <data name="Slang_Pack_EmptyTupleIntrinsic" xml:space="preserve">
+    <value>空のタプルに {0} は使用できません。</value>
+  </data>
+  <data name="Slang_Pack_CallEmptyTypeArgsAngle" xml:space="preserve">
+    <value>'{0}' は where nonempty(…) を求めるので、空の型引数 (&lt;&gt;) では呼べません。</value>
+  </data>
+  <data name="Slang_Pack_CountofOptional" xml:space="preserve">
+    <value>countof(…) の制約は optional にできません。</value>
+  </data>
+  <data name="Slang_Pack_CountofMustBeLeft" xml:space="preserve">
+    <value>countof(…) の制約は、countof(…) を左に書いてください (where countof(T) == N)。</value>
+  </data>
+  <data name="Slang_Pack_CountofOperator" xml:space="preserve">
+    <value>countof(…) の制約には == を使用してください ('{0}' は使用できません)。</value>
+  </data>
+  <data name="Slang_Pack_CountofNotPack" xml:space="preserve">
+    <value>countof(…) の制約の {0} は、この宣言の可変長の仮引数でなければなりません。</value>
+  </data>
+  <data name="Slang_Pack_CountofRightInvalid" xml:space="preserve">
+    <value>countof(…) の制約の右には、コンパイル時の整数の定数か値の仮引数を書いてください ('{0}(…)' は使用できません)。</value>
+  </data>
+  <data name="Slang_Pack_CountofMismatch" xml:space="preserve">
+    <value>'{0}' の並びの数 ({1}) が、countof(…) の制約の数 ({2}) と合いません。</value>
+  </data>
+  <data name="Slang_Pack_ForwardPackMayBeEmpty" xml:space="preserve">
+    <value>並び {0} は空でありうるので、where nonempty(…) を求める '{1}' に渡せません。</value>
+  </data>
+  <data name="Slang_Pack_ForwardTrimMayBeEmpty" xml:space="preserve">
+    <value>{0} の結果は空でありうるので、where nonempty(…) を求める '{1}' に渡せません。</value>
+  </data>
+  <data name="Slang_Pack_ForwardEmptyTypeArgs" xml:space="preserve">
+    <value>'{0}' は where nonempty(…) を求めるので、空の型引数では呼べません。</value>
+  </data>
+  <data name="Slang_Pointer_AddressOfInterface" xml:space="preserve">
+    <value>インターフェイスの型 {0} の値のアドレスは、ポインターにできません。</value>
+  </data>
+  <data name="Slang_Pointer_ImplicitConversion" xml:space="preserve">
+    <value>要素の型・アクセス・アドレス空間の違うポインターは、暗黙に変換されません。Ptr&lt;…&gt;(p) と書いて変換してください。</value>
+  </data>
+  <data name="Slang_Pointer_AddressOfReadOnlyResource" xml:space="preserve">
+    <value>読み取り専用の資源の要素のアドレスは取れません。</value>
+  </data>
+  <data name="Slang_Pointer_AddressOfLocalOnGpu" xml:space="preserve">
+    <value>GPU のコンパイル先では、局所変数と仮引数 ('{0}') のアドレスは取れません。</value>
+  </data>
+  <data name="Slang_Pointer_WriteThroughReadOnly" xml:space="preserve">
+    <value>Access::Read のポインターの指す先には書き込めません。</value>
+  </data>
+  <data name="Slang_Pointer_ReadOnlyToOutInout" xml:space="preserve">
+    <value>Access::Read のポインターの指す先は、out / inout の仮引数 ('{0}') に渡せません。</value>
+  </data>
+  <data name="Slang_Removed_Always" xml:space="preserve">
+    <value>'{0}' は取り除かれています。</value>
+  </data>
+  <data name="Slang_Removed_AlwaysWithReason" xml:space="preserve">
+    <value>'{0}' は取り除かれています: {1}。</value>
+  </data>
+  <data name="Slang_Removed_SinceVersion" xml:space="preserve">
+    <value>'{0}' は言語のバージョン {1} から取り除かれています。</value>
+  </data>
+  <data name="Slang_Removed_SinceVersionWithReason" xml:space="preserve">
+    <value>'{0}' は言語のバージョン {1} から取り除かれています: {2}。</value>
+  </data>
+  <data name="Slang_Statement_SwitchLabelDirectChild" xml:space="preserve">
+    <value>{0} は switch の本体の直下にだけ書けます。</value>
+  </data>
+  <data name="Slang_Statement_NoDiscardOnVoid" xml:space="preserve">
+    <value>'{0}' は void を返すので、[NoDiscard] は書けません (捨てる戻り値がありません)。</value>
+  </data>
+  <data name="Slang_Statement_NoDiscardOperator" xml:space="preserve">
+    <value>演算子 '{0}' は [NoDiscard] なので、結果を使用してください。</value>
+  </data>
+  <data name="Slang_Statement_NoDiscardFunction" xml:space="preserve">
+    <value>'{0}' は [NoDiscard] の関数なので、戻り値を使用してください (使用しない場合は、その旨が明確になるように変数に受けてください)。</value>
+  </data>
+  <data name="Slang_Statement_CyclicStaticConst" xml:space="preserve">
+    <value>static const の '{0}' の初期値が、自分自身の値に依っています。</value>
+  </data>
+  <data name="Slang_Unsized_FieldMustBeLast" xml:space="preserve">
+    <value>大きさの決まらない型のフィールド '{0}' は、構造体の最後のフィールドにしか置けません。</value>
+  </data>
+  <data name="Slang_Unsized_NestedUnsizedStruct" xml:space="preserve">
+    <value>構造体 {0} は、大きさの決まらない構造体をフィールドに持てません。大きさを決めない配列は、外側の構造体に直接置いてください。</value>
+  </data>
+  <data name="Slang_Unsized_ArraySizeDivByZero" xml:space="preserve">
+    <value>配列の大きさの式が 0 で割っています。</value>
+  </data>
+  <data name="Slang_Unsized_ArraySizeNegative" xml:space="preserve">
+    <value>配列の大きさは負の数にできません。</value>
+  </data>
+  <data name="Slang_Unsized_LocalUnsizedArray" xml:space="preserve">
+    <value>局所変数の '{0}' は、大きさを書かない配列にできません。大きさを書くか、初期値を書いてください。</value>
+  </data>
+  <data name="Slang_Unsized_LocalUnsizedStruct" xml:space="preserve">
+    <value>局所変数の '{0}' の型 {1} は、大きさの決まらない構造体です (最後のフィールドが大きさを決めない配列)。</value>
+  </data>
+  <data name="Slang_Unsized_BufferElement" xml:space="preserve">
+    <value>{0} の要素に、大きさの決まらない構造体 {1} は使用できません。</value>
+  </data>
+  <data name="Slang_Unsized_CountofUnsizedArray" xml:space="preserve">
+    <value>大きさを決めない配列 '{0}' の要素の数は、countof で求められません。</value>
+  </data>
+  <data name="Slang_Unsized_CBufferUnsizedArray" xml:space="preserve">
+    <value>定数バッファーのメンバー '{0}' は、大きさを書かない配列にできません。</value>
+  </data>
+  <data name="Slang_UserAttr_InvalidTarget" xml:space="preserve">
+    <value>属性 [{0}] は、{1}にだけ書けます ({2})。</value>
+  </data>
+  <data name="Slang_UserAttr_ArgCountExact" xml:space="preserve">
+    <value>属性 [{0}] の実引数は {1} 個ですが、{2} 個書いています。</value>
+  </data>
+  <data name="Slang_UserAttr_ArgCountRange" xml:space="preserve">
+    <value>属性 [{0}] の実引数は {1} 個から {2} 個ですが、{3} 個書いています。</value>
+  </data>
+  <data name="Slang_UserAttr_ArgExpectsNonString" xml:space="preserve">
+    <value>属性 [{0}] の {1} 番目の実引数は {2} のフィールドに入るので、文字列は書けません。</value>
+  </data>
+  <data name="Slang_UserAttr_ArgExpectsString" xml:space="preserve">
+    <value>属性 [{0}] の {1} 番目の実引数は {2} のフィールドに入るので、文字列でない値は書けません。</value>
+  </data>
+  <data name="Slang_UserAttr_TargetStruct" xml:space="preserve">
+    <value>struct の宣言</value>
+  </data>
+  <data name="Slang_UserAttr_TargetVar" xml:space="preserve">
+    <value>変数とフィールド</value>
+  </data>
+  <data name="Slang_UserAttr_TargetFunction" xml:space="preserve">
+    <value>関数</value>
+  </data>
+  <data name="Slang_UserAttr_TargetParam" xml:space="preserve">
+    <value>仮引数</value>
+  </data>
+  <data name="Slang_DeclPlace_StructInReturnType" xml:space="preserve">
+    <value>関数の戻り値の型に構造体を定義することはできません。構造体を先に宣言してから、その名前を書いてください。</value>
+  </data>
+  <data name="Slang_DeclPlace_StructInTypePos" xml:space="preserve">
+    <value>型を書く位置に構造体を定義することはできません。構造体を先に宣言してから、その名前を書いてください。</value>
+  </data>
+  <data name="Slang_DeclPlace_ExtensionGenericDefault" xml:space="preserve">
+    <value>{0} のジェネリックの仮引数には既定値を書けません (仮引数は、拡張する型から決まります)。</value>
+  </data>
+  <data name="Slang_DeclPlace_OperatorInExtension" xml:space="preserve">
+    <value>演算子 operator{0} は、extension の中に書けません。関数の外に書いてください。</value>
+  </data>
+  <data name="Slang_DeclPlace_ZeroArgInit" xml:space="preserve">
+    <value>仮引数が存在しない __init</value>
+  </data>
+  <data name="Slang_DeclPlace_NotAllowedInContainer" xml:space="preserve">
+    <value>{0}の中に {1} は書けません。</value>
+  </data>
+  <data name="Slang_DeclPlace_NonStaticFieldInInterface" xml:space="preserve">
+    <value>インターフェイスの中に、static でないフィールド '{0}' は書けません。値の要件は static const で書いてください。</value>
+  </data>
+  <data name="Slang_DeclPlace_NonStaticFieldInExtension" xml:space="preserve">
+    <value>extension の中に、static でないフィールド '{0}' は書けません。extension で足せるのは、メソッド・static のメンバー・型だけです。</value>
+  </data>
+  <data name="Slang_DeclPlace_NestedFunction" xml:space="preserve">
+    <value>関数の中に関数 '{0}' を定義することはできません。</value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerStruct" xml:space="preserve">
+    <value>構造体</value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerInterface" xml:space="preserve">
+    <value>インターフェイス</value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerExtension" xml:space="preserve">
+    <value>extension </value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerNamespace" xml:space="preserve">
+    <value>namespace </value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerGlobal" xml:space="preserve">
+    <value>ファイルの直下</value>
+  </data>
+  <data name="Slang_Deriv_MaybeDifferentiableOnlyInterface" xml:space="preserve">
+    <value>[MaybeDifferentiable] は、インターフェイスの要件にだけ書けます。</value>
+  </data>
+  <data name="Slang_Deriv_TreatAsDifferentiableNotInterface" xml:space="preserve">
+    <value>[TreatAsDifferentiable] は、インターフェイスの要件には書けません。</value>
+  </data>
+  <data name="Slang_Deriv_UndeclaredAnywhere" xml:space="preserve">
+    <value>どこにも</value>
+  </data>
+  <data name="Slang_Deriv_VectorCondInDiff" xml:space="preserve">
+    <value>微分する関数の中では、ベクトル ({0}) を条件にした ?: は使用できません。select(条件, 真の値, 偽の値) を使用してください。</value>
+  </data>
+  <data name="Slang_Deriv_MatrixCondInDiff" xml:space="preserve">
+    <value>微分する関数の中では、行列 ({0}) を条件にした ?: は使用できません。select(条件, 真の値, 偽の値) を使用してください。</value>
+  </data>
+  <data name="Slang_Deriv_CudaKernelReturnVoid" xml:space="preserve">
+    <value>[CudaKernel] の関数 '{0}' の戻り値は void にしてください ({1} は使用できません)。</value>
+  </data>
+  <data name="Slang_Deriv_CudaKernelDiffParam" xml:space="preserve">
+    <value>微分する [CudaKernel] の関数の仮引数 '{0}' は、微分する型 ({1}) にできません。no_diff を付けるか、TensorView などで渡してください。</value>
+  </data>
+  <data name="Slang_Deriv_GroupLinearThreads" xml:space="preserve">
+    <value>[DerivativeGroupLinear] の [numthreads] は、スレッドの数の積 ({0}) が 4 の倍数でなければなりません。</value>
+  </data>
+  <data name="Slang_Deriv_GroupQuadThreads" xml:space="preserve">
+    <value>[DerivativeGroupQuad] の [numthreads] は、x と y ({0}, {1}) が 2 の倍数でなければなりません。</value>
+  </data>
+  <data name="Slang_Deriv_LoopNeedsCount" xml:space="preserve">
+    <value>微分する関数の中の{0}は、繰り返しの回数を決められません。[MaxIters(n)] か [ForceUnroll] を付けるか、変数を定数と比較して定数ずつ増減する for にしてください。</value>
+  </data>
+  <data name="Slang_Deriv_LoopWhile" xml:space="preserve">
+    <value>while のループ</value>
+  </data>
+  <data name="Slang_Deriv_LoopDo" xml:space="preserve">
+    <value>do のループ</value>
+  </data>
+  <data name="Slang_Deriv_LoopForNoConstInit" xml:space="preserve">
+    <value>for の、初期化で定数を入れた変数が存在しないループ</value>
+  </data>
+  <data name="Slang_Deriv_LoopForNonConstCond" xml:space="preserve">
+    <value>for の、条件が '{0}' と定数の比較でないループ</value>
+  </data>
+  <data name="Slang_Deriv_LoopForNonConstStep" xml:space="preserve">
+    <value>for の、'{0}' を定数ずつ増減しないループ</value>
+  </data>
+  <data name="Slang_Deriv_LoopForModifiedInBody" xml:space="preserve">
+    <value>for の、本体で '{0}' を書き換えるループ</value>
+  </data>
+  <data name="Slang_DeclForm_UnnamedEnumClass" xml:space="preserve">
+    <value>名前が存在しない enum class は書けません。名前を付けるか、class を外してください。</value>
+  </data>
+  <data name="Slang_DeclForm_EnumBaseMustBeInt" xml:space="preserve">
+    <value>列挙型の基の型は整数でなければなりません ({0} は使用できません)。</value>
+  </data>
+  <data name="Slang_DeclForm_PayloadStageName" xml:space="preserve">
+    <value>ペイロードのアクセス修飾子 {0}(…) のステージ名 '{1}' は使用できません。anyhit・closesthit・miss・caller のどれかを書いてください。</value>
+  </data>
+  <data name="Slang_DeclForm_TypedefVolatile" xml:space="preserve">
+    <value>typedef に volatile は書けません。</value>
+  </data>
+  <data name="Slang_DeclForm_VoidVariable" xml:space="preserve">
+    <value>変数の型に void は使用できません。</value>
+  </data>
+  <data name="Slang_DeclForm_PointerCoherent" xml:space="preserve">
+    <value>ポインターに {0} は書けません。</value>
+  </data>
+  <data name="Slang_DeclForm_CPointerConstexpr" xml:space="preserve">
+    <value>C の書き方のポインターに {0} は書けません。</value>
+  </data>
+  <data name="Slang_DeclForm_GroupsharedField" xml:space="preserve">
+    <value>構造体のフィールドに groupshared は書けません。関数の外の変数にしてください。</value>
+  </data>
+  <data name="Slang_DeclForm_StaticResourceInitializer" xml:space="preserve">
+    <value>関数の外の static の変数 ({0}) に、資源を含む初期値は書けません。資源は関数の中で使用するか、static でない変数にしてください。</value>
+  </data>
+  <data name="Slang_DeclForm_GroupsharedInitializer" xml:space="preserve">
+    <value>groupshared の '{0}' に初期値は書けません。値は関数の中で入れてください。</value>
+  </data>
+  <data name="Slang_DeclForm_StaticConstNeedsInitializer" xml:space="preserve">
+    <value>static const の '{0}' には初期値が必要です。</value>
+  </data>
+  <data name="Slang_DeclForm_SpecConstType" xml:space="preserve">
+    <value>特殊化定数の型は、スカラーか列挙型でなければなりません ({0} は使用できません)。</value>
+  </data>
+  <data name="Slang_DeclForm_SpecConstStatic" xml:space="preserve">
+    <value>特殊化定数の '{0}' は static にできません。</value>
+  </data>
+  <data name="Slang_DeclForm_SpecConstAndPushConstant" xml:space="preserve">
+    <value>'{0}' を push constant と特殊化定数の両方にはできません。</value>
+  </data>
+  <data name="Slang_DeclForm_VkLocationOnResource" xml:space="preserve">
+    <value>[[vk::location]] は入出力にだけ書けます。{0} の配置は [[vk::binding(…)]] で書いてください。</value>
+  </data>
+  <data name="Slang_DeclForm_ParameterBlockBindingZero" xml:space="preserve">
+    <value>ParameterBlock は記述子のセットを丸ごと使うので、[[vk::binding(b, s)]] の b は 0 にしてください ({0} が書かれています)。</value>
+  </data>
+  <data name="Slang_DeclForm_BitFieldType" xml:space="preserve">
+    <value>ビットフィールドの型は整数でなければなりません ({0} は使用できません)。</value>
+  </data>
+  <data name="Slang_DeclForm_BitFieldWidth" xml:space="preserve">
+    <value>ビットフィールドの幅 ({0}) が、型 {1} の幅 ({2}) を超えています。</value>
+  </data>
+  <data name="Slang_DeclForm_NumThreadsMin" xml:space="preserve">
+    <value>[numthreads] の値は 1 以上でなければなりません。</value>
+  </data>
+  <data name="Slang_DeclForm_WaveSizeValue" xml:space="preserve">
+    <value>[WaveSize] の値は、4 から 128 までの 2 の累乗でなければなりません ({0} は使用できません)。</value>
+  </data>
+  <data name="Slang_DeclForm_ComGuid" xml:space="preserve">
+    <value>[COM] の GUID ({0}) の書き方が正しくありません。16 進数 32 桁を書いてください (- で区切れます)。</value>
+  </data>
+  <data name="Slang_DeclForm_RemovedSinceRange" xml:space="preserve">
+    <value>[RemovedSince] のバージョン ({0}) が、使用できる範囲 (-1 から 9999) の外です。</value>
+  </data>
+  <data name="Slang_DeclForm_UnscopedEnumConflict" xml:space="preserve">
+    <value>[UnscopedEnum] は enum {0} と重なります (列挙子を修飾しないで書く場合は、{0} を外してください)。</value>
+  </data>
+  <data name="Slang_DeclForm_VkOffsetOnlyFields" xml:space="preserve">
+    <value>[[vk::offset]] は、構造体のフィールドにだけ書けます。</value>
+  </data>
+  <data name="Slang_DeclForm_BuiltinOnlyStdModule" xml:space="preserve">
+    <value>{0} は、slangc の標準のモジュールの中でだけ書けます。</value>
+  </data>
+  <data name="Slang_DeclForm_DynOnTypeDecl" xml:space="preserve">
+    <value>{0} に dyn は書けません (dyn はインターフェイスと、その型の変数に書きます)。</value>
+  </data>
+  <data name="Slang_DeclForm_DynOnFunction" xml:space="preserve">
+    <value>関数に dyn は書けません (dyn はインターフェイスと、その型の変数に書きます)。</value>
+  </data>
+  <data name="Slang_Decl_ResourceInContainerDirect" xml:space="preserve">
+    <value>{0} に資源の型 ({1}) は包めません。</value>
+  </data>
+  <data name="Slang_Decl_ResourceInContainerIndirect" xml:space="preserve">
+    <value>{0} に資源の型 ({1} が資源を含む) は包めません。</value>
+  </data>
+  <data name="Slang_Decl_InvalidTexelType" xml:space="preserve">
+    <value>{0} の要素にできるのは、bool でないスカラーとベクトルだけです ({1} は{2})。</value>
+  </data>
+  <data name="Slang_Decl_OperatorInType" xml:space="preserve">
+    <value>演算子 operator{0} は、型 ({1}) の中に書けません。関数の外に、仮引数を 2 つ (単項の場合は 1 つ) にして書いてください。</value>
+  </data>
+  <data name="Slang_Decl_StaticConstNotConstant" xml:space="preserve">
+    <value>static const の '{0}' の初期値には定数式が必要ですが、{1}を使用しています。</value>
+  </data>
+  <data name="Slang_Decl_ClassShaderParam" xml:space="preserve">
+    <value>class の型 ({0}) の値は、シェーダーの仮引数 (関数の外の static でない変数 '{1}') にできません。struct にしてください。</value>
+  </data>
+  <data name="Slang_Decl_ArrayOfNonAddressable" xml:space="preserve">
+    <value>'{0}' は配列にできません ({1})。</value>
+  </data>
+  <data name="Slang_Decl_LocalGroupshared" xml:space="preserve">
+    <value>局所変数に groupshared は書けません。関数の外に宣言してください。</value>
+  </data>
+  <data name="Slang_Decl_ReferenceField" xml:space="preserve">
+    <value>参照の型 {0}&lt;…&gt; は、構造体のフィールドにできません。値を持たせる場合は、型引数の型をそのまま書いてください。</value>
+  </data>
+  <data name="Slang_Decl_RefModifierOnField" xml:space="preserve">
+    <value>構造体のフィールドに {0} は書けません。</value>
+  </data>
+  <data name="Slang_Decl_RedeclarationFileLine" xml:space="preserve">
+    <value>{0} の {1}</value>
+  </data>
+  <data name="Slang_Decl_IntersectionOutInoutParam" xml:space="preserve">
+    <value>intersection のエントリポイントの仮引数 '{0}' は out・inout にできません。交差の属性は ReportHit で渡してください。</value>
+  </data>
+  <data name="Slang_Decl_RayTracingPayloadInout" xml:space="preserve">
+    <value>{0} のエントリポイントの仮引数 '{1}' は inout にしてください (in の仮引数は受け取れません)。</value>
+  </data>
+  <data name="Slang_Decl_TexelKindMatrix" xml:space="preserve">
+    <value>行列</value>
+  </data>
+  <data name="Slang_Decl_TexelKindBool" xml:space="preserve">
+    <value>真偽値</value>
+  </data>
+  <data name="Slang_Decl_TexelKindResource" xml:space="preserve">
+    <value>資源の型</value>
+  </data>
+  <data name="Slang_Decl_TexelKindStruct" xml:space="preserve">
+    <value>構造体</value>
+  </data>
+  <data name="Slang_Decl_DuplicateSingletonAttr" xml:space="preserve">
+    <value>[{0}] は 1 つしか書けません。</value>
+  </data>
+  <data name="Slang_Decl_DuplicateVisibility" xml:space="preserve">
+    <value>可視性は 1 つしか書けません ({0})。</value>
+  </data>
+  <data name="Slang_Decl_GlobalConstexprNeedsStatic" xml:space="preserve">
+    <value>関数の外の constexpr の '{0}' には static が必要です (static constexpr と書きます)。</value>
+  </data>
+  <data name="Slang_Decl_FixAddStatic" xml:space="preserve">
+    <value>static を付ける</value>
+  </data>
+  <data name="Slang_Decl_GlobalConstNeedsStatic" xml:space="preserve">
+    <value>関数の外の const の '{0}' には static が必要です (static const と書きます)。static が存在しない const は uniform になり、初期値を持てません。</value>
+  </data>
+  <data name="Slang_Decl_UniformWithInitializer" xml:space="preserve">
+    <value>uniform の '{0}' に初期値は書けません。値はアプリケーションから入ります。</value>
+  </data>
+  <data name="Slang_Decl_NonConstMethodCall" xml:space="preserve">
+    <value>メソッド '{0}' の呼び出し</value>
+  </data>
+  <data name="Slang_Decl_NonConstFunctionCall" xml:space="preserve">
+    <value>関数 '{0}' の呼び出し</value>
+  </data>
+  <data name="Slang_Decl_NonConstVariable" xml:space="preserve">
+    <value>定数でない '{0}' の値</value>
+  </data>
+  <data name="Slang_Decl_RegisterKindMismatch" xml:space="preserve">
+    <value>{0} のレジスタは {1} ですが、{2} を書いています。</value>
+  </data>
+  <data name="Slang_Decl_NonAddrParameterBlock" xml:space="preserve">
+    <value>ParameterBlock はアドレスを持たない</value>
+  </data>
+  <data name="Slang_Decl_NonAddrUnsizedOfUnsized" xml:space="preserve">
+    <value>大きさを決めない配列の配列になる</value>
+  </data>
+  <data name="Slang_Decl_NonAddrStructContainsPBOrUnsized" xml:space="preserve">
+    <value>構造体 {0} が ParameterBlock か大きさを決めない配列を含む</value>
+  </data>
+  <data name="Slang_Decl_NonAddrStructContainsNonArrayable" xml:space="preserve">
+    <value>構造体 {0} が配列にできない型を含む</value>
+  </data>
+  <data name="Slang_GenericDecl_ExtendInterface" xml:space="preserve">
+    <value>インターフェイス {0} は extension で広げられません。適合する型すべてに追加する場合は extension&lt;T : {0}&gt; T と書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_GenericEntryPoint" xml:space="preserve">
+    <value>エントリポイント '{0}' のジェネリックの仮引数が決まりません。slangc の -specialize か API (specialize) で型引数を決める場合は、設定ファイルの slang: generic-entry-points を true にしてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_WhereConstraintBuiltIn" xml:space="preserve">
+    <value>{0} は組み込みの型なので、制約に書けません。値の仮引数の場合は let {1} : {0} と書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_ConstraintStruct" xml:space="preserve">
+    <value>{0} は構造体なので、制約に書けません。インターフェイスを書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_UnconstrainedExtensionParam" xml:space="preserve">
+    <value>制約が存在しない型の仮引数 {0} は、extension で広げられません。extension&lt;{0} : IFoo&gt; {0} のように制約を書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_UnusedExtensionParam" xml:space="preserve">
+    <value>extension の型の仮引数 {0} が、拡張する型 ({1}) に出てきません。</value>
+  </data>
+  <data name="Slang_GenericDecl_NotGenericFunction" xml:space="preserve">
+    <value>'{0}' はジェネリックの関数ではないので、型引数 (&lt;…&gt;) を書けません。</value>
+  </data>
+  <data name="Slang_GenericDecl_InterfaceReqInitializer" xml:space="preserve">
+    <value>インターフェイスの要件 '{0}' に初期値は書けません。値は、適合する型の側で決めてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_MissingTypeArgs" xml:space="preserve">
+    <value>ジェネリックの型 {0} には型引数を書いてください ({0}&lt;…&gt;)。</value>
+  </data>
+  <data name="Slang_GenericDecl_GlobalGenericParamUsed" xml:space="preserve">
+    <value>ファイル全体のジェネリックの仮引数 '{0}' を、エントリポイントから届くコードで使用しています。型引数が決まらないので、slangc はコンパイルの誤り (E38207) にします。slangc の -specialize か API で型引数を決める場合は、設定ファイルの slang: generic-entry-points を true にしてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_EmptyBufferTypeArgs" xml:space="preserve">
+    <value>{0}&lt;&gt; には、要素の型を書いてください ({0}&lt;float&gt;)。</value>
+  </data>
+  <data name="Slang_GenericDecl_ArityExact" xml:space="preserve">
+    <value>ジェネリックの型 {0} の型引数は {1} 個ですが、{2} 個書いています。</value>
+  </data>
+  <data name="Slang_GenericDecl_ArityAtLeast" xml:space="preserve">
+    <value>ジェネリックの型 {0} の型引数は {1} 個以上ですが、{2} 個書いています。</value>
+  </data>
+  <data name="Slang_GenericDecl_ArityRange" xml:space="preserve">
+    <value>ジェネリックの型 {0} の型引数は {1} 個から {2} 個ですが、{3} 個書いています。</value>
+  </data>
+  <data name="Slang_GenericDecl_PackGroupDivisibility" xml:space="preserve">
+    <value>ジェネリックの型 {0} の {1} つの並びに、型引数 {2} 個を同じ数ずつ分けられません。</value>
+  </data>
+  <data name="Slang_GenericDecl_BrokenDefaultTypeArg" xml:space="preserve">
+    <value>ジェネリックの型 {0} の既定の型引数 {1} は、制約が存在しない型の仮引数のメンバーなので決まりません。型引数を書くか、制約を書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_ValueForTypeParam" xml:space="preserve">
+    <value>ジェネリックの型 {0} の仮引数 {1} は型の仮引数なので、型を書いてください (値は書けません)。</value>
+  </data>
+  <data name="Slang_GenericDecl_NonEmptyNotPack" xml:space="preserve">
+    <value>nonempty(…) には、可変長の並びの仮引数 (each で宣言したもの) を書いてください ({0} はそうではありません)。</value>
+  </data>
+  <data name="Slang_GenericDecl_NonEmptyOuterPack" xml:space="preserve">
+    <value>nonempty(…) には、この宣言の可変長の並びの仮引数を書いてください ({0} は外の宣言の仮引数です)。</value>
+  </data>
+  <data name="Slang_GenericDecl_WhereLeftTrim" xml:space="preserve">
+    <value>{0}(…) の結果は、where の制約の左に書けません。ジェネリックの型の仮引数を書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_WhereLeftBuiltIn" xml:space="preserve">
+    <value>where の制約の左には、ジェネリックの型の仮引数を書いてください ({0} は組み込みの型です)。</value>
+  </data>
+  <data name="Slang_GenericDecl_EqualsRightConjunction" xml:space="preserve">
+    <value>== の制約の右に、インターフェイスを &amp; でつないだ型 は書けません。具体的な型を書くか、: の制約にしてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_EqualsRightInterface" xml:space="preserve">
+    <value>== の制約の右に、インターフェイス {0} は書けません。具体的な型を書くか、: の制約にしてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_ParamAfterPack" xml:space="preserve">
+    <value>可変長の並びの仮引数 {0} の後ろに、仮引数 {1} は書けません。可変長の並びは最後に書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_ForwardRefInDefault" xml:space="preserve">
+    <value>既定の値の中の {0} は、後ろで宣言する仮引数です。{0} を {1} より前に書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_ValueParamMissingType" xml:space="preserve">
+    <value>値の仮引数 {0} には型を書いてください (let {0} : int)。</value>
+  </data>
+  <data name="Slang_GenericDecl_ValueParamFloatType" xml:space="preserve">
+    <value>値の仮引数の型に {0} は使用できません。整数か列挙型か bool にしてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_ParamConstraintBuiltIn" xml:space="preserve">
+    <value>{0} は制約に書けません。値の仮引数の場合は let {1} : {0} と書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_ParamConstraintBuiltInPack" xml:space="preserve">
+    <value>{0} は制約に書けません。値の仮引数の場合は let each {1} : {0} と書いてください。</value>
+  </data>
+  <data name="Slang_GenericDecl_ForwardRefInConstraint" xml:space="preserve">
+    <value>制約の中の {0} は、後ろで宣言する仮引数です。{0} を {1} より前に書いてください。</value>
+  </data>
+  <data name="Slang_Visibility_PrivateSubscript" xml:space="preserve">
+    <value>{0} の __subscript は private なので、{0} の外からは添字を使用できません。</value>
+  </data>
+  <data name="Slang_Visibility_PrivateMember" xml:space="preserve">
+    <value>'{0}' は {1} の private のメンバーなので、{1} の外からは使用できません。</value>
+  </data>
+  <data name="Slang_Visibility_NonPublicModuleDecl" xml:space="preserve">
+    <value>'{0}' は別のモジュール ({1}) の public でない宣言なので、このモジュールからは使用できません。</value>
+  </data>
+  <data name="Slang_Visibility_NonPublicModuleInit" xml:space="preserve">
+    <value>{0} の __init は別のモジュール ({1}) の public でない宣言なので、このモジュールからは呼べません。</value>
+  </data>
+  <data name="Slang_Visibility_NonPublicModuleMember" xml:space="preserve">
+    <value>'{0}' は別のモジュール ({1}) の {2} の public でないメンバーなので、このモジュールからは使用できません。</value>
+  </data>
+  <data name="Slang_Visibility_NonPublicModuleNestedDecl" xml:space="preserve">
+    <value>'{0}' は別のモジュール ({1}) の {2} の public でない宣言なので、このモジュールからは使用できません。</value>
+  </data>
+  <data name="Slang_Visibility_PublicFuncReturnNotPublic" xml:space="preserve">
+    <value>public の '{0}' の戻り値の型 {1} は public ではありません。</value>
+  </data>
+  <data name="Slang_Visibility_PublicFuncParamNotPublic" xml:space="preserve">
+    <value>public の '{0}' の仮引数の型 {1} は public ではありません。</value>
+  </data>
+  <data name="Slang_Visibility_TopLevelCannotBePrivate" xml:space="preserve">
+    <value>'{0}' は型のメンバーではないので、private にできません。</value>
+  </data>
+  <data name="Slang_Visibility_GlobalVarCannotBePrivate" xml:space="preserve">
+    <value>関数の外の変数は型のメンバーではないので、private にできません。</value>
+  </data>
+  <data name="Slang_Visibility_PublicVarTypeNotPublic" xml:space="preserve">
+    <value>public の変数の型 {0} は public ではありません。</value>
+  </data>
+  <data name="Slang_Visibility_PublicTypealiasNotPublic" xml:space="preserve">
+    <value>public の typealias が指す型 {0} は public ではありません。</value>
+  </data>
+  <data name="Slang_Visibility_PublicPropertyTypeNotPublic" xml:space="preserve">
+    <value>public の property '{0}' の型 {1} は public ではありません。</value>
+  </data>
+  <data name="Slang_Visibility_PublicMemberInNonPublicParent" xml:space="preserve">
+    <value>'{0}' を public にしていますが、親の {1} が public ではありません。メンバーの公開範囲は親より広くできません。</value>
+  </data>
+  <data name="Slang_Visibility_PublicFieldTypeNotPublic" xml:space="preserve">
+    <value>public のフィールド '{0}' の型 {1} は public ではありません。</value>
+  </data>
+  <data name="Slang_Visibility_PublicStructExposesNonPublic" xml:space="preserve">
+    <value>public の {0} の public のメンバーが、public でない型を使用しています。</value>
+  </data>
+  <data name="Slang_Visibility_FallbackType" xml:space="preserve">
+    <value>型</value>
+  </data>
+  <data name="Slang_Visibility_PublicMemberInNonPublicExtension" xml:space="preserve">
+    <value>'{0}' を public にしていますが、{1} の extension が public ではありません。メンバーの公開範囲は親より広くできません。</value>
+  </data>
+  <data name="Slang_Conformance_NotConforming" xml:space="preserve">
+    <value>{0} はインターフェイス {1} に適合しないので、{2} の型の仮引数 {3} にできません。{0} の継承の並びか extension {0} : {1} に、{1} を書いてください。</value>
+  </data>
+  <data name="Slang_Conformance_TypeParamConstraintMissing" xml:space="preserve">
+    <value>型の仮引数 {0} の制約から、インターフェイス {1} に届かないので、{2} の型の仮引数 {3} にできません。where {0} : {1} を書いてください (where optional では不十分です)。</value>
+  </data>
+  <data name="Slang_Conformance_CannotSpecializeInterfaceArg" xml:space="preserve">
+    <value>インターフェイスの型 {0} では、{1} の型の仮引数 {2} を特殊化できません。具体的な型の値を渡してください。</value>
+  </data>
+  <data name="Slang_Conformance_ConflictSize" xml:space="preserve">
+    <value>{0} の仮引数 {1} に、違う大きさ ({2} と {3}) が当たるので、決まりません。</value>
+  </data>
+  <data name="Slang_Conformance_ConflictType" xml:space="preserve">
+    <value>{0} の仮引数 {1} に、違う型 ({2} と {3}) が当たるので、決まりません。</value>
+  </data>
+  <data name="Slang_Conformance_WhereTypesNotEqual" xml:space="preserve">
+    <value>{0} と {1} は違う型なので、{2} の制約 where {0} == {1} を満たしません。</value>
+  </data>
+  <data name="Slang_Conformance_WhereParamEquals" xml:space="preserve">
+    <value>{0} は {1} ではないので、{2} の制約 where {3} == {1} を満たしません。</value>
+  </data>
+  <data name="Slang_Conformance_WhereConvertible" xml:space="preserve">
+    <value>構造体 {0} は {1} に変換できないので、{2} の制約 where {1}({3}) を満たしません。</value>
+  </data>
+  <data name="Slang_Conformance_WhereHasDiffTypeInfo" xml:space="preserve">
+    <value>構造体 {0} は IDifferentiable に適合しないので、{1} の制約 where __hasDiffTypeInfo({2}) を満たしません。</value>
+  </data>
+  <data name="Slang_Conformance_AssocNotConforming" xml:space="preserve">
+    <value>{0}.{1} ({2}) はインターフェイス {3} に適合しないので、{4} の制約 where {5}.{1} : {3} を満たしません。</value>
+  </data>
+  <data name="Slang_Conformance_AssocNotEqual" xml:space="preserve">
+    <value>{0}.{1} は {2} なので、{3} の制約 where {4}.{1} == {5} を満たしません。</value>
+  </data>
+  <data name="Slang_Conformance_AssocExternUndetermined" xml:space="preserve">
+    <value>extern の構造体 {0} の {1} は決まっていないので、{2} の制約 where {3}.{1} == {4} を満たしません。</value>
+  </data>
+  <data name="Slang_Conformance_FuncReturnVectorNotInferred" xml:space="preserve">
+    <value>{0} の型の仮引数 {1} は、実引数から決まりません (実引数の関数の戻り値の型 {2} は、vector&lt;…, {1}&gt; になりません)。{0}&lt;…&gt;(…) と型引数を書くか、vector を返す関数を渡してください。</value>
+  </data>
+  <data name="Slang_Conformance_TypeParamNotInferred" xml:space="preserve">
+    <value>{0} の型の仮引数 {1} は、実引数から決まりません。{0}&lt;…&gt;(…) と型引数を書いてください。</value>
+  </data>
+  <data name="Slang_Conformance_ConcreteForOutInterface" xml:space="preserve">
+    <value>インターフェイスの型の {0} の仮引数には、具体的な型の値を渡せません。インターフェイスの型の値を渡すか、仮引数を T {1} と where T : {2} のジェネリックにしてください。</value>
+  </data>
+  <data name="Slang_Conformance_ExceedsAnyValueSize" xml:space="preserve">
+    <value>{0} の大きさ ({1} バイト) が、インターフェイスの [anyValueSize({2})] を超えています。</value>
+  </data>
+  <data name="Slang_Conformance_RecursiveStaticConst" xml:space="preserve">
+    <value>static const の初期値が、同じ構造体 {0} の別の型引数の値をたどり続けるので、値が決まりません (終わりの条件が書けません)。</value>
+  </data>
+  <data name="Slang_Conformance_AssocConstraintMissing" xml:space="preserve">
+    <value>関連型 {0} の制約から、インターフェイス {1} に届かないので、{2} の型の仮引数 {3} にできません。associatedtype {0} : {1} と書いてください。</value>
+  </data>
+  <data name="Slang_Conformance_ThisConstraintViolated" xml:space="preserve">
+    <value>{0}.{1} は {2} なので、インターフェイス {3} の制約 __constraint {1} == This を満たしません ({1} は {0} にしてください)。</value>
+  </data>
+  <data name="Slang_Conformance_NoMatchingGenericOverload" xml:space="preserve">
+    <value>どの宣言の型の仮引数の制約 ({0}) にも、{1} は適合しません。</value>
+  </data>
+  <data name="Slang_Conformance_LoadInterfaceType" xml:space="preserve">
+    <value>インターフェイスの型 {0} では、Load を特殊化できません。具体的な型で読み込んでください。</value>
+  </data>
+  <data name="Slang_Conformance_MethodExplicitInterfaceArg" xml:space="preserve">
+    <value>インターフェイスの型 {0} では、{1} の型の仮引数を特殊化できません。具体的な型を渡してください。</value>
+  </data>
+  <data name="Slang_Conformance_MethodExistentialArg" xml:space="preserve">
+    <value>インターフェイスの型 {0} の値では、{1} の型の仮引数を特殊化できません。具体的な型の値を渡してください。</value>
+  </data>
+  <data name="Slang_Conformance_ExtensionMethodOnExistential" xml:space="preserve">
+    <value>extension のメソッド {0} は、インターフェイスの型 {1} の値では呼べません (型を特殊化できません)。具体的な型の値で呼んでください。</value>
+  </data>
+  <data name="Slang_Conformance_FuncExistentialAssocArg" xml:space="preserve">
+    <value>実引数の値の型は存在型の関連型 (インターフェイスの型の値のメソッドが返す関連型) なので、{0} の型の仮引数 {1} を特殊化できません。</value>
+  </data>
+  <data name="Slang_Conformance_FuncExistentialArg" xml:space="preserve">
+    <value>実引数は、どの型か決まらないインターフェイスの型 {0} の値なので、{1} の型の仮引数 {2} を特殊化できません。具体的な型の値を渡してください。</value>
+  </data>
+  <data name="Slang_TypeDecl_OperatorOnUnconstrainedGeneric" xml:space="preserve">
+    <value>制約が存在しないジェネリックの型 {0} の値に、{1} は使用できません。{0} に IArithmetic などの制約を付けてください。</value>
+  </data>
+  <data name="Slang_TypeDecl_CyclicStructValue" xml:space="preserve">
+    <value>構造体 {0} は、フィールドを通して自分を値として含みます。どこかをポインターにするか、フィールドを外してください。</value>
+  </data>
+  <data name="Slang_TypeDecl_ReadOnlyPropertyWrite" xml:space="preserve">
+    <value>property '{0}' には get しか無いので、書き込めません。set を書いてください。</value>
+  </data>
+  <data name="Slang_TypeDecl_ClassRequiresNew" xml:space="preserve">
+    <value>class の {0} の値は new で作ってください (new {0}(…))。</value>
+  </data>
+  <data name="Slang_TypeDecl_FixAddNew" xml:space="preserve">
+    <value>new を付ける</value>
+  </data>
+  <data name="Slang_TypeDecl_SubscriptMissingReturnArrow" xml:space="preserve">
+    <value>__subscript には、-&gt; で戻り値の型を書いてください (__subscript(int i) -&gt; float)。</value>
+  </data>
+  <data name="Slang_TypeDecl_AsRightInterface" xml:space="preserve">
+    <value>as の右に、インターフェイス ({0}) は書けません。値をインターフェイスの型の変数に入れてください。</value>
+  </data>
+  <data name="Slang_TypeDecl_IsOnUnconstrainedGeneric" xml:space="preserve">
+    <value>制約が存在しないジェネリックの型の値に、is でインターフェイス ({0}) を調べられません。</value>
+  </data>
+  <data name="Slang_TypeDecl_IsAsUnrelatedConcrete" xml:space="preserve">
+    <value>{0} は、関わりがない具体的な型どうし ({1} と {2}) には使用できません (どちらかがインターフェイスの型でなければなりません)。</value>
+  </data>
+  <data name="Slang_TypeDecl_ComInterfaceAssocType" xml:space="preserve">
+    <value>[COM] のインターフェイスに、associatedtype の要件は書けません。</value>
+  </data>
+  <data name="Slang_TypeDecl_StructCannotConformCom" xml:space="preserve">
+    <value>構造体は、[COM] のインターフェイス {0} に適合できません。class にしてください。</value>
+  </data>
+  <data name="Slang_TypeDecl_DerivedComNeedsCom" xml:space="preserve">
+    <value>[COM] のインターフェイス {0} を継承するインターフェイス {1} にも、[COM] を付けてください。</value>
+  </data>
+  <data name="Slang_TypeDecl_OverrideInInterface" xml:space="preserve">
+    <value>インターフェイスの要件に override は書けません。</value>
+  </data>
+  <data name="Slang_TypeDecl_InitBodyInInterface" xml:space="preserve">
+    <value>インターフェイスの __init の要件に、本体は書けません。</value>
+  </data>
+  <data name="Slang_TypeDecl_InterfacePartialAccessorDefault" xml:space="preserve">
+    <value>インターフェイスの {0} の accessor に既定の実装を書く場合は、すべての accessor に書いてください ({1} に本体がありません)。</value>
+  </data>
+  <data name="Slang_TypeDecl_InterfacePropertyBodyNotAllowed" xml:space="preserve">
+    <value>インターフェイスの {0} の要件 ({1}) に、本体は書けません。</value>
+  </data>
+  <data name="Slang_TypeDecl_CapabilityNotAllowed" xml:space="preserve">
+    <value>'{0}' は、インターフェイスの要件で許されない機能 {1} を使用しています ({2} だけを使用できます)。</value>
+  </data>
+  <data name="Slang_TypeDecl_ClassInheritsStruct" xml:space="preserve">
+    <value>class が継承できるのは class かインターフェイスです ({0} は構造体です)。</value>
+  </data>
+  <data name="Slang_TypeDecl_StructInheritsClass" xml:space="preserve">
+    <value>構造体は class ({0}) を継承できません。</value>
+  </data>
+  <data name="Slang_TypeDecl_StructInheritsNonInterface2026" xml:space="preserve">
+    <value>#lang 2026 の構造体は、インターフェイスでない型 ({0}) を継承できません。</value>
+  </data>
+  <data name="Slang_TypeDecl_MultipleBaseStructs" xml:space="preserve">
+    <value>構造体が継承できる構造体は 1 つだけです ({0} は 2 つ目の構造体です)。</value>
+  </data>
+  <data name="Slang_TypeDecl_BaseStructMustBeFirst" xml:space="preserve">
+    <value>基底の構造体 {0} は、継承の並びの最初に書いてください。</value>
+  </data>
+  <data name="Slang_TypeDecl_AccessorParamsOnlySet" xml:space="preserve">
+    <value>{0} には仮引数を書けません (仮引数を書けるのは set だけです)。</value>
+  </data>
+  <data name="Slang_TypeDecl_SetSingleParam" xml:space="preserve">
+    <value>set の仮引数は 1 つだけです。</value>
+  </data>
+  <data name="Slang_TypeDecl_AccessorParamNeedsType" xml:space="preserve">
+    <value>仮引数 '{0}' には型を書いてください (set(float v) か set(v : float))。</value>
+  </data>
+  <data name="Slang_TypeDecl_SetParamTypeMismatch" xml:space="preserve">
+    <value>set の仮引数の型 ({0}) が、property の型 ({1}) と違います。</value>
+  </data>
+  <data name="Slang_TypeDecl_MissingInterfaceReq" xml:space="preserve">
+    <value>{0} に、インターフェイスの要件 '{1}' がありません。</value>
+  </data>
+  <data name="Slang_TypeDecl_MutatingMismatch" xml:space="preserve">
+    <value>インターフェイスの要件 '{0}' は [mutating] でないので、[mutating] のメソッドで満たせません。</value>
+  </data>
+  <data name="Slang_TypeDecl_StaticReqMismatch" xml:space="preserve">
+    <value>インターフェイスの要件 '{0}' は static なので、static でないメソッドで満たせません。</value>
+  </data>
+  <data name="Slang_TypeDecl_NonStaticReqMismatch" xml:space="preserve">
+    <value>インターフェイスの要件 '{0}' は static でないので、static のメソッドで満たせません。</value>
+  </data>
+  <data name="Slang_TypeDecl_ThrowsMismatch" xml:space="preserve">
+    <value>インターフェイスの要件 '{0}' は throws でないので、throws のメソッドで満たせません。</value>
+  </data>
+  <data name="Slang_TypeDecl_NonEmptyMismatch" xml:space="preserve">
+    <value>インターフェイスの要件 '{0}' と、where nonempty(…) の制約が合いません。要件と同じ制約を書いてください。</value>
+  </data>
+  <data name="Slang_TypeDecl_StrongerConstraint" xml:space="preserve">
+    <value>インターフェイスの要件 '{0}' に無い制約 ({1}) を、型の仮引数に書いています。要件より強い制約では満たせません。</value>
+  </data>
+  <data name="Slang_TypeDecl_OverrideNoBase" xml:space="preserve">
+    <value>override の '{0}' に当たるメソッド (同じ名前と仮引数の数) が、基底にありません。</value>
+  </data>
+  <data name="Slang_TypeDecl_MissingOverride" xml:space="preserve">
+    <value>'{0}' はインターフェイスの既定の実装を置き換えるので、override を書いてください。</value>
+  </data>
+  <data name="Slang_TypeDecl_FixAddOverride" xml:space="preserve">
+    <value>override を付ける</value>
+  </data>
+</root>

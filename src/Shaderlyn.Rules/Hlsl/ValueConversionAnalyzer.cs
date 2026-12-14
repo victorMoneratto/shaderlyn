@@ -217,7 +217,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
         {
             if (reported.Add(location))
             {
-                Report(context, function.Name, returnType, "値を返す return がありません", location);
+                Report(context, function.Name, returnType, SR.Hlsl_ValConv_NoReturningStatement, location);
             }
 
             return;
@@ -237,7 +237,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
             HlslRuleDescriptors.MissingReturn,
             location,
             $"{name}\u0001{returnType}",
-            when => [name, returnType, when.IsAlways ? string.Empty : $" (構成：{when} のとき)"]);
+            when => [name, returnType, when.IsAlways ? string.Empty : SR.FormatHlsl_VariantParenSuffix(when)]);
     }
 
     /// <summary>この木の展開が、関数の本体の中の <c>#error</c> に到達したかを判定する。</summary>
@@ -369,7 +369,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
                 continue;
             }
 
-            string target = $"{declaration.Type.Name} の '{variable.Name}'";
+            string target = SR.FormatHlsl_TypeOfVariable(declaration.Type.Name, variable.Name);
 
             // 波括弧による初期化は、型ではなく要素の個数で見る。
             // GLSL の空の波括弧 (S s = { };) は、すべてを 0 にする初期化である (GL_EXT_null_initializer)。拡張が要るかは別の検査が見る。
@@ -455,7 +455,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
             }
 
             return elements.OfType<InitializerListExpressionSyntax>()
-                .Select(element => FindGlslListMismatch(types, structs, element, type, -1, $"{what} の要素", depth + 1))
+                .Select(element => FindGlslListMismatch(types, structs, element, type, -1, SR.FormatHlsl_ValConv_InitElementOf(what), depth + 1))
                 .FirstOrDefault(found => found is not null);
         }
 
@@ -467,7 +467,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
                 case ShaderNumericKind.Matrix:
                     if (elements.Length != shape.Rows)
                     {
-                        return (list, elements.Length, shape.Rows, $"{what} の列");
+                        return (list, elements.Length, shape.Rows, SR.FormatHlsl_ValConv_InitColumnOf(what));
                     }
 
                     foreach (InitializerListExpressionSyntax column in elements.OfType<InitializerListExpressionSyntax>())
@@ -476,14 +476,14 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
 
                         if (wrote != shape.Columns)
                         {
-                            return (column, wrote, shape.Columns, $"{what} の列の成分");
+                            return (column, wrote, shape.Columns, SR.FormatHlsl_ValConv_InitColumnComponentOf(what));
                         }
                     }
 
                     return null;
 
                 case ShaderNumericKind.Vector:
-                    return elements.Length != shape.Rows * shape.Columns ? (list, elements.Length, shape.Rows * shape.Columns, $"{what} の成分") : null;
+                    return elements.Length != shape.Rows * shape.Columns ? (list, elements.Length, shape.Rows * shape.Columns, SR.FormatHlsl_ValConv_InitComponentOf(what)) : null;
 
                 default:
                     return null;
@@ -499,7 +499,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
 
         if (elements.Length != fields.Length)
         {
-            return (list, elements.Length, fields.Length, $"{what} のメンバー");
+            return (list, elements.Length, fields.Length, SR.FormatHlsl_ValConv_InitMemberOf(what));
         }
 
         for (int i = 0; i < fields.Length; i++)
@@ -509,7 +509,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
                 VariableDeclaratorSyntax field = fields[i].Field;
                 int length = field.IsArray ? (field.ArrayDimensions == 1 && field.TryGetArrayLength(out int n) ? n : -2) : -1;
 
-                if (FindGlslListMismatch(types, structs, nested, fields[i].Type, length, $"{what} のメンバー '{field.Name}'", depth + 1) is { } found)
+                if (FindGlslListMismatch(types, structs, nested, fields[i].Type, length, SR.FormatHlsl_ValConv_InitNamedMemberOf(what, field.Name), depth + 1) is { } found)
                 {
                     return found;
                 }
@@ -641,7 +641,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
         // 宣言がある構成のどれでも食い違うなら、宣言の条件で示す。
         // 構成ごとに複製した文 (条件の巻き上げ) は、どれも同じ位置にあるので、条件が無いとどの複製の話か分からない。
         SymbolCondition shown = conditions.Simplify(failed == considered ? declared : mismatched);
-        string where = shown.IsAlways ? string.Empty : $" (構成：{shown} のとき)";
+        string where = shown.IsAlways ? string.Empty : SR.FormatHlsl_VariantParenSuffix(shown);
 
         reported.Add(location);
         context.ReportDiagnostic(Diagnostic.Create(
@@ -961,7 +961,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
                     HlslRuleDescriptors.ValueNotConvertible,
                     location,
                     $"{targetType}\u0001{valueType}",
-                    when => [targetType, valueType, when.IsAlways ? string.Empty : $"構成：{when} のとき、代入先は {targetType} です。"],
+                    when => [targetType, valueType, when.IsAlways ? string.Empty : SR.FormatHlsl_ValConv_AssignTargetInVariant(when, targetType)],
                     withTreeConfiguration: false);
 
                 return;
@@ -983,7 +983,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
                 HlslRuleDescriptors.ConditionalTruncation,
                 location,
                 $"{value}\u0001{finding.Value}\u0001{finding.Target}",
-                when => [DescribeAssumption(when), value, finding.Value, $"代入先の {finding.Target}"],
+                when => [DescribeAssumption(when), value, finding.Value, SR.FormatHlsl_ValConv_AssignTarget(finding.Target)],
                 withTreeConfiguration: false);
         }
     }
@@ -1128,7 +1128,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
     /// <param name="assumption">対象の構成。</param>
     /// <returns>画面に出す文字列。</returns>
     private static string DescribeAssumption(SymbolCondition assumption)
-        => assumption.IsAlways ? "どの構成でも" : $"構成：{assumption} のとき";
+        => assumption.IsAlways ? SR.Hlsl_ValConv_AnyVariant : SR.FormatHlsl_ValConv_InVariant(assumption);
 
     /// <summary>渡している値を文言にする。</summary>
     /// <param name="value">対象の値。</param>
@@ -1137,7 +1137,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
     /// 長い式をそのまま載せると読めなくなる。名前で指せるときだけ名前を出す。
     /// </remarks>
     private static string DescribeValue(ExpressionSyntax value)
-        => value is IdentifierExpressionSyntax identifier ? $"'{identifier.Name}'" : "この値";
+        => value is IdentifierExpressionSyntax identifier ? $"'{identifier.Name}'" : SR.Hlsl_ValConv_ThisValue;
 
     /// <summary>
     /// 「どの構成でそうなるか」の注記を作る。
@@ -1154,7 +1154,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
     private static string DescribeNote(ConfigurationFinding finding)
         => finding.Assumption.IsAlways
             ? string.Empty
-            : $"構成：{finding.Assumption} のとき、この式は {finding.ValueType} です。";
+            : SR.FormatHlsl_ValConv_ExprTypeInVariant(finding.Assumption, finding.ValueType);
 
     /// <summary><c>return</c> を検査する。</summary>
     /// <param name="context">解析コンテキスト。</param>
@@ -1184,7 +1184,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
             // 値を返す関数が、値なしで return している。
             if (!isVoid && reported.Add(location))
             {
-                Report(context, function.Name, returnType, "値を返していません", location);
+                Report(context, function.Name, returnType, SR.Hlsl_ValConv_ReturningNoValue, location);
             }
 
             return;
@@ -1201,7 +1201,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
 
             if (reported.Add(location))
             {
-                Report(context, function.Name, returnType, "値を返しています", location);
+                Report(context, function.Name, returnType, SR.Hlsl_ValConv_ReturningAValue, location);
             }
 
             return;
@@ -1221,7 +1221,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
             return;
         }
 
-        Report(context, function.Name, returnType, $"{valueType} を返しています", location);
+        Report(context, function.Name, returnType, SR.FormatHlsl_ValConv_ReturningType(valueType), location);
     }
 
     /// <summary>
@@ -1292,7 +1292,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
                 HlslRuleDescriptors.ReturnNotConvertible,
                 location,
                 $"{name}\u0001{returnType}\u0001{finding.ValueType}",
-                when => [name, returnType, $"{finding.ValueType} を返しています", DescribeNote(finding with { Assumption = when })],
+                when => [name, returnType, SR.FormatHlsl_ValConv_ReturningType(finding.ValueType), DescribeNote(finding with { Assumption = when })],
                 withTreeConfiguration: false);
 
             return;
@@ -1308,7 +1308,7 @@ internal sealed class ValueConversionAnalyzer : SemanticRuleAnalyzer
                 HlslRuleDescriptors.ConditionalTruncation,
                 valueLocation,
                 $"{shown}\u0001{finding.ValueType}\u0001{returnType}",
-                when => [DescribeAssumption(when), shown, finding.ValueType, $"戻り値の {returnType}"],
+                when => [DescribeAssumption(when), shown, finding.ValueType, SR.FormatHlsl_ValConv_ReturnTarget(returnType)],
                 withTreeConfiguration: false);
         }
     }

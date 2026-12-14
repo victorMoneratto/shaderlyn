@@ -77,7 +77,7 @@ internal sealed class GlslComputeDerivativeAnalyzer : SemanticRuleAnalyzer
 
             // どちらの拡張も無ければ、組み込み関数の拡張の検査 (GlslBuiltinRequirementAnalyzer) が報告する。
             if (requirement.Stage != GlslShaderStage.Compute && requirement.IsOn("GL_NV_compute_shader_derivatives", callee.Identifier)
-                && !requirement.RequireExtensions(callee.Identifier, [Khr], $"タスクとメッシュのシェーダーの '{callee.Name}'"))
+                && !requirement.RequireExtensions(callee.Identifier, [Khr], SR.FormatGlslA_ComputeDeriv_TaskMeshFunc(callee.Name)))
             {
                 continue;
             }
@@ -87,7 +87,7 @@ internal sealed class GlslComputeDerivativeAnalyzer : SemanticRuleAnalyzer
                 && !groups.Any(g => ReferenceEquals(g.Name.Source, program.Tree.Text) && g.Name.Span.Start < callee.Identifier.Span.Start))
             {
                 requirement.Report(GlslRuleDescriptors.LayoutRequired, callee.Identifier,
-                    $"GL_KHR_compute_shader_derivatives を有効にしたら、'{callee.Name}' より前に layout(derivative_group_quadsKHR) in; か layout(derivative_group_linearKHR) in; を書いてください。");
+                    SR.FormatGlslA_ComputeDeriv_LayoutBeforeCall(callee.Name));
             }
         }
 
@@ -102,7 +102,7 @@ internal sealed class GlslComputeDerivativeAnalyzer : SemanticRuleAnalyzer
 
         if (requirement.Extensions.IsOn(Khr, null) && !groups.Any(g => g.Id.EndsWith("khr", StringComparison.Ordinal)))
         {
-            requirement.Report(GlslRuleDescriptors.LayoutRequired, end, "GL_KHR_compute_shader_derivatives を有効にしたら、derivative_group_quadsKHR か derivative_group_linearKHR の layout が必要です。");
+            requirement.Report(GlslRuleDescriptors.LayoutRequired, end, SR.GlslA_ComputeDeriv_LayoutRequired);
         }
 
         if (groups.Length == 0)
@@ -122,12 +122,12 @@ internal sealed class GlslComputeDerivativeAnalyzer : SemanticRuleAnalyzer
         {
             if (!Specialized("local_size_x") && x % 2 != 0 || !Specialized("local_size_y") && y % 2 != 0)
             {
-                requirement.Report(GlslRuleDescriptors.LayoutRequired, end, "derivative_group_quads では、local_size_x と local_size_y を 2 の倍数にしなければなりません。");
+                requirement.Report(GlslRuleDescriptors.LayoutRequired, end, SR.GlslA_ComputeDeriv_QuadsMultipleOf2);
             }
         }
         else if (!Specialized("local_size_x") && !Specialized("local_size_y") && !Specialized("local_size_z") && x * y * z % 4 != 0)
         {
-            requirement.Report(GlslRuleDescriptors.LayoutRequired, end, "derivative_group_linear では、ワークグループの大きさ (local_size_x × local_size_y × local_size_z) を 4 の倍数にしなければなりません。");
+            requirement.Report(GlslRuleDescriptors.LayoutRequired, end, SR.GlslA_ComputeDeriv_LinearMultipleOf4);
         }
     }
 }

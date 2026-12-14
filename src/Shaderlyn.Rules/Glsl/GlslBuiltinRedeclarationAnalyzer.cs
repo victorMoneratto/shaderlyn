@@ -146,13 +146,13 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (!RedeclarableBlocks.Contains(name))
             {
-                Report(requirement, at, name, "再宣言できるブロックは gl_PerVertex などの決まったものだけです。");
+                Report(requirement, at, name, SR.GlslA_BuiltinRedecl_BlockNotRedeclarable);
                 continue;
             }
 
             if (instance is not null && !instance.Name.StartsWith("gl_", StringComparison.Ordinal))
             {
-                Report(requirement, at, name, $"インスタンスの名前 '{instance.Name}' は組み込みのもの (gl_in など) にしてください。");
+                Report(requirement, at, name, SR.FormatGlslA_BuiltinRedecl_InstanceMustBeBuiltin(instance.Name));
                 continue;
             }
 
@@ -165,7 +165,7 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (instance is not null && types.Builtins.GetVariables(instance.Name).IsEmpty)
             {
-                Report(requirement, at, name, $"このバージョンとステージには、再宣言する組み込みのブロック '{instance.Name}' がありません。");
+                Report(requirement, at, name, SR.FormatGlslA_BuiltinRedecl_BlockNotInStage(instance.Name));
                 continue;
             }
 
@@ -173,20 +173,20 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 if (types.Builtins.GetVariables(declared[0].Name).IsEmpty)
                 {
-                    Report(requirement, at, name, $"このバージョンとステージには、メンバー '{declared[0].Name}' を持つ組み込みのブロックがありません。");
+                    Report(requirement, at, name, SR.FormatGlslA_BuiltinRedecl_MemberBlockNotInStage(declared[0].Name));
                     continue;
                 }
 
                 if (name == "gl_PerVertex" && !PerVertexMembers.Contains(declared[0].Name))
                 {
-                    Report(requirement, at, name, $"'{declared[0].Name}' はブロックのメンバーではありません。");
+                    Report(requirement, at, name, SR.FormatGlslA_BuiltinRedecl_NotBlockMember(declared[0].Name));
                     continue;
                 }
             }
 
             if (!redeclared.Add(instance?.Name ?? $"{storage} {name}"))
             {
-                Report(requirement, at, name, "組み込みのブロックは 1 度しか再宣言できません。");
+                Report(requirement, at, name, SR.GlslA_BuiltinRedecl_BlockOnlyOnce);
                 continue;
             }
 
@@ -195,7 +195,7 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
             if (instance is { Name: "gl_in" } && requirement.Stage == GlslShaderStage.Geometry
                 && program.Tree.Root.DescendantNodesAndSelf().OfType<IdentifierExpressionSyntax>().Any(u => u.Name == instance.Name && IsBefore(u.Identifier, at)))
             {
-                Report(requirement, at, name, $"'{instance.Name}' を使用した後には再宣言できません。");
+                Report(requirement, at, name, SR.FormatGlslA_BuiltinRedecl_InstanceUsedBefore(instance.Name));
                 continue;
             }
 
@@ -216,18 +216,18 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
 
                 if (builtinType is null)
                 {
-                    Report(requirement, at, name, $"組み込みのブロックに無いメンバー '{member.Name}' があります。");
+                    Report(requirement, at, name, SR.FormatGlslA_BuiltinRedecl_ExtraBlockMember(member.Name));
                     continue;
                 }
 
                 if (member.Parent is VariableDeclarationSyntax memberDeclaration && ElementType(builtinType) != memberDeclaration.Type.Name)
                 {
-                    Report(requirement, member.NameToken, member.Name, $"メンバーの型は {ElementType(builtinType)} のままにしてください。");
+                    Report(requirement, member.NameToken, member.Name, SR.FormatGlslA_BuiltinRedecl_MemberKeepType(ElementType(builtinType)));
                 }
 
                 if (builtinType.Contains('[', StringComparison.Ordinal) != member.IsArray)
                 {
-                    Report(requirement, member.NameToken, member.Name, "メンバーを配列にするかどうかは変えられません。");
+                    Report(requirement, member.NameToken, member.Name, SR.GlslA_BuiltinRedecl_MemberKeepArray);
                 }
             }
 
@@ -244,7 +244,7 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
                         && compilation.IsReportable(use.Identifier)
                         && types.Builtins.GetVariables(use.Name).Any(v => v.Storage == "out"))
                     {
-                        Report(requirement, use.Identifier, use.Name, "再宣言した gl_PerVertex に含めなかったメンバーは使用できません。");
+                        Report(requirement, use.Identifier, use.Name, SR.GlslA_BuiltinRedecl_PerVertexOmittedMember);
                     }
                 }
             }
@@ -276,7 +276,7 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
 
         if (!builtins.Any(b => ElementType(b.Type) == declaredType))
         {
-            yield return $"型は {ElementType(builtins[0].Type)} のままにしてください。";
+            yield return SR.FormatGlslA_BuiltinRedecl_KeepType(ElementType(builtins[0].Type));
         }
 
         bool firstRedeclaration = state.Redeclared.Add(name);
@@ -289,39 +289,39 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (usedBefore)
             {
-                yield return "使用した後には再宣言できません。";
+                yield return SR.GlslA_BuiltinRedecl_UsedBefore;
             }
 
             if (qualifiers.HasLayout)
             {
-                yield return "layout を書けません。";
+                yield return SR.GlslA_BuiltinRedecl_NoLayout;
             }
 
             if (qualifiers.HasMemoryOrAuxiliary || !expectedStorage)
             {
-                yield return "記憶域・メモリ・補助の修飾子を変えられません。";
+                yield return SR.GlslA_BuiltinRedecl_NoStorageMemoryAuxChange;
             }
 
             if (qualifiers.Flat || qualifiers.NoPerspective || !expectedStorage)
             {
-                yield return "補間の修飾子を変えられません。";
+                yield return SR.GlslA_BuiltinRedecl_NoInterpChange;
             }
         }
         else if (Colors.Contains(name))
         {
             if (declarator.IsArray)
             {
-                yield return "配列にできません。";
+                yield return SR.GlslA_BuiltinRedecl_NoArray;
             }
 
             if (qualifiers.HasLayout)
             {
-                yield return "layout を書けません。";
+                yield return SR.GlslA_BuiltinRedecl_NoLayout;
             }
 
             if (qualifiers.HasMemoryOrAuxiliary || !builtins.Any(b => qualifiers.Storage == b.Storage))
             {
-                yield return "記憶域・メモリ・補助の修飾子を変えられません。補間の修飾子だけを変えられます。";
+                yield return SR.GlslA_BuiltinRedecl_OnlyInterpChange;
             }
         }
         else if (name is "gl_TexCoord" or "gl_ClipDistance" or "gl_CullDistance")
@@ -329,7 +329,7 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
             if (qualifiers.HasLayout || qualifiers.HasMemoryOrAuxiliary || qualifiers.Flat || qualifiers.NoPerspective
                 || !builtins.Any(b => qualifiers.Storage == b.Storage))
             {
-                yield return "修飾子を変えられません。";
+                yield return SR.GlslA_BuiltinRedecl_NoQualifierChange;
             }
 
             // 大きさを書いた後は、違う大きさにできない (declareVariable の「redeclaration of array with size」)。
@@ -340,12 +340,12 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
 
                 if (length > limit)
                 {
-                    yield return $"大きさは {limitName} ({limit}) 以下でなければなりません。";
+                    yield return SR.FormatGlslA_BuiltinRedecl_SizeExceedsLimit(limitName, limit);
                 }
 
                 if (state.Sizes.TryGetValue(name, out int previous) && previous != length)
                 {
-                    yield return $"前の再宣言で大きさを {previous} にしています。";
+                    yield return SR.FormatGlslA_BuiltinRedecl_SizeMismatch(previous);
                 }
 
                 state.Sizes.TryAdd(name, length);
@@ -355,17 +355,17 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
         {
             if (firstRedeclaration && usedBefore)
             {
-                yield return "使用した後には再宣言できません。";
+                yield return SR.GlslA_BuiltinRedecl_UsedBefore;
             }
 
             if (qualifiers.Flat || qualifiers.NoPerspective || qualifiers.HasMemoryOrAuxiliary)
             {
-                yield return "layout だけを変えられます。";
+                yield return SR.GlslA_BuiltinRedecl_OnlyLayoutChange;
             }
 
             if (!qualifiers.IsInput)
             {
-                yield return "記憶域は in のままにしてください。";
+                yield return SR.GlslA_BuiltinRedecl_KeepStorageIn;
             }
 
             bool upperLeft = qualifiers.Layout.Contains("origin_upper_left");
@@ -373,7 +373,7 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (!firstRedeclaration && (upperLeft != state.OriginUpperLeft || pixelCenter != state.PixelCenterInteger))
             {
-                yield return "前の再宣言と同じ layout (origin_upper_left・pixel_center_integer) にしてください。";
+                yield return SR.GlslA_BuiltinRedecl_FragCoordLayoutMismatch;
             }
 
             state.OriginUpperLeft |= upperLeft;
@@ -383,50 +383,50 @@ internal sealed class GlslBuiltinRedeclarationAnalyzer : SemanticRuleAnalyzer
         {
             if (!qualifiers.Layout.Contains("override_coverage"))
             {
-                yield return "layout(override_coverage) を付けた場合だけ再宣言できます (GL_NV_sample_mask_override_coverage)。";
+                yield return SR.GlslA_BuiltinRedecl_SampleMaskOverrideCoverage;
             }
         }
         else if (name == "gl_Layer")
         {
             if (!qualifiers.Layout.Contains("viewport_relative") && !qualifiers.Layout.Contains("secondary_view_offset"))
             {
-                yield return "layout(viewport_relative) か layout(secondary_view_offset = …) を付けた場合だけ再宣言できます。";
+                yield return SR.GlslA_BuiltinRedecl_LayerLayoutRequired;
             }
         }
         else if (name == "gl_PrimitiveIndicesNV")
         {
             if (qualifiers.HasLayout)
             {
-                yield return "layout を書けません。";
+                yield return SR.GlslA_BuiltinRedecl_NoLayout;
             }
 
             if (!qualifiers.IsOutput)
             {
-                yield return "記憶域は out のままにしてください。";
+                yield return SR.GlslA_BuiltinRedecl_KeepStorageOut;
             }
         }
         else if (name == "gl_FragDepth")
         {
             if (qualifiers.Flat || qualifiers.NoPerspective || qualifiers.HasMemoryOrAuxiliary)
             {
-                yield return "layout だけを変えられます。";
+                yield return SR.GlslA_BuiltinRedecl_OnlyLayoutChange;
             }
 
             if (!qualifiers.IsOutput)
             {
-                yield return "記憶域は out のままにしてください。";
+                yield return SR.GlslA_BuiltinRedecl_KeepStorageOut;
             }
 
             if (qualifiers.Layout.FirstOrDefault(l => l.StartsWith("depth_", StringComparison.Ordinal)) is { } depth)
             {
                 if (usedBefore)
                 {
-                    yield return "depth の layout を書く場合は、使用する前に再宣言してください。";
+                    yield return SR.GlslA_BuiltinRedecl_DepthLayoutBeforeUse;
                 }
 
                 if (state.Depth is { } previous && previous != depth)
                 {
-                    yield return $"前の再宣言の depth ({previous}) と同じにしてください。";
+                    yield return SR.FormatGlslA_BuiltinRedecl_DepthLayoutMismatch(previous);
                 }
 
                 state.Depth ??= depth;

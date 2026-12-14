@@ -79,8 +79,7 @@ internal sealed class GlslWorkGroupSizeAnalyzer : SemanticRuleAnalyzer
                     && ReferenceEquals(use.Identifier.Source, program.Tree.Text)
                     && (declared is not { } at || use.Identifier.Span.Start < at))
                 {
-                    requirement.Report(GlslRuleDescriptors.LayoutRequired, use.Identifier,
-                        "gl_WorkGroupSize を読み取る前に、ワークグループの大きさ (layout(local_size_x = …) in;) を宣言してください。");
+                    requirement.Report(GlslRuleDescriptors.LayoutRequired, use.Identifier, SR.GlslB_WorkGroupSizeBeforeRead);
                 }
             }
         }
@@ -107,7 +106,7 @@ internal sealed class GlslWorkGroupSizeAnalyzer : SemanticRuleAnalyzer
 
             if (layouts.Any(t => t.Contains("post_depth_coverage")) && !layouts.Any(t => t.Contains("early_fragment_tests")))
             {
-                requirement.Report(GlslRuleDescriptors.LayoutRequired, main.NameToken, "post_depth_coverage を書いたら、layout(early_fragment_tests) in; も書いてください。");
+                requirement.Report(GlslRuleDescriptors.LayoutRequired, main.NameToken, SR.GlslB_PostDepthCoverageNeedsEarlyTests);
             }
         }
 
@@ -118,7 +117,7 @@ internal sealed class GlslWorkGroupSizeAnalyzer : SemanticRuleAnalyzer
 
             if (sharedBlock && sharedVariable)
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, main.NameToken, "shared の変数は、ブロックの中と外に混ぜられません。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, main.NameToken, SR.GlslB_SharedBlockAndVarMixed);
             }
         }
     }
@@ -132,8 +131,8 @@ internal sealed class GlslWorkGroupSizeAnalyzer : SemanticRuleAnalyzer
     {
         (string storage, Func<ImmutableArray<ShaderSyntaxToken>, (ShaderSyntaxToken At, long Size)?> sizeOf, string what) = requirement.Stage switch
         {
-            GlslShaderStage.Geometry => ("in", (Func<ImmutableArray<ShaderSyntaxToken>, (ShaderSyntaxToken, long)?>)PrimitiveSize, "入力のプリミティブの頂点の数"),
-            GlslShaderStage.TessellationControl => ("out", OutputVertices, "出力のパッチの頂点の数 (vertices)"),
+            GlslShaderStage.Geometry => ("in", (Func<ImmutableArray<ShaderSyntaxToken>, (ShaderSyntaxToken, long)?>)PrimitiveSize, SR.GlslB_WorkGroupInputPrimitiveVertices),
+            GlslShaderStage.TessellationControl => ("out", OutputVertices, SR.GlslB_WorkGroupOutputPatchVertices),
             _ => ("", _ => null, ""),
         };
 
@@ -180,7 +179,7 @@ internal sealed class GlslWorkGroupSizeAnalyzer : SemanticRuleAnalyzer
                 ShaderSyntaxToken own = node is VariableDeclarationSyntax ? declarator.NameToken : modifiers[0];
                 ShaderSyntaxToken at = declarator.NameToken.Span.Start < declared.At.Span.Start ? declared.At : own;
                 requirement.Report(GlslRuleDescriptors.InvalidLayoutValue, at,
-                    $"'{declarator.Name}' の配列の大きさ ({length}) が、{what} ({declared.Size}) と違います。");
+                    SR.FormatGlslB_WorkGroupArraySizeMismatch(declarator.Name, length, what, declared.Size));
             }
         }
     }
@@ -260,17 +259,17 @@ internal sealed class GlslWorkGroupSizeAnalyzer : SemanticRuleAnalyzer
         switch (requirement.Stage)
         {
             case GlslShaderStage.TessellationControl when !Declares("out", "vertices"):
-                Require("テッセレーションの制御シェーダーには、出力のパッチの頂点の数 (layout(vertices = …) out;) が必要です。");
+                Require(SR.GlslB_StageLayoutTessControlVerticesRequired);
                 break;
 
             case GlslShaderStage.TessellationEvaluation when !Declares("in", "triangles", "quads", "isolines"):
-                Require("テッセレーションの評価シェーダーには、入力のプリミティブ (layout(triangles) in; など) が必要です。");
+                Require(SR.GlslB_StageLayoutTessEvalPrimitiveRequired);
                 break;
 
             case GlslShaderStage.Geometry:
                 if (!Declares("in", "points", "lines", "lines_adjacency", "triangles", "triangles_adjacency"))
                 {
-                    Require("ジオメトリシェーダーには、入力のプリミティブ (layout(triangles) in; など) が必要です。");
+                    Require(SR.GlslB_StageLayoutGeometryInputPrimitiveRequired);
                 }
 
                 // passthrough の入力 (GL_NV_geometry_shader_passthrough) があれば、出力のプリミティブと max_vertices は決まる。
@@ -284,12 +283,12 @@ internal sealed class GlslWorkGroupSizeAnalyzer : SemanticRuleAnalyzer
 
                 if (!Declares("out", "points", "line_strip", "triangle_strip"))
                 {
-                    Require("ジオメトリシェーダーには、出力のプリミティブ (layout(triangle_strip) out; など) が必要です。");
+                    Require(SR.GlslB_StageLayoutGeometryOutputPrimitiveRequired);
                 }
 
                 if (!Declares("out", "max_vertices"))
                 {
-                    Require("ジオメトリシェーダーには、layout(max_vertices = …) out; が必要です。");
+                    Require(SR.GlslB_StageLayoutGeometryMaxVerticesRequired);
                 }
 
                 break;

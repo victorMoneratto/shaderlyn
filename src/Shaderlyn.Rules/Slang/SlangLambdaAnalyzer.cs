@@ -139,13 +139,13 @@ internal sealed class SlangLambdaAnalyzer : SemanticRuleAnalyzer
                             || tokens[j - 1].Kind is ShaderSyntaxKind.PlusPlusToken or ShaderSyntaxKind.MinusMinusToken)
                         && !(tokens[j + 1].Kind == ShaderSyntaxKind.EqualsToken && j + 2 < bodyClose && tokens[j + 2].Kind == ShaderSyntaxKind.EqualsToken))
                     {
-                        Report(SlangRuleDescriptors.NotWritable, token, $"ラムダ式に取り込んだ '{token.Text}' は書き換えられません。");
+                        Report(SlangRuleDescriptors.NotWritable, token, SR.FormatSlang_Lambda_CapturedNotWritable(token.Text));
                     }
 
                     // RayQuery q を取り込む
                     if (local && NonCopyable.Contains(outer[token.Text]) && captured.Add(token.Text))
                     {
-                        Report(SlangRuleDescriptors.LambdaForm, token, $"コピーできない型 ({outer[token.Text]}) の '{token.Text}' は、ラムダ式に取り込めません。");
+                        Report(SlangRuleDescriptors.LambdaForm, token, SR.FormatSlang_Lambda_CannotCaptureNonCopyable(outer[token.Text], token.Text));
                     }
 
                     // return 1; と return 3.0; (戻り値の型の食い違い)
@@ -158,7 +158,7 @@ internal sealed class SlangLambdaAnalyzer : SemanticRuleAnalyzer
                         if (returnsInteger && returnsFloating && !reportedReturn)
                         {
                             reportedReturn = true;
-                            Report(SlangRuleDescriptors.LambdaForm, token, "ラムダ式の return の値の型 (整数と浮動小数) が一致しません。どちらかにそろえてください。");
+                            Report(SlangRuleDescriptors.LambdaForm, token, SR.Slang_Lambda_ReturnTypeMismatch);
                         }
                     }
                 }

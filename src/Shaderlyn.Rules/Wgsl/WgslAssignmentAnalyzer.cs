@@ -63,7 +63,7 @@ internal sealed class WgslAssignmentAnalyzer : SemanticRuleAnalyzer
                 && address.GetLocation() is { } addressLocation)
             {
                 context.ReportDiagnostic(Diagnostic.Create(
-                    WgslRuleDescriptors.NotAddressable, addressLocation, $"ベクトルの成分 {Describe(address.Operand)} のアドレスは取れません。"));
+                    WgslRuleDescriptors.NotAddressable, addressLocation, SR.FormatWgsl_Assign_CannotTakeAddressOfVectorComponent(Describe(address.Operand))));
             }
         }
     }
@@ -84,7 +84,7 @@ internal sealed class WgslAssignmentAnalyzer : SemanticRuleAnalyzer
                 case MemberAccessExpressionSyntax member:
                     if (member.Name.Length > 1 && IsVector(binder, member.Target))
                     {
-                        return "WGSL ではスウィズルに代入できません。成分ごとに代入してください";
+                        return SR.Wgsl_Assign_CannotAssignSwizzle;
                     }
 
                     current = member.Target;
@@ -102,7 +102,7 @@ internal sealed class WgslAssignmentAnalyzer : SemanticRuleAnalyzer
                     return WhyNotWritable(binder.ResolveName(identifier));
 
                 case LiteralExpressionSyntax or BinaryExpressionSyntax or InvocationExpressionSyntax or PrefixUnaryExpressionSyntax:
-                    return "変数でない値です";
+                    return SR.Wgsl_Assign_NotAVariable;
 
                 default:
                     return null;
@@ -121,7 +121,7 @@ internal sealed class WgslAssignmentAnalyzer : SemanticRuleAnalyzer
         switch (candidate.Declarator)
         {
             case ParameterSyntax:
-                return "関数の仮引数は書き換えられません";
+                return SR.Wgsl_Assign_ParameterReadOnly;
 
             case VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax declaration }:
                 ImmutableArray<ShaderSyntaxToken> modifiers = declaration.ModifierTokens;
@@ -136,7 +136,7 @@ internal sealed class WgslAssignmentAnalyzer : SemanticRuleAnalyzer
 
                 if (kind is "let" or "const" or "override")
                 {
-                    return $"{kind} の値は書き換えられません。書き換える場合は var で宣言してください";
+                    return SR.FormatWgsl_Assign_ImmutableDeclaration(kind);
                 }
 
                 // var<uniform> と、read_write でない var<storage>。
@@ -144,8 +144,8 @@ internal sealed class WgslAssignmentAnalyzer : SemanticRuleAnalyzer
 
                 return space switch
                 {
-                    ["uniform", ..] => "var<uniform> の変数は読み取りだけです",
-                    ["storage"] or ["storage", "read"] => "読み取りだけの var<storage> の変数です。書き込む場合は var<storage, read_write> にしてください",
+                    ["uniform", ..] => SR.Wgsl_Assign_UniformReadOnly,
+                    ["storage"] or ["storage", "read"] => SR.Wgsl_Assign_StorageReadOnly,
                     _ => null,
                 };
 

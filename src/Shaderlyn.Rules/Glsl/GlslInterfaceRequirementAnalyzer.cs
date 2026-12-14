@@ -92,14 +92,14 @@ internal sealed partial class GlslInterfaceRequirementAnalyzer : SemanticRuleAna
             switch (modifier.Text)
             {
                 case "in":
-                    requirement.ProfileRequires(modifier, GlslProfileMask.None, 130, [], "ステージの入力の in");
-                    requirement.ProfileRequires(modifier, GlslProfileMask.Es, 300, [], "ステージの入力の in");
+                    requirement.ProfileRequires(modifier, GlslProfileMask.None, 130, [], SR.GlslA_Interface_StageInputIn);
+                    requirement.ProfileRequires(modifier, GlslProfileMask.Es, 300, [], SR.GlslA_Interface_StageInputIn);
                     input = true;
                     break;
 
                 case "out":
-                    requirement.ProfileRequires(modifier, GlslProfileMask.None, 130, [], "ステージの出力の out");
-                    requirement.ProfileRequires(modifier, GlslProfileMask.Es, 300, [], "ステージの出力の out");
+                    requirement.ProfileRequires(modifier, GlslProfileMask.None, 130, [], SR.GlslA_Interface_StageOutputOut);
+                    requirement.ProfileRequires(modifier, GlslProfileMask.Es, 300, [], SR.GlslA_Interface_StageOutputOut);
                     output = true;
                     break;
 
@@ -127,8 +127,8 @@ internal sealed partial class GlslInterfaceRequirementAnalyzer : SemanticRuleAna
 
         if (IntegerType().IsMatch(typeName) || DoubleType().IsMatch(typeName))
         {
-            requirement.ProfileRequires(at, GlslProfileMask.Es, 300, [], "整数と double の入力と出力");
-            requirement.ProfileRequires(at, GlslProfileMask.NotEs, 130, [], "整数と double の入力と出力");
+            requirement.ProfileRequires(at, GlslProfileMask.Es, 300, [], SR.GlslA_Interface_IntDoubleIo);
+            requirement.ProfileRequires(at, GlslProfileMask.NotEs, 130, [], SR.GlslA_Interface_IntDoubleIo);
         }
 
         int typeDimensions = typeRanks.Count(t => t.Kind == ShaderSyntaxKind.OpenBracketToken);
@@ -138,36 +138,36 @@ internal sealed partial class GlslInterfaceRequirementAnalyzer : SemanticRuleAna
             // glslang の globalQualifierTypeCheck は、構造体の頂点シェーダーの入力を誤りにして、ほかの検査をしない。
             if (structure is not null)
             {
-                requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, at, declarators.FirstOrDefault()?.Name ?? typeName, "頂点シェーダーの入力は構造体にできません。");
+                requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, at, declarators.FirstOrDefault()?.Name ?? typeName, SR.GlslA_Interface_VertexInputNoStruct);
                 return;
             }
 
             if (typeDimensions > 0 || declarators.Any(d => d.IsArray))
             {
-                requirement.RequireProfile(at, GlslProfileMask.NotEs, "頂点シェーダーの入力の配列");
-                requirement.ProfileRequires(at, GlslProfileMask.None, 150, [], "頂点シェーダーの入力の配列");
+                requirement.RequireProfile(at, GlslProfileMask.NotEs, SR.GlslA_Interface_VertexInputArray);
+                requirement.ProfileRequires(at, GlslProfileMask.None, 150, [], SR.GlslA_Interface_VertexInputArray);
             }
 
             if (DoubleType().IsMatch(typeName))
             {
-                requirement.ProfileRequires(at, GlslProfileMask.NotEs, 410, ["GL_NV_gpu_shader5", "GL_ARB_vertex_attrib_64bit"], "頂点シェーダーの double の入力");
+                requirement.ProfileRequires(at, GlslProfileMask.NotEs, 410, ["GL_NV_gpu_shader5", "GL_ARB_vertex_attrib_64bit"], SR.GlslA_Interface_VertexInputDouble);
             }
         }
 
         if (structure is not null && (input && stage == GlslShaderStage.Fragment || output && stage == GlslShaderStage.Vertex))
         {
-            string feature = input ? "フラグメントシェーダーの構造体の入力" : "頂点シェーダーの構造体の出力";
+            string feature = input ? SR.GlslA_Interface_FragStructInput : SR.GlslA_Interface_VertStructOutput;
             requirement.ProfileRequires(at, GlslProfileMask.Es, 300, [], feature);
             requirement.ProfileRequires(at, GlslProfileMask.NotEs, 150, [], feature);
 
             if (structure.Fields.Any(f => program.Structs.Any(s => s.Name == f.Type.Name && s.Keyword.Text == "struct")))
             {
-                requirement.RequireProfile(at, GlslProfileMask.NotEs, $"{feature} (構造体を含むもの)");
+                requirement.RequireProfile(at, GlslProfileMask.NotEs, SR.FormatGlslA_Interface_ContainingStruct(feature));
             }
 
             if (structure.Fields.Any(f => !f.Type.ArrayRanks.IsEmpty || f.Variables.Any(v => v.IsArray)))
             {
-                requirement.RequireProfile(at, GlslProfileMask.NotEs, $"{feature} (配列を含むもの)");
+                requirement.RequireProfile(at, GlslProfileMask.NotEs, SR.FormatGlslA_Interface_ContainingArray(feature));
             }
         }
 
@@ -183,11 +183,11 @@ internal sealed partial class GlslInterfaceRequirementAnalyzer : SemanticRuleAna
 
             string? feature = (input, output, stage) switch
             {
-                (_, true, GlslShaderStage.Vertex) when dimensions > 1 => "頂点シェーダーの出力の配列の配列",
-                (_, true, GlslShaderStage.Vertex) when structure is not null => "頂点シェーダーの出力の構造体の配列",
-                (true, _, GlslShaderStage.Fragment) when dimensions > 1 => "フラグメントシェーダーの入力の配列の配列",
-                (true, _, GlslShaderStage.Fragment) when structure is not null => "フラグメントシェーダーの入力の構造体の配列",
-                (_, true, GlslShaderStage.Fragment) when dimensions > 1 => "フラグメントシェーダーの出力の配列の配列",
+                (_, true, GlslShaderStage.Vertex) when dimensions > 1 => SR.GlslA_Interface_VertOutArrayOfArray,
+                (_, true, GlslShaderStage.Vertex) when structure is not null => SR.GlslA_Interface_VertOutStructArray,
+                (true, _, GlslShaderStage.Fragment) when dimensions > 1 => SR.GlslA_Interface_FragInArrayOfArray,
+                (true, _, GlslShaderStage.Fragment) when structure is not null => SR.GlslA_Interface_FragInStructArray,
+                (_, true, GlslShaderStage.Fragment) when dimensions > 1 => SR.GlslA_Interface_FragOutArrayOfArray,
                 _ => null,
             };
 

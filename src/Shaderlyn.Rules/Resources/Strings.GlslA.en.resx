@@ -1,0 +1,933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GlslA_64Bit_Index" xml:space="preserve">
+    <value>64-bit integer index</value>
+  </data>
+  <data name="GlslA_64Bit_CallWith64BitArg" xml:space="preserve">
+    <value>'{0}' with a 64-bit integer argument</value>
+  </data>
+  <data name="GlslA_Access_FragColorAndFragData" xml:space="preserve">
+    <value>cannot use both gl_FragColor and gl_FragData</value>
+  </data>
+  <data name="GlslA_Access_AfterEarlyFragmentTests" xml:space="preserve">
+    <value>after declaring early_fragment_tests</value>
+  </data>
+  <data name="GlslA_Access_ThisExpression" xml:space="preserve">
+    <value>this expression</value>
+  </data>
+  <data name="GlslA_Access_NotLValue" xml:space="preserve">
+    <value>not an l-value</value>
+  </data>
+  <data name="GlslA_Access_ElementOf" xml:space="preserve">
+    <value>elements of '{0}'</value>
+  </data>
+  <data name="GlslA_Access_PerVertexOutputInvocationId" xml:space="preserve">
+    <value>per-vertex outputs can only be written through an index of gl_InvocationID</value>
+  </data>
+  <data name="GlslA_Access_StageInput" xml:space="preserve">
+    <value>stage input</value>
+  </data>
+  <data name="GlslA_Access_Constant" xml:space="preserve">
+    <value>constant</value>
+  </data>
+  <data name="GlslA_Access_ConstParameter" xml:space="preserve">
+    <value>const parameter</value>
+  </data>
+  <data name="GlslA_Access_ConstVariable" xml:space="preserve">
+    <value>const variable</value>
+  </data>
+  <data name="GlslA_Access_ReadOnlyBuffer" xml:space="preserve">
+    <value>readonly buffer</value>
+  </data>
+  <data name="GlslA_Access_ShaderRecordBuffer" xml:space="preserve">
+    <value>shaderRecordEXT buffer</value>
+  </data>
+  <data name="GlslA_Access_HitAttributeOutsideIntersection" xml:space="preserve">
+    <value>hitAttributeEXT outside an intersection shader</value>
+  </data>
+  <data name="GlslA_Access_MeshTaskPayload" xml:space="preserve">
+    <value>taskPayloadSharedEXT in a mesh shader</value>
+  </data>
+  <data name="GlslA_ArgQual_None" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="GlslA_ArgQual_ImageFormatMismatch" xml:space="preserve">
+    <value>Image format ({0}) does not match formal parameter format ({1}).</value>
+  </data>
+  <data name="GlslA_ArgQual_CannotDropMemoryQualifier" xml:space="preserve">
+    <value>Cannot drop the '{0}' qualifier when passing to a formal parameter. Add '{0}' to the formal parameter as well.</value>
+  </data>
+  <data name="GlslA_ArrayAssign_InitializerWithCount" xml:space="preserve">
+    <value>initializer with {0} elements</value>
+  </data>
+  <data name="GlslA_ArrayAssign_SizeMustMatch" xml:space="preserve">
+    <value>Arrays can only be assigned when their sizes match.</value>
+  </data>
+  <data name="GlslA_ArrayCtor_AtLeastOneArg" xml:space="preserve">
+    <value>Array constructor must have at least one argument.</value>
+  </data>
+  <data name="GlslA_ArrayCtor_ArgCountMismatch" xml:space="preserve">
+    <value>Constructing {0}[{1}] requires one argument per element ({1} required, {2} provided).</value>
+  </data>
+  <data name="GlslA_ArraySize_MustBePositive" xml:space="preserve">
+    <value>Array size must be a positive integer (currently {0}).</value>
+  </data>
+  <data name="GlslA_ArraySize_FunctionReturn" xml:space="preserve">
+    <value>function return type</value>
+  </data>
+  <data name="GlslA_ArraySize_Parameter" xml:space="preserve">
+    <value>parameter</value>
+  </data>
+  <data name="GlslA_ArraySize_StructMember" xml:space="preserve">
+    <value>struct member</value>
+  </data>
+  <data name="GlslA_ArraySize_PerViewNeedsDim" xml:space="preserve">
+    <value>A perviewNV output must be an array with a view dimension.</value>
+  </data>
+  <data name="GlslA_ArraySize_PerViewDimSize" xml:space="preserve">
+    <value>The view dimension size of a perviewNV output must be gl_MaxMeshViewCountNV or unsized.</value>
+  </data>
+  <data name="GlslA_ArraySize_AtomicUint" xml:space="preserve">
+    <value>atomic_uint</value>
+  </data>
+  <data name="GlslA_ArraySize_InnerDimension" xml:space="preserve">
+    <value>inner dimension of an array of arrays</value>
+  </data>
+  <data name="GlslA_ArraySize_EsUninitializedVarOrBlock" xml:space="preserve">
+    <value>uninitialized variables and blocks in GLSL ES</value>
+  </data>
+  <data name="GlslA_ArrayVal_SpecConstInitializer" xml:space="preserve">
+    <value>Arrays sized with a specialization constant cannot be used in an initializer.</value>
+  </data>
+  <data name="GlslA_ArrayVal_EmptyInitUnsized" xml:space="preserve">
+    <value>An empty initializer ({ }) cannot determine the size of an unsized array.</value>
+  </data>
+  <data name="GlslA_ArrayVal_UnsizedInitializer" xml:space="preserve">
+    <value>The initializer of an unsized array must be a sized array.</value>
+  </data>
+  <data name="GlslA_ArrayVal_SameShapeAsFirst" xml:space="preserve">
+    <value>array with the same dimensions as the first element ({0})</value>
+  </data>
+  <data name="GlslA_ArrayVal_SpecConstAssign" xml:space="preserve">
+    <value>Arrays sized with a specialization constant cannot be assigned.</value>
+  </data>
+  <data name="GlslA_ArrayVal_SpecConstCompare" xml:space="preserve">
+    <value>Arrays sized with a specialization constant cannot be compared with '{0}'.</value>
+  </data>
+  <data name="GlslA_ArrayVal_UnsizedArray" xml:space="preserve">
+    <value>unsized array '{0}'</value>
+  </data>
+  <data name="GlslA_ArrayVal_ArrayValue" xml:space="preserve">
+    <value>array value</value>
+  </data>
+  <data name="GlslA_ArrayVal_CannotAssignUnsized" xml:space="preserve">
+    <value>Cannot assign to an unsized array.</value>
+  </data>
+  <data name="GlslA_ArrayVal_DifferentShapeCompare" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to arrays with different types or sizes ({1} and {2}).</value>
+  </data>
+  <data name="GlslA_ArrayVal_StructType" xml:space="preserve">
+    <value>struct {0}</value>
+  </data>
+  <data name="GlslA_ArrayVal_UnnamedStruct" xml:space="preserve">
+    <value>unnamed struct</value>
+  </data>
+  <data name="GlslA_ArrayVal_StructWithMembers" xml:space="preserve">
+    <value>{0} ({1} members)</value>
+  </data>
+  <data name="GlslA_ArrayVal_InitializerElements" xml:space="preserve">
+    <value>initializer with {0} elements</value>
+  </data>
+  <data name="GlslA_ArrayVal_ArrayElement" xml:space="preserve">
+    <value>array element ({0})</value>
+  </data>
+  <data name="GlslA_ArrayVal_StructValue" xml:space="preserve">
+    <value>value of struct {0}</value>
+  </data>
+  <data name="GlslA_BufRef_NoConst" xml:space="preserve">
+    <value>Buffer reference variables cannot be qualified with 'const'.</value>
+  </data>
+  <data name="GlslA_BufRef_NoStageIo" xml:space="preserve">
+    <value>Stage inputs and outputs ({0}) cannot have buffer reference type ({1}). Convert to uint64_t or uvec2 instead.</value>
+  </data>
+  <data name="GlslA_BufRef_InitDifferentType" xml:space="preserve">
+    <value>Cannot initialize a variable of buffer reference type {1} with a value of type {0}. Convert explicitly with {1}(...).</value>
+  </data>
+  <data name="GlslA_BufRef_UnsizedLength" xml:space="preserve">
+    <value>cannot use length() (array in block referenced by {0})</value>
+  </data>
+  <data name="GlslA_BufRef_CastFunctionName" xml:space="preserve">
+    <value>'{0}' is a function name, not a type. Specify a type in a cast expression ((T) x).</value>
+  </data>
+  <data name="GlslA_BufRef_CastStruct" xml:space="preserve">
+    <value>Type casts ((T) x) are only allowed for scalars, vectors, matrices, and buffer references (not struct {0}).</value>
+  </data>
+  <data name="GlslA_BufRef_CastFromUvec2" xml:space="preserve">
+    <value>casting from uvec2 to a buffer reference type</value>
+  </data>
+  <data name="GlslA_BufRef_AssignDifferentType" xml:space="preserve">
+    <value>Cannot assign buffer reference type {0} to {1}. Convert explicitly with {1}(value of {0}).</value>
+  </data>
+  <data name="GlslA_BufRef_IndexUnsizedBlock" xml:space="preserve">
+    <value>Cannot index buffer reference ({0}) to a block containing an unsized array.</value>
+  </data>
+  <data name="GlslA_BufRef_Indexing" xml:space="preserve">
+    <value>buffer reference indexing</value>
+  </data>
+  <data name="GlslA_BufRef_OperatorNotAllowed" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to buffer reference types.</value>
+  </data>
+  <data name="GlslA_BufRef_BinaryRefRef" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to two buffer reference types. Only integers can be added to or subtracted from a buffer reference.</value>
+  </data>
+  <data name="GlslA_BufRef_IntMinusRef" xml:space="preserve">
+    <value>Cannot subtract a buffer reference from an integer.</value>
+  </data>
+  <data name="GlslA_BufRef_ArithmeticUnsizedBlock" xml:space="preserve">
+    <value>Cannot perform pointer arithmetic on buffer reference ({0}) to a block containing an unsized array.</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ScopeAndSemantics" xml:space="preserve">
+    <value>scope and semantics arguments</value>
+  </data>
+  <data name="GlslA_BuiltinArg_InvalidSemanticsValue" xml:space="preserve">
+    <value>semantics contains invalid bit flags</value>
+  </data>
+  <data name="GlslA_BuiltinArg_InvalidStorageSemanticsValue" xml:space="preserve">
+    <value>storage semantics contains invalid bit flags</value>
+  </data>
+  <data name="GlslA_BuiltinArg_SingleMemoryOrder" xml:space="preserve">
+    <value>semantics can include at most one of gl_SemanticsAcquire, gl_SemanticsRelease, or gl_SemanticsAcquireRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_OrderRequiresStorage" xml:space="preserve">
+    <value>storage semantics cannot be 0 when using gl_SemanticsAcquire, gl_SemanticsRelease, or gl_SemanticsAcquireRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_StorageRequiresOrder" xml:space="preserve">
+    <value>semantics must include gl_SemanticsAcquire, gl_SemanticsRelease, or gl_SemanticsAcquireRelease when storage semantics is non-zero</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ControlBarrierArriveSemantics" xml:space="preserve">
+    <value>controlBarrierArrive semantics must be gl_SemanticsRelease (optionally with gl_SemanticsMakeAvailable)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ControlBarrierWaitSemantics" xml:space="preserve">
+    <value>controlBarrierWait semantics must be gl_SemanticsAcquire (optionally with gl_SemanticsMakeVisible)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_MakeAvailableRequiresRelease" xml:space="preserve">
+    <value>gl_SemanticsMakeAvailable requires gl_SemanticsRelease or gl_SemanticsAcquireRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_MakeVisibleRequiresAcquire" xml:space="preserve">
+    <value>gl_SemanticsMakeVisible requires gl_SemanticsAcquire or gl_SemanticsAcquireRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_StoreNoAcquire" xml:space="preserve">
+    <value>atomic store cannot use gl_SemanticsAcquire</value>
+  </data>
+  <data name="GlslA_BuiltinArg_LoadNoRelease" xml:space="preserve">
+    <value>atomic load cannot use gl_SemanticsRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_LoadStoreNoAcquireRelease" xml:space="preserve">
+    <value>atomic load and store cannot use gl_SemanticsAcquireRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_MemoryBarrierRequiresOrder" xml:space="preserve">
+    <value>memoryBarrier semantics must include gl_SemanticsAcquire, gl_SemanticsRelease, or gl_SemanticsAcquireRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_BarrierNoVolatile" xml:space="preserve">
+    <value>{0} cannot use gl_SemanticsVolatile</value>
+  </data>
+  <data name="GlslA_BuiltinArg_UnequalNoRelease" xml:space="preserve">
+    <value>unequal semantics (semUnequal) cannot include gl_SemanticsRelease or gl_SemanticsAcquireRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_UnequalAcquireRequiresEqual" xml:space="preserve">
+    <value>semUnequal cannot include gl_SemanticsAcquire unless semEqual includes gl_SemanticsAcquire or gl_SemanticsAcquireRelease</value>
+  </data>
+  <data name="GlslA_BuiltinArg_UnequalMakeVisibleRequiresEqual" xml:space="preserve">
+    <value>semUnequal cannot include gl_SemanticsMakeVisible unless semEqual also includes it</value>
+  </data>
+  <data name="GlslA_BuiltinArg_UnequalStorageSubset" xml:space="preserve">
+    <value>semStorageUnequal cannot include flags absent from semStorageEqual</value>
+  </data>
+  <data name="GlslA_BuiltinArg_VolatileMatch" xml:space="preserve">
+    <value>gl_SemanticsVolatile must be set in both semEqual and semUnequal, or in neither</value>
+  </data>
+  <data name="GlslA_BuiltinArg_TexelOffset" xml:space="preserve">
+    <value>texel offset</value>
+  </data>
+  <data name="GlslA_BuiltinArg_TexelOffsetRange" xml:space="preserve">
+    <value>between {0} and {1} (gl_MinProgramTexelOffset to gl_MaxProgramTexelOffset)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_GatherOffsets" xml:space="preserve">
+    <value>offset array (offsets)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_GatherComp" xml:space="preserve">
+    <value>component index (comp)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_GatherCompRange" xml:space="preserve">
+    <value>0, 1, 2, or 3</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ClusterSize" xml:space="preserve">
+    <value>cluster size (clusterSize)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ClusterSizeRange" xml:space="preserve">
+    <value>a power of 2 greater than or equal to 1</value>
+  </data>
+  <data name="GlslA_BuiltinCall_TextureOffsetShadowEs" xml:space="preserve">
+    <value>textureOffset does not support sampler2DArrayShadow in GLSL ES.</value>
+  </data>
+  <data name="GlslA_BuiltinCall_TextureOffsetShadow420" xml:space="preserve">
+    <value>textureOffset does not support sampler2DArrayShadow in GLSL 4.20 and earlier.</value>
+  </data>
+  <data name="GlslA_BuiltinCall_BuiltinFunction" xml:space="preserve">
+    <value>Built-in function '{0}'</value>
+  </data>
+  <data name="GlslA_BuiltinCall_UnavailableUseTexture" xml:space="preserve">
+    <value>Built-in function '{0}' is not available in this #version and profile. Use texture() or another modern lookup function instead.</value>
+  </data>
+  <data name="GlslA_BuiltinCall_Unavailable" xml:space="preserve">
+    <value>Built-in function '{0}' is not available in this #version and profile.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_BlockNotRedeclarable" xml:space="preserve">
+    <value>Only designated built-in blocks such as gl_PerVertex can be redeclared.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_InstanceMustBeBuiltin" xml:space="preserve">
+    <value>Instance name '{0}' must be a built-in name (such as gl_in).</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_BlockNotInStage" xml:space="preserve">
+    <value>Built-in block '{0}' does not exist in this version and stage.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_MemberBlockNotInStage" xml:space="preserve">
+    <value>No built-in block with member '{0}' exists in this version and stage.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NotBlockMember" xml:space="preserve">
+    <value>'{0}' is not a member of this block.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_BlockOnlyOnce" xml:space="preserve">
+    <value>A built-in block can only be redeclared once.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_InstanceUsedBefore" xml:space="preserve">
+    <value>Cannot redeclare '{0}' after it has been used.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_ExtraBlockMember" xml:space="preserve">
+    <value>Block redeclaration contains extra member '{0}' not in the built-in block.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_MemberKeepType" xml:space="preserve">
+    <value>Member type must remain {0}.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_MemberKeepArray" xml:space="preserve">
+    <value>Cannot change whether a member is an array.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_PerVertexOmittedMember" xml:space="preserve">
+    <value>Cannot use a member that was omitted from the redeclared gl_PerVertex block.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_KeepType" xml:space="preserve">
+    <value>Type must remain {0}.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_UsedBefore" xml:space="preserve">
+    <value>Cannot redeclare after use.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoLayout" xml:space="preserve">
+    <value>Layout qualifiers are not allowed.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoStorageMemoryAuxChange" xml:space="preserve">
+    <value>Storage, memory, and auxiliary qualifiers cannot be changed.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoInterpChange" xml:space="preserve">
+    <value>Interpolation qualifiers cannot be changed.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoArray" xml:space="preserve">
+    <value>Cannot be redeclared as an array.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_OnlyInterpChange" xml:space="preserve">
+    <value>Storage, memory, and auxiliary qualifiers cannot be changed. Only interpolation qualifiers can be changed.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoQualifierChange" xml:space="preserve">
+    <value>Qualifiers cannot be changed.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_SizeExceedsLimit" xml:space="preserve">
+    <value>Array size must not exceed {0} ({1}).</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_SizeMismatch" xml:space="preserve">
+    <value>A previous redeclaration set the array size to {0}.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_OnlyLayoutChange" xml:space="preserve">
+    <value>Only layout qualifiers can be changed.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_KeepStorageIn" xml:space="preserve">
+    <value>Storage qualifier must remain 'in'.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_FragCoordLayoutMismatch" xml:space="preserve">
+    <value>Layout qualifiers (origin_upper_left, pixel_center_integer) must match the previous redeclaration.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_SampleMaskOverrideCoverage" xml:space="preserve">
+    <value>Can only be redeclared with layout(override_coverage) (GL_NV_sample_mask_override_coverage).</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_LayerLayoutRequired" xml:space="preserve">
+    <value>Can only be redeclared with layout(viewport_relative) or layout(secondary_view_offset = ...).</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_KeepStorageOut" xml:space="preserve">
+    <value>Storage qualifier must remain 'out'.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_DepthLayoutBeforeUse" xml:space="preserve">
+    <value>When specifying a depth layout qualifier, redeclare before use.</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_DepthLayoutMismatch" xml:space="preserve">
+    <value>Depth layout qualifier must match the previous redeclaration ({0}).</value>
+  </data>
+  <data name="GlslA_BuiltinReq_BuiltinVariable" xml:space="preserve">
+    <value>Built-in variable '{0}'</value>
+  </data>
+  <data name="GlslA_BuiltinReq_UnavailableVariable" xml:space="preserve">
+    <value>Built-in variable '{0}' is not available in this #version and profile.</value>
+  </data>
+  <data name="GlslA_BuiltinReq_UnavailableBlockMember" xml:space="preserve">
+    <value>Member '{1}' of built-in block '{0}' is not available in this #version and profile.</value>
+  </data>
+  <data name="GlslA_BuiltinReq_SubgroupFunction" xml:space="preserve">
+    <value>Subgroup function '{0}'</value>
+  </data>
+  <data name="GlslA_BuiltinReq_SubgroupExtendedType" xml:space="preserve">
+    <value>passing {0} to a subgroup function</value>
+  </data>
+  <data name="GlslA_BuiltinReq_IntegerBoolMix" xml:space="preserve">
+    <value>integer/bool mix()</value>
+  </data>
+  <data name="GlslA_BuiltinReq_ShadowSamplerFunc" xml:space="preserve">
+    <value>'{1}' with shadow sampler {0}</value>
+  </data>
+  <data name="GlslA_BuiltinReq_TextureGatherNonConstOffset" xml:space="preserve">
+    <value>non-constant offset in textureGatherOffset</value>
+  </data>
+  <data name="GlslA_CallLoc_PlaceUserFunctionArg" xml:space="preserve">
+    <value>a user-defined function argument</value>
+  </data>
+  <data name="GlslA_CallLoc_PlaceTernaryBranch" xml:space="preserve">
+    <value>a '?:' branch</value>
+  </data>
+  <data name="GlslA_CallLoc_PlaceCommaOperand" xml:space="preserve">
+    <value>a comma operator operand</value>
+  </data>
+  <data name="GlslA_CallLoc_SamplerDirectUse" xml:space="preserve">
+    <value>must be written directly where it is used (such as a built-in function argument) and cannot appear in {0}</value>
+  </data>
+  <data name="GlslA_CallLoc_NotInFlowControl" xml:space="preserve">
+    <value>cannot be called inside control flow (if, loops, switch, or '?:')</value>
+  </data>
+  <data name="GlslA_CallLoc_OnlyInMain" xml:space="preserve">
+    <value>can only be called inside main()</value>
+  </data>
+  <data name="GlslA_CallLoc_NotAfterReturn" xml:space="preserve">
+    <value>cannot be called after a return statement in main()</value>
+  </data>
+  <data name="GlslA_CallLoc_OnlyOnce" xml:space="preserve">
+    <value>can only be called once</value>
+  </data>
+  <data name="GlslA_CallLoc_BeginBeforeEnd" xml:space="preserve">
+    <value>must be called before endInvocationInterlockARB()</value>
+  </data>
+  <data name="GlslA_CallLoc_EndAfterBegin" xml:space="preserve">
+    <value>must be called after beginInvocationInterlockARB()</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_TaskMeshFunc" xml:space="preserve">
+    <value>'{0}' in task and mesh shaders</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_LayoutBeforeCall" xml:space="preserve">
+    <value>When GL_KHR_compute_shader_derivatives is enabled, declare layout(derivative_group_quadsKHR) in; or layout(derivative_group_linearKHR) in; before calling '{0}'.</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_LayoutRequired" xml:space="preserve">
+    <value>GL_KHR_compute_shader_derivatives requires a derivative_group_quadsKHR or derivative_group_linearKHR layout qualifier.</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_QuadsMultipleOf2" xml:space="preserve">
+    <value>With derivative_group_quads, local_size_x and local_size_y must be multiples of 2.</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_LinearMultipleOf4" xml:space="preserve">
+    <value>With derivative_group_linear, the workgroup size (local_size_x * local_size_y * local_size_z) must be a multiple of 4.</value>
+  </data>
+  <data name="GlslA_ConstExpr_CaseLabel" xml:space="preserve">
+    <value>Case label</value>
+  </data>
+  <data name="GlslA_ConstExpr_UniformInit" xml:space="preserve">
+    <value>Uniform variable initializer</value>
+  </data>
+  <data name="GlslA_ConstExpr_GlobalConstInit" xml:space="preserve">
+    <value>Global const variable initializer</value>
+  </data>
+  <data name="GlslA_ConstExpr_NonConstConstInit" xml:space="preserve">
+    <value>initializing a const variable with a non-constant expression</value>
+  </data>
+  <data name="GlslA_ConstExpr_NonConstGlobalInit" xml:space="preserve">
+    <value>initializing a global variable with a non-constant expression</value>
+  </data>
+  <data name="GlslA_ConstExpr_ArraySize" xml:space="preserve">
+    <value>Array size</value>
+  </data>
+  <data name="GlslA_CoopMat_NvTypeName" xml:space="preserve">
+    <value>cooperative matrix&lt;{0}, {1}&gt; (NV)</value>
+  </data>
+  <data name="GlslA_CoopMat_SingleSubscript" xml:space="preserve">
+    <value>Cooperative matrix elements can only be indexed with a single '[ ]'.</value>
+  </data>
+  <data name="GlslA_CoopMat_NoSwizzle" xml:space="preserve">
+    <value>Component selection ('.{0}') cannot be applied to a cooperative matrix.</value>
+  </data>
+  <data name="GlslA_CoopMat_NotAllowedInMatrixBuiltin" xml:space="preserve">
+    <value>Built-in function '{0}' does not accept a cooperative matrix.</value>
+  </data>
+  <data name="GlslA_CoopMat_SameTypeConvertOnly" xml:space="preserve">
+    <value>A cooperative matrix can only be converted to a cooperative matrix of the same type.</value>
+  </data>
+  <data name="GlslA_CoopMat_NoImplicitFromNonCoop" xml:space="preserve">
+    <value>Cannot implicitly convert a non-cooperative-matrix value to a cooperative matrix. Use an explicit constructor (coopmat&lt;...&gt;(x)).</value>
+  </data>
+  <data name="GlslA_CoopMat_CompoundOpSameType" xml:space="preserve">
+    <value>The operand of +, -, or / on a cooperative matrix must be a cooperative matrix of the same type.</value>
+  </data>
+  <data name="GlslA_CoopMat_BinaryTypeMismatch" xml:space="preserve">
+    <value>Operator '{2}' cannot be applied to cooperative matrices of different types ({0} and {1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_NvNoMatrixMul" xml:space="preserve">
+    <value>Operator '*' cannot be applied to two NV cooperative matrices.</value>
+  </data>
+  <data name="GlslA_CoopMat_OperatorNotAllowed" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to cooperative matrices.</value>
+  </data>
+  <data name="GlslA_CoopMat_BinaryNonCoopOp" xml:space="preserve">
+    <value>Operator '{1}' cannot be applied to a cooperative matrix and a non-cooperative-matrix value ({0}).</value>
+  </data>
+  <data name="GlslA_CoopMat_ScalarMulTypeMismatch" xml:space="preserve">
+    <value>A scalar multiplied with a cooperative matrix must match its element type ({0}), not {1}.</value>
+  </data>
+  <data name="GlslA_CoopMat_LimitedFloatNoOp" xml:space="preserve">
+    <value>Cooperative matrices with element type {0} only support assignment, not operator '{1}'.</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementMinArgs" xml:space="preserve">
+    <value>Requires at least 3 arguments: result cooperative matrix, input cooperative matrix, and element-wise callback function.</value>
+  </data>
+  <data name="GlslA_CoopMat_TransposeSrcAccumulator" xml:space="preserve">
+    <value>The source cooperative matrix must have Accumulator use.</value>
+  </data>
+  <data name="GlslA_CoopMat_TransposeDstNotAccumulator" xml:space="preserve">
+    <value>The result cooperative matrix cannot have Accumulator use.</value>
+  </data>
+  <data name="GlslA_CoopMat_TransposeScopeMismatch" xml:space="preserve">
+    <value>The result and source cooperative matrices must have the same scope.</value>
+  </data>
+  <data name="GlslA_CoopMat_TransposeDimsMismatch" xml:space="preserve">
+    <value>The result cooperative matrix must have the transposed row and column dimensions of the source.</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceMaskConst" xml:space="preserve">
+    <value>reduceMask (argument 3) must be a constant expression.</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceMaskInvalid" xml:space="preserve">
+    <value>reduceMask (argument 3) must be a gl_CooperativeMatrixReduce... value.</value>
+  </data>
+  <data name="GlslA_CoopMat_Reduce2x2Dims" xml:space="preserve">
+    <value>The result of a 2x2 reduction must have half the rows and half the columns of the input.</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceRowDims" xml:space="preserve">
+    <value>The result of a row reduction must have the same number of rows as the input.</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceColDims" xml:space="preserve">
+    <value>The result of a column reduction must have the same number of columns as the input.</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceElementMismatch" xml:space="preserve">
+    <value>The result and input cooperative matrices must have the same element type.</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceScopeMismatch" xml:space="preserve">
+    <value>The result and input cooperative matrices must have the same scope.</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceUseAccumulator" xml:space="preserve">
+    <value>The result and input cooperative matrices must have Accumulator use.</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceFuncParamType" xml:space="preserve">
+    <value>Parameters of reduction function '{0}' must match the cooperative matrix element type ({1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceFuncReturnType" xml:space="preserve">
+    <value>Return type of reduction function '{0}' must match the cooperative matrix element type ({1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementSameType" xml:space="preserve">
+    <value>The result and input cooperative matrices must have the same type.</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementParamCount" xml:space="preserve">
+    <value>Parameter count of element-wise function '{0}' must match the call argument count ({1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementRowColUint" xml:space="preserve">
+    <value>The row and column parameters of element-wise function '{0}' must be uint32_t.</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementThirdParamType" xml:space="preserve">
+    <value>The 3rd parameter of element-wise function '{0}' must match the cooperative matrix element type ({1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementReturnType" xml:space="preserve">
+    <value>Return type of element-wise function '{0}' must match the cooperative matrix element type ({1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementExtraCoopType" xml:space="preserve">
+    <value>Additional cooperative matrix arguments must have the same type as the input cooperative matrix.</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementExtraCoopParam" xml:space="preserve">
+    <value>The parameter corresponding to a cooperative matrix must match its element type ({0}).</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementExtraArgType" xml:space="preserve">
+    <value>Argument {0} type ({1}) must match the corresponding parameter type of the element-wise function.</value>
+  </data>
+  <data name="GlslA_CoopMat_DecodeParamCount" xml:space="preserve">
+    <value>Decode function '{0}' must have 3 parameters.</value>
+  </data>
+  <data name="GlslA_CoopMat_DecodeFirstParamRef" xml:space="preserve">
+    <value>The 1st parameter of decode function '{0}' must be a buffer reference type.</value>
+  </data>
+  <data name="GlslA_CoopMat_DecodeCoordParam" xml:space="preserve">
+    <value>The coordinate parameters of decode function '{0}' must be uint32_t arrays.</value>
+  </data>
+  <data name="GlslA_CoopMat_DecodeReturnScalar" xml:space="preserve">
+    <value>Return type of decode function '{0}' must be a scalar of the cooperative matrix element type ({1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_VecDecodeReturnVector" xml:space="preserve">
+    <value>Return type of vector decode function '{0}' must be a vector of the cooperative matrix element type.</value>
+  </data>
+  <data name="GlslA_CoopMat_VecDecodeReturnComponent" xml:space="preserve">
+    <value>Return vector component type of vector decode function '{0}' must match the cooperative matrix element type ({1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_VecDecodeReturnSize" xml:space="preserve">
+    <value>Return vector of vector decode function '{0}' must have 2, 4, or 8 components.</value>
+  </data>
+  <data name="GlslA_CoopMat_MulAddMulShape" xml:space="preserve">
+    <value>Incompatible cooperative matrix dimensions for multiplication (A columns {0} vs B rows {1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_MulAddAddShape" xml:space="preserve">
+    <value>Incompatible cooperative matrix dimensions for addition (product {0} x {1} vs C {2} x {3}).</value>
+  </data>
+  <data name="GlslA_CoopMat_MulAddUse" xml:space="preserve">
+    <value>Cooperative matrix {0} must have use {1} (got {2}).</value>
+  </data>
+  <data name="GlslA_CoopMat_CallbackConstIn" xml:space="preserve">
+    <value>All parameters of callback function '{0}' must be qualified with 'const in'.</value>
+  </data>
+  <data name="GlslA_CoopMat_CtorShapeMismatch" xml:space="preserve">
+    <value>A cooperative matrix constructor can only change the element type; scope, rows, columns, and use must match ({0} to {1}).</value>
+  </data>
+  <data name="GlslA_CoopMat_CtorSingleArg" xml:space="preserve">
+    <value>A cooperative matrix constructor takes only a single argument.</value>
+  </data>
+  <data name="GlslA_CoopMat_CtorArgType" xml:space="preserve">
+    <value>A cooperative matrix constructor argument must be a scalar or cooperative matrix (got {0}).</value>
+  </data>
+  <data name="GlslA_CoopVec_ElementRange" xml:space="preserve">
+    <value>{0} elements are 0 to {1}</value>
+  </data>
+  <data name="GlslA_CoopVec_Component" xml:space="preserve">
+    <value>component '{0}'</value>
+  </data>
+  <data name="GlslA_CoopVec_NoSwizzle" xml:space="preserve">
+    <value>Component selection cannot be applied to cooperative vectors.</value>
+  </data>
+  <data name="GlslA_CoopVec_ConstExprArg" xml:space="preserve">
+    <value>must be a constant expression ({0})</value>
+  </data>
+  <data name="GlslA_CoopVec_ElementTypeMismatch" xml:space="preserve">
+    <value>cooperative vectors with different element types ({0}, {1})</value>
+  </data>
+  <data name="GlslA_DeclReq_MemberNoNonuniform" xml:space="preserve">
+    <value>nonuniformEXT is not allowed on block or struct members.</value>
+  </data>
+  <data name="GlslA_DeclReq_ReturnNoStorage" xml:space="preserve">
+    <value>Storage qualifier '{0}' is not allowed on a function return type.</value>
+  </data>
+  <data name="GlslA_DeclReq_NonuniformOnlyInOrPlain" xml:space="preserve">
+    <value>On non-parameter variables, nonuniformEXT is only allowed with 'in' or no storage qualifier ('{0}').</value>
+  </data>
+  <data name="GlslA_DeclReq_DuplicateAuxiliary" xml:space="preserve">
+    <value>At most one auxiliary qualifier (centroid, patch, sample) is allowed.</value>
+  </data>
+  <data name="GlslA_DeclReq_DuplicateInterpolation" xml:space="preserve">
+    <value>At most one interpolation qualifier (flat, smooth, noperspective) is allowed.</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderPrecise" xml:space="preserve">
+    <value>'precise' must appear first among qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderInvariant" xml:space="preserve">
+    <value>'invariant' must appear before interpolation, auxiliary, storage, and precision qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderInterpolation" xml:space="preserve">
+    <value>Interpolation qualifiers must appear before auxiliary, storage, and precision qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderAuxiliary" xml:space="preserve">
+    <value>Auxiliary qualifiers (centroid, patch, sample) must appear before storage and precision qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderPrecision" xml:space="preserve">
+    <value>Precision qualifiers must appear last.</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderConst" xml:space="preserve">
+    <value>'const' must appear before 'in' or 'out'.</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderNote" xml:space="preserve">
+    <value>{0} Before GLSL 4.20 (3.10 ES), qualifier order is fixed.</value>
+  </data>
+  <data name="GlslA_DeclReq_PatchNoInterpolation" xml:space="preserve">
+    <value>'patch' cannot be combined with interpolation qualifiers (flat, smooth, noperspective).</value>
+  </data>
+  <data name="GlslA_DeclReq_VertexInputQualifiers" xml:space="preserve">
+    <value>Vertex shader inputs cannot have auxiliary, interpolation, memory, or invariant qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclReq_InvariantUndeclared" xml:space="preserve">
+    <value>Cannot apply 'invariant' to undeclared identifier '{0}'.</value>
+  </data>
+  <data name="GlslA_DeclReq_InvariantAfterUse" xml:space="preserve">
+    <value>Cannot apply 'invariant' to '{0}' after it has been used. Add 'invariant' to its declaration instead.</value>
+  </data>
+  <data name="GlslA_DeclReq_ExistingOnlyInvariantPrecise" xml:space="preserve">
+    <value>Only 'invariant' and 'precise' can be added to an existing identifier '{0}' (not '{1}').</value>
+  </data>
+  <data name="GlslA_DeclReq_InputBlock" xml:space="preserve">
+    <value>Input block</value>
+  </data>
+  <data name="GlslA_DeclReq_OutputBlock" xml:space="preserve">
+    <value>Output block</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNoAuxiliary" xml:space="preserve">
+    <value>Fragment shader outputs cannot have auxiliary qualifiers (centroid, sample, patch).</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNoInterpolation" xml:space="preserve">
+    <value>Fragment shader outputs cannot have interpolation qualifiers (flat, smooth, noperspective).</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNoMatrix" xml:space="preserve">
+    <value>Fragment shader outputs cannot be matrices.</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNoStruct" xml:space="preserve">
+    <value>Fragment shader outputs cannot be structs.</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNo64Bit" xml:space="preserve">
+    <value>Fragment shader outputs cannot have type double, int64_t, or uint64_t.</value>
+  </data>
+  <data name="GlslA_DeclReq_FlatRequiredFragIn" xml:space="preserve">
+    <value>Integer and double fragment shader inputs must be qualified with 'flat' ('{0}').</value>
+  </data>
+  <data name="GlslA_DeclReq_FlatRequiredVertOut" xml:space="preserve">
+    <value>Integer and double vertex shader outputs must be qualified with 'flat' ('{0}').</value>
+  </data>
+  <data name="GlslA_DeclReq_StructMemberNoLayout" xml:space="preserve">
+    <value>Struct members cannot have layout qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclReq_StructMemberNoStorageAuxInterp" xml:space="preserve">
+    <value>Struct members cannot have storage, auxiliary, or interpolation qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclReq_StructMemberNoMemory" xml:space="preserve">
+    <value>Struct members cannot have memory qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclReq_StructMemberNoInvariant" xml:space="preserve">
+    <value>Struct members cannot have the 'invariant' qualifier.</value>
+  </data>
+  <data name="GlslA_DeclReq_BlockNoQualifier" xml:space="preserve">
+    <value>Qualifier '{0}' cannot be placed on a block. Place it on block members instead.</value>
+  </data>
+  <data name="GlslA_DeclReq_BlockNoInvariant" xml:space="preserve">
+    <value>'invariant' cannot be placed on a block. Place it on block members instead.</value>
+  </data>
+  <data name="GlslA_DeclReq_BlockMemberStorageMismatch" xml:space="preserve">
+    <value>Block member '{0}' storage qualifier '{1}' does not match block storage qualifier '{2}'.</value>
+  </data>
+  <data name="GlslA_DeclReq_BlockMemberNoAuxInterp" xml:space="preserve">
+    <value>Auxiliary or interpolation qualifier '{2}' is not allowed on member '{1}' of a '{0}' block.</value>
+  </data>
+  <data name="GlslA_DeclReq_MemoryQualifierAllowedOn" xml:space="preserve">
+    <value>'{0}' can only be applied to image variables and uniform/buffer declarations.</value>
+  </data>
+  <data name="GlslA_DeclReq_InvariantOutputOnly" xml:space="preserve">
+    <value>'invariant' can only be applied to outputs.</value>
+  </data>
+  <data name="GlslA_DeclReq_InvariantOutputOrNonVertIn" xml:space="preserve">
+    <value>'invariant' can only be applied to outputs and non-vertex-shader inputs.</value>
+  </data>
+  <data name="GlslA_DeclReq_TooManyStorage" xml:space="preserve">
+    <value>At most one storage qualifier is allowed ('{0}').</value>
+  </data>
+  <data name="GlslA_DeclReq_ParamNoLayout" xml:space="preserve">
+    <value>Layout qualifiers are not allowed on function parameters.</value>
+  </data>
+  <data name="GlslA_DeclReq_ParamNoAuxInterp" xml:space="preserve">
+    <value>Auxiliary or interpolation qualifier '{0}' is not allowed on function parameters.</value>
+  </data>
+  <data name="GlslA_DeclReq_ParamNoInvariant" xml:space="preserve">
+    <value>'invariant' is not allowed on function parameters.</value>
+  </data>
+  <data name="GlslA_DeclReq_BufferBlockOnly" xml:space="preserve">
+    <value>'buffer' can only be used on interface blocks, not variables.</value>
+  </data>
+  <data name="GlslA_DeclReq_TcsPatchOutputOnly" xml:space="preserve">
+    <value>In tessellation control shaders, 'patch' is only allowed on outputs.</value>
+  </data>
+  <data name="GlslA_DeclReq_TesPatchInputOnly" xml:space="preserve">
+    <value>In tessellation evaluation shaders, 'patch' is only allowed on inputs.</value>
+  </data>
+  <data name="GlslA_DeclReq_VulkanNonOpaqueUniform" xml:space="preserve">
+    <value>In Vulkan GLSL, uniform variable of type {0} cannot be declared outside a block. Place it inside a uniform block.</value>
+  </data>
+  <data name="GlslA_DeclReq_GlobalStorageVar" xml:space="preserve">
+    <value>Global '{0}' variable</value>
+  </data>
+  <data name="GlslA_DeclReq_SharedOnlyEmptyInit" xml:space="preserve">
+    <value>Shared variable '{0}' can only be initialized with {{}}.</value>
+  </data>
+  <data name="GlslA_DeclType_VoidParamNamed" xml:space="preserve">
+    <value>A 'void' parameter cannot have a name.</value>
+  </data>
+  <data name="GlslA_DeclType_VoidParamOnlyAlone" xml:space="preserve">
+    <value>'void' can only be used alone as '(void)' to indicate no parameters.</value>
+  </data>
+  <data name="GlslA_DeclType_OpaqueParamOutInout" xml:space="preserve">
+    <value>Sampler, image, and atomic_uint types cannot be 'out' or 'inout' parameters.</value>
+  </data>
+  <data name="GlslA_DeclType_VoidVariable" xml:space="preserve">
+    <value>Variables cannot have type 'void'.</value>
+  </data>
+  <data name="GlslA_DeclType_BoolNoPrecision" xml:space="preserve">
+    <value>Boolean types cannot have precision qualifiers.</value>
+  </data>
+  <data name="GlslA_DeclType_OpaqueStructMustBeUniform" xml:space="preserve">
+    <value>Variables of a struct type containing a sampler or image must be qualified with 'uniform'.</value>
+  </data>
+  <data name="GlslA_DeclType_NoNestedStruct" xml:space="preserve">
+    <value>Structs cannot be defined inside structs or interface blocks.</value>
+  </data>
+  <data name="GlslA_DeclType_AtomicUintHighpOnly" xml:space="preserve">
+    <value>Only 'highp' precision is allowed for 'atomic_uint'.</value>
+  </data>
+  <data name="GlslA_DeclType_PrecisionValidTypes" xml:space="preserve">
+    <value>Default precision declarations only allow float, int, sampler/image types, and non-array atomic_uint.</value>
+  </data>
+  <data name="GlslA_DeclType_BlockMemberNoOpaque" xml:space="preserve">
+    <value>Block members cannot be samplers, images, atomic_uint, or structs containing them.</value>
+  </data>
+  <data name="GlslA_DeclType_OpaqueUniformOrParamOnly" xml:space="preserve">
+    <value>{0} can only be used in uniform variables or function parameters.</value>
+  </data>
+  <data name="GlslA_DeclType_StructOpaqueUniformOnly" xml:space="preserve">
+    <value>Struct {0} containing a sampler or image can only be used in uniform variables.</value>
+  </data>
+  <data name="GlslA_DeclType_StageInputMustBeArray" xml:space="preserve">
+    <value>{0} inputs must be arrays.</value>
+  </data>
+  <data name="GlslA_DeclType_StageOutputMustBeArray" xml:space="preserve">
+    <value>{0} outputs must be arrays.</value>
+  </data>
+  <data name="GlslA_ExprReq_NoScopeOperator" xml:space="preserve">
+    <value>GLSL does not support the scope resolution operator '::'.</value>
+  </data>
+  <data name="GlslA_ExprReq_LineContinuation" xml:space="preserve">
+    <value>line continuation (trailing '\')</value>
+  </data>
+  <data name="GlslA_ExprReq_NoMsvcHashFloat" xml:space="preserve">
+    <value>GLSL does not support literals like 1.#INF ('#' is not allowed mid-line)</value>
+  </data>
+  <data name="GlslA_ExprReq_HexNoDigits" xml:space="preserve">
+    <value>hexadecimal literal has no digits</value>
+  </data>
+  <data name="GlslA_ExprReq_HexOverflow32" xml:space="preserve">
+    <value>hexadecimal literal does not fit in 32 bits</value>
+  </data>
+  <data name="GlslA_ExprReq_OctalInvalidDigit" xml:space="preserve">
+    <value>octal literal cannot contain digits 8 or 9</value>
+  </data>
+  <data name="GlslA_ExprReq_OctalOverflow32" xml:space="preserve">
+    <value>octal literal does not fit in 32 bits</value>
+  </data>
+  <data name="GlslA_ExprReq_DecOverflow32" xml:space="preserve">
+    <value>integer literal does not fit in 32 bits</value>
+  </data>
+  <data name="GlslA_ExprReq_DynamicIndexSamplerArray" xml:space="preserve">
+    <value>indexing a sampler array with a non-constant expression</value>
+  </data>
+  <data name="GlslA_ExprReq_DynamicIndexFragOutArray" xml:space="preserve">
+    <value>indexing a fragment shader output array with a non-constant expression</value>
+  </data>
+  <data name="GlslA_ExprReq_DynamicIndexBufferBlockArray" xml:space="preserve">
+    <value>indexing a buffer block array with a non-constant expression</value>
+  </data>
+  <data name="GlslA_ExprReq_DynamicIndexUniformBlockArray" xml:space="preserve">
+    <value>indexing a uniform block array with a non-constant expression</value>
+  </data>
+  <data name="GlslA_FuncName_Es300GlobalVarBuiltin" xml:space="preserve">
+    <value>In GLSL ES 3.00 and later, global variables cannot share the name of a built-in function.</value>
+  </data>
+  <data name="GlslA_FuncName_Es300FunctionBuiltin" xml:space="preserve">
+    <value>In GLSL ES 3.00 and later, functions cannot share the name of a built-in function.</value>
+  </data>
+  <data name="GlslA_FuncName_EsSameSignatureBuiltin" xml:space="preserve">
+    <value>In GLSL ES, functions cannot be declared with the same signature as a built-in function.</value>
+  </data>
+  <data name="GlslA_FuncRedecl_InlineAndNoInline" xml:space="preserve">
+    <value>Function '{0}' cannot have both 'inline' and 'noinline' attributes (including across declarations).</value>
+  </data>
+  <data name="GlslA_FuncRedecl_ParamStorageMismatch" xml:space="preserve">
+    <value>Parameter {1} of function '{0}' has parameter qualifier '{2}', which differs from the previous declaration ('{3}').</value>
+  </data>
+  <data name="GlslA_FuncRedecl_ParamPrecisionMismatch" xml:space="preserve">
+    <value>Parameter {1} of function '{0}' has precision '{2}', which differs from the previous declaration ('{3}').</value>
+  </data>
+  <data name="GlslA_FuncRedecl_ReturnTypeMismatch" xml:space="preserve">
+    <value>Return type '{1}' of function '{0}' differs from the previous declaration ('{2}') with the same parameter types.</value>
+  </data>
+  <data name="GlslA_IndexRange_MustBeNonNegative" xml:space="preserve">
+    <value>must be &gt;= 0</value>
+  </data>
+  <data name="GlslA_IndexRange_ArraySize" xml:space="preserve">
+    <value>array size is {0}</value>
+  </data>
+  <data name="GlslA_IndexRange_VectorComponents" xml:space="preserve">
+    <value>{0} has {1} components</value>
+  </data>
+  <data name="GlslA_IndexRange_MatrixColumns" xml:space="preserve">
+    <value>{0} has {1} columns</value>
+  </data>
+  <data name="GlslA_Interface_StageInputIn" xml:space="preserve">
+    <value>stage input 'in'</value>
+  </data>
+  <data name="GlslA_Interface_StageOutputOut" xml:space="preserve">
+    <value>stage output 'out'</value>
+  </data>
+  <data name="GlslA_Interface_IntDoubleIo" xml:space="preserve">
+    <value>integer and double stage inputs/outputs</value>
+  </data>
+  <data name="GlslA_Interface_VertexInputNoStruct" xml:space="preserve">
+    <value>Vertex shader inputs cannot be structs.</value>
+  </data>
+  <data name="GlslA_Interface_VertexInputArray" xml:space="preserve">
+    <value>vertex shader input arrays</value>
+  </data>
+  <data name="GlslA_Interface_VertexInputDouble" xml:space="preserve">
+    <value>vertex shader double inputs</value>
+  </data>
+  <data name="GlslA_Interface_FragStructInput" xml:space="preserve">
+    <value>fragment shader struct input</value>
+  </data>
+  <data name="GlslA_Interface_VertStructOutput" xml:space="preserve">
+    <value>vertex shader struct output</value>
+  </data>
+  <data name="GlslA_Interface_ContainingStruct" xml:space="preserve">
+    <value>{0} containing a struct</value>
+  </data>
+  <data name="GlslA_Interface_ContainingArray" xml:space="preserve">
+    <value>{0} containing an array</value>
+  </data>
+  <data name="GlslA_Interface_VertOutArrayOfArray" xml:space="preserve">
+    <value>array of arrays in vertex shader output</value>
+  </data>
+  <data name="GlslA_Interface_VertOutStructArray" xml:space="preserve">
+    <value>struct array in vertex shader output</value>
+  </data>
+  <data name="GlslA_Interface_FragInArrayOfArray" xml:space="preserve">
+    <value>array of arrays in fragment shader input</value>
+  </data>
+  <data name="GlslA_Interface_FragInStructArray" xml:space="preserve">
+    <value>struct array in fragment shader input</value>
+  </data>
+  <data name="GlslA_Interface_FragOutArrayOfArray" xml:space="preserve">
+    <value>array of arrays in fragment shader output</value>
+  </data>
+</root>

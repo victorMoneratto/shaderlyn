@@ -105,7 +105,7 @@ internal sealed partial class SlangBuiltinFormAnalyzer : SemanticRuleAnalyzer
                     && body[i + 3].Kind == ShaderSyntaxKind.GreaterThanToken && interfaces.Contains(body[i + 2].Text))
                 {
                     report(SlangRuleDescriptors.WrongOperandTypes, body[i],
-                        $"bit_cast では、インターフェイスの型 {body[i + 2].Text} (具体的な型の決まらない型) の値を作れません。具体的な型にしてください。");
+                        SR.FormatSlang_BuiltinForm_BitCastInterface(body[i + 2].Text));
                 }
             }
         }
@@ -149,7 +149,7 @@ internal sealed partial class SlangBuiltinFormAnalyzer : SemanticRuleAnalyzer
 
                 if (slot.Text.All(char.IsAsciiLetter) && !slot.Text.StartsWith("space", StringComparison.Ordinal))
                 {
-                    report(SlangRuleDescriptors.RegisterMismatch, slot, $"register({slot.Text}) にはレジスタの番号を書いてください ({slot.Text}0 など)。");
+                    report(SlangRuleDescriptors.RegisterMismatch, slot, SR.FormatSlang_BuiltinForm_RegisterMissingNumber(slot.Text));
                 }
                 else if (tokens[i + 3].Kind == ShaderSyntaxKind.CommaToken && i + 4 < tokens.Length && tokens[i + 4].Kind == ShaderSyntaxKind.IdentifierToken)
                 {
@@ -157,11 +157,11 @@ internal sealed partial class SlangBuiltinFormAnalyzer : SemanticRuleAnalyzer
 
                     if (!space.Text.StartsWith("space", StringComparison.Ordinal))
                     {
-                        report(SlangRuleDescriptors.RegisterMismatch, space, $"register の 2 つ目には space と番号を書いてください (space0 など。{space.Text} は space ではありません)。");
+                        report(SlangRuleDescriptors.RegisterMismatch, space, SR.FormatSlang_BuiltinForm_RegisterSecondNotSpace(space.Text));
                     }
                     else if (space.Text == "space")
                     {
-                        report(SlangRuleDescriptors.RegisterMismatch, space, "space の後ろに番号を書いてください (space0 など)。");
+                        report(SlangRuleDescriptors.RegisterMismatch, space, SR.Slang_BuiltinForm_SpaceMissingNumber);
                     }
                 }
             }
@@ -172,7 +172,7 @@ internal sealed partial class SlangBuiltinFormAnalyzer : SemanticRuleAnalyzer
                 && (tokens[comma + 1].Kind == ShaderSyntaxKind.NumericLiteralToken || unconstrained.Contains(tokens[comma + 1].Text)))
             {
                 report(SlangRuleDescriptors.WrongOperandTypes, tokens[comma + 1],
-                    $"{token.Text} の 2 つ目には、データの並べ方の型 (DefaultDataLayout・Std430DataLayout など、IBufferDataLayout の型) を書いてください。");
+                    SR.FormatSlang_BuiltinForm_SizeofLayout(token.Text));
             }
 
             // bit_cast<uint32_t, uint64_t>(x) (大きさの違う型)
@@ -182,7 +182,7 @@ internal sealed partial class SlangBuiltinFormAnalyzer : SemanticRuleAnalyzer
                 && SizeOf(tokens[i + 2].Text) is { } to && SizeOf(tokens[i + 4].Text) is { } from && to != from && InEntryPoint(token))
             {
                 report(SlangRuleDescriptors.WrongOperandTypes, token,
-                    $"bit_cast の型の大きさが違います ({tokens[i + 2].Text} は {to} バイト、{tokens[i + 4].Text} は {from} バイト)。");
+                    SR.FormatSlang_BuiltinForm_BitCastSizeMismatch(tokens[i + 2].Text, to, tokens[i + 4].Text, from));
             }
         }
     }
@@ -255,7 +255,7 @@ internal sealed partial class SlangBuiltinFormAnalyzer : SemanticRuleAnalyzer
                 // _ を含む名前 (_raygen・ser_motion_raygen) は、ステージを含む能力の名前として書ける。
                 if (!Stages.Contains(name) && !name.Contains('_', StringComparison.Ordinal))
                 {
-                    report(SlangRuleDescriptors.InvalidAttributeValue, attribute.NameToken, $"[shader(\"{name}\")] のステージの名前がありません (compute・vertex・fragment など)。");
+                    report(SlangRuleDescriptors.InvalidAttributeValue, attribute.NameToken, SR.FormatSlang_BuiltinForm_UnknownShaderStage(name));
                 }
             }
         }
@@ -272,7 +272,7 @@ internal sealed partial class SlangBuiltinFormAnalyzer : SemanticRuleAnalyzer
         {
             if (tokens[i].Text == "throws")
             {
-                report(SlangRuleDescriptors.ErrorHandling, function.NameToken, $"エントリポイント '{function.Name}' には throws を書けません。誤りは関数の中で受けてください (try … catch)。");
+                report(SlangRuleDescriptors.ErrorHandling, function.NameToken, SR.FormatSlang_BuiltinForm_EntryPointThrows(function.Name));
                 break;
             }
         }
@@ -291,7 +291,7 @@ internal sealed partial class SlangBuiltinFormAnalyzer : SemanticRuleAnalyzer
                 && (match.Groups["base"].Value is not ("int" or "uint" or "int32_t" or "uint32_t") || (match.Groups["count"].Success && match.Groups["count"].Value == "4")))
             {
                 report(SlangRuleDescriptors.InvalidDeclarationType, parameter.NameToken,
-                    $"{semantic.Name} の仮引数の型は、int か uint の 1 から 3 個の成分にしてください ({type} は使用できません)。");
+                    SR.FormatSlang_BuiltinForm_ThreadIdSemanticType(semantic.Name, type));
             }
         }
     }

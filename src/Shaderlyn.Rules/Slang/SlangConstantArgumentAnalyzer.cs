@@ -83,14 +83,13 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
                         continue;
                     }
 
-                    string problem = value is LiteralExpressionSyntax || (value is InvocationExpressionSyntax { TargetName: "int" or "uint" or "bool" })
-                        ? "浮動小数でない値"
-                        : "コンパイル時の定数でない値";
+                    string message = value is LiteralExpressionSyntax || (value is InvocationExpressionSyntax { TargetName: "int" or "uint" or "bool" })
+                        ? SR.Slang_ConstArg_FloatAsIntNotFloat
+                        : SR.Slang_ConstArg_FloatAsIntNotConstant;
 
                     if (compilation.IsReportable(bits) && bits.GetLocation() is { } bitsLocation)
                     {
-                        context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ArgumentMustBeConstant, bitsLocation,
-                            $"__floatAsInt の実引数は、浮動小数のリテラルでなければなりません ({problem}を渡しています)。"));
+                        context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ArgumentMustBeConstant, bitsLocation, message));
                     }
 
                     continue;
@@ -119,7 +118,7 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
                     not null when receiver.StartsWith("Texture", StringComparison.Ordinal) && !receiver.Contains("MS", StringComparison.Ordinal)
                                   && Offsets.TryGetValue(access.Name, out Dictionary<int, int>? offsets) && offsets.TryGetValue(arguments.Length, out int o) => (o, "offset"),
                     not null when receiver.EndsWith("ByteAddressBuffer", StringComparison.Ordinal)
-                                  && Alignments.TryGetValue(access.Name, out Dictionary<int, int>? alignments) && alignments.TryGetValue(arguments.Length, out int a) => (a, "揃え (alignment)"),
+                                  && Alignments.TryGetValue(access.Name, out Dictionary<int, int>? alignments) && alignments.TryGetValue(arguments.Length, out int a) => (a, SR.Slang_ConstArg_RoleAlignment),
                     _ => null,
                 };
 
@@ -133,7 +132,7 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
                 }
 
                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ArgumentMustBeConstant, location,
-                    $"{access.Name} の {found.Role} の実引数は、コンパイル時の定数でなければなりません ({nonConstant.What}を使用しています)。"));
+                    SR.FormatSlang_ConstArg_RoleMustBeConstant(access.Name, found.Role, nonConstant.What)));
             }
         }
     }
@@ -156,7 +155,7 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
         if (attribute.ArgumentTokens is [{ Kind: ShaderSyntaxKind.MinusToken }, { Kind: ShaderSyntaxKind.NumericLiteralToken } count])
         {
             context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.LoopNeedsIterationCount, location,
-                $"[ForceUnroll] の回数 (-{count.Text}) が負の数なので、ループを展開できません。"));
+                SR.FormatSlang_ConstArg_ForceUnrollNegative(count.Text)));
             return;
         }
 
@@ -182,7 +181,7 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
         }
 
         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.LoopNeedsIterationCount, location,
-            $"[ForceUnroll] のループの回数が決まらないので、展開できません (条件で比較する値に{nonConstant.What}を使用しています)。回数が決まらない場合は [ForceUnroll] を外してください。"));
+            SR.FormatSlang_ConstArg_ForceUnrollNonConstant(nonConstant.What)));
     }
 
     /// <summary>constexpr の仮引数への実引数を検査する。</summary>
@@ -212,7 +211,7 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
             }
 
             context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ArgumentMustBeConstant, location,
-                $"'{callee.Name}' の {i + 1} 番目の仮引数は constexpr なので、実引数はコンパイル時の定数でなければなりません ({found.What}を使用しています)。"));
+                SR.FormatSlang_ConstArg_ConstexprParam(callee.Name, i + 1, found.What)));
         }
     }
 
@@ -231,7 +230,7 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
             if (candidate.Declarator is ParameterSyntax parameter && function.ParameterList.Contains(parameter)
                 && !parameter.ModifierTokens.Any(t => t.Text == "constexpr"))
             {
-                return ($"constexpr でない仮引数 '{parameter.Name}' ", expression);
+                return (SR.FormatSlang_ConstArg_NonConstexprParam(parameter.Name), expression);
             }
         }
 
@@ -262,7 +261,7 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
             if (candidate.Declarator is ParameterSyntax parameter && function.ParameterList.Contains(parameter)
                 && function.Attributes.Any(a => a.Name is "shader" or "numthreads"))
             {
-                return ($"エントリポイントの仮引数 '{parameter.Name}' ", expression);
+                return (SR.FormatSlang_ConstArg_EntryPointParam(parameter.Name), expression);
             }
 
             if (candidate.Declarator is not VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax declaration } variable)
@@ -275,16 +274,16 @@ internal sealed class SlangConstantArgumentAnalyzer : SemanticRuleAnalyzer
             switch (declaration.Parent)
             {
                 case ConstantBufferDeclarationSyntax:
-                    return ($"定数バッファーのメンバー '{variable.Name}' ", expression);
+                    return (SR.FormatSlang_ConstArg_CBufferMember(variable.Name), expression);
 
                 case CompilationUnitSyntax or NamespaceDeclarationSyntax when !(isConst && declaration.ModifierTokens.Any(t => t.Text == "static")):
-                    return ($"uniform の '{variable.Name}' ", expression);
+                    return (SR.FormatSlang_ConstArg_UniformVar(variable.Name), expression);
 
                 case ForStatementSyntax loop when loops && (loop.Attributes.IsDefaultOrEmpty || !loop.Attributes.Any(a => a.Name is "unroll" or "ForceUnroll")):
-                    return ($"ループの変数 '{variable.Name}' ", expression);
+                    return (SR.FormatSlang_ConstArg_LoopVar(variable.Name), expression);
 
                 case LocalDeclarationStatementSyntax when !isConst && IsReassigned(function, variable):
-                    return ($"代入し直す変数 '{variable.Name}' ", expression);
+                    return (SR.FormatSlang_ConstArg_ReassignedVar(variable.Name), expression);
 
                 // uint a = tid.x; (定数でない初期値の局所変数)。初期値の位置で伝える。
                 case LocalDeclarationStatementSyntax when variable.Initializer is { } initializer

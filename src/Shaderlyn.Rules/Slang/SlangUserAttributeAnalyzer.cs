@@ -138,16 +138,18 @@ internal sealed class SlangUserAttributeAnalyzer : SemanticRuleAnalyzer
                 {
                     string[] order = [.. new[] { "Struct", "Var", "Param", "Function" }.Where(attribute.Targets.Contains)];
                     Report(SlangRuleDescriptors.ModifierNotAllowed, tokens[i],
-                        $"属性 [{tokens[i].Text}] は、{string.Join("・", order.Select(Describe))}にだけ書けます ({string.Join("・", order.Select(t => $"_AttributeTargets.{t}"))})。");
+                        SR.FormatSlang_UserAttr_InvalidTarget(
+                            tokens[i].Text,
+                            string.Join(SR.Slang_ListSeparator, order.Select(Describe)),
+                            string.Join(SR.Slang_ListSeparator, order.Select(t => $"_AttributeTargets.{t}"))));
                 }
 
                 if (arguments.Count < attribute.Required || arguments.Count > attribute.FieldTypes.Length)
                 {
-                    string expected = attribute.Required == attribute.FieldTypes.Length
-                        ? $"{attribute.Required} 個"
-                        : $"{attribute.Required} 個から {attribute.FieldTypes.Length} 個";
                     Report(SlangRuleDescriptors.InvalidAttributeValue, tokens[i],
-                        $"属性 [{tokens[i].Text}] の実引数は {expected}ですが、{arguments.Count} 個書いています。");
+                        attribute.Required == attribute.FieldTypes.Length
+                            ? SR.FormatSlang_UserAttr_ArgCountExact(tokens[i].Text, attribute.Required, arguments.Count)
+                            : SR.FormatSlang_UserAttr_ArgCountRange(tokens[i].Text, attribute.Required, attribute.FieldTypes.Length, arguments.Count));
                     continue;
                 }
 
@@ -165,7 +167,9 @@ internal sealed class SlangUserAttributeAnalyzer : SemanticRuleAnalyzer
                     if ((text && IsNumericName(fieldType)) || (!text && literalValue && fieldType is "String" or "string"))
                     {
                         Report(SlangRuleDescriptors.InvalidAttributeValue, literal,
-                            $"属性 [{tokens[i].Text}] の {k + 1} 番目の実引数は {fieldType} のフィールドに入るので、{(text ? "文字列" : "文字列でない値")}は書けません。");
+                            text
+                                ? SR.FormatSlang_UserAttr_ArgExpectsNonString(tokens[i].Text, k + 1, fieldType)
+                                : SR.FormatSlang_UserAttr_ArgExpectsString(tokens[i].Text, k + 1, fieldType));
                     }
                 }
             }
@@ -351,10 +355,10 @@ internal sealed class SlangUserAttributeAnalyzer : SemanticRuleAnalyzer
     /// <summary>置き場所の説明。</summary>
     private static string Describe(string target) => target switch
     {
-        "Struct" => "struct の宣言",
-        "Var" => "変数とフィールド",
-        "Function" => "関数",
-        _ => "仮引数",
+        "Struct" => SR.Slang_UserAttr_TargetStruct,
+        "Var" => SR.Slang_UserAttr_TargetVar,
+        "Function" => SR.Slang_UserAttr_TargetFunction,
+        _ => SR.Slang_UserAttr_TargetParam,
     };
 
     /// <summary>数とベクトルの組み込みの型の名前か。</summary>

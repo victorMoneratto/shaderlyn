@@ -65,17 +65,17 @@ internal sealed class SlangControlFlowAnalyzer : SemanticRuleAnalyzer
                 if (condition is AssignmentExpressionSyntax assignment)
                 {
                     Report(SlangRuleDescriptors.AssignmentInCondition, assignment.OperatorToken,
-                        "条件に代入は書けません。比較する場合は '==' を、代入した値を使用する場合は括弧で包んでください ((a = b))。");
+                        SR.Slang_ControlFlow_AssignmentInCondition);
                 }
 
                 switch (node)
                 {
                     case JumpStatementSyntax { Keyword.Text: "break" } jump when !Inside(jump, loopOrSwitch: true):
-                        Report(SlangRuleDescriptors.SwitchStatement, jump.Keyword, "break はループか switch の中にだけ書けます。");
+                        Report(SlangRuleDescriptors.SwitchStatement, jump.Keyword, SR.Slang_ControlFlow_BreakOutside);
                         break;
 
                     case JumpStatementSyntax { Keyword.Text: "continue" } jump when !Inside(jump, loopOrSwitch: false):
-                        Report(SlangRuleDescriptors.SwitchStatement, jump.Keyword, "continue はループの中にだけ書けます。");
+                        Report(SlangRuleDescriptors.SwitchStatement, jump.Keyword, SR.Slang_ControlFlow_ContinueOutside);
                         break;
 
                     case SwitchStatementSyntax statement:
@@ -93,7 +93,7 @@ internal sealed class SlangControlFlowAnalyzer : SemanticRuleAnalyzer
             && (shape.Kind != ShaderNumericKind.Scalar || shape.BaseName is "float" or "double" or "half" or "min16float" or "min10float"))
         {
             report(SlangRuleDescriptors.SwitchStatement, statement.SwitchKeyword,
-                $"switch の値は整数か列挙型でなければなりません (今は {(shape.Kind == ShaderNumericKind.Scalar ? shape.BaseName : type)})。");
+                SR.FormatSlang_ControlFlow_SwitchType(shape.Kind == ShaderNumericKind.Scalar ? shape.BaseName : type));
         }
 
         bool defaultSeen = false;
@@ -105,19 +105,19 @@ internal sealed class SlangControlFlowAnalyzer : SemanticRuleAnalyzer
             {
                 if (defaultSeen)
                 {
-                    report(SlangRuleDescriptors.SwitchStatement, label.Keyword, "1 つの switch に default は 1 つしか書けません。");
+                    report(SlangRuleDescriptors.SwitchStatement, label.Keyword, SR.Slang_ControlFlow_DuplicateDefault);
                 }
 
                 defaultSeen = true;
             }
             else if (constants.Evaluate(label.Value) is { } value && !values.Add(value))
             {
-                report(SlangRuleDescriptors.SwitchStatement, label.Keyword, $"case の値 {value} が、同じ switch の前の case と重なっています。");
+                report(SlangRuleDescriptors.SwitchStatement, label.Keyword, SR.FormatSlang_ControlFlow_DuplicateCase(value));
             }
             else if (label.Value is IdentifierExpressionSyntax name && NonConstantVariable(binder, name) is { } what)
             {
                 // case x: の x が定数でない変数 (uniform・仮引数・const でない局所変数。E39999)
-                report(SlangRuleDescriptors.SwitchStatement, name.Identifier, $"case の値は、コンパイル時の定数でなければなりません ({what} '{name.Name}' は定数ではありません)。");
+                report(SlangRuleDescriptors.SwitchStatement, name.Identifier, SR.FormatSlang_ControlFlow_CaseNotConstant(what, name.Name));
             }
         }
     }
@@ -127,11 +127,11 @@ internal sealed class SlangControlFlowAnalyzer : SemanticRuleAnalyzer
         => binder.ResolveName(name).Candidates is [{ Declarator: var declarator }]
             ? declarator switch
             {
-                ParameterSyntax parameter when !parameter.ModifierTokens.Any(t => t.Text is "constexpr" or "const") => "仮引数",
+                ParameterSyntax parameter when !parameter.ModifierTokens.Any(t => t.Text is "constexpr" or "const") => SR.Slang_ControlFlow_KindParameter,
                 VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: CompilationUnitSyntax } global }
-                    when !global.ModifierTokens.Any(t => t.Text is "const" or "static" or "constexpr") => "uniform の変数",
+                    when !global.ModifierTokens.Any(t => t.Text is "const" or "static" or "constexpr") => SR.Slang_ControlFlow_KindUniform,
                 VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: LocalDeclarationStatementSyntax } local }
-                    when !local.ModifierTokens.Any(t => t.Text is "const" or "static" or "constexpr" or "let") => "局所変数",
+                    when !local.ModifierTokens.Any(t => t.Text is "const" or "static" or "constexpr" or "let") => SR.Slang_ControlFlow_KindLocal,
                 _ => null,
             }
             : null;

@@ -93,7 +93,7 @@ internal sealed class SlangLiteralAnalyzer : SemanticRuleAnalyzer
             if (location.LineSpan.Start.Line != lastLine)
             {
                 lastLine = location.LineSpan.Start.Line;
-                context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.InvalidUtf8, location, "UTF-8 として認識できないバイトがあります。ファイルを UTF-8 で保存し直してください。"));
+                context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.InvalidUtf8, location, SR.Slang_Literal_InvalidUtf8));
             }
         }
     }
@@ -149,7 +149,7 @@ internal sealed class SlangLiteralAnalyzer : SemanticRuleAnalyzer
 
             if (value > MaxUInt64)
             {
-                return $"整数のリテラル {token.Text} は大きすぎて、64 ビットの整数にも収まりません。";
+                return SR.FormatSlang_Literal_IntegerOverflow64(token.Text);
             }
         }
 
@@ -181,7 +181,7 @@ internal sealed class SlangLiteralAnalyzer : SemanticRuleAnalyzer
 
             if (i >= body.Length)
             {
-                return "エスケープ '\\' の後ろに文字がありません。";
+                return SR.Slang_Literal_TrailingBackslash;
             }
 
             char kind = body[i++];
@@ -207,14 +207,14 @@ internal sealed class SlangLiteralAnalyzer : SemanticRuleAnalyzer
                     if (close < 0 || hex.Length == 0 || !hex.All(char.IsAsciiHexDigit))
                     {
                         int end = close < 0 ? body.Length : close + 1;
-                        return $"エスケープ '{Escape(body, start, Math.Min(end, i + 1 + hex.Length + (close < 0 ? 0 : 1)))}' が正しくありません。{{ }} の中に 16 進の数を書いてください。";
+                        return SR.FormatSlang_Literal_InvalidBracedEscape(Escape(body, start, Math.Min(end, i + 1 + hex.Length + (close < 0 ? 0 : 1))));
                     }
 
                     i = close + 1;
 
                     if (BigInteger.Parse("0" + hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture) is var braced && braced > uint.MaxValue)
                     {
-                        return $"エスケープ '{body[start..i]}' の値が 32 ビットに収まりません。";
+                        return SR.FormatSlang_Literal_EscapeOverflow32(body[start..i]);
                     }
 
                     if (!character && CheckCodeUnit(kind, braced, body[start..i]) is { } braceProblem)
@@ -236,14 +236,14 @@ internal sealed class SlangLiteralAnalyzer : SemanticRuleAnalyzer
 
                     if (i == from)
                     {
-                        return "エスケープ '\\x' の後ろに 16 進の数がありません。";
+                        return SR.Slang_Literal_HexEscapeMissingDigits;
                     }
 
                     BigInteger value = BigInteger.Parse("0" + body[from..i], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
 
                     if (value > uint.MaxValue)
                     {
-                        return $"エスケープ '{body[start..i]}' の値が 32 ビットに収まりません。";
+                        return SR.FormatSlang_Literal_EscapeOverflow32(body[start..i]);
                     }
 
                     if (!character && CheckCodeUnit('x', value, body[start..i]) is { } unitProblem)
@@ -266,7 +266,7 @@ internal sealed class SlangLiteralAnalyzer : SemanticRuleAnalyzer
 
                     if (i - from < need)
                     {
-                        return $"エスケープ '\\{kind}' の後ろには、16 進の数をちょうど {need} 桁書いてください。";
+                        return SR.FormatSlang_Literal_UnicodeEscapeDigitCount(kind, need);
                     }
 
                     if (!character && CheckCodeUnit(kind, BigInteger.Parse("0" + body[from..i], NumberStyles.HexNumber, CultureInfo.InvariantCulture), body[start..i]) is { } pointProblem)
@@ -278,20 +278,20 @@ internal sealed class SlangLiteralAnalyzer : SemanticRuleAnalyzer
                 }
 
                 default:
-                    return $"エスケープ '\\{kind}' は使用できません。";
+                    return SR.FormatSlang_Literal_UnknownEscape(kind);
             }
         }
 
         return character && count != 1
-            ? count == 0 ? "文字のリテラルの中身がありません。" : "文字のリテラルには、ちょうど 1 文字を書いてください (文字列の場合は \" \" で囲みます)。"
+            ? count == 0 ? SR.Slang_Literal_EmptyChar : SR.Slang_Literal_MultiChar
             : null;
     }
 
     /// <summary>文字列の中の値: \x は 1 バイト (0～255)、\u と \U は UTF-8 にできる符号位置 (0x1FFFFF まで)。</summary>
     private static string? CheckCodeUnit(char kind, BigInteger value, string escape)
         => kind == 'x'
-            ? value > 255 ? $"文字列の中のエスケープ '{escape}' の値 {value} (0x{value:X}) は、1 バイト (0～255) に収まりません。" : null
-            : value > 0x1FFFFF ? $"文字列の中のエスケープ '{escape}' の符号位置 {value} (0x{value:X}) は、UTF-8 にできません。" : null;
+            ? value > 255 ? SR.FormatSlang_Literal_HexEscapeOutOfByte(escape, value, value.ToString("X", CultureInfo.InvariantCulture)) : null
+            : value > 0x1FFFFF ? SR.FormatSlang_Literal_UnicodeOutOfUtf8(escape, value, value.ToString("X", CultureInfo.InvariantCulture)) : null;
 
     private static string Escape(string body, int start, int end) => body[start..Math.Min(Math.Max(end, start + 1), body.Length)];
 

@@ -73,7 +73,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
                     if (variable.Parent is StructDeclarationSyntax or InterfaceBlockDeclarationSyntax
                         && TopLevel([.. variable.ModifierTokens, .. variable.Type.ModifierTokens]).FirstOrDefault(t => t.Text == "nonuniformEXT") is { } memberNonuniform)
                     {
-                        requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, memberNonuniform, "ブロックと構造体のメンバーには nonuniformEXT を書けません。");
+                        requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, memberNonuniform, SR.GlslA_DeclReq_MemberNoNonuniform);
                     }
                     CheckCombination(requirement, [.. variable.ModifierTokens, .. variable.Type.ModifierTokens], vertexInput: variable.Parent is CompilationUnitSyntax);
 
@@ -126,7 +126,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
                     // 戻り値の型に記憶域の修飾子は書けない (glslang の function_header の「no qualifiers allowed for function return」)。
                     if (TopLevel([.. function.ModifierTokens, .. function.ReturnType.ModifierTokens]).FirstOrDefault(t => Storage.Contains(t.Text)) is { } storage)
                     {
-                        requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, storage, $"関数の戻り値には '{storage.Text}' を書けません。");
+                        requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, storage, SR.FormatGlslA_DeclReq_ReturnNoStorage(storage.Text));
                     }
 
                     break;
@@ -167,7 +167,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
                         && top.FirstOrDefault(t => t.Text == "nonuniformEXT") is { } nonuniform
                         && top.FirstOrDefault(t => Storage.Contains(t.Text) && t.Text != "in") is { } badStorage)
                     {
-                        requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, nonuniform, $"nonuniformEXT は、仮引数でない変数では in か記憶域が存在しないものにだけ書けます ('{badStorage.Text}')。");
+                        requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, nonuniform, SR.FormatGlslA_DeclReq_NonuniformOnlyInOrPlain(badStorage.Text));
                     }
 
                     // 初期値のある、配列か配列を含む構造体の変数 (glslang の declareVariable と executeInitializer の containsArray と arrayObjectCheck)。
@@ -293,34 +293,34 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
 
             if (isAuxiliary && auxiliary)
             {
-                message = "補助の修飾子 (centroid・patch・sample) は 1 つしか書けません。";
+                message = SR.GlslA_DeclReq_DuplicateAuxiliary;
             }
             else if (isInterpolation && interpolation)
             {
-                message = "補間の修飾子 (flat・smooth・noperspective) は 1 つしか書けません。";
+                message = SR.GlslA_DeclReq_DuplicateInterpolation;
             }
             else if (ordered)
             {
                 message = text switch
                 {
                     "precise" when invariant || interpolation || auxiliary || storage is not null || precision
-                        => "precise は修飾子の先頭に書かなければなりません。",
+                        => SR.GlslA_DeclReq_OrderPrecise,
                     "invariant" when interpolation || auxiliary || storage is not null || precision
-                        => "invariant は補間・補助・記憶域・精度の修飾子より前に書かなければなりません。",
+                        => SR.GlslA_DeclReq_OrderInvariant,
                     _ when isInterpolation && (auxiliary || storage is not null || precision)
-                        => "補間の修飾子は補助・記憶域・精度の修飾子より前に書かなければなりません。",
+                        => SR.GlslA_DeclReq_OrderInterpolation,
                     _ when isAuxiliary && (storage is not null || precision)
-                        => "補助の修飾子 (centroid・patch・sample) は記憶域と精度の修飾子より前に書かなければなりません。",
+                        => SR.GlslA_DeclReq_OrderAuxiliary,
                     _ when isStorage && precision
-                        => "精度の修飾子は最後に書かなければなりません。",
+                        => SR.GlslA_DeclReq_OrderPrecision,
                     "const" when storage is "in" or "out"
-                        => "const は in / out より前に書かなければなりません。",
+                        => SR.GlslA_DeclReq_OrderConst,
                     _ => null,
                 };
 
                 if (message is not null)
                 {
-                    message += " 4.20 (ES は 3.10) より前は、修飾子の順が決まっています。";
+                    message = SR.FormatGlslA_DeclReq_OrderNote(message);
                 }
             }
 
@@ -340,12 +340,12 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
 
         if (patch is not null && interpolation)
         {
-            requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, patch, "patch には補間の修飾子 (flat・smooth・noperspective) を一緒に書けません。");
+            requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, patch, SR.GlslA_DeclReq_PatchNoInterpolation);
         }
 
         if (vertexInput && requirement.Stage == GlslShaderStage.Vertex && storage == "in" && (auxiliary || interpolation || memory || invariant))
         {
-            requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, qualifiers[0], "頂点シェーダーの入力には、補助・補間・メモリの修飾子と invariant を書けません。");
+            requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, qualifiers[0], SR.GlslA_DeclReq_VertexInputQualifiers);
         }
     }
 
@@ -367,7 +367,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             if (!name.Text.StartsWith("gl_", StringComparison.Ordinal)
                 && !program.Tree.Root.DescendantNodesAndSelf().OfType<VariableDeclaratorSyntax>().Any(v => v.Name == name.Text))
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, name, $"invariant を足す名前 '{name.Text}' は宣言されていません。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, name, SR.FormatGlslA_DeclReq_InvariantUndeclared(name.Text));
                 continue;
             }
 
@@ -377,7 +377,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             if (io && program.Tree.Root.DescendantNodesAndSelf().OfType<IdentifierExpressionSyntax>()
                     .Any(use => use.Name == name.Text && ReferenceEquals(use.Identifier.Source, program.Tree.Text) && use.Identifier.Span.Start < keyword.Span.Start))
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, name, $"使用した後の '{name.Text}' には invariant を足せません。宣言に invariant を書いてください。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, name, SR.FormatGlslA_DeclReq_InvariantAfterUse(name.Text));
             }
         }
     }
@@ -431,7 +431,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             requirement.Report(
                 GlslRuleDescriptors.QualifierNotAllowed,
                 other,
-                $"既にある名前 '{name.Text}' に足せる修飾子は invariant と precise だけです ('{other.Text}')。");
+                SR.FormatGlslA_DeclReq_ExistingOnlyInvariantPrecise(name.Text, other.Text));
         }
     }
 
@@ -454,7 +454,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             || (input && stage == GlslShaderStage.Vertex)
             || (!input && stage == GlslShaderStage.Fragment))
         {
-            requirement.Report(GlslRuleDescriptors.NotAvailableInStage, storage, input ? "入力のブロック" : "出力のブロック", GlslRequirements.DescribeStage(stage));
+            requirement.Report(GlslRuleDescriptors.NotAvailableInStage, storage, input ? SR.GlslA_DeclReq_InputBlock : SR.GlslA_DeclReq_OutputBlock, GlslRequirements.DescribeStage(stage));
         }
 
         // 組み込みのブロックの宣言し直し (glslang の redeclareBuiltinBlock の profileRequires)。
@@ -499,16 +499,16 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
         if (stage == GlslShaderStage.Fragment && !input)
         {
             string? problem =
-                qualifiers.Any(t => Auxiliary.Contains(t.Text)) ? "補助の修飾子 (centroid・sample・patch) を書けません"
-                : qualifiers.Any(t => Interpolation.Contains(t.Text)) ? "補間の修飾子 (flat・smooth・noperspective) を書けません"
-                : numeric && shape.Kind == ShaderNumericKind.Matrix ? "行列にできません"
-                : program.Structs.Any(s => s.Name == type && s.Keyword.Text == "struct") ? "構造体にできません"
-                : numeric && shape.BaseName is "double" or "int64_t" or "uint64_t" ? "double・int64_t・uint64_t にできません"
+                qualifiers.Any(t => Auxiliary.Contains(t.Text)) ? SR.GlslA_DeclReq_FragOutNoAuxiliary
+                : qualifiers.Any(t => Interpolation.Contains(t.Text)) ? SR.GlslA_DeclReq_FragOutNoInterpolation
+                : numeric && shape.Kind == ShaderNumericKind.Matrix ? SR.GlslA_DeclReq_FragOutNoMatrix
+                : program.Structs.Any(s => s.Name == type && s.Keyword.Text == "struct") ? SR.GlslA_DeclReq_FragOutNoStruct
+                : numeric && shape.BaseName is "double" or "int64_t" or "uint64_t" ? SR.GlslA_DeclReq_FragOutNo64Bit
                 : null;
 
             if (problem is not null)
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, storage, $"フラグメントシェーダーの出力は{problem}。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, storage, problem);
             }
 
             return;
@@ -525,7 +525,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             requirement.Report(
                 GlslRuleDescriptors.QualifierNotAllowed,
                 storage,
-                $"整数と double の{(input ? "フラグメントシェーダーの入力" : "頂点シェーダーの出力")}には flat を付けなければなりません ('{type}')。");
+                input ? SR.FormatGlslA_DeclReq_FlatRequiredFragIn(type) : SR.FormatGlslA_DeclReq_FlatRequiredVertOut(type));
         }
     }
 
@@ -537,15 +537,15 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
         ShaderSyntaxToken at = member.Variables.FirstOrDefault()?.NameToken ?? member.Type.NameToken;
 
         string? problem =
-            modifiers.Any(t => t.Text == "layout") ? "layout"
-            : qualifiers.Any(t => Auxiliary.Contains(t.Text) || Interpolation.Contains(t.Text) || (Storage.Contains(t.Text) && t.Text != "const")) ? "記憶域・補助・補間の修飾子"
-            : qualifiers.Any(t => Memory.Contains(t.Text)) ? "メモリの修飾子"
-            : qualifiers.Any(t => t.Text == "invariant") ? "invariant"
+            modifiers.Any(t => t.Text == "layout") ? SR.GlslA_DeclReq_StructMemberNoLayout
+            : qualifiers.Any(t => Auxiliary.Contains(t.Text) || Interpolation.Contains(t.Text) || (Storage.Contains(t.Text) && t.Text != "const")) ? SR.GlslA_DeclReq_StructMemberNoStorageAuxInterp
+            : qualifiers.Any(t => Memory.Contains(t.Text)) ? SR.GlslA_DeclReq_StructMemberNoMemory
+            : qualifiers.Any(t => t.Text == "invariant") ? SR.GlslA_DeclReq_StructMemberNoInvariant
             : null;
 
         if (problem is not null)
         {
-            requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, at, $"構造体のメンバーには{problem}を書けません。");
+            requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, at, problem);
         }
     }
 
@@ -556,13 +556,13 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
         {
             if (token.Text is "flat" or "smooth" or "noperspective" or "__explicitInterpAMD" or "centroid")
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, $"ブロックには '{token.Text}' を書けません。メンバーに書いてください。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.FormatGlslA_DeclReq_BlockNoQualifier(token.Text));
             }
 
             // glslang の blockQualifierCheck の「cannot use invariant qualifier on an interface block」。
             if (token.Text == "invariant")
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, "ブロックには invariant を書けません。メンバーに書いてください。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.GlslA_DeclReq_BlockNoInvariant);
             }
         }
     }
@@ -590,12 +590,12 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             if (qualifiers.FirstOrDefault(t => t.Text is "in" or "out" or "inout" or "uniform" or "buffer" or "shared" or "const" or "attribute" or "varying") is { } own
                 && own.Text != storage)
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, first.NameToken, $"ブロックのメンバー '{first.Name}' の記憶域 '{own.Text}' は、ブロックの記憶域 '{storage}' と違います。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, first.NameToken, SR.FormatGlslA_DeclReq_BlockMemberStorageMismatch(first.Name, own.Text, storage));
             }
 
             if (storage is "uniform" or "buffer" && qualifiers.FirstOrDefault(t => Auxiliary.Contains(t.Text) || Interpolation.Contains(t.Text)) is { } interpolation)
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, first.NameToken, $"{storage} のブロックのメンバー '{first.Name}' には、補助・補間の修飾子 '{interpolation.Text}' を書けません。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, first.NameToken, SR.FormatGlslA_DeclReq_BlockMemberNoAuxInterp(storage, first.Name, interpolation.Text));
             }
         }
     }
@@ -620,7 +620,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             return;
         }
 
-        requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, memory, $"'{memory.Text}' は、イメージの変数と uniform・buffer の宣言にだけ書けます。");
+        requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, memory, SR.FormatGlslA_DeclReq_MemoryQualifierAllowedOn(memory.Text));
     }
 
     /// <summary>
@@ -664,7 +664,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             requirement.Report(
                 GlslRuleDescriptors.QualifierNotAllowed,
                 invariant,
-                strict ? "invariant は出力にだけ付けられます。" : "invariant は出力と、頂点シェーダーでない入力にだけ付けられます。");
+                strict ? SR.GlslA_DeclReq_InvariantOutputOnly : SR.GlslA_DeclReq_InvariantOutputOrNonVertIn);
         }
     }
 
@@ -693,7 +693,7 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
 
             if (storage is null)
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, $"記憶域の修飾子は 1 つしか書けません ('{token.Text}')。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.FormatGlslA_DeclReq_TooManyStorage(token.Text));
                 return;
             }
         }
@@ -708,18 +708,18 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
     {
         if (tokens.FirstOrDefault(t => t.Text == "layout") is { } layout)
         {
-            requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, layout, "仮引数には layout を書けません。");
+            requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, layout, SR.GlslA_DeclReq_ParamNoLayout);
         }
 
         foreach (ShaderSyntaxToken token in TopLevel(tokens))
         {
             if (Auxiliary.Contains(token.Text) || Interpolation.Contains(token.Text))
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, $"仮引数には補助・補間の修飾子 '{token.Text}' を書けません。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.FormatGlslA_DeclReq_ParamNoAuxInterp(token.Text));
             }
             else if (token.Text == "invariant")
             {
-                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, "仮引数には invariant を書けません。");
+                requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.GlslA_DeclReq_ParamNoInvariant);
             }
         }
     }
@@ -740,29 +740,29 @@ internal sealed class GlslDeclarationRequirementAnalyzer : SemanticRuleAnalyzer
             switch (token.Text)
             {
                 case "buffer":
-                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, "buffer はブロックにしか書けません。変数には書けません。");
+                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.GlslA_DeclReq_BufferBlockOnly);
                     break;
 
                 // テッセレーションの制御シェーダーの patch は出力だけ、評価シェーダーの patch は入力だけ (glslang の globalQualifierTypeCheck)。
                 case "in" when requirement.Stage == GlslShaderStage.TessellationControl && TopLevel([.. variable.ModifierTokens]).Any(t => t.Text == "patch"):
-                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, "テッセレーションの制御シェーダーでは、patch は出力にだけ付けられます。");
+                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.GlslA_DeclReq_TcsPatchOutputOnly);
                     break;
 
                 case "out" when requirement.Stage == GlslShaderStage.TessellationEvaluation && TopLevel([.. variable.ModifierTokens]).Any(t => t.Text == "patch"):
-                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, "テッセレーションの評価シェーダーでは、patch は入力にだけ付けられます。");
+                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.GlslA_DeclReq_TesPatchInputOnly);
                     break;
 
                 // Vulkan では、数の型の uniform の変数はブロックの外に置けない (glslang の vulkanRemoved の「non-opaque uniforms outside a block」)。
                 case "uniform" when requirement.Vulkan == true && IsNumericTypeName(variable.Type.Name):
-                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, $"Vulkan 向けの GLSL では、{variable.Type.Name} の uniform の変数はブロックの外に置けません。uniform のブロックのメンバーにしてください。");
+                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.FormatGlslA_DeclReq_VulkanNonOpaqueUniform(variable.Type.Name));
                     break;
 
                 case "in" or "out" when requirement.Stage == GlslShaderStage.Compute:
-                    requirement.Report(GlslRuleDescriptors.NotAvailableInStage, token, $"関数の外の '{token.Text}' の変数", GlslRequirements.DescribeStage(GlslShaderStage.Compute));
+                    requirement.Report(GlslRuleDescriptors.NotAvailableInStage, token, SR.FormatGlslA_DeclReq_GlobalStorageVar(token.Text), GlslRequirements.DescribeStage(GlslShaderStage.Compute));
                     break;
 
                 case "shared" when variable.Variables.FirstOrDefault(v => v.Initializer is not null and not InitializerListExpressionSyntax { Elements.IsEmpty: true }) is { } initialized:
-                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, $"shared の変数 '{initialized.Name}' の初期値には {{}} しか書けません。");
+                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, token, SR.FormatGlslA_DeclReq_SharedOnlyEmptyInit(initialized.Name));
                     break;
 
                 default:

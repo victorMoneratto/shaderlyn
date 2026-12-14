@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using Shaderlyn.CFamily.Syntax;
 using Shaderlyn.Core.Analysis;
 using Shaderlyn.Core.Diagnostics;
@@ -83,19 +82,19 @@ internal sealed class GlslRayTracingAnalyzer : SemanticRuleAnalyzer
                     if (GlslLayoutQualifier.Read(micromap.ModifierTokens).Any(e => e.Name.Text == "constant_id"))
                     {
                         requirement.Report(GlslRuleDescriptors.BuiltinVariableRedeclaration, redeclared.NameToken, redeclared.Name,
-                            "特殊化の定数にするときは、型と値を書かずに layout(constant_id = N) gl_EnableOpacityMicromapEXT; と書いてください。");
+                            SR.GlslB_RtMicromapSpecConstForm);
                     }
                     else if (!micromap.HasModifier("const") || micromap.Type.Name != "bool" || redeclared.Initializer is null)
                     {
                         requirement.Report(GlslRuleDescriptors.BuiltinVariableRedeclaration, redeclared.NameToken, redeclared.Name,
-                            "const bool gl_EnableOpacityMicromapEXT = true; (か false) か、layout(constant_id = N) gl_EnableOpacityMicromapEXT; にだけ再宣言できます。");
+                            SR.GlslB_RtMicromapValidForms);
                     }
 
                     break;
 
                 // レイクエリは rayQueryInitializeEXT でしか初期化できない (glslang の「ray queries can only be initialized by using the rayQueryInitializeEXT intrinsic」)。
                 case VariableDeclarationSyntax { Type.Name: "rayQueryEXT" } query when query.Variables.FirstOrDefault(v => v.Initializer is not null) is { } initialized:
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, initialized.NameToken, initialized.Name, "レイクエリ (rayQueryEXT) の変数には初期値を書けません。rayQueryInitializeEXT で初期化してください。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, initialized.NameToken, initialized.Name, SR.GlslB_RtRayQueryNoInitializer);
                     break;
 
                 // hitObject を含む構造体の変数 (glslang の「struct is not allowed to contain hitObjectEXT」)。
@@ -103,13 +102,13 @@ internal sealed class GlslRayTracingAnalyzer : SemanticRuleAnalyzer
                                                               && program.Structs.FirstOrDefault(s => s.Name == declaration.Type.Name && s.Keyword.Text == "struct") is { } structure
                                                               && structure.Fields.FirstOrDefault(f => f.Type.Name is "hitObjectNV" or "hitObjectEXT") is { } hitField
                                                               && declaration.Variables.FirstOrDefault() is { } holder:
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, holder.NameToken, holder.Name, $"{hitField.Type.Name} を含む構造体の変数は宣言できません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, holder.NameToken, holder.Name, SR.FormatGlslB_RtStructContainingHitObject(hitField.Type.Name));
                     break;
 
                 case VariableDeclarationSyntax declaration when declaration.Type.Name is "hitObjectNV" or "hitObjectEXT" && declaration.Variables.FirstOrDefault() is { } first:
                     if (declaration.ModifierTokens.Any(t => t.Text is "uniform" or "in" or "out" or "buffer" or "shared" or "inout"))
                     {
-                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, $"{declaration.Type.Name} は、記憶域の修飾子が存在しない変数にしかできません。");
+                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, SR.FormatGlslB_RtHitObjectNoStorageQualifier(declaration.Type.Name));
                     }
 
                     break;
@@ -140,7 +139,7 @@ internal sealed class GlslRayTracingAnalyzer : SemanticRuleAnalyzer
         }
 
         requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, callee.Identifier, callee.Name, index + 1,
-            $"宣言した {kind} の location でなければなりません (location {value.Integer.ToString(CultureInfo.InvariantCulture)} の宣言がありません)");
+            SR.FormatGlslB_RtLocationArgMustBeDeclared(kind, value.Integer));
     }
 
     /// <summary>ペイロードと呼び出しのデータの location を集め、重なりを報告する。</summary>
@@ -170,7 +169,7 @@ internal sealed class GlslRayTracingAnalyzer : SemanticRuleAnalyzer
 
             if (set is not null && !set.Add(location.Integer) && ReferenceEquals(at.Source, program.Tree.Text))
             {
-                requirement.Report(GlslRuleDescriptors.InvalidLayoutValue, at, $"location {location.Integer.ToString(CultureInfo.InvariantCulture)} は、ほかの宣言の location と重なります。");
+                requirement.Report(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutLocationOverlap(location.Integer));
             }
         }
 

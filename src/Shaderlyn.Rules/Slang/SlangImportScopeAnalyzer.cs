@@ -456,14 +456,14 @@ internal sealed class SlangImportScopeAnalyzer : SemanticRuleAnalyzer
             if (members.Count == 0 && namespaceMembers.TryGetValue(space.Name, out HashSet<string>? declared) && !typeNames.Contains(space.Name)
                 && !declared.Contains(access.Name))
             {
-                Diagnose(context, compilation, access.NameToken, access.Name, $"名前空間 {space.Name} の中に");
+                Diagnose(context, compilation, access.NameToken, access.Name, SR.FormatSlang_ImportScope_NotInNamespace(space.Name));
                 continue;
             }
 
             if (members.Count > 0 && members.All(m => FileOf(m) is { } file && files.ContainsKey(file) && !visible.Contains(file)))
             {
                 Diagnose(context, compilation, access.NameToken, $"{space.Name}.{access.Name}",
-                    $"、このモジュールが直接 import していないモジュール ({Path.GetFileName(FileOf(members[0]))}) にしか");
+                    SR.FormatSlang_ImportScope_OnlyInIndirectModule(Path.GetFileName(FileOf(members[0]))));
             }
         }
 
@@ -495,7 +495,7 @@ internal sealed class SlangImportScopeAnalyzer : SemanticRuleAnalyzer
             if (candidates.All(c => FileOf(c) is { } file && files.ContainsKey(file) && !visible.Contains(file)))
             {
                 Diagnose(context, compilation, at, identifier.Name,
-                    $"、このモジュールが直接 import していないモジュール ({Path.GetFileName(FileOf(candidates[0]))}) にしか");
+                    SR.FormatSlang_ImportScope_OnlyInIndirectModule(Path.GetFileName(FileOf(candidates[0]))));
                 continue;
             }
 
@@ -503,7 +503,7 @@ internal sealed class SlangImportScopeAnalyzer : SemanticRuleAnalyzer
             if (candidates.All(c => c.Ancestors().OfType<NamespaceDeclarationSyntax>().FirstOrDefault() is { NameToken: { } space } && !used.Contains(space.Text)))
             {
                 string space = candidates[0].Ancestors().OfType<NamespaceDeclarationSyntax>().First().Name;
-                Diagnose(context, compilation, at, identifier.Name, $"名前空間 {space} の中にしか");
+                Diagnose(context, compilation, at, identifier.Name, SR.FormatSlang_ImportScope_OnlyInNamespace(space));
             }
         }
     }

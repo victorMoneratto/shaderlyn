@@ -74,7 +74,7 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
                         if (tokens[j].Text == "each" && tokens[j + 1].Kind == ShaderSyntaxKind.IdentifierToken
                             && parameters.Contains(tokens[j + 1].Text) && !packs.Contains(tokens[j + 1].Text))
                         {
-                            Report(tokens[j], $"型の仮引数 {tokens[j + 1].Text} は可変長の並び (each {tokens[j + 1].Text}) ではないので、each を付けられません。");
+                            Report(tokens[j], SR.FormatSlang_Pack_EachOnNonPack(tokens[j + 1].Text));
                         }
                     }
                 }
@@ -94,7 +94,7 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
                     {
                         if (tokens[body - 1].Text == "optional")
                         {
-                            Report(tokens[body - 1], "nonempty の制約は optional にできません。");
+                            Report(tokens[body - 1], SR.Slang_Pack_NonEmptyOptional);
                         }
                         else
                         {
@@ -138,7 +138,7 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
                         if (tokens[i + 2].Kind == ShaderSyntaxKind.IdentifierToken && tokens[i + 3].Kind == ShaderSyntaxKind.CloseParenToken
                             && packs.Contains(tokens[i + 2].Text) && !nonEmpty.Contains(tokens[i + 2].Text))
                         {
-                            Report(token, $"並び {tokens[i + 2].Text} は空でありうるので、{token.Text} を使用できません。関数に where nonempty({tokens[i + 2].Text}) を書いてください。");
+                            Report(token, SR.FormatSlang_Pack_FirstLastMayBeEmpty(tokens[i + 2].Text, token.Text));
                         }
 
                         continue;
@@ -165,7 +165,7 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
                     && !tokens.Skip(i + 2).Take(callEnd - i - 2).Any(t => t.Text is "expand" or "each")
                     && Split([.. tokens.Skip(i + 2).Take(callEnd - i - 2)]).Count == count)
                 {
-                    Report(tokens[i], $"'{tokens[i].Text}' は where nonempty(…) を求めるので、並びが空になる実引数では呼べません。");
+                    Report(tokens[i], SR.FormatSlang_Pack_CallEmptyArgs(tokens[i].Text));
                 }
             }
 
@@ -175,7 +175,7 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
                 if (tokens[i].Text == "expand" && tokens[i + 1].Kind == ShaderSyntaxKind.OpenParenToken && Matching(tokens, i + 1) is { } close
                     && !tokens.Skip(i + 2).Take(close - i - 2).Any(t => t.Text == "each"))
                 {
-                    Report(tokens[i], "expand の式に each が存在しないので、何を広げるか決まりません。");
+                    Report(tokens[i], SR.Slang_Pack_ExpandWithoutEach);
                 }
             }
 
@@ -185,7 +185,7 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
                 if (tokens[i].Text is "__first" or "__last" && tokens[i + 1].Kind == ShaderSyntaxKind.OpenParenToken && tokens[i + 2].Text == "makeTuple"
                     && tokens[i + 3].Kind == ShaderSyntaxKind.OpenParenToken && tokens[i + 4].Kind == ShaderSyntaxKind.CloseParenToken)
                 {
-                    Report(tokens[i], $"空のタプルに {tokens[i].Text} は使用できません。");
+                    Report(tokens[i], SR.FormatSlang_Pack_EmptyTupleIntrinsic(tokens[i].Text));
                 }
             }
 
@@ -197,7 +197,7 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
                     && requiring.TryGetValue(tokens[i].Text, out var empty) && empty is { Required.Count: > 0 }
                     && !functions.Any(f => i > f.Start && i < f.End))
                 {
-                    Report(tokens[i], $"'{tokens[i].Text}' は where nonempty(…) を求めるので、空の型引数 (<>) では呼べません。");
+                    Report(tokens[i], SR.FormatSlang_Pack_CallEmptyTypeArgsAngle(tokens[i].Text));
                 }
             }
         }
@@ -257,31 +257,31 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
 
                 if (clause is [{ Text: "optional" } optional, { Text: "countof" }, ..])
                 {
-                    report(optional, "countof(…) の制約は optional にできません。");
+                    report(optional, SR.Slang_Pack_CountofOptional);
                     continue;
                 }
 
                 if (clause is not [{ Text: "countof" } first, { Kind: ShaderSyntaxKind.OpenParenToken }, { Kind: ShaderSyntaxKind.IdentifierToken } target, { Kind: ShaderSyntaxKind.CloseParenToken }, var op, .. var rest])
                 {
-                    report(clause.First(t => t.Text == "countof" && clause.IndexOf(t) + 1 < clause.Count && clause[clause.IndexOf(t) + 1].Kind == ShaderSyntaxKind.OpenParenToken), "countof(…) の制約は、countof(…) を左に書いてください (where countof(T) == N)。");
+                    report(clause.First(t => t.Text == "countof" && clause.IndexOf(t) + 1 < clause.Count && clause[clause.IndexOf(t) + 1].Kind == ShaderSyntaxKind.OpenParenToken), SR.Slang_Pack_CountofMustBeLeft);
                     continue;
                 }
 
                 if (op.Kind != ShaderSyntaxKind.EqualsEqualsToken)
                 {
-                    report(first, $"countof(…) の制約には == を使用してください ('{op.Text}' は使用できません)。");
+                    report(first, SR.FormatSlang_Pack_CountofOperator(op.Text));
                     continue;
                 }
 
                 if (!packs.Contains(target.Text))
                 {
-                    report(first, $"countof(…) の制約の {target.Text} は、この宣言の可変長の仮引数でなければなりません。");
+                    report(first, SR.FormatSlang_Pack_CountofNotPack(target.Text));
                     continue;
                 }
 
                 if (rest is [{ Kind: ShaderSyntaxKind.IdentifierToken } callee, { Kind: ShaderSyntaxKind.OpenParenToken }, ..] && callee.Text != "countof")
                 {
-                    report(first, $"countof(…) の制約の右には、コンパイル時の整数の定数か値の仮引数を書いてください ('{callee.Text}(…)' は使用できません)。");
+                    report(first, SR.FormatSlang_Pack_CountofRightInvalid(callee.Text));
                     continue;
                 }
 
@@ -346,7 +346,7 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
 
             if (written >= 0 && written != expected)
             {
-                report(tokens[i], $"'{tokens[i].Text}' の並びの数 ({written}) が、countof(…) の制約の数 ({expected}) と合いません。");
+                report(tokens[i], SR.FormatSlang_Pack_CountofMismatch(tokens[i].Text, written, expected));
             }
         }
     }
@@ -431,15 +431,15 @@ internal sealed class SlangPackAnalyzer : SemanticRuleAnalyzer
 
             if (written is [{ Kind: ShaderSyntaxKind.IdentifierToken } single] && packs.Contains(single.Text) && !nonEmpty.Contains(single.Text))
             {
-                report(tokens[name], $"並び {single.Text} は空でありうるので、where nonempty(…) を求める '{tokens[name].Text}' に渡せません。");
+                report(tokens[name], SR.FormatSlang_Pack_ForwardPackMayBeEmpty(single.Text, tokens[name].Text));
             }
             else if (written is [{ Text: "__trimFirst" or "__trimLast" } trim, ..])
             {
-                report(tokens[name], $"{trim.Text} の結果は空でありうるので、where nonempty(…) を求める '{tokens[name].Text}' に渡せません。");
+                report(tokens[name], SR.FormatSlang_Pack_ForwardTrimMayBeEmpty(trim.Text, tokens[name].Text));
             }
             else if (written.Count == 0)
             {
-                report(tokens[name], $"'{tokens[name].Text}' は where nonempty(…) を求めるので、空の型引数では呼べません。");
+                report(tokens[name], SR.FormatSlang_Pack_ForwardEmptyTypeArgs(tokens[name].Text));
             }
         }
     }

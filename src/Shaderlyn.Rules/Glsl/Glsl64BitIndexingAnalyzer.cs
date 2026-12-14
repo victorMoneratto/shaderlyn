@@ -58,7 +58,7 @@ internal sealed class Glsl64BitIndexingAnalyzer : SemanticRuleAnalyzer
             switch (node)
             {
                 case ElementAccessExpressionSyntax element when Is64Bit(binder, element.Index):
-                    requirement.RequireExtensions(element.OpenBracket, [Extension], "64 ビットの整数の添字");
+                    requirement.RequireExtensions(element.OpenBracket, [Extension], SR.GlslA_64Bit_Index);
                     break;
 
                 case InvocationExpressionSyntax { Target: MemberAccessExpressionSyntax { Name: "length64" } member }:
@@ -70,7 +70,7 @@ internal sealed class Glsl64BitIndexingAnalyzer : SemanticRuleAnalyzer
                           || callee.Name.StartsWith("coopVec", StringComparison.Ordinal))
                          && compilation.GetFunctionDeclarations(callee.Name, program).IsEmpty
                          && call.ArgumentExpressions.Any(a => Is64Bit(binder, a)):
-                    requirement.RequireExtensions(callee.Identifier, [Extension], $"64 ビットの整数を渡す '{callee.Name}'");
+                    requirement.RequireExtensions(callee.Identifier, [Extension], SR.FormatGlslA_64Bit_CallWith64BitArg(callee.Name));
                     break;
 
                 default:

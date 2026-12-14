@@ -203,17 +203,17 @@ internal sealed class GlslSmallTypeStorageAnalyzer : SemanticRuleAnalyzer
         {
             if (small.HasFlag(Small.Float16))
             {
-                requirement.RequireExtensions(at, Float16Extensions, $"{op}: float16 の型 ({description})");
+                requirement.RequireExtensions(at, Float16Extensions, SR.FormatGlslB_SmallTypeFloat16(op, description));
             }
 
             if (small.HasFlag(Small.Int16))
             {
-                requirement.RequireExtensions(at, Int16Extensions, $"{op}: (u)int16 の型 ({description})");
+                requirement.RequireExtensions(at, Int16Extensions, SR.FormatGlslB_SmallTypeInt16(op, description));
             }
 
             if (small.HasFlag(Small.Int8))
             {
-                requirement.RequireExtensions(at, Int8Extensions, $"{op}: (u)int8 の型 ({description})");
+                requirement.RequireExtensions(at, Int8Extensions, SR.FormatGlslB_SmallTypeInt8(op, description));
             }
         }
 

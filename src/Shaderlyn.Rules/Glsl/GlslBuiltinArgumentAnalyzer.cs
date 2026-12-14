@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using Shaderlyn.CFamily.Syntax;
 using Shaderlyn.Core.Analysis;
 using Shaderlyn.Core.Diagnostics;
@@ -183,7 +182,7 @@ internal sealed class GlslBuiltinArgumentAnalyzer : SemanticRuleAnalyzer
 
             if (arguments.Skip(operands.First).Any(_evaluator.IsCertainlyNotConstant))
             {
-                requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, "スコープとセマンティクスの実引数");
+                requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, SR.GlslA_BuiltinArg_ScopeAndSemantics);
                 return;
             }
 
@@ -204,101 +203,101 @@ internal sealed class GlslBuiltinArgumentAnalyzer : SemanticRuleAnalyzer
 
             if (((semantics | semantics2) & ~(MemoryOrder | MakeAvailable | MakeVisible | Volatile)) != 0)
             {
-                problems.Add("セマンティクスに使用できない値が入っています");
+                problems.Add(SR.GlslA_BuiltinArg_InvalidSemanticsValue);
             }
 
             if (((storage | storage2) & ~(0x40L | 0x100L | 0x800L | 0x1000L)) != 0)
             {
-                problems.Add("記憶域のセマンティクスに使用できない値が入っています");
+                problems.Add(SR.GlslA_BuiltinArg_InvalidStorageSemanticsValue);
             }
 
             if (!IsSingleOrder(semantics) || !IsSingleOrder(semantics2))
             {
-                problems.Add("セマンティクスには gl_SemanticsAcquire・gl_SemanticsRelease・gl_SemanticsAcquireRelease を 1 つしか入れられません");
+                problems.Add(SR.GlslA_BuiltinArg_SingleMemoryOrder);
             }
 
             if (((semantics & MemoryOrder) != 0 && storage == 0) || ((semantics2 & MemoryOrder) != 0 && storage2 == 0))
             {
-                problems.Add("gl_SemanticsAcquire・gl_SemanticsRelease・gl_SemanticsAcquireRelease を使用するときは、記憶域のセマンティクスを 0 にできません");
+                problems.Add(SR.GlslA_BuiltinArg_OrderRequiresStorage);
             }
 
             if ((storage != 0 && (semantics & MemoryOrder) == 0) || (storage2 != 0 && (semantics2 & MemoryOrder) == 0))
             {
-                problems.Add("記憶域のセマンティクスが 0 でないときは、セマンティクスに gl_SemanticsAcquire・gl_SemanticsRelease・gl_SemanticsAcquireRelease のどれかが必要です");
+                problems.Add(SR.GlslA_BuiltinArg_StorageRequiresOrder);
             }
 
             if (storage != 0 && name == "controlBarrierArrive" && (semantics & ~MakeAvailable) != Release)
             {
-                problems.Add("controlBarrierArrive のセマンティクスは gl_SemanticsRelease (と gl_SemanticsMakeAvailable) でなければなりません");
+                problems.Add(SR.GlslA_BuiltinArg_ControlBarrierArriveSemantics);
             }
 
             if (storage != 0 && name == "controlBarrierWait" && (semantics & ~MakeVisible) != Acquire)
             {
-                problems.Add("controlBarrierWait のセマンティクスは gl_SemanticsAcquire (と gl_SemanticsMakeVisible) でなければなりません");
+                problems.Add(SR.GlslA_BuiltinArg_ControlBarrierWaitSemantics);
             }
 
             if (((semantics & MakeAvailable) != 0 && (semantics & (Release | AcquireRelease)) == 0)
                 || ((semantics2 & MakeAvailable) != 0 && (semantics2 & (Release | AcquireRelease)) == 0))
             {
-                problems.Add("gl_SemanticsMakeAvailable には gl_SemanticsRelease か gl_SemanticsAcquireRelease が必要です");
+                problems.Add(SR.GlslA_BuiltinArg_MakeAvailableRequiresRelease);
             }
 
             if (((semantics & MakeVisible) != 0 && (semantics & (Acquire | AcquireRelease)) == 0)
                 || ((semantics2 & MakeVisible) != 0 && (semantics2 & (Acquire | AcquireRelease)) == 0))
             {
-                problems.Add("gl_SemanticsMakeVisible には gl_SemanticsAcquire か gl_SemanticsAcquireRelease が必要です");
+                problems.Add(SR.GlslA_BuiltinArg_MakeVisibleRequiresAcquire);
             }
 
             if (store && (semantics & Acquire) != 0)
             {
-                problems.Add("ストアには gl_SemanticsAcquire を使用できません");
+                problems.Add(SR.GlslA_BuiltinArg_StoreNoAcquire);
             }
 
             if (load && (semantics & Release) != 0)
             {
-                problems.Add("ロードには gl_SemanticsRelease を使用できません");
+                problems.Add(SR.GlslA_BuiltinArg_LoadNoRelease);
             }
 
             if ((store || load) && (semantics & AcquireRelease) != 0)
             {
-                problems.Add("ロードとストアには gl_SemanticsAcquireRelease を使用できません");
+                problems.Add(SR.GlslA_BuiltinArg_LoadStoreNoAcquireRelease);
             }
 
             if (name == "memoryBarrier" && (semantics & MemoryOrder) == 0)
             {
-                problems.Add("memoryBarrier のセマンティクスには gl_SemanticsAcquire・gl_SemanticsRelease・gl_SemanticsAcquireRelease のどれかが必要です");
+                problems.Add(SR.GlslA_BuiltinArg_MemoryBarrierRequiresOrder);
             }
 
             if (name is "memoryBarrier" or "controlBarrier" or "controlBarrierArrive" or "controlBarrierWait" && (semantics & Volatile) != 0)
             {
-                problems.Add($"{name} には gl_SemanticsVolatile を使用できません");
+                problems.Add(SR.FormatGlslA_BuiltinArg_BarrierNoVolatile(name));
             }
 
             if (compareSwap)
             {
                 if ((semantics2 & (Release | AcquireRelease)) != 0)
                 {
-                    problems.Add("等しくないときのセマンティクス (semUnequal) に gl_SemanticsRelease と gl_SemanticsAcquireRelease は使用できません");
+                    problems.Add(SR.GlslA_BuiltinArg_UnequalNoRelease);
                 }
 
                 if ((semantics2 & Acquire) != 0 && (semantics & (Acquire | AcquireRelease)) == 0)
                 {
-                    problems.Add("等しいときのセマンティクス (semEqual) が gl_SemanticsAcquire か gl_SemanticsAcquireRelease でなければ、semUnequal に gl_SemanticsAcquire は使用できません");
+                    problems.Add(SR.GlslA_BuiltinArg_UnequalAcquireRequiresEqual);
                 }
 
                 if ((semantics2 & MakeVisible) != 0 && (semantics & MakeVisible) == 0)
                 {
-                    problems.Add("semEqual に gl_SemanticsMakeVisible が存在しなければ、semUnequal にも使用できません");
+                    problems.Add(SR.GlslA_BuiltinArg_UnequalMakeVisibleRequiresEqual);
                 }
 
                 if ((storage2 & ~storage) != 0)
                 {
-                    problems.Add("等しくないときの記憶域のセマンティクス (semStorageUnequal) には、semStorageEqual に無いものを入れられません");
+                    problems.Add(SR.GlslA_BuiltinArg_UnequalStorageSubset);
                 }
 
                 if (((semantics ^ semantics2) & Volatile) != 0)
                 {
-                    problems.Add("gl_SemanticsVolatile は semEqual と semUnequal の両方に入れるか、どちらにも入れないかにしてください");
+                    problems.Add(SR.GlslA_BuiltinArg_VolatileMatch);
                 }
             }
 
@@ -349,7 +348,7 @@ internal sealed class GlslBuiltinArgumentAnalyzer : SemanticRuleAnalyzer
             {
                 if (!requirement.IsOn("GL_EXT_texture_offset_non_const", at) && !requirement.IsOn("GL_NV_gpu_shader5", at))
                 {
-                    requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, "テクセルのオフセット");
+                    requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, SR.GlslA_BuiltinArg_TexelOffset);
                 }
 
                 return;
@@ -361,8 +360,8 @@ internal sealed class GlslBuiltinArgumentAnalyzer : SemanticRuleAnalyzer
                 requirement.Report(
                     GlslRuleDescriptors.ArgumentOutOfRange,
                     at,
-                    "テクセルのオフセット",
-                    string.Create(CultureInfo.InvariantCulture, $"{MinProgramTexelOffset} から {MaxProgramTexelOffset} (gl_MinProgramTexelOffset から gl_MaxProgramTexelOffset)"));
+                    SR.GlslA_BuiltinArg_TexelOffset,
+                    SR.FormatGlslA_BuiltinArg_TexelOffsetRange(MinProgramTexelOffset, MaxProgramTexelOffset));
             }
         }
 
@@ -375,7 +374,7 @@ internal sealed class GlslBuiltinArgumentAnalyzer : SemanticRuleAnalyzer
             {
                 if (_evaluator.IsCertainlyNotConstant(arguments[shadow ? 3 : 2]) && !requirement.IsOn("GL_NV_gpu_shader5", at))
                 {
-                    requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, "オフセットの配列 (offsets)");
+                    requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, SR.GlslA_BuiltinArg_GatherOffsets);
                 }
             }
 
@@ -393,11 +392,11 @@ internal sealed class GlslBuiltinArgumentAnalyzer : SemanticRuleAnalyzer
 
             if (_evaluator.IsCertainlyNotConstant(arguments[component]))
             {
-                requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, "成分の番号 (comp)");
+                requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, SR.GlslA_BuiltinArg_GatherComp);
             }
             else if (_evaluator.Evaluate(arguments[component]) is { Integer: < 0 or > 3 })
             {
-                requirement.Report(GlslRuleDescriptors.ArgumentOutOfRange, at, "成分の番号 (comp)", "0、1、2、3 のどれか");
+                requirement.Report(GlslRuleDescriptors.ArgumentOutOfRange, at, SR.GlslA_BuiltinArg_GatherComp, SR.GlslA_BuiltinArg_GatherCompRange);
             }
         }
 
@@ -406,11 +405,11 @@ internal sealed class GlslBuiltinArgumentAnalyzer : SemanticRuleAnalyzer
         {
             if (_evaluator.IsCertainlyNotConstant(size))
             {
-                requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, "クラスターの大きさ (clusterSize)");
+                requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, SR.GlslA_BuiltinArg_ClusterSize);
             }
             else if (_evaluator.Evaluate(size) is { } value && (value.Integer < 1 || (value.Integer & (value.Integer - 1)) != 0))
             {
-                requirement.Report(GlslRuleDescriptors.ArgumentOutOfRange, at, "クラスターの大きさ (clusterSize)", "1 以上の 2 のべき乗");
+                requirement.Report(GlslRuleDescriptors.ArgumentOutOfRange, at, SR.GlslA_BuiltinArg_ClusterSize, SR.GlslA_BuiltinArg_ClusterSizeRange);
             }
         }
 

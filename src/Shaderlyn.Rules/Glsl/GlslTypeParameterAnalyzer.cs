@@ -94,7 +94,7 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
                 }
 
                 string? parameterError = parameterType.OpenAngle is null
-                    ? "tensorARM には型の引数 (要素の型・階数) が必要です。"
+                    ? SR.GlslB_TypeParamTensorRequired
                     : parameterChecker is { } p ? DescribeError(parameterType, p.Constants) : null;
 
                 if (parameterChecker is { } pc && parameterError is not null)
@@ -141,12 +141,12 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
             {
                 if (declaration.ModifierTokens.Any(t => t.Text == "shared"))
                 {
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, "協調行列は shared の変数にできません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, SR.GlslB_TypeParamCoopmatNoShared);
                 }
 
                 if (declaration.Parent is InterfaceBlockDeclarationSyntax or StructDeclarationSyntax { Keyword.Text: not "struct" })
                 {
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, "ブロックのメンバーは協調行列にできません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, SR.GlslB_TypeParamCoopmatNoBlockMember);
                 }
             }
         }
@@ -173,12 +173,12 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
             case "coopmat":
                 if (!hasArguments)
                 {
-                    return "coopmat には型の引数 (要素の型・スコープ・行の数・列の数・用途) が必要です。";
+                    return SR.GlslB_TypeParamCoopmatRequired;
                 }
 
                 if (arguments.Count != 5)
                 {
-                    return $"coopmat の型の引数は 5 つ (要素の型・スコープ・行の数・列の数・用途) です (今は {arguments.Count} つ)。";
+                    return SR.FormatGlslB_TypeParamCoopmatCount(arguments.Count);
                 }
 
                 if (arguments[0] is [{ Text: "spirv_type" }, ..])
@@ -188,7 +188,7 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
 
                 if (arguments[0] is not [{ } element] || !CoopmatElements.Contains(element.Text))
                 {
-                    return $"coopmat の要素の型には、8・16・32 ビットの整数か、16・32 ビットの浮動小数の型しか書けません (今は {Describe(arguments[0])})。";
+                    return SR.FormatGlslB_TypeParamCoopmatElement(Describe(arguments[0]));
                 }
 
                 return DescribeNonConstant(arguments.Skip(1), constants);
@@ -196,7 +196,7 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
             case "fcoopmatNV" or "icoopmatNV" or "ucoopmatNV":
                 if (arguments.Count != 4)
                 {
-                    return $"{type.Name} の型の引数は 4 つ (ビットの数・スコープ・行の数・列の数) です (今は {arguments.Count} つ)。";
+                    return SR.FormatGlslB_TypeParamCoopmatNvCount(type.Name, arguments.Count);
                 }
 
                 if (arguments[0] is [{ Kind: ShaderSyntaxKind.NumericLiteralToken } bits])
@@ -205,7 +205,7 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
 
                     if (floating ? bits.Text is not ("16" or "32" or "64") : bits.Text is not ("8" or "16" or "32"))
                     {
-                        return floating ? "fcoopmatNV のビットの数は 16・32・64 のどれかです。" : $"{type.Name} のビットの数は 8・16・32 のどれかです。";
+                        return floating ? SR.GlslB_TypeParamFcoopmatNvBits : SR.FormatGlslB_TypeParamIcoopmatNvBits(type.Name);
                     }
                 }
 
@@ -214,17 +214,17 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
             case "coopvecNV" or "vector":
                 if (arguments.Count != 2)
                 {
-                    return $"{type.Name} の型の引数は 2 つ (要素の型・要素の数) です (今は {arguments.Count} つ)。";
+                    return SR.FormatGlslB_TypeParamVectorCount(type.Name, arguments.Count);
                 }
 
                 if (arguments[0] is not [{ Kind: ShaderSyntaxKind.IdentifierToken, Text: not "void" }])
                 {
-                    return $"{type.Name} の要素の型には、void でない型を書かなければなりません (今は {Describe(arguments[0])})。";
+                    return SR.FormatGlslB_TypeParamVectorElement(type.Name, Describe(arguments[0]));
                 }
 
                 if (IsNonPositive(arguments[1]))
                 {
-                    return $"{type.Name} の要素の数は正の数でなければなりません。";
+                    return SR.FormatGlslB_TypeParamVectorPositiveCount(type.Name);
                 }
 
                 return DescribeNonConstant(arguments.Skip(1), constants);
@@ -232,32 +232,32 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
             case "tensorARM":
                 if (arguments.Count != 2)
                 {
-                    return $"tensorARM の型の引数は 2 つ (要素の型・階数) です (今は {arguments.Count} つ)。";
+                    return SR.FormatGlslB_TypeParamTensorCount(arguments.Count);
                 }
 
                 if (arguments[0] is not [{ } tensorElement] || !TensorElements.Contains(tensorElement.Text))
                 {
-                    return $"tensorARM の要素の型には、bool・整数・浮動小数の型しか書けません (今は {Describe(arguments[0])})。";
+                    return SR.FormatGlslB_TypeParamTensorElement(Describe(arguments[0]));
                 }
 
                 if (IsNonPositive(arguments[1]))
                 {
-                    return "tensorARM の階数は 1 以上でなければなりません。";
+                    return SR.GlslB_TypeParamTensorMinRank;
                 }
 
                 return DescribeNonConstant(arguments.Skip(1), constants);
 
             case "tensorLayoutNV" when arguments.Count > 2:
-                return $"tensorLayoutNV の型の引数は 2 つまでです (今は {arguments.Count} つ)。";
+                return SR.FormatGlslB_TypeParamTensorLayoutNvMax(arguments.Count);
 
             case "tensorViewNV" when arguments.Count > 7:
-                return $"tensorViewNV の型の引数は 7 つまでです (今は {arguments.Count} つ)。";
+                return SR.FormatGlslB_TypeParamTensorViewNvMax(arguments.Count);
 
             case "tensorLayoutNV" or "tensorViewNV" or "spirv_type":
                 return null;
 
             default:
-                return hasArguments && arguments.Count > 0 ? $"型 '{type.Name}' には型の引数を書けません。" : null;
+                return hasArguments && arguments.Count > 0 ? SR.FormatGlslB_TypeParamNotAllowedOnType(type.Name) : null;
         }
     }
 
@@ -273,7 +273,7 @@ internal sealed class GlslTypeParameterAnalyzer : SemanticRuleAnalyzer
                                             && !t.Text.StartsWith("gl_", StringComparison.Ordinal)
                                             && !constants.Contains(t.Text)) is { } variable)
             {
-                return $"型の引数は定数の整数の式でなければなりません ('{variable.Text}' は定数ではありません)。";
+                return SR.FormatGlslB_TypeParamMustBeConstInt(variable.Text);
             }
         }
 

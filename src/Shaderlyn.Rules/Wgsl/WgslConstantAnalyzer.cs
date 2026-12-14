@@ -110,7 +110,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
                         if (declarator.Initializer is { } initializer && constants.FindRuntimeName(initializer) is { } kind)
                         {
                             Report(WgslRuleDescriptors.ConstantExpressionRequired, initializer, null,
-                                $"const の '{declarator.Name}' の初期値には定数式が必要ですが、{kind} の値を使用しています。");
+                                SR.FormatWgsl_Const_ConstInitRequiresConstExpr(declarator.Name, kind));
                         }
                     }
 
@@ -124,7 +124,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
                             && constants.Evaluate(initializer) is { Kind: WgslValueKind.Integer, Type: WgslTypeSystem.AbstractInt } value
                             && (value.Integer < range.Min || value.Integer > range.Max))
                         {
-                            Report(WgslRuleDescriptors.ValueOutOfRange, initializer, null, $"{value} は {target} に収まりません。");
+                            Report(WgslRuleDescriptors.ValueOutOfRange, initializer, null, SR.FormatWgsl_Const_ValueOutOfTypeRange(value, target));
                         }
                     }
 
@@ -137,13 +137,13 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
                 case InvocationExpressionSyntax { TargetName: "subgroupBroadcast" or "quadBroadcast" } broadcast
                     when broadcast.ArgumentExpressions.ElementAtOrDefault(1) is { } id && constants.FindRuntimeName(id) is { } kind:
                     Report(WgslRuleDescriptors.ConstantArgumentRequired, id, null,
-                        $"{broadcast.TargetName} の 2 つ目の実引数 (値を受け取る呼び出しの番号) は定数式でなければなりませんが、{kind} の値を使用しています。");
+                        SR.FormatWgsl_Const_BroadcastIdRequiresConstExpr(broadcast.TargetName, kind));
                     break;
 
                 case InvocationExpressionSyntax { TargetName: "select" } select when select.ArgumentExpressions.ElementAtOrDefault(2) is { } selector:
                     if (TypeOf(binder, selector) is { } selectorType && !IsBool(binder, selectorType, allowVector: true))
                     {
-                        Report(WgslRuleDescriptors.ConditionNotBool, selector, null, $"select の 3 つ目の実引数は bool か vecN<bool> でなければなりませんが、{selectorType} です。");
+                        Report(WgslRuleDescriptors.ConditionNotBool, selector, null, SR.FormatWgsl_Const_SelectConditionNotBool(selectorType));
                     }
 
                     break;
@@ -169,7 +169,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
             {
                 if (expression.Ancestors().OfType<VariableDeclarationSyntax>().FirstOrDefault() is { } declaration && WgslConstants.Keyword(declaration) == "const")
                 {
-                    Report(WgslRuleDescriptors.ArithmeticOverflow, expression, null, $"定数式の {message}。");
+                    Report(WgslRuleDescriptors.ArithmeticOverflow, expression, null, SR.FormatWgsl_Const_ConstExprOverflow(message));
                 }
             }
         }
@@ -195,11 +195,11 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
 
             if (known.Kind != WgslValueKind.Bool)
             {
-                report(WgslRuleDescriptors.ConditionNotBool, null, condition[0], $"const_assert の条件は bool でなければなりませんが、{known.Type} です。");
+                report(WgslRuleDescriptors.ConditionNotBool, null, condition[0], SR.FormatWgsl_Const_ConstAssertConditionNotBool(known.Type));
             }
             else if (!known.Bool)
             {
-                report(WgslRuleDescriptors.ConstAssertFailed, null, condition[0], "const_assert の条件が false になります。");
+                report(WgslRuleDescriptors.ConstAssertFailed, null, condition[0], SR.Wgsl_Const_ConstAssertFalse);
             }
         }
     }
@@ -215,7 +215,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
 
         if (runtime is not null)
         {
-            report(WgslRuleDescriptors.ConstantExpressionRequired, condition, null, $"const_assert の条件には定数式が必要ですが、{runtime} の値を使用しています。");
+            report(WgslRuleDescriptors.ConstantExpressionRequired, condition, null, SR.FormatWgsl_Const_ConstAssertRequiresConstExpr(runtime));
             return;
         }
 
@@ -226,11 +226,11 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
 
         if (known.Kind != WgslValueKind.Bool)
         {
-            report(WgslRuleDescriptors.ConditionNotBool, condition, null, $"const_assert の条件は bool でなければなりませんが、{known.Type} です。");
+            report(WgslRuleDescriptors.ConditionNotBool, condition, null, SR.FormatWgsl_Const_ConstAssertConditionNotBool(known.Type));
         }
         else if (!known.Bool)
         {
-            report(WgslRuleDescriptors.ConstAssertFailed, condition, null, "const_assert の条件が false になります。");
+            report(WgslRuleDescriptors.ConstAssertFailed, condition, null, SR.Wgsl_Const_ConstAssertFalse);
         }
     }
 
@@ -242,7 +242,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
             && (value.Integer < range.Min || value.Integer > range.Max))
         {
             report(WgslRuleDescriptors.ValueOutOfRange, literal, null,
-                $"'{literal.Token.Text}' は {(value.Type == WgslTypeSystem.AbstractInt ? "64 ビットの整数" : value.Type)} に収まりません。");
+                SR.FormatWgsl_Const_LiteralOutOfRange(literal.Token.Text, value.Type == WgslTypeSystem.AbstractInt ? SR.Wgsl_Const_Int64Word : value.Type));
         }
     }
 
@@ -267,7 +267,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
 
         if (amount.Integer < 0)
         {
-            report(WgslRuleDescriptors.ValueOutOfRange, binary.Right, null, $"シフトの量 {amount} は u32 に収まりません。");
+            report(WgslRuleDescriptors.ValueOutOfRange, binary.Right, null, SR.FormatWgsl_Const_NegativeShiftAmount(amount));
             return;
         }
 
@@ -277,7 +277,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
             && element != WgslTypeSystem.AbstractInt
             && amount.Integer >= width)
         {
-            report(WgslRuleDescriptors.ArithmeticOverflow, binary.Right, null, $"シフトの量 {amount} が {element} のビットの幅 ({width}) 以上です。");
+            report(WgslRuleDescriptors.ArithmeticOverflow, binary.Right, null, SR.FormatWgsl_Const_ShiftAmountTooLarge(amount, element, width));
         }
     }
 
@@ -301,11 +301,11 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
 
         if (value.Kind != WgslValueKind.Integer || value.Type is not ("i32" or "u32" or WgslTypeSystem.AbstractInt))
         {
-            report(WgslRuleDescriptors.InvalidArraySize, null, size[0], $"配列の大きさは整数 (i32 か u32) の定数式でなければなりませんが、{value.Type} です。");
+            report(WgslRuleDescriptors.InvalidArraySize, null, size[0], SR.FormatWgsl_Const_ArraySizeMustBeInteger(value.Type));
         }
         else if (value.Integer <= 0)
         {
-            report(WgslRuleDescriptors.InvalidArraySize, null, size[0], $"配列の大きさは 1 以上でなければなりませんが、{value} です。");
+            report(WgslRuleDescriptors.InvalidArraySize, null, size[0], SR.FormatWgsl_Const_ArraySizeMustBePositive(value));
         }
     }
 
@@ -349,7 +349,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
             && binder.TypeSystem.TryDescribeNumeric(indexType, out ShaderNumericShape indexShape)
             && (indexShape.Kind != ShaderNumericKind.Scalar || indexShape.BaseName is "f32" or "f16" or "f64" or WgslTypeSystem.AbstractFloat or "bool"))
         {
-            report(WgslRuleDescriptors.IndexOutOfRange, element.Index, null, $"添字は整数 (i32 か u32) でなければなりませんが、{indexType} です。");
+            report(WgslRuleDescriptors.IndexOutOfRange, element.Index, null, SR.FormatWgsl_Const_IndexMustBeInteger(indexType));
             return;
         }
 
@@ -360,13 +360,13 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
 
         if (index.Integer < 0)
         {
-            report(WgslRuleDescriptors.IndexOutOfRange, element.Index, null, $"添字 {index} は負の数です。");
+            report(WgslRuleDescriptors.IndexOutOfRange, element.Index, null, SR.FormatWgsl_Const_IndexNegative(index));
             return;
         }
 
         if (LengthOf(binder, constants, element.Target) is { } length && index.Integer >= length)
         {
-            report(WgslRuleDescriptors.IndexOutOfRange, element.Index, null, $"添字 {index} が範囲の外です (大きさは {length})。");
+            report(WgslRuleDescriptors.IndexOutOfRange, element.Index, null, SR.FormatWgsl_Const_IndexOutOfRange(index, length));
         }
     }
 
@@ -415,7 +415,7 @@ internal sealed class WgslConstantAnalyzer : SemanticRuleAnalyzer
         if (TypeOf(binder, condition) is { } type && !IsBool(binder, type, allowVector: false))
         {
             string what = keyword == "break" ? "break if" : keyword;
-            report(WgslRuleDescriptors.ConditionNotBool, condition, null, $"{what} の条件は bool でなければなりませんが、{type} です。");
+            report(WgslRuleDescriptors.ConditionNotBool, condition, null, SR.FormatWgsl_Const_ConditionNotBool(what, type));
         }
     }
 

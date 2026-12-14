@@ -117,8 +117,8 @@ internal sealed class GlslVariableArgumentAnalyzer : SemanticRuleAnalyzer
                     callee.Name,
                     required.Index + 1,
                     required.Interpolant
-                        ? "、入力の変数 (in) か、その配列の要素・ブロックのメンバーでなければなりません"
-                        : "、buffer のブロックか shared の変数 (とその要素・メンバー) でなければなりません");
+                        ? SR.GlslB_VarArgInterpolantRequired
+                        : SR.GlslB_VarArgMemoryVarRequired);
             }
         }
     }
@@ -195,15 +195,15 @@ internal sealed class GlslVariableArgumentAnalyzer : SemanticRuleAnalyzer
             {
                 _ when type.StartsWith("iimage", StringComparison.Ordinal) || type.StartsWith("uimage", StringComparison.Ordinal)
                     || type.StartsWith("i64image", StringComparison.Ordinal) || type.StartsWith("u64image", StringComparison.Ordinal)
-                    => format is "r32i" or "r32ui" or "r64i" or "r64ui" ? null : "layout(r32i) か layout(r32ui) のイメージ",
+                    => format is "r32i" or "r32ui" or "r64i" or "r64ui" ? null : SR.GlslB_VarArgImageFormatIntRequired,
                 _ when type.StartsWith("image", StringComparison.Ordinal) && requirement.IsEs
-                    => format is "r32f" or "rg16f" or "rgba16f" ? null : "layout(r32f) のイメージ",
+                    => format is "r32f" or "rg16f" or "rgba16f" ? null : SR.GlslB_VarArgImageFormatFloatRequired,
                 _ => null,
             };
 
             if (required is not null)
             {
-                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, callee.Identifier, callee.Name, 1, $"、{required}でなければなりません");
+                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, callee.Identifier, callee.Name, 1, required);
             }
         }
 

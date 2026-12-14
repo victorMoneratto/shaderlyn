@@ -69,7 +69,7 @@ internal sealed class GodotIndexAnalyzer : SemanticRuleAnalyzer
 
         if (indexType is not null && (indexType is not ("int" or "uint") || IsArray(element.Index, binder) == true))
         {
-            return (at, $"添字は int か uint のスカラーでなければなりません (今は {indexType})。");
+            return (at, SR.FormatGodot_Index_MustBeIntOrUintScalar(indexType));
         }
 
         long? constant = ConstantOf(element.Index);
@@ -78,7 +78,7 @@ internal sealed class GodotIndexAnalyzer : SemanticRuleAnalyzer
         {
             case true:
                 return constant is { } value && length > 0 && (value < 0 || value >= length)
-                    ? (at, $"添字 [{value}] は範囲 [0..{length - 1}] の外です。")
+                    ? (at, SR.FormatGodot_Index_OutOfRange(value, length - 1))
                     : null;
 
             case false when binder.GetTypesByConfiguration(element.Target) is [{ Type: { } type }]:
@@ -87,13 +87,13 @@ internal sealed class GodotIndexAnalyzer : SemanticRuleAnalyzer
                 if (size == 0)
                 {
                     return element.Target.FirstToken is { } first
-                        ? (first, $"{type} の値には添字を付けられません。")
+                        ? (first, SR.FormatGodot_Index_CannotIndexType(type))
                         : null;
                 }
 
                 // Godot はベクトルと行列の添字を符号の無い数として比べる (-1 も範囲の外)。
                 return constant is { } component && (component < 0 || component >= size)
-                    ? (at, $"添字 [{component}] は範囲 [0..{size - 1}] の外です。")
+                    ? (at, SR.FormatGodot_Index_OutOfRange(component, size - 1))
                     : null;
 
             default:

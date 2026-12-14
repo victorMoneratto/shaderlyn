@@ -138,8 +138,11 @@ internal sealed class WgslExtensionAnalyzer : SemanticRuleAnalyzer
                         {
                             if (compilation.IsReportable(name) && name.GetLocation() is { } unknownLocation)
                             {
+                                string supported = string.Join(SR.Wgsl_Ext_ListSeparator, known.Order(StringComparer.Ordinal));
                                 context.ReportDiagnostic(Diagnostic.Create(WgslRuleDescriptors.UnknownExtension, unknownLocation,
-                                    $"'{name.Text}' という{(directive.Text == "enable" ? "" : "言語の")}拡張はありません ({string.Join("・", known.Order(StringComparer.Ordinal))})。"));
+                                    directive.Text == "enable"
+                                        ? SR.FormatWgsl_Ext_UnknownEnable(name.Text, supported)
+                                        : SR.FormatWgsl_Ext_UnknownLanguage(name.Text, supported)));
                             }
                         }
                     }
@@ -168,7 +171,7 @@ internal sealed class WgslExtensionAnalyzer : SemanticRuleAnalyzer
                     string newLine = token.Source.ToString().Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
 
                     context.ReportDiagnostic(Diagnostic.Create(WgslRuleDescriptors.ExtensionNotEnabled, location, token.Text, extension)
-                        .WithFix(TokenFixes.InsertBefore(first, $"enable {extension};{newLine}", $"'enable {extension};' を追加する")));
+                        .WithFix(TokenFixes.InsertBefore(first, $"enable {extension};{newLine}", SR.FormatWgsl_Ext_FixAddEnable(extension))));
                 }
             }
         }

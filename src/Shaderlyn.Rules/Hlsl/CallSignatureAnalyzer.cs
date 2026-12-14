@@ -477,11 +477,11 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
             return;
         }
 
-        string accepted = string.Join(" / ", arity.Counts.Select(c => $"{c} 個"));
+        string accepted = string.Join(" / ", arity.Counts.Select(c => SR.FormatHlsl_Call_ArgCountSingle(c)));
 
         if (arity.VariadicFrom >= 0)
         {
-            accepted = $"{arity.VariadicFrom} 個以上";
+            accepted = SR.FormatHlsl_Call_ArgCountAtLeast(arity.VariadicFrom);
         }
 
         context.ReportDiagnostic(Diagnostic.Create(
@@ -489,7 +489,7 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
             location,
             name,
             actual,
-            $"必要な引数は {accepted}です",
+            SR.FormatHlsl_Call_ExpectedArgs(accepted),
             string.Empty));
     }
 
@@ -582,9 +582,11 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
 
         if (deduced.Mismatch is { } mismatch)
         {
-            message = $"template の関数 '{name}' の型引数を推論できません。"
-                      + $"第 {mismatch.ArgumentIndex + 1} 引数 ({mismatch.ArgumentType}) は仮引数 {mismatch.ParameterType} の形と一致しません。"
-                      + "仮引数の形に合う値を渡してください。";
+            message = SR.FormatHlsl_Call_TemplateDeductionMismatch(
+                name,
+                mismatch.ArgumentIndex + 1,
+                mismatch.ArgumentType,
+                mismatch.ParameterType);
         }
         else
         {
@@ -600,18 +602,19 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
             string typeArgument = otherType ?? "float";
 
             // 何ができないか、なぜか、どう直すかを分けて書く。
-            string reason = $"第 {conflict.FirstIndex + 1} 引数 ({DescribeDeduced(conflict.FirstType, arguments[conflict.FirstIndex])}) と"
-                            + $"第 {conflict.SecondIndex + 1} 引数 ({DescribeDeduced(conflict.SecondType, arguments[conflict.SecondIndex])}) で"
-                            + $" {conflict.TypeParameter} の型が一致しません。";
+            string reason = SR.FormatHlsl_Call_TemplateDeductionConflictReason(
+                conflict.FirstIndex + 1,
+                DescribeDeduced(conflict.FirstType, arguments[conflict.FirstIndex]),
+                conflict.SecondIndex + 1,
+                DescribeDeduced(conflict.SecondType, arguments[conflict.SecondIndex]),
+                conflict.TypeParameter);
             string fix = literalText is null
-                ? $"実引数の型を揃えるか、{name}<{typeArgument}>(...) のように型引数を書いてください。"
+                ? SR.FormatHlsl_Call_TemplateDeductionFixGeneral(name, typeArgument)
                 : literalText.Contains('.', StringComparison.Ordinal)
-                    ? $"{literalText} のように f の付かない小数は、float とは別の型として推論されます。"
-                      + $"{literalText}f と書くか、{name}<{typeArgument}>(...) のように型引数を書いてください。"
-                    : $"{literalText} のように接尾辞の付かない整数は、int とは別の型として推論されます。"
-                      + $"{name}<{typeArgument}>(...) のように型引数を書いてください。";
+                    ? SR.FormatHlsl_Call_TemplateDeductionFixFloatLiteral(literalText, name, typeArgument)
+                    : SR.FormatHlsl_Call_TemplateDeductionFixIntLiteral(literalText, name, typeArgument);
 
-            message = $"template の関数 '{name}' の型引数 {conflict.TypeParameter} を推論できません。{reason}{fix}";
+            message = SR.FormatHlsl_Call_TemplateDeductionConflict(name, conflict.TypeParameter, reason, fix);
         }
 
         context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.TemplateArgumentConflict, location, message));
@@ -727,11 +730,11 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
     {
         IEnumerable<string> accepted = candidates
             .Select(c => (ImmutableArray<ParameterSyntax>)[.. c.ParameterList])
-            .Select(p => honorDefaults ? DescribeArity(p) : $"{p.Length} 個")
+            .Select(p => honorDefaults ? DescribeArity(p) : SR.FormatHlsl_Call_ArgCountSingle(p.Length))
             .Distinct(StringComparer.Ordinal)
             .Order(StringComparer.Ordinal);
 
-        return $"必要な引数は {string.Join(" / ", accepted)}です";
+        return SR.FormatHlsl_Call_ExpectedArgs(string.Join(" / ", accepted));
     }
 
     /// <summary>仮引数の既定値を数えるか。GLSL には既定値が無い (<see cref="AcceptsArgumentCount(ExpressionTypeBinder, FunctionDeclarationSyntax, int)"/>)。</summary>
@@ -747,15 +750,15 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
         int required = parameters.Count(p => p.DefaultValue is null);
 
         return required == parameters.Length
-            ? $"{parameters.Length} 個"
-            : $"{required}〜{parameters.Length} 個";
+            ? SR.FormatHlsl_Call_ArgCountSingle(parameters.Length)
+            : SR.FormatHlsl_Call_ArgCountRange(required, parameters.Length);
     }
 
     /// <summary>どの構成での話かを添える。</summary>
     /// <param name="call">呼び出しの出現条件。</param>
     /// <returns>添える文字列。無条件なら空。</returns>
     private static string DescribeCondition(SymbolCondition call)
-        => call.IsAlways ? string.Empty : $" (構成：{call} のとき)";
+        => call.IsAlways ? string.Empty : SR.FormatHlsl_VariantParenSuffix(call);
 
     /// <summary>食い違いの種類。</summary>
     private enum MismatchKind
@@ -827,7 +830,7 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
             // GLSL の配列は、配列でない仮引数へは渡せない (暗黙の変換は数値の型にしかない)。
             if (binder.TypeSystem is GlslTypeSystem && DescribeGlslArrayArgument(arguments[i], binder) is { } array)
             {
-                return new Mismatch(MismatchKind.ArrayMismatch, i, $"{array} を渡しています", parameter.Type.Name);
+                return new Mismatch(MismatchKind.ArrayMismatch, i, SR.FormatHlsl_Call_PassingValue(array), parameter.Type.Name);
             }
 
             if ((binder.TypeSystem.IsConvertible(argumentTypes[i], parameter.Type.Name, writeback)
@@ -921,7 +924,7 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
         if (argument is not IdentifierExpressionSyntax identifier)
         {
             return declaresArrays && binder.GetEvaluatorFor(argument).Evaluate(argument) is not null
-                ? "配列ではない値を渡しています"
+                ? SR.Hlsl_Call_PassingNonArray
                 : null;
         }
 
@@ -934,7 +937,7 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
             && !resolution.Candidates.IsEmpty
             && resolution.Candidates.All(c => c.Declarator is VariableDeclaratorSyntax variable && IsGlslUnsizedVariable(variable)))
         {
-            return "大きさの決まっていない配列を渡しています";
+            return SR.Hlsl_Call_PassingUnsizedArray;
         }
 
         if (resolution.Kind is not (DeclaredNameKind.Local or DeclaredNameKind.Global)
@@ -952,12 +955,12 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
 
         if (actualLength != expected)
         {
-            return $"{elementType}[{actualLength}] を渡しています";
+            return SR.FormatHlsl_Call_PassingValue($"{elementType}[{actualLength}]");
         }
 
         return string.Equals(elementType, parameter.Type.Name, StringComparison.Ordinal)
             ? null
-            : $"{elementType}[{actualLength}] を渡しています";
+            : SR.FormatHlsl_Call_PassingValue($"{elementType}[{actualLength}]");
     }
 
     /// <summary>構造体のフィールドを配列の仮引数へ渡す実引数を検査する。</summary>
@@ -977,13 +980,13 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
         {
             // 構造体のフィールドでなければ、成分の取り出し (v.xyz) などである。型が分かれば配列ではない。
             return declaresArrays && binder.GetEvaluatorFor(member).Evaluate(member) is not null
-                ? "配列ではない値を渡しています"
+                ? SR.Hlsl_Call_PassingNonArray
                 : null;
         }
 
         if (!field.IsArray)
         {
-            return declaresArrays ? "配列ではない値を渡しています" : null;
+            return declaresArrays ? SR.Hlsl_Call_PassingNonArray : null;
         }
 
         if (!field.TryGetArrayLength(out int actualLength) || !parameter.TryGetArrayLength(out int expected))
@@ -993,12 +996,12 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
 
         if (actualLength != expected)
         {
-            return $"{elementType}[{actualLength}] を渡しています";
+            return SR.FormatHlsl_Call_PassingValue($"{elementType}[{actualLength}]");
         }
 
         return string.Equals(elementType, parameter.Type.Name, StringComparison.Ordinal)
             ? null
-            : $"{elementType}[{actualLength}] を渡しています";
+            : SR.FormatHlsl_Call_PassingValue($"{elementType}[{actualLength}]");
     }
 
     /// <summary>
@@ -1027,14 +1030,14 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
                     return null;
                 }
 
-                return resolution.TryGetArrayLength(out int length) ? $"{element}[{length}]" : $"{element} の配列";
+                return resolution.TryGetArrayLength(out int length) ? $"{element}[{length}]" : SR.FormatHlsl_Call_ArrayOfType(element);
             }
 
             case MemberAccessExpressionSyntax member
                 when binder.GetEvaluatorFor(member).Evaluate(member.Target) is { } structType
                      && binder.TryGetStructField(structType, member.Name, out VariableDeclaratorSyntax? field, out string? element)
                      && field.IsArray:
-                return field.TryGetArrayLength(out int fieldLength) ? $"{element}[{fieldLength}]" : $"{element} の配列";
+                return field.TryGetArrayLength(out int fieldLength) ? $"{element}[{fieldLength}]" : SR.FormatHlsl_Call_ArrayOfType(element);
 
             default:
                 return null;
@@ -1071,7 +1074,7 @@ internal sealed class CallSignatureAnalyzer : SemanticRuleAnalyzer
     private static string DescribeArrayParameter(ParameterSyntax parameter)
         => parameter.TryGetArrayLength(out int length)
             ? $"{parameter.Type.Name}[{length}]"
-            : $"{parameter.Type.Name} の配列";
+            : SR.FormatHlsl_Call_ArrayOfType(parameter.Type.Name);
 
     /// <summary>このシェーダーが、長さの書かれた配列を 1 つでも宣言しているかを調べる。</summary>
     /// <param name="compilation">対象シェーダーのセマンティックモデル。</param>

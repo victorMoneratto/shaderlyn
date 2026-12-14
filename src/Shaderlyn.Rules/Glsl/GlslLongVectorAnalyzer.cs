@@ -85,7 +85,7 @@ internal sealed class GlslLongVectorAnalyzer : SemanticRuleAnalyzer
                                                               && int.TryParse(vector.Count, NumberStyles.None, CultureInfo.InvariantCulture, out int count)
                                                               && IndexOf(element.Index) is { } index
                                                               && (index < 0 || index >= count):
-                    requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, index.ToString(CultureInfo.InvariantCulture), $"vector<{vector.Element}, {count}> の要素は 0 から {count - 1}");
+                    requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, index.ToString(CultureInfo.InvariantCulture), SR.FormatGlslB_LongVectorIndexRange(vector.Element, count, count - 1));
                     break;
 
                 default:

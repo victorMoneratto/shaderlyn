@@ -123,7 +123,7 @@ internal sealed class UndeclaredIdentifierAnalyzer : SemanticRuleAnalyzer
             {
                 undeclaredTypes.TryAdd(
                     (typeLocation.FilePath, typeLocation.Span.Start),
-                    (typeLocation, type.Name, Shaderlyn.Glsl.Parsing.GlslKeywords.IsBuiltInType(type.Name) ? "このバージョンと拡張では型として" : "どこにも"));
+                    (typeLocation, type.Name, Shaderlyn.Glsl.Parsing.GlslKeywords.IsBuiltInType(type.Name) ? SR.Hlsl_Undecl_NotTypeInVersion : SR.Hlsl_Undecl_Anywhere));
                 continue;
             }
 
@@ -137,7 +137,7 @@ internal sealed class UndeclaredIdentifierAnalyzer : SemanticRuleAnalyzer
                 && !TypeNamesOf(typeNames, program).Contains(wgslType.NameToken.Text)
                 && wgslType.NameToken.GetLocation() is { } wgslLocation)
             {
-                undeclaredTypes.TryAdd((wgslLocation.FilePath, wgslLocation.Span.Start), (wgslLocation, wgslType.NameToken.Text, "どこにも"));
+                undeclaredTypes.TryAdd((wgslLocation.FilePath, wgslLocation.Span.Start), (wgslLocation, wgslType.NameToken.Text, SR.Hlsl_Undecl_Anywhere));
                 continue;
             }
 
@@ -150,7 +150,7 @@ internal sealed class UndeclaredIdentifierAnalyzer : SemanticRuleAnalyzer
                 && IsUndeclaredSlangType(compilation, program, slangType.NameToken.Text, ref slangTypeNames)
                 && slangType.NameToken.GetLocation() is { } slangLocation)
             {
-                undeclaredTypes.TryAdd((slangLocation.FilePath, slangLocation.Span.Start), (slangLocation, slangType.NameToken.Text, "どこにも"));
+                undeclaredTypes.TryAdd((slangLocation.FilePath, slangLocation.Span.Start), (slangLocation, slangType.NameToken.Text, SR.Hlsl_Undecl_Anywhere));
                 continue;
             }
 
@@ -165,7 +165,7 @@ internal sealed class UndeclaredIdentifierAnalyzer : SemanticRuleAnalyzer
                         && IsUndeclaredSlangType(compilation, program, constraint.Text, ref slangTypeNames, ignoreUnanalyzed: true)
                         && constraint.GetLocation() is { } constraintLocation)
                     {
-                        undeclaredTypes.TryAdd((constraintLocation.FilePath, constraintLocation.Span.Start), (constraintLocation, constraint.Text, "どこにも"));
+                        undeclaredTypes.TryAdd((constraintLocation.FilePath, constraintLocation.Span.Start), (constraintLocation, constraint.Text, SR.Hlsl_Undecl_Anywhere));
                     }
                 }
             }
@@ -188,7 +188,7 @@ internal sealed class UndeclaredIdentifierAnalyzer : SemanticRuleAnalyzer
 
         foreach ((Location location, string name) in declaredLater.Values)
         {
-            context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.UndeclaredIdentifier, location, name, "この位置より前に"));
+            context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.UndeclaredIdentifier, location, name, SR.Hlsl_Undecl_BeforeHere));
         }
 
         foreach (Uses use in uses.Values)
@@ -199,7 +199,7 @@ internal sealed class UndeclaredIdentifierAnalyzer : SemanticRuleAnalyzer
                     HlslRuleDescriptors.UndeclaredIdentifier,
                     use.Location,
                     use.Name,
-                    missing.IsAlways ? "どこにも" : $" 構成：{missing} のとき"));
+                    missing.IsAlways ? SR.Hlsl_Undecl_Anywhere : SR.FormatHlsl_Undecl_InVariant(missing)));
             }
         }
     }

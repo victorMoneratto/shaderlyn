@@ -1,0 +1,933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GlslA_64Bit_Index" xml:space="preserve">
+    <value>64 ビットの整数の添字</value>
+  </data>
+  <data name="GlslA_64Bit_CallWith64BitArg" xml:space="preserve">
+    <value>64 ビットの整数を渡す '{0}'</value>
+  </data>
+  <data name="GlslA_Access_FragColorAndFragData" xml:space="preserve">
+    <value>gl_FragColor と gl_FragData の両方は使用できません</value>
+  </data>
+  <data name="GlslA_Access_AfterEarlyFragmentTests" xml:space="preserve">
+    <value>early_fragment_tests を宣言した後</value>
+  </data>
+  <data name="GlslA_Access_ThisExpression" xml:space="preserve">
+    <value>この式</value>
+  </data>
+  <data name="GlslA_Access_NotLValue" xml:space="preserve">
+    <value>変数でない値</value>
+  </data>
+  <data name="GlslA_Access_ElementOf" xml:space="preserve">
+    <value>'{0}' の要素</value>
+  </data>
+  <data name="GlslA_Access_PerVertexOutputInvocationId" xml:space="preserve">
+    <value>頂点ごとの出力は gl_InvocationID で参照した要素にしか書き込めません</value>
+  </data>
+  <data name="GlslA_Access_StageInput" xml:space="preserve">
+    <value>ステージの入力</value>
+  </data>
+  <data name="GlslA_Access_Constant" xml:space="preserve">
+    <value>定数</value>
+  </data>
+  <data name="GlslA_Access_ConstParameter" xml:space="preserve">
+    <value>const の仮引数</value>
+  </data>
+  <data name="GlslA_Access_ConstVariable" xml:space="preserve">
+    <value>const の変数</value>
+  </data>
+  <data name="GlslA_Access_ReadOnlyBuffer" xml:space="preserve">
+    <value>readonly の buffer</value>
+  </data>
+  <data name="GlslA_Access_ShaderRecordBuffer" xml:space="preserve">
+    <value>shaderRecordEXT の buffer</value>
+  </data>
+  <data name="GlslA_Access_HitAttributeOutsideIntersection" xml:space="preserve">
+    <value>交差のシェーダーでない所の hitAttributeEXT</value>
+  </data>
+  <data name="GlslA_Access_MeshTaskPayload" xml:space="preserve">
+    <value>メッシュシェーダーの taskPayloadSharedEXT</value>
+  </data>
+  <data name="GlslA_ArgQual_None" xml:space="preserve">
+    <value>無し</value>
+  </data>
+  <data name="GlslA_ArgQual_ImageFormatMismatch" xml:space="preserve">
+    <value>イメージの形式 ({0}) が、仮引数の形式 ({1}) と違います。</value>
+  </data>
+  <data name="GlslA_ArgQual_CannotDropMemoryQualifier" xml:space="preserve">
+    <value>{0} を外して仮引数に渡せません。仮引数にも {0} を付けてください。</value>
+  </data>
+  <data name="GlslA_ArrayAssign_InitializerWithCount" xml:space="preserve">
+    <value>要素が {0} 個の初期化子</value>
+  </data>
+  <data name="GlslA_ArrayAssign_SizeMustMatch" xml:space="preserve">
+    <value>配列は大きさまで同じでなければ代入できません。</value>
+  </data>
+  <data name="GlslA_ArrayCtor_AtLeastOneArg" xml:space="preserve">
+    <value>配列を作るには、実引数が 1 つ以上必要です。</value>
+  </data>
+  <data name="GlslA_ArrayCtor_ArgCountMismatch" xml:space="preserve">
+    <value>{0}[{1}] を作るには、要素ごとに 1 つ、実引数が {1} 個必要です (今は {2} 個)。</value>
+  </data>
+  <data name="GlslA_ArraySize_MustBePositive" xml:space="preserve">
+    <value>配列の大きさは正の整数でなければなりません (今は {0})。</value>
+  </data>
+  <data name="GlslA_ArraySize_FunctionReturn" xml:space="preserve">
+    <value>関数の戻り値</value>
+  </data>
+  <data name="GlslA_ArraySize_Parameter" xml:space="preserve">
+    <value>仮引数</value>
+  </data>
+  <data name="GlslA_ArraySize_StructMember" xml:space="preserve">
+    <value>構造体のメンバー</value>
+  </data>
+  <data name="GlslA_ArraySize_PerViewNeedsDim" xml:space="preserve">
+    <value>perviewNV の出力は、ビューの次元を持つ配列でなければなりません。</value>
+  </data>
+  <data name="GlslA_ArraySize_PerViewDimSize" xml:space="preserve">
+    <value>perviewNV の出力のビューの次元の大きさは、gl_MaxMeshViewCountNV にするか省かなければなりません。</value>
+  </data>
+  <data name="GlslA_ArraySize_AtomicUint" xml:space="preserve">
+    <value>atomic_uint </value>
+  </data>
+  <data name="GlslA_ArraySize_InnerDimension" xml:space="preserve">
+    <value>配列の配列の内側の次元</value>
+  </data>
+  <data name="GlslA_ArraySize_EsUninitializedVarOrBlock" xml:space="preserve">
+    <value>ES の、初期化子が存在しない変数とブロック</value>
+  </data>
+  <data name="GlslA_ArrayVal_SpecConstInitializer" xml:space="preserve">
+    <value>特殊化の定数で大きさを決めた配列は、初期値に使用できません。</value>
+  </data>
+  <data name="GlslA_ArrayVal_EmptyInitUnsized" xml:space="preserve">
+    <value>空の初期化子 ({ }) では、大きさを書かない配列の大きさを決められません。</value>
+  </data>
+  <data name="GlslA_ArrayVal_UnsizedInitializer" xml:space="preserve">
+    <value>大きさを書かない配列の初期値は、大きさの決まった配列でなければなりません。</value>
+  </data>
+  <data name="GlslA_ArrayVal_SameShapeAsFirst" xml:space="preserve">
+    <value>最初の要素と同じ形の配列 ({0})</value>
+  </data>
+  <data name="GlslA_ArrayVal_SpecConstAssign" xml:space="preserve">
+    <value>特殊化の定数で大きさを決めた配列は、代入できません。</value>
+  </data>
+  <data name="GlslA_ArrayVal_SpecConstCompare" xml:space="preserve">
+    <value>特殊化の定数で大きさを決めた配列は、'{0}' で比較できません。</value>
+  </data>
+  <data name="GlslA_ArrayVal_UnsizedArray" xml:space="preserve">
+    <value>大きさの決まっていない配列 '{0}'</value>
+  </data>
+  <data name="GlslA_ArrayVal_ArrayValue" xml:space="preserve">
+    <value>配列の値</value>
+  </data>
+  <data name="GlslA_ArrayVal_CannotAssignUnsized" xml:space="preserve">
+    <value>大きさの決まっていない配列には代入できません。</value>
+  </data>
+  <data name="GlslA_ArrayVal_DifferentShapeCompare" xml:space="preserve">
+    <value>演算子 '{0}' は、形の違う配列 ({1} と {2}) に使用できません。</value>
+  </data>
+  <data name="GlslA_ArrayVal_StructType" xml:space="preserve">
+    <value>構造体 {0}</value>
+  </data>
+  <data name="GlslA_ArrayVal_UnnamedStruct" xml:space="preserve">
+    <value>名前が存在しない構造体</value>
+  </data>
+  <data name="GlslA_ArrayVal_StructWithMembers" xml:space="preserve">
+    <value>{0} ({1} 個のメンバー)</value>
+  </data>
+  <data name="GlslA_ArrayVal_InitializerElements" xml:space="preserve">
+    <value>{0} 個の要素の初期化子</value>
+  </data>
+  <data name="GlslA_ArrayVal_ArrayElement" xml:space="preserve">
+    <value>配列の要素 ({0})</value>
+  </data>
+  <data name="GlslA_ArrayVal_StructValue" xml:space="preserve">
+    <value>構造体 {0} の値</value>
+  </data>
+  <data name="GlslA_BufRef_NoConst" xml:space="preserve">
+    <value>参照の型の変数には const を書けません。</value>
+  </data>
+  <data name="GlslA_BufRef_NoStageIo" xml:space="preserve">
+    <value>入力と出力 ({0}) は、バッファの参照の型 ({1}) にできません。uint64_t か uvec2 に変えて渡してください。</value>
+  </data>
+  <data name="GlslA_BufRef_InitDifferentType" xml:space="preserve">
+    <value>参照の型 {0} の値で、別の参照の型 {1} の変数を初期化できません。{1}(…) と書いて変えてください。</value>
+  </data>
+  <data name="GlslA_BufRef_UnsizedLength" xml:space="preserve">
+    <value>length() で長さを求められません (参照 {0} の先のブロックの配列です)</value>
+  </data>
+  <data name="GlslA_BufRef_CastFunctionName" xml:space="preserve">
+    <value>'{0}' は関数の名前で、型ではありません。型の変換 ((T) x) には型を書いてください。</value>
+  </data>
+  <data name="GlslA_BufRef_CastStruct" xml:space="preserve">
+    <value>型の変換 ((T) x) は、スカラー・ベクトル・行列・バッファの参照にだけ書けます (構造体 {0} には書けません)。</value>
+  </data>
+  <data name="GlslA_BufRef_CastFromUvec2" xml:space="preserve">
+    <value>uvec2 から参照の型への変換</value>
+  </data>
+  <data name="GlslA_BufRef_AssignDifferentType" xml:space="preserve">
+    <value>参照の型 {0} を、別の参照の型 {1} に代入できません。{1}({0} の値) と書いて変えてください。</value>
+  </data>
+  <data name="GlslA_BufRef_IndexUnsizedBlock" xml:space="preserve">
+    <value>大きさの決まっていない配列を含むブロックの参照 ({0}) には、[ ] を書けません。</value>
+  </data>
+  <data name="GlslA_BufRef_Indexing" xml:space="preserve">
+    <value>参照の [ ]</value>
+  </data>
+  <data name="GlslA_BufRef_OperatorNotAllowed" xml:space="preserve">
+    <value>参照の型には演算子 '{0}' を使用できません。</value>
+  </data>
+  <data name="GlslA_BufRef_BinaryRefRef" xml:space="preserve">
+    <value>参照の型どうしに演算子 '{0}' は使用できません。参照に足し引きできるのは整数です。</value>
+  </data>
+  <data name="GlslA_BufRef_IntMinusRef" xml:space="preserve">
+    <value>整数から参照を取得できません。</value>
+  </data>
+  <data name="GlslA_BufRef_ArithmeticUnsizedBlock" xml:space="preserve">
+    <value>大きさの決まっていない配列を含むブロックの参照 ({0}) は足し引きできません。</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ScopeAndSemantics" xml:space="preserve">
+    <value>スコープとセマンティクスの実引数</value>
+  </data>
+  <data name="GlslA_BuiltinArg_InvalidSemanticsValue" xml:space="preserve">
+    <value>セマンティクスに使用できない値が入っています</value>
+  </data>
+  <data name="GlslA_BuiltinArg_InvalidStorageSemanticsValue" xml:space="preserve">
+    <value>記憶域のセマンティクスに使用できない値が入っています</value>
+  </data>
+  <data name="GlslA_BuiltinArg_SingleMemoryOrder" xml:space="preserve">
+    <value>セマンティクスには gl_SemanticsAcquire・gl_SemanticsRelease・gl_SemanticsAcquireRelease を 1 つしか入れられません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_OrderRequiresStorage" xml:space="preserve">
+    <value>gl_SemanticsAcquire・gl_SemanticsRelease・gl_SemanticsAcquireRelease を使用するときは、記憶域のセマンティクスを 0 にできません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_StorageRequiresOrder" xml:space="preserve">
+    <value>記憶域のセマンティクスが 0 でないときは、セマンティクスに gl_SemanticsAcquire・gl_SemanticsRelease・gl_SemanticsAcquireRelease のどれかが必要です</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ControlBarrierArriveSemantics" xml:space="preserve">
+    <value>controlBarrierArrive のセマンティクスは gl_SemanticsRelease (と gl_SemanticsMakeAvailable) でなければなりません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ControlBarrierWaitSemantics" xml:space="preserve">
+    <value>controlBarrierWait のセマンティクスは gl_SemanticsAcquire (と gl_SemanticsMakeVisible) でなければなりません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_MakeAvailableRequiresRelease" xml:space="preserve">
+    <value>gl_SemanticsMakeAvailable には gl_SemanticsRelease か gl_SemanticsAcquireRelease が必要です</value>
+  </data>
+  <data name="GlslA_BuiltinArg_MakeVisibleRequiresAcquire" xml:space="preserve">
+    <value>gl_SemanticsMakeVisible には gl_SemanticsAcquire か gl_SemanticsAcquireRelease が必要です</value>
+  </data>
+  <data name="GlslA_BuiltinArg_StoreNoAcquire" xml:space="preserve">
+    <value>ストアには gl_SemanticsAcquire を使用できません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_LoadNoRelease" xml:space="preserve">
+    <value>ロードには gl_SemanticsRelease を使用できません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_LoadStoreNoAcquireRelease" xml:space="preserve">
+    <value>ロードとストアには gl_SemanticsAcquireRelease を使用できません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_MemoryBarrierRequiresOrder" xml:space="preserve">
+    <value>memoryBarrier のセマンティクスには gl_SemanticsAcquire・gl_SemanticsRelease・gl_SemanticsAcquireRelease のどれかが必要です</value>
+  </data>
+  <data name="GlslA_BuiltinArg_BarrierNoVolatile" xml:space="preserve">
+    <value>{0} には gl_SemanticsVolatile を使用できません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_UnequalNoRelease" xml:space="preserve">
+    <value>等しくないときのセマンティクス (semUnequal) に gl_SemanticsRelease と gl_SemanticsAcquireRelease は使用できません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_UnequalAcquireRequiresEqual" xml:space="preserve">
+    <value>等しいときのセマンティクス (semEqual) が gl_SemanticsAcquire か gl_SemanticsAcquireRelease でなければ、semUnequal に gl_SemanticsAcquire は使用できません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_UnequalMakeVisibleRequiresEqual" xml:space="preserve">
+    <value>semEqual に gl_SemanticsMakeVisible が存在しなければ、semUnequal にも使用できません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_UnequalStorageSubset" xml:space="preserve">
+    <value>等しくないときの記憶域のセマンティクス (semStorageUnequal) には、semStorageEqual に無いものを入れられません</value>
+  </data>
+  <data name="GlslA_BuiltinArg_VolatileMatch" xml:space="preserve">
+    <value>gl_SemanticsVolatile は semEqual と semUnequal の両方に入れるか、どちらにも入れないかにしてください</value>
+  </data>
+  <data name="GlslA_BuiltinArg_TexelOffset" xml:space="preserve">
+    <value>テクセルのオフセット</value>
+  </data>
+  <data name="GlslA_BuiltinArg_TexelOffsetRange" xml:space="preserve">
+    <value>{0} から {1} (gl_MinProgramTexelOffset から gl_MaxProgramTexelOffset)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_GatherOffsets" xml:space="preserve">
+    <value>オフセットの配列 (offsets)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_GatherComp" xml:space="preserve">
+    <value>成分の番号 (comp)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_GatherCompRange" xml:space="preserve">
+    <value>0、1、2、3 のどれか</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ClusterSize" xml:space="preserve">
+    <value>クラスターの大きさ (clusterSize)</value>
+  </data>
+  <data name="GlslA_BuiltinArg_ClusterSizeRange" xml:space="preserve">
+    <value>1 以上の 2 のべき乗</value>
+  </data>
+  <data name="GlslA_BuiltinCall_TextureOffsetShadowEs" xml:space="preserve">
+    <value>textureOffset は、ES では sampler2DArrayShadow を取れません。</value>
+  </data>
+  <data name="GlslA_BuiltinCall_TextureOffsetShadow420" xml:space="preserve">
+    <value>textureOffset は、4.20 以前では sampler2DArrayShadow を取れません。</value>
+  </data>
+  <data name="GlslA_BuiltinCall_BuiltinFunction" xml:space="preserve">
+    <value>組み込み関数 '{0}'</value>
+  </data>
+  <data name="GlslA_BuiltinCall_UnavailableUseTexture" xml:space="preserve">
+    <value>組み込み関数 '{0}' は、この #version とプロファイルにはありません。texture などを使用してください。</value>
+  </data>
+  <data name="GlslA_BuiltinCall_Unavailable" xml:space="preserve">
+    <value>組み込み関数 '{0}' は、この #version とプロファイルにはありません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_BlockNotRedeclarable" xml:space="preserve">
+    <value>再宣言できるブロックは gl_PerVertex などの決まったものだけです。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_InstanceMustBeBuiltin" xml:space="preserve">
+    <value>インスタンスの名前 '{0}' は組み込みのもの (gl_in など) にしてください。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_BlockNotInStage" xml:space="preserve">
+    <value>このバージョンとステージには、再宣言する組み込みのブロック '{0}' がありません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_MemberBlockNotInStage" xml:space="preserve">
+    <value>このバージョンとステージには、メンバー '{0}' を持つ組み込みのブロックがありません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NotBlockMember" xml:space="preserve">
+    <value>'{0}' はブロックのメンバーではありません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_BlockOnlyOnce" xml:space="preserve">
+    <value>組み込みのブロックは 1 度しか再宣言できません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_InstanceUsedBefore" xml:space="preserve">
+    <value>'{0}' を使用した後には再宣言できません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_ExtraBlockMember" xml:space="preserve">
+    <value>組み込みのブロックに無いメンバー '{0}' があります。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_MemberKeepType" xml:space="preserve">
+    <value>メンバーの型は {0} のままにしてください。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_MemberKeepArray" xml:space="preserve">
+    <value>メンバーを配列にするかどうかは変えられません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_PerVertexOmittedMember" xml:space="preserve">
+    <value>再宣言した gl_PerVertex に含めなかったメンバーは使用できません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_KeepType" xml:space="preserve">
+    <value>型は {0} のままにしてください。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_UsedBefore" xml:space="preserve">
+    <value>使用した後には再宣言できません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoLayout" xml:space="preserve">
+    <value>layout を書けません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoStorageMemoryAuxChange" xml:space="preserve">
+    <value>記憶域・メモリ・補助の修飾子を変えられません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoInterpChange" xml:space="preserve">
+    <value>補間の修飾子を変えられません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoArray" xml:space="preserve">
+    <value>配列にできません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_OnlyInterpChange" xml:space="preserve">
+    <value>記憶域・メモリ・補助の修飾子を変えられません。補間の修飾子だけを変えられます。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_NoQualifierChange" xml:space="preserve">
+    <value>修飾子を変えられません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_SizeExceedsLimit" xml:space="preserve">
+    <value>大きさは {0} ({1}) 以下でなければなりません。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_SizeMismatch" xml:space="preserve">
+    <value>前の再宣言で大きさを {0} にしています。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_OnlyLayoutChange" xml:space="preserve">
+    <value>layout だけを変えられます。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_KeepStorageIn" xml:space="preserve">
+    <value>記憶域は in のままにしてください。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_FragCoordLayoutMismatch" xml:space="preserve">
+    <value>前の再宣言と同じ layout (origin_upper_left・pixel_center_integer) にしてください。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_SampleMaskOverrideCoverage" xml:space="preserve">
+    <value>layout(override_coverage) を付けた場合だけ再宣言できます (GL_NV_sample_mask_override_coverage)。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_LayerLayoutRequired" xml:space="preserve">
+    <value>layout(viewport_relative) か layout(secondary_view_offset = …) を付けた場合だけ再宣言できます。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_KeepStorageOut" xml:space="preserve">
+    <value>記憶域は out のままにしてください。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_DepthLayoutBeforeUse" xml:space="preserve">
+    <value>depth の layout を書く場合は、使用する前に再宣言してください。</value>
+  </data>
+  <data name="GlslA_BuiltinRedecl_DepthLayoutMismatch" xml:space="preserve">
+    <value>前の再宣言の depth ({0}) と同じにしてください。</value>
+  </data>
+  <data name="GlslA_BuiltinReq_BuiltinVariable" xml:space="preserve">
+    <value>組み込みの変数 '{0}'</value>
+  </data>
+  <data name="GlslA_BuiltinReq_UnavailableVariable" xml:space="preserve">
+    <value>組み込みの変数 '{0}' は、この #version とプロファイルにはありません。</value>
+  </data>
+  <data name="GlslA_BuiltinReq_UnavailableBlockMember" xml:space="preserve">
+    <value>組み込みのブロック '{0}' のメンバー '{1}' は、この #version とプロファイルにはありません。</value>
+  </data>
+  <data name="GlslA_BuiltinReq_SubgroupFunction" xml:space="preserve">
+    <value>サブグループの関数 '{0}'</value>
+  </data>
+  <data name="GlslA_BuiltinReq_SubgroupExtendedType" xml:space="preserve">
+    <value>サブグループの関数に {0} を渡すこと</value>
+  </data>
+  <data name="GlslA_BuiltinReq_IntegerBoolMix" xml:space="preserve">
+    <value>整数と bool の mix</value>
+  </data>
+  <data name="GlslA_BuiltinReq_ShadowSamplerFunc" xml:space="preserve">
+    <value>影のサンプラー {0} の '{1}'</value>
+  </data>
+  <data name="GlslA_BuiltinReq_TextureGatherNonConstOffset" xml:space="preserve">
+    <value>textureGatherOffset の定数でないオフセット</value>
+  </data>
+  <data name="GlslA_CallLoc_PlaceUserFunctionArg" xml:space="preserve">
+    <value>利用者の関数の実引数</value>
+  </data>
+  <data name="GlslA_CallLoc_PlaceTernaryBranch" xml:space="preserve">
+    <value>?: の枝</value>
+  </data>
+  <data name="GlslA_CallLoc_PlaceCommaOperand" xml:space="preserve">
+    <value>カンマの演算子の項</value>
+  </data>
+  <data name="GlslA_CallLoc_SamplerDirectUse" xml:space="preserve">
+    <value>使用する場所 (組み込み関数の実引数など) に直接書かなければなりません。{0}には書けません</value>
+  </data>
+  <data name="GlslA_CallLoc_NotInFlowControl" xml:space="preserve">
+    <value>流れを分ける文 (if・ループ・switch・?:) の中では呼べません</value>
+  </data>
+  <data name="GlslA_CallLoc_OnlyInMain" xml:space="preserve">
+    <value>main の中でしか呼べません</value>
+  </data>
+  <data name="GlslA_CallLoc_NotAfterReturn" xml:space="preserve">
+    <value>main の return の後では呼べません</value>
+  </data>
+  <data name="GlslA_CallLoc_OnlyOnce" xml:space="preserve">
+    <value>1 回しか呼べません</value>
+  </data>
+  <data name="GlslA_CallLoc_BeginBeforeEnd" xml:space="preserve">
+    <value>endInvocationInterlockARB() より前に呼ばなければなりません</value>
+  </data>
+  <data name="GlslA_CallLoc_EndAfterBegin" xml:space="preserve">
+    <value>beginInvocationInterlockARB() の後で呼ばなければなりません</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_TaskMeshFunc" xml:space="preserve">
+    <value>タスクとメッシュのシェーダーの '{0}'</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_LayoutBeforeCall" xml:space="preserve">
+    <value>GL_KHR_compute_shader_derivatives を有効にしたら、'{0}' より前に layout(derivative_group_quadsKHR) in; か layout(derivative_group_linearKHR) in; を書いてください。</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_LayoutRequired" xml:space="preserve">
+    <value>GL_KHR_compute_shader_derivatives を有効にしたら、derivative_group_quadsKHR か derivative_group_linearKHR の layout が必要です。</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_QuadsMultipleOf2" xml:space="preserve">
+    <value>derivative_group_quads では、local_size_x と local_size_y を 2 の倍数にしなければなりません。</value>
+  </data>
+  <data name="GlslA_ComputeDeriv_LinearMultipleOf4" xml:space="preserve">
+    <value>derivative_group_linear では、ワークグループの大きさ (local_size_x × local_size_y × local_size_z) を 4 の倍数にしなければなりません。</value>
+  </data>
+  <data name="GlslA_ConstExpr_CaseLabel" xml:space="preserve">
+    <value>case のラベル</value>
+  </data>
+  <data name="GlslA_ConstExpr_UniformInit" xml:space="preserve">
+    <value>uniform の変数の初期値</value>
+  </data>
+  <data name="GlslA_ConstExpr_GlobalConstInit" xml:space="preserve">
+    <value>関数の外の const の変数の初期値</value>
+  </data>
+  <data name="GlslA_ConstExpr_NonConstConstInit" xml:space="preserve">
+    <value>const の変数を定数でない式で初期化すること</value>
+  </data>
+  <data name="GlslA_ConstExpr_NonConstGlobalInit" xml:space="preserve">
+    <value>関数の外の変数を定数でない式で初期化すること</value>
+  </data>
+  <data name="GlslA_ConstExpr_ArraySize" xml:space="preserve">
+    <value>配列の大きさ</value>
+  </data>
+  <data name="GlslA_CoopMat_NvTypeName" xml:space="preserve">
+    <value>協調行列&lt;{0}, {1}&gt; (NV)</value>
+  </data>
+  <data name="GlslA_CoopMat_SingleSubscript" xml:space="preserve">
+    <value>協調行列の要素は [ ] を 1 つだけ書いて引きます。</value>
+  </data>
+  <data name="GlslA_CoopMat_NoSwizzle" xml:space="preserve">
+    <value>協調行列には成分の選択 ('.{0}') を書けません。</value>
+  </data>
+  <data name="GlslA_CoopMat_NotAllowedInMatrixBuiltin" xml:space="preserve">
+    <value>組み込み関数 '{0}' には協調行列を渡せません。</value>
+  </data>
+  <data name="GlslA_CoopMat_SameTypeConvertOnly" xml:space="preserve">
+    <value>協調行列は、同じ型の協調行列にしか変換できません。</value>
+  </data>
+  <data name="GlslA_CoopMat_NoImplicitFromNonCoop" xml:space="preserve">
+    <value>協調行列でない値を、暗黙に協調行列へ変換できません。値の作成 (coopmat&lt;…&gt;(x)) を使用してください。</value>
+  </data>
+  <data name="GlslA_CoopMat_CompoundOpSameType" xml:space="preserve">
+    <value>協調行列の + - / の相手は、同じ型の協調行列でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_BinaryTypeMismatch" xml:space="preserve">
+    <value>型の違う協調行列 ({0} と {1}) に演算子 '{2}' は使用できません。</value>
+  </data>
+  <data name="GlslA_CoopMat_NvNoMatrixMul" xml:space="preserve">
+    <value>NV の協調行列どうしに演算子 '*' は使用できません。</value>
+  </data>
+  <data name="GlslA_CoopMat_OperatorNotAllowed" xml:space="preserve">
+    <value>協調行列に演算子 '{0}' は使用できません。</value>
+  </data>
+  <data name="GlslA_CoopMat_BinaryNonCoopOp" xml:space="preserve">
+    <value>協調行列と協調行列でない値 ({0}) に演算子 '{1}' は使用できません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ScalarMulTypeMismatch" xml:space="preserve">
+    <value>協調行列に掛けるスカラーは、要素と同じ型 ({0}) でなければなりません (今は {1})。</value>
+  </data>
+  <data name="GlslA_CoopMat_LimitedFloatNoOp" xml:space="preserve">
+    <value>要素が {0} の協調行列には、代入のほかの演算子 ('{1}') を使用できません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementMinArgs" xml:space="preserve">
+    <value>結果の協調行列、入力の協調行列、要素ごとの関数の 3 つの実引数が必要です。</value>
+  </data>
+  <data name="GlslA_CoopMat_TransposeSrcAccumulator" xml:space="preserve">
+    <value>変換元の協調行列の用途は Accumulator でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_TransposeDstNotAccumulator" xml:space="preserve">
+    <value>結果の協調行列の用途は Accumulator にできません。</value>
+  </data>
+  <data name="GlslA_CoopMat_TransposeScopeMismatch" xml:space="preserve">
+    <value>結果と変換元の協調行列のスコープは同じでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_TransposeDimsMismatch" xml:space="preserve">
+    <value>結果の協調行列は、変換元の行と列の数を入れ替えた形でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceMaskConst" xml:space="preserve">
+    <value>reduceMask (3 つ目の実引数) は定数の式でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceMaskInvalid" xml:space="preserve">
+    <value>reduceMask (3 つ目の実引数) は gl_CooperativeMatrixReduce… の値でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_Reduce2x2Dims" xml:space="preserve">
+    <value>2x2 の縮約の結果の行と列の数は、入力の半分でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceRowDims" xml:space="preserve">
+    <value>行の縮約の結果の行の数は、入力と同じでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceColDims" xml:space="preserve">
+    <value>列の縮約の結果の列の数は、入力と同じでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceElementMismatch" xml:space="preserve">
+    <value>結果と入力の協調行列の要素の型は同じでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceScopeMismatch" xml:space="preserve">
+    <value>結果と入力の協調行列のスコープは同じでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceUseAccumulator" xml:space="preserve">
+    <value>結果と入力の協調行列の用途は Accumulator でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceFuncParamType" xml:space="preserve">
+    <value>縮約の関数 '{0}' の仮引数は、協調行列の要素の型 ({1}) でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_ReduceFuncReturnType" xml:space="preserve">
+    <value>縮約の関数 '{0}' の戻り値は、協調行列の要素の型 ({1}) でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementSameType" xml:space="preserve">
+    <value>結果と入力の協調行列の型は同じでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementParamCount" xml:space="preserve">
+    <value>要素ごとの関数 '{0}' の仮引数の数は、呼び出しの実引数の数 ({1}) と同じでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementRowColUint" xml:space="preserve">
+    <value>要素ごとの関数 '{0}' の行と列の仮引数は uint32_t でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementThirdParamType" xml:space="preserve">
+    <value>要素ごとの関数 '{0}' の 3 つ目の仮引数は、協調行列の要素の型 ({1}) でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementReturnType" xml:space="preserve">
+    <value>要素ごとの関数 '{0}' の戻り値は、協調行列の要素の型 ({1}) でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementExtraCoopType" xml:space="preserve">
+    <value>追加の協調行列は、入力の協調行列と同じ型でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementExtraCoopParam" xml:space="preserve">
+    <value>協調行列に当たる仮引数は、協調行列の要素の型 ({0}) でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_PerElementExtraArgType" xml:space="preserve">
+    <value>{0} つ目の実引数の型 ({1}) は、要素ごとの関数の仮引数の型と同じでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_DecodeParamCount" xml:space="preserve">
+    <value>復号の関数 '{0}' の仮引数は 3 つでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_DecodeFirstParamRef" xml:space="preserve">
+    <value>復号の関数 '{0}' の 1 つ目の仮引数は、バッファの参照の型でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_DecodeCoordParam" xml:space="preserve">
+    <value>復号の関数 '{0}' の座標の仮引数は、uint32_t の配列でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_DecodeReturnScalar" xml:space="preserve">
+    <value>復号の関数 '{0}' の戻り値は、協調行列の要素の型 ({1}) のスカラーでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_VecDecodeReturnVector" xml:space="preserve">
+    <value>ベクトルの復号の関数 '{0}' の戻り値は、協調行列の要素の型のベクトルでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_VecDecodeReturnComponent" xml:space="preserve">
+    <value>ベクトルの復号の関数 '{0}' の戻り値の成分の型は、協調行列の要素の型 ({1}) でなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_VecDecodeReturnSize" xml:space="preserve">
+    <value>ベクトルの復号の関数 '{0}' の戻り値の成分の数は 2・4・8 のどれかでなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_MulAddMulShape" xml:space="preserve">
+    <value>掛ける協調行列の形が合いません (A の列 {0} と B の行 {1})。</value>
+  </data>
+  <data name="GlslA_CoopMat_MulAddAddShape" xml:space="preserve">
+    <value>足す協調行列の形が合いません (積 {0} x {1} と C の {2} x {3})。</value>
+  </data>
+  <data name="GlslA_CoopMat_MulAddUse" xml:space="preserve">
+    <value>{0} の協調行列の用途は {1} でなければなりません ({2} です)。</value>
+  </data>
+  <data name="GlslA_CoopMat_CallbackConstIn" xml:space="preserve">
+    <value>渡す関数 '{0}' の仮引数には、どれも const in を書かなければなりません。</value>
+  </data>
+  <data name="GlslA_CoopMat_CtorShapeMismatch" xml:space="preserve">
+    <value>協調行列の値の作成では、要素の型だけを変えられます。スコープ・行の数・列の数・用途は同じでなければなりません ({0} から {1})。</value>
+  </data>
+  <data name="GlslA_CoopMat_CtorSingleArg" xml:space="preserve">
+    <value>協調行列の値の作成には、実引数を 1 つだけ書けます。</value>
+  </data>
+  <data name="GlslA_CoopMat_CtorArgType" xml:space="preserve">
+    <value>協調行列の値の作成の実引数は、スカラーか協調行列でなければなりません (今は {0})。</value>
+  </data>
+  <data name="GlslA_CoopVec_ElementRange" xml:space="preserve">
+    <value>{0} の要素は 0 から {1}</value>
+  </data>
+  <data name="GlslA_CoopVec_Component" xml:space="preserve">
+    <value>成分 '{0}' </value>
+  </data>
+  <data name="GlslA_CoopVec_NoSwizzle" xml:space="preserve">
+    <value>協調ベクトルには成分の選択を書けません。</value>
+  </data>
+  <data name="GlslA_CoopVec_ConstExprArg" xml:space="preserve">
+    <value>定数の式 ({0}) でなければなりません</value>
+  </data>
+  <data name="GlslA_CoopVec_ElementTypeMismatch" xml:space="preserve">
+    <value>要素の型の違う協調ベクトル ({0}, {1})</value>
+  </data>
+  <data name="GlslA_DeclReq_MemberNoNonuniform" xml:space="preserve">
+    <value>ブロックと構造体のメンバーには nonuniformEXT を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_ReturnNoStorage" xml:space="preserve">
+    <value>関数の戻り値には '{0}' を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_NonuniformOnlyInOrPlain" xml:space="preserve">
+    <value>nonuniformEXT は、仮引数でない変数では in か記憶域が存在しないものにだけ書けます ('{0}')。</value>
+  </data>
+  <data name="GlslA_DeclReq_DuplicateAuxiliary" xml:space="preserve">
+    <value>補助の修飾子 (centroid・patch・sample) は 1 つしか書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_DuplicateInterpolation" xml:space="preserve">
+    <value>補間の修飾子 (flat・smooth・noperspective) は 1 つしか書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderPrecise" xml:space="preserve">
+    <value>precise は修飾子の先頭に書かなければなりません。</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderInvariant" xml:space="preserve">
+    <value>invariant は補間・補助・記憶域・精度の修飾子より前に書かなければなりません。</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderInterpolation" xml:space="preserve">
+    <value>補間の修飾子は補助・記憶域・精度の修飾子より前に書かなければなりません。</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderAuxiliary" xml:space="preserve">
+    <value>補助の修飾子 (centroid・patch・sample) は記憶域と精度の修飾子より前に書かなければなりません。</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderPrecision" xml:space="preserve">
+    <value>精度の修飾子は最後に書かなければなりません。</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderConst" xml:space="preserve">
+    <value>const は in / out より前に書かなければなりません。</value>
+  </data>
+  <data name="GlslA_DeclReq_OrderNote" xml:space="preserve">
+    <value>{0} 4.20 (ES は 3.10) より前は、修飾子の順が決まっています。</value>
+  </data>
+  <data name="GlslA_DeclReq_PatchNoInterpolation" xml:space="preserve">
+    <value>patch には補間の修飾子 (flat・smooth・noperspective) を一緒に書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_VertexInputQualifiers" xml:space="preserve">
+    <value>頂点シェーダーの入力には、補助・補間・メモリの修飾子と invariant を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_InvariantUndeclared" xml:space="preserve">
+    <value>invariant を足す名前 '{0}' は宣言されていません。</value>
+  </data>
+  <data name="GlslA_DeclReq_InvariantAfterUse" xml:space="preserve">
+    <value>使用した後の '{0}' には invariant を足せません。宣言に invariant を書いてください。</value>
+  </data>
+  <data name="GlslA_DeclReq_ExistingOnlyInvariantPrecise" xml:space="preserve">
+    <value>既にある名前 '{0}' に足せる修飾子は invariant と precise だけです ('{1}')。</value>
+  </data>
+  <data name="GlslA_DeclReq_InputBlock" xml:space="preserve">
+    <value>入力のブロック</value>
+  </data>
+  <data name="GlslA_DeclReq_OutputBlock" xml:space="preserve">
+    <value>出力のブロック</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNoAuxiliary" xml:space="preserve">
+    <value>フラグメントシェーダーの出力は補助の修飾子 (centroid・sample・patch) を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNoInterpolation" xml:space="preserve">
+    <value>フラグメントシェーダーの出力は補間の修飾子 (flat・smooth・noperspective) を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNoMatrix" xml:space="preserve">
+    <value>フラグメントシェーダーの出力は行列にできません。</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNoStruct" xml:space="preserve">
+    <value>フラグメントシェーダーの出力は構造体にできません。</value>
+  </data>
+  <data name="GlslA_DeclReq_FragOutNo64Bit" xml:space="preserve">
+    <value>フラグメントシェーダーの出力はdouble・int64_t・uint64_t にできません。</value>
+  </data>
+  <data name="GlslA_DeclReq_FlatRequiredFragIn" xml:space="preserve">
+    <value>整数と double のフラグメントシェーダーの入力には flat を付けなければなりません ('{0}')。</value>
+  </data>
+  <data name="GlslA_DeclReq_FlatRequiredVertOut" xml:space="preserve">
+    <value>整数と double の頂点シェーダーの出力には flat を付けなければなりません ('{0}')。</value>
+  </data>
+  <data name="GlslA_DeclReq_StructMemberNoLayout" xml:space="preserve">
+    <value>構造体のメンバーにはlayoutを書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_StructMemberNoStorageAuxInterp" xml:space="preserve">
+    <value>構造体のメンバーには記憶域・補助・補間の修飾子を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_StructMemberNoMemory" xml:space="preserve">
+    <value>構造体のメンバーにはメモリの修飾子を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_StructMemberNoInvariant" xml:space="preserve">
+    <value>構造体のメンバーにはinvariantを書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_BlockNoQualifier" xml:space="preserve">
+    <value>ブロックには '{0}' を書けません。メンバーに書いてください。</value>
+  </data>
+  <data name="GlslA_DeclReq_BlockNoInvariant" xml:space="preserve">
+    <value>ブロックには invariant を書けません。メンバーに書いてください。</value>
+  </data>
+  <data name="GlslA_DeclReq_BlockMemberStorageMismatch" xml:space="preserve">
+    <value>ブロックのメンバー '{0}' の記憶域 '{1}' は、ブロックの記憶域 '{2}' と違います。</value>
+  </data>
+  <data name="GlslA_DeclReq_BlockMemberNoAuxInterp" xml:space="preserve">
+    <value>{0} のブロックのメンバー '{1}' には、補助・補間の修飾子 '{2}' を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_MemoryQualifierAllowedOn" xml:space="preserve">
+    <value>'{0}' は、イメージの変数と uniform・buffer の宣言にだけ書けます。</value>
+  </data>
+  <data name="GlslA_DeclReq_InvariantOutputOnly" xml:space="preserve">
+    <value>invariant は出力にだけ付けられます。</value>
+  </data>
+  <data name="GlslA_DeclReq_InvariantOutputOrNonVertIn" xml:space="preserve">
+    <value>invariant は出力と、頂点シェーダーでない入力にだけ付けられます。</value>
+  </data>
+  <data name="GlslA_DeclReq_TooManyStorage" xml:space="preserve">
+    <value>記憶域の修飾子は 1 つしか書けません ('{0}')。</value>
+  </data>
+  <data name="GlslA_DeclReq_ParamNoLayout" xml:space="preserve">
+    <value>仮引数には layout を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_ParamNoAuxInterp" xml:space="preserve">
+    <value>仮引数には補助・補間の修飾子 '{0}' を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_ParamNoInvariant" xml:space="preserve">
+    <value>仮引数には invariant を書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_BufferBlockOnly" xml:space="preserve">
+    <value>buffer はブロックにしか書けません。変数には書けません。</value>
+  </data>
+  <data name="GlslA_DeclReq_TcsPatchOutputOnly" xml:space="preserve">
+    <value>テッセレーションの制御シェーダーでは、patch は出力にだけ付けられます。</value>
+  </data>
+  <data name="GlslA_DeclReq_TesPatchInputOnly" xml:space="preserve">
+    <value>テッセレーションの評価シェーダーでは、patch は入力にだけ付けられます。</value>
+  </data>
+  <data name="GlslA_DeclReq_VulkanNonOpaqueUniform" xml:space="preserve">
+    <value>Vulkan 向けの GLSL では、{0} の uniform の変数はブロックの外に置けません。uniform のブロックのメンバーにしてください。</value>
+  </data>
+  <data name="GlslA_DeclReq_GlobalStorageVar" xml:space="preserve">
+    <value>関数の外の '{0}' の変数</value>
+  </data>
+  <data name="GlslA_DeclReq_SharedOnlyEmptyInit" xml:space="preserve">
+    <value>shared の変数 '{0}' の初期値には {{}} しか書けません。</value>
+  </data>
+  <data name="GlslA_DeclType_VoidParamNamed" xml:space="preserve">
+    <value>void の仮引数には名前を付けられません。</value>
+  </data>
+  <data name="GlslA_DeclType_VoidParamOnlyAlone" xml:space="preserve">
+    <value>void は、仮引数が存在しないことを示す (void) の形でしか書けません。</value>
+  </data>
+  <data name="GlslA_DeclType_OpaqueParamOutInout" xml:space="preserve">
+    <value>サンプラー・イメージ・atomic_uint は、out / inout の仮引数にできません。</value>
+  </data>
+  <data name="GlslA_DeclType_VoidVariable" xml:space="preserve">
+    <value>void の変数は宣言できません。</value>
+  </data>
+  <data name="GlslA_DeclType_BoolNoPrecision" xml:space="preserve">
+    <value>bool の型には精度の修飾子を書けません。</value>
+  </data>
+  <data name="GlslA_DeclType_OpaqueStructMustBeUniform" xml:space="preserve">
+    <value>サンプラーかイメージを含む構造体の変数は、uniform でなければなりません。</value>
+  </data>
+  <data name="GlslA_DeclType_NoNestedStruct" xml:space="preserve">
+    <value>構造体とブロックの中では、構造体を定義できません。</value>
+  </data>
+  <data name="GlslA_DeclType_AtomicUintHighpOnly" xml:space="preserve">
+    <value>atomic_uint の精度には highp しか書けません。</value>
+  </data>
+  <data name="GlslA_DeclType_PrecisionValidTypes" xml:space="preserve">
+    <value>精度の文には float・int・サンプラーとイメージの型・atomic_uint (配列でないもの) しか書けません。</value>
+  </data>
+  <data name="GlslA_DeclType_BlockMemberNoOpaque" xml:space="preserve">
+    <value>ブロックのメンバーは、サンプラー・イメージ・atomic_uint とそれを含む構造体にできません。</value>
+  </data>
+  <data name="GlslA_DeclType_OpaqueUniformOrParamOnly" xml:space="preserve">
+    <value>{0} は uniform の変数と仮引数にしか使用できません。</value>
+  </data>
+  <data name="GlslA_DeclType_StructOpaqueUniformOnly" xml:space="preserve">
+    <value>サンプラーかイメージを含む構造体 {0} は uniform の変数にしか使用できません。</value>
+  </data>
+  <data name="GlslA_DeclType_StageInputMustBeArray" xml:space="preserve">
+    <value>{0}の入力は配列でなければなりません。</value>
+  </data>
+  <data name="GlslA_DeclType_StageOutputMustBeArray" xml:space="preserve">
+    <value>{0}の出力は配列でなければなりません。</value>
+  </data>
+  <data name="GlslA_ExprReq_NoScopeOperator" xml:space="preserve">
+    <value>GLSL には :: (スコープの演算子) がありません。</value>
+  </data>
+  <data name="GlslA_ExprReq_LineContinuation" xml:space="preserve">
+    <value>行の継続 (行末の \)</value>
+  </data>
+  <data name="GlslA_ExprReq_NoMsvcHashFloat" xml:space="preserve">
+    <value>GLSL には 1.#INF のような書き方がありません (行の途中に # を書けません)</value>
+  </data>
+  <data name="GlslA_ExprReq_HexNoDigits" xml:space="preserve">
+    <value>16 進数のリテラルに桁がありません</value>
+  </data>
+  <data name="GlslA_ExprReq_HexOverflow32" xml:space="preserve">
+    <value>16 進数のリテラルが 32 ビットに収まりません</value>
+  </data>
+  <data name="GlslA_ExprReq_OctalInvalidDigit" xml:space="preserve">
+    <value>8 進数のリテラルに 8 と 9 は書けません</value>
+  </data>
+  <data name="GlslA_ExprReq_OctalOverflow32" xml:space="preserve">
+    <value>8 進数のリテラルが 32 ビットに収まりません</value>
+  </data>
+  <data name="GlslA_ExprReq_DecOverflow32" xml:space="preserve">
+    <value>数のリテラルが 32 ビットに収まりません</value>
+  </data>
+  <data name="GlslA_ExprReq_DynamicIndexSamplerArray" xml:space="preserve">
+    <value>サンプラーの配列を定数でない添字で参照すること</value>
+  </data>
+  <data name="GlslA_ExprReq_DynamicIndexFragOutArray" xml:space="preserve">
+    <value>フラグメントシェーダーの出力の配列を定数でない添字で参照すること</value>
+  </data>
+  <data name="GlslA_ExprReq_DynamicIndexBufferBlockArray" xml:space="preserve">
+    <value>buffer のブロックの配列を定数でない添字で参照すること</value>
+  </data>
+  <data name="GlslA_ExprReq_DynamicIndexUniformBlockArray" xml:space="preserve">
+    <value>uniform のブロックの配列を定数でない添字で参照すること</value>
+  </data>
+  <data name="GlslA_FuncName_Es300GlobalVarBuiltin" xml:space="preserve">
+    <value>ES の 3.00 以降では、関数の外の変数に組み込み関数の名前を使用できません。</value>
+  </data>
+  <data name="GlslA_FuncName_Es300FunctionBuiltin" xml:space="preserve">
+    <value>ES の 3.00 以降では、組み込み関数と同じ名前の関数を宣言できません。</value>
+  </data>
+  <data name="GlslA_FuncName_EsSameSignatureBuiltin" xml:space="preserve">
+    <value>ES では、組み込み関数と同じ形の関数を宣言できません。</value>
+  </data>
+  <data name="GlslA_FuncRedecl_InlineAndNoInline" xml:space="preserve">
+    <value>関数 '{0}' の属性 inline と noinline は一緒に使用できません (前の宣言の属性も合わせます)。</value>
+  </data>
+  <data name="GlslA_FuncRedecl_ParamStorageMismatch" xml:space="preserve">
+    <value>関数 '{0}' の {1} つ目の仮引数の記憶域 ({2}) が、前の宣言 ({3}) と違います。</value>
+  </data>
+  <data name="GlslA_FuncRedecl_ParamPrecisionMismatch" xml:space="preserve">
+    <value>関数 '{0}' の {1} つ目の仮引数の精度 ({2}) が、前の宣言 ({3}) と違います。</value>
+  </data>
+  <data name="GlslA_FuncRedecl_ReturnTypeMismatch" xml:space="preserve">
+    <value>関数 '{0}' の戻り値の型 ({1}) が、同じ仮引数の前の宣言 ({2}) と違います。</value>
+  </data>
+  <data name="GlslA_IndexRange_MustBeNonNegative" xml:space="preserve">
+    <value>0 以上でなければなりません</value>
+  </data>
+  <data name="GlslA_IndexRange_ArraySize" xml:space="preserve">
+    <value>配列の大きさは {0} です</value>
+  </data>
+  <data name="GlslA_IndexRange_VectorComponents" xml:space="preserve">
+    <value>{0} の成分は {1} つです</value>
+  </data>
+  <data name="GlslA_IndexRange_MatrixColumns" xml:space="preserve">
+    <value>{0} の列は {1} つです</value>
+  </data>
+  <data name="GlslA_Interface_StageInputIn" xml:space="preserve">
+    <value>ステージの入力の in</value>
+  </data>
+  <data name="GlslA_Interface_StageOutputOut" xml:space="preserve">
+    <value>ステージの出力の out</value>
+  </data>
+  <data name="GlslA_Interface_IntDoubleIo" xml:space="preserve">
+    <value>整数と double の入力と出力</value>
+  </data>
+  <data name="GlslA_Interface_VertexInputNoStruct" xml:space="preserve">
+    <value>頂点シェーダーの入力は構造体にできません。</value>
+  </data>
+  <data name="GlslA_Interface_VertexInputArray" xml:space="preserve">
+    <value>頂点シェーダーの入力の配列</value>
+  </data>
+  <data name="GlslA_Interface_VertexInputDouble" xml:space="preserve">
+    <value>頂点シェーダーの double の入力</value>
+  </data>
+  <data name="GlslA_Interface_FragStructInput" xml:space="preserve">
+    <value>フラグメントシェーダーの構造体の入力</value>
+  </data>
+  <data name="GlslA_Interface_VertStructOutput" xml:space="preserve">
+    <value>頂点シェーダーの構造体の出力</value>
+  </data>
+  <data name="GlslA_Interface_ContainingStruct" xml:space="preserve">
+    <value>{0} (構造体を含むもの)</value>
+  </data>
+  <data name="GlslA_Interface_ContainingArray" xml:space="preserve">
+    <value>{0} (配列を含むもの)</value>
+  </data>
+  <data name="GlslA_Interface_VertOutArrayOfArray" xml:space="preserve">
+    <value>頂点シェーダーの出力の配列の配列</value>
+  </data>
+  <data name="GlslA_Interface_VertOutStructArray" xml:space="preserve">
+    <value>頂点シェーダーの出力の構造体の配列</value>
+  </data>
+  <data name="GlslA_Interface_FragInArrayOfArray" xml:space="preserve">
+    <value>フラグメントシェーダーの入力の配列の配列</value>
+  </data>
+  <data name="GlslA_Interface_FragInStructArray" xml:space="preserve">
+    <value>フラグメントシェーダーの入力の構造体の配列</value>
+  </data>
+  <data name="GlslA_Interface_FragOutArrayOfArray" xml:space="preserve">
+    <value>フラグメントシェーダーの出力の配列の配列</value>
+  </data>
+</root>

@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Godot_Access_BuiltinOutArgumentRequiresWritable" xml:space="preserve">
+    <value>組み込み関数 '{0}' の {1} 番目の実引数は out なので、書き込める変数を渡します。</value>
+  </data>
+  <data name="Godot_Access_BuiltinReadOnlyInFunction" xml:space="preserve">
+    <value>組み込みの '{0}' は、{1} 関数の中では書き換えられません。</value>
+  </data>
+  <data name="Godot_Access_CallResultReadOnly" xml:space="preserve">
+    <value>関数の呼び出しの結果には書き込めません。</value>
+  </data>
+  <data name="Godot_Access_ConstantReadOnly" xml:space="preserve">
+    <value>定数 '{0}' は書き換えられません。</value>
+  </data>
+  <data name="Godot_Access_DuplicateSwizzleWrite" xml:space="preserve">
+    <value>同じ成分を 2 度選んだスウィズル '{0}' には書き込めません。</value>
+  </data>
+  <data name="Godot_Access_OutParameterRequiresWritable" xml:space="preserve">
+    <value>{0} の仮引数には、書き込める変数を渡します (定数・uniform・式は渡せません)。</value>
+  </data>
+  <data name="Godot_Access_UniformReadOnly" xml:space="preserve">
+    <value>uniform '{0}' には書き込めません。</value>
+  </data>
+  <data name="Godot_Array_CannotAssignDifferentSize" xml:space="preserve">
+    <value>大きさ {0} の配列を、大きさ {1} の配列に代入できません。</value>
+  </data>
+  <data name="Godot_Array_ElementCountMismatch" xml:space="preserve">
+    <value>配列の要素の数が合いません。{0} 個が必要です (今は {1} 個)。</value>
+  </data>
+  <data name="Godot_Array_ParameterSizeMismatch" xml:space="preserve">
+    <value>関数 '{0}' の {1} 番目の仮引数は大きさ {2} の配列です (渡したのは大きさ {3})。</value>
+  </data>
+  <data name="Godot_Array_SizeMustBePositiveConstant" xml:space="preserve">
+    <value>配列の大きさは正の整数の定数でなければなりません。</value>
+  </data>
+  <data name="Godot_Array_SizeRequired" xml:space="preserve">
+    <value>ここでは配列の大きさを省けません。</value>
+  </data>
+  <data name="Godot_BuiltinCall_HighEndOnly" xml:space="preserve">
+    <value>組み込み関数 '{0}' は high-end の関数で、{1} のレンダラーでは使用できません (Forward+ と Mobile で使用できます)。</value>
+  </data>
+  <data name="Godot_Decl_ColorConversionDisabledRequiresSourceColor" xml:space="preserve">
+    <value>color_conversion_disabled の前には source_color が必要です。</value>
+  </data>
+  <data name="Godot_Decl_ColorConversionDisabledType" xml:space="preserve">
+    <value>color_conversion_disabled は vec3 と vec4 の uniform にだけ使用できます。</value>
+  </data>
+  <data name="Godot_Decl_ConflictingFilter" xml:space="preserve">
+    <value>フィルター '{0}' は書けません。フィルターはすでに '{1}' にしています。</value>
+  </data>
+  <data name="Godot_Decl_ConflictingHint" xml:space="preserve">
+    <value>ヒント '{0}' は書けません。ヒントはすでに '{1}' にしています。</value>
+  </data>
+  <data name="Godot_Decl_ConflictingRenderMode" xml:space="preserve">
+    <value>描画のモード '{0}' は書けません。'{1}' はすでに '{2}' にしています。</value>
+  </data>
+  <data name="Godot_Decl_ConflictingRepeat" xml:space="preserve">
+    <value>繰り返しの指定 '{0}' は書けません。すでに '{1}' にしています。</value>
+  </data>
+  <data name="Godot_Decl_ConflictingStencilMode" xml:space="preserve">
+    <value>ステンシルのモード '{0}' は書けません。'{1}' はすでに '{2}' にしています。</value>
+  </data>
+  <data name="Godot_Decl_DuplicateFilter" xml:space="preserve">
+    <value>フィルター '{0}' を 2 度書いています。</value>
+  </data>
+  <data name="Godot_Decl_DuplicateHint" xml:space="preserve">
+    <value>ヒント '{0}' を 2 度書いています。</value>
+  </data>
+  <data name="Godot_Decl_DuplicateInstanceIndex" xml:space="preserve">
+    <value>instance_index は 1 度だけ書けます。</value>
+  </data>
+  <data name="Godot_Decl_DuplicateRenderMode" xml:space="preserve">
+    <value>描画のモード '{0}' を 2 度書いています。</value>
+  </data>
+  <data name="Godot_Decl_DuplicateRepeat" xml:space="preserve">
+    <value>繰り返しの指定 '{0}' を 2 度書いています。</value>
+  </data>
+  <data name="Godot_Decl_DuplicateStencilMode" xml:space="preserve">
+    <value>ステンシルのモード '{0}' を 2 度書いています。</value>
+  </data>
+  <data name="Godot_Decl_DuplicateStencilReference" xml:space="preserve">
+    <value>ステンシルの参照値は 1 つだけ書けます (すでに {0} を書いています)。</value>
+  </data>
+  <data name="Godot_Decl_HintEnumArgMustBeString" xml:space="preserve">
+    <value>hint_enum の引数には文字列を書きます。</value>
+  </data>
+  <data name="Godot_Decl_HintEnumType" xml:space="preserve">
+    <value>hint_enum は int の uniform にだけ使用できます。</value>
+  </data>
+  <data name="Godot_Decl_HintNotAllowedInShaderType" xml:space="preserve">
+    <value>{0} は、{1} のシェーダーでは使用できません。</value>
+  </data>
+  <data name="Godot_Decl_HintRangeArgMustBeConstant" xml:space="preserve">
+    <value>'{0}' は定数ではありません。hint_range の引数には数か定数を書きます。</value>
+  </data>
+  <data name="Godot_Decl_HintRangeType" xml:space="preserve">
+    <value>hint_range は float と int の uniform にだけ使用できます。</value>
+  </data>
+  <data name="Godot_Decl_InstanceIndexOutOfRange" xml:space="preserve">
+    <value>instance_index は 0 から {0} までです (今は {1})。</value>
+  </data>
+  <data name="Godot_Decl_InstanceUniformMatrixNotAllowed" xml:space="preserve">
+    <value>instance uniform に行列の型は使用できません。</value>
+  </data>
+  <data name="Godot_Decl_InstanceUniformSamplerNotAllowed" xml:space="preserve">
+    <value>instance uniform にサンプラーの型は使用できません。</value>
+  </data>
+  <data name="Godot_Decl_InstanceUniformShaderType" xml:space="preserve">
+    <value>instance uniform は、{0} のシェーダーでは使用できません (spatial と canvas_item だけ)。</value>
+  </data>
+  <data name="Godot_Decl_NegativeInstanceIndex" xml:space="preserve">
+    <value>instance_index は負の数にできません。</value>
+  </data>
+  <data name="Godot_Decl_NormalRoughnessTextureForwardPlusOnly" xml:space="preserve">
+    <value>hint_normal_roughness_texture は Forward+ のレンダラーでだけ使用できます (今は {0})。</value>
+  </data>
+  <data name="Godot_Decl_NotAType" xml:space="preserve">
+    <value>'{0}' は型ではありません。</value>
+  </data>
+  <data name="Godot_Decl_QualifiedUniformArrayNotAllowed" xml:space="preserve">
+    <value>{0} uniform は配列にできません。</value>
+  </data>
+  <data name="Godot_Decl_RenderModeNameExpected" xml:space="preserve">
+    <value>描画のモードの名前が必要です。</value>
+  </data>
+  <data name="Godot_Decl_SamplerHintRequiresSampler" xml:space="preserve">
+    <value>ヒント '{0}' はサンプラーの uniform にだけ使用できます。</value>
+  </data>
+  <data name="Godot_Decl_SourceColorType" xml:space="preserve">
+    <value>source_color は vec3・vec4・サンプラーの uniform にだけ使用できます。</value>
+  </data>
+  <data name="Godot_Decl_StencilModeNameExpected" xml:space="preserve">
+    <value>ステンシルのモードの名前が必要です。</value>
+  </data>
+  <data name="Godot_Decl_StencilReferenceOutOfRange" xml:space="preserve">
+    <value>ステンシルの参照値は 255 までです (今は {0})。</value>
+  </data>
+  <data name="Godot_Decl_StructMemberTypeNotAllowed" xml:space="preserve">
+    <value>構造体のメンバーに {0} の型は使用できません。</value>
+  </data>
+  <data name="Godot_Decl_TooManyInstanceUniforms" xml:space="preserve">
+    <value>instance uniform は {0} 個までです。</value>
+  </data>
+  <data name="Godot_Decl_UniformArrayDefaultNotAllowed" xml:space="preserve">
+    <value>配列の uniform には既定値を書けません。</value>
+  </data>
+  <data name="Godot_Decl_UniformArrayHintNotAllowed" xml:space="preserve">
+    <value>配列の uniform にはヒント '{0}' を使用できません。</value>
+  </data>
+  <data name="Godot_Decl_UniformDefaultTypeMismatch" xml:space="preserve">
+    <value>既定値 ({0}) を {1} に変換できません。</value>
+  </data>
+  <data name="Godot_Decl_UniformStructNotAllowed" xml:space="preserve">
+    <value>uniform に構造体の型は使用できません。</value>
+  </data>
+  <data name="Godot_Decl_UniformVoidNotAllowed" xml:space="preserve">
+    <value>uniform に void の型は使用できません。</value>
+  </data>
+  <data name="Godot_Decl_UnknownRenderMode" xml:space="preserve">
+    <value>'{0}' は描画のモードではありません。</value>
+  </data>
+  <data name="Godot_Decl_UnknownRenderModeForShaderType" xml:space="preserve">
+    <value>'{0}' は{1} のシェーダーの描画のモードではありません。</value>
+  </data>
+  <data name="Godot_Decl_UnknownStencilMode" xml:space="preserve">
+    <value>'{0}' はステンシルのモードではありません。</value>
+  </data>
+  <data name="Godot_Decl_UnknownStencilModeForShaderType" xml:space="preserve">
+    <value>'{0}' は{1} のシェーダーのステンシルのモードではありません。</value>
+  </data>
+  <data name="Godot_Decl_VaryingNotAllowedInShaderType" xml:space="preserve">
+    <value>varying は、{0} のシェーダーでは使用できません。</value>
+  </data>
+  <data name="Godot_Decl_VaryingStructNotAllowed" xml:space="preserve">
+    <value>varying に構造体の型は使用できません。</value>
+  </data>
+  <data name="Godot_Decl_VaryingTypeNotAllowed" xml:space="preserve">
+    <value>varying に {0} の型は使用できません。</value>
+  </data>
+  <data name="Godot_Expr_ConstantInitNonConstant" xml:space="preserve">
+    <value>定数の初期値に、定数でない '{0}' は書けません。</value>
+  </data>
+  <data name="Godot_Expr_ConstantInitUserFunctionCall" xml:space="preserve">
+    <value>定数の初期値では、利用者の関数 '{0}' を呼べません。</value>
+  </data>
+  <data name="Godot_Expr_FunctionAsValue" xml:space="preserve">
+    <value>関数 '{0}' は、呼び出しの外では使用できません。</value>
+  </data>
+  <data name="Godot_Expr_IntVectorDivisionByZero" xml:space="preserve">
+    <value>整数のベクトルを 0 の成分で割っています。</value>
+  </data>
+  <data name="Godot_Expr_IntVectorModuloByZero" xml:space="preserve">
+    <value>整数のベクトルの剰余を 0 の成分で求めています。</value>
+  </data>
+  <data name="Godot_Expr_RecursiveCall" xml:space="preserve">
+    <value>関数 '{0}' は自分自身を呼べません (再帰は使用できません)。</value>
+  </data>
+  <data name="Godot_Index_CannotIndexType" xml:space="preserve">
+    <value>{0} の値には添字を付けられません。</value>
+  </data>
+  <data name="Godot_Index_MustBeIntOrUintScalar" xml:space="preserve">
+    <value>添字は int か uint のスカラーでなければなりません (今は {0})。</value>
+  </data>
+  <data name="Godot_Index_OutOfRange" xml:space="preserve">
+    <value>添字 [{0}] は範囲 [0..{1}] の外です。</value>
+  </data>
+  <data name="Godot_Name_CannotRedefineBuiltin" xml:space="preserve">
+    <value>'{0}' は組み込みの名前なので、再宣言できません。</value>
+  </data>
+  <data name="Godot_Name_CannotRedefineBuiltinFunction" xml:space="preserve">
+    <value>'{0}' は組み込み関数の名前なので、関数の名前にできません。</value>
+  </data>
+  <data name="Godot_Op_InvalidBinaryOperands" xml:space="preserve">
+    <value>演算子 '{0}' は {1} と {2} の組に使用できません。</value>
+  </data>
+  <data name="Godot_Op_InvalidUnaryOperand" xml:space="preserve">
+    <value>演算子 '{0}' は {1} に使用できません。</value>
+  </data>
+  <data name="Godot_Op_TernaryBranchTypeMismatch" xml:space="preserve">
+    <value>?: の 2 つの枝の型が違います ({0} と {1})。</value>
+  </data>
+  <data name="Godot_Sampler_DifferentBuiltins" xml:space="preserve">
+    <value>関数 '{0}' の {1} 番目のサンプラーの仮引数に、違う組み込みのテクスチャを渡しています。</value>
+  </data>
+  <data name="Godot_Sampler_MismatchedUniformSettings" xml:space="preserve">
+    <value>関数 '{0}' の {1} 番目のサンプラーの仮引数に、フィルター・繰り返し・ヒントの違うテクスチャを渡しています。</value>
+  </data>
+  <data name="Godot_Sampler_MixedBuiltinAndUniform" xml:space="preserve">
+    <value>関数 '{0}' の {1} 番目のサンプラーの仮引数に、組み込みのテクスチャと uniform の両方を渡しています。</value>
+  </data>
+  <data name="Godot_Sampler_RadianceNotAllowed" xml:space="preserve">
+    <value>RADIANCE は利用者の関数に渡せません。関数の外でサンプリングして、結果を渡してください。</value>
+  </data>
+  <data name="Godot_Stage_BoolVaryingFragmentOnlyUse" xml:space="preserve">
+    <value>{0} の varying '{1}' は fragment 関数でだけ使用できます。</value>
+  </data>
+  <data name="Godot_Stage_BoolVaryingFragmentOnlyWrite" xml:space="preserve">
+    <value>{0} の varying '{1}' は fragment 関数でだけ書き込めます。</value>
+  </data>
+  <data name="Godot_Stage_BoolVaryingWriteInFragmentFirst" xml:space="preserve">
+    <value>varying '{0}' は、先に fragment 関数で書き込みます。</value>
+  </data>
+  <data name="Godot_Stage_BuiltinNotAllowedInShaderType" xml:space="preserve">
+    <value>組み込み関数 '{0}' は、{1} のシェーダーでは使用できません。</value>
+  </data>
+  <data name="Godot_Stage_DiscardNotAllowedInShaderType" xml:space="preserve">
+    <value>discard は、{0} のシェーダーでは使用できません。</value>
+  </data>
+  <data name="Godot_Stage_DiscardNotAllowedInVertex" xml:space="preserve">
+    <value>discard は vertex 関数の中では使用できません。</value>
+  </data>
+  <data name="Godot_Stage_FixAddFlat" xml:space="preserve">
+    <value>flat を付ける</value>
+  </data>
+  <data name="Godot_Stage_FragmentVaryingReadOnlyInVertexLight" xml:space="preserve">
+    <value>fragment 関数で書き込んだ varying '{0}' は、vertex と light では書き換えられません。</value>
+  </data>
+  <data name="Godot_Stage_FunctionCannotHaveParameters" xml:space="preserve">
+    <value>ステージ関数 '{0}' は仮引数を持てません。</value>
+  </data>
+  <data name="Godot_Stage_FunctionMustReturnVoid" xml:space="preserve">
+    <value>ステージ関数 '{0}' の戻り値は void でなければなりません。</value>
+  </data>
+  <data name="Godot_Stage_IntegerVaryingRequiresFlat" xml:space="preserve">
+    <value>整数の varying '{0}' には flat が必要です (fragment 関数で書き込むものを除く)。</value>
+  </data>
+  <data name="Godot_Stage_ItemNotAllowedFromVertexCall" xml:space="preserve">
+    <value>'{0}' はここでは使用できません。関数 '{1}' は vertex 関数から呼ばれています。</value>
+  </data>
+  <data name="Godot_Stage_ItemNotAllowedInVertex" xml:space="preserve">
+    <value>'{0}' は vertex 関数の中では使用できません。</value>
+  </data>
+  <data name="Godot_Stage_TooManyVaryings" xml:space="preserve">
+    <value>varying が多すぎます。'{0}' までで {1} になり、上限の {2} を超えます。</value>
+  </data>
+  <data name="Godot_Stage_TooManyVaryingsWithBuiltin" xml:space="preserve">
+    <value>varying が多すぎます。{0} のレンダラーの {1} のシェーダーでは組み込みの varying が {2} を使用し、'{3}' までで {4} になり、上限の {5} を超えます。</value>
+  </data>
+  <data name="Godot_Stage_VaryingNotAllowedAsBuiltinOutArg" xml:space="preserve">
+    <value>varying '{0}' は組み込み関数の out の仮引数に渡せません。</value>
+  </data>
+  <data name="Godot_Stage_VaryingNotAllowedAsParameter" xml:space="preserve">
+    <value>varying '{0}' は、ここでは {1} の仮引数に渡せません。</value>
+  </data>
+  <data name="Godot_Stage_VaryingWriteNotAllowedInFunction" xml:space="preserve">
+    <value>varying '{0}' には、{1} 関数の中では書き込めません (vertex と fragment だけ)。</value>
+  </data>
+  <data name="Godot_Stage_VertexVaryingReadOnlyInFragmentLight" xml:space="preserve">
+    <value>vertex 関数で書き込んだ varying '{0}' は、fragment と light では書き換えられません。</value>
+  </data>
+  <data name="Godot_Stmt_BreakOnlyInLoopOrSwitch" xml:space="preserve">
+    <value>break はループか switch の中にだけ書けます。</value>
+  </data>
+  <data name="Godot_Stmt_CaseValueMustBeIntConstant" xml:space="preserve">
+    <value>case の値は int の定数でなければなりません。</value>
+  </data>
+  <data name="Godot_Stmt_CaseValueMustBeUintConstant" xml:space="preserve">
+    <value>case の値は uint の定数 (1u など) でなければなりません。</value>
+  </data>
+  <data name="Godot_Stmt_ContinueOnlyInLoop" xml:space="preserve">
+    <value>continue はループの中にだけ書けます (ループの中の switch の中にも書けません)。</value>
+  </data>
+  <data name="Godot_Stmt_DuplicateCaseValue" xml:space="preserve">
+    <value>case の値 {0} を 2 度書いています。</value>
+  </data>
+  <data name="Godot_Stmt_DuplicateDefault" xml:space="preserve">
+    <value>default は 1 つだけ書けます。</value>
+  </data>
+  <data name="Godot_Stmt_SwitchExprMustBeIntOrUint" xml:space="preserve">
+    <value>switch の式は int か uint でなければなりません (今は {0})。</value>
+  </data>
+  <data name="Godot_Stmt_SwitchLabelDirectChild" xml:space="preserve">
+    <value>'{0}' は switch の波括弧の中にそのまま書きます。</value>
+  </data>
+  <data name="Wgsl_Assign_CannotAssignSwizzle" xml:space="preserve">
+    <value>WGSL ではスウィズルに代入できません。成分ごとに代入してください</value>
+  </data>
+  <data name="Wgsl_Assign_CannotTakeAddressOfVectorComponent" xml:space="preserve">
+    <value>ベクトルの成分 {0} のアドレスは取れません。</value>
+  </data>
+  <data name="Wgsl_Assign_ImmutableDeclaration" xml:space="preserve">
+    <value>{0} の値は書き換えられません。書き換える場合は var で宣言してください</value>
+  </data>
+  <data name="Wgsl_Assign_NotAVariable" xml:space="preserve">
+    <value>変数でない値です</value>
+  </data>
+  <data name="Wgsl_Assign_ParameterReadOnly" xml:space="preserve">
+    <value>関数の仮引数は書き換えられません</value>
+  </data>
+  <data name="Wgsl_Assign_StorageReadOnly" xml:space="preserve">
+    <value>読み取りだけの var&lt;storage&gt; の変数です。書き込む場合は var&lt;storage, read_write&gt; にしてください</value>
+  </data>
+  <data name="Wgsl_Assign_UniformReadOnly" xml:space="preserve">
+    <value>var&lt;uniform&gt; の変数は読み取りだけです</value>
+  </data>
+  <data name="Wgsl_Attr_Duplicate" xml:space="preserve">
+    <value>@{0} を 2 度書いています。</value>
+  </data>
+  <data name="Wgsl_Attr_MustUseOnVoidFunction" xml:space="preserve">
+    <value>@must_use の関数 '{0}' は値を返しません。戻り値の型を書くか、@must_use を外してください。</value>
+  </data>
+  <data name="Wgsl_Attr_MustUseOnlyOnFunctions" xml:space="preserve">
+    <value>@must_use は、値を返す関数にだけ書けます。</value>
+  </data>
+  <data name="Wgsl_Attr_MustUseResultIgnored" xml:space="preserve">
+    <value>関数 '{0}' は @must_use なので、戻り値を使用してください (_ = {0}(…); と書くか、let で受けてください)。</value>
+  </data>
+  <data name="Wgsl_Attr_NotAllowedOnStructMember" xml:space="preserve">
+    <value>構造体のメンバーに @{0} は書けません。</value>
+  </data>
+  <data name="Wgsl_Call_ArgMustBeFloat" xml:space="preserve">
+    <value>{0} の {1} 番目の実引数は浮動小数点数でなければなりませんが、{2} です。</value>
+  </data>
+  <data name="Wgsl_Call_ArgTypesMismatch" xml:space="preserve">
+    <value>{0} の実引数の型が合いません ({1} と {2})。</value>
+  </data>
+  <data name="Wgsl_Call_ArrayElementTypeMismatch" xml:space="preserve">
+    <value>array&lt;{0}, …&gt; の要素に {1} は渡せません ({0} に変換できません)。</value>
+  </data>
+  <data name="Wgsl_Call_CrossRequiresFloatVec3" xml:space="preserve">
+    <value>cross の実引数は 3 成分の浮動小数点数のベクトル (vec3&lt;f32&gt; など) でなければなりません。</value>
+  </data>
+  <data name="Wgsl_Call_FirstArgMustBeTexture" xml:space="preserve">
+    <value>{0} の 1 つ目の実引数はテクスチャでなければなりませんが、{1} です。</value>
+  </data>
+  <data name="Wgsl_Call_LogicalOperatorScalarBoolOnly" xml:space="preserve">
+    <value>{0} は bool のスカラーにだけ使用できますが、{1} に使用しています。成分ごとの論理演算は {2} で書きます。</value>
+  </data>
+  <data name="Wgsl_Call_MatrixArgInvalidArray" xml:space="preserve">
+    <value>{0} の {1} 番目の実引数に 配列 は渡せません (スカラーか列のベクトルを渡します)。</value>
+  </data>
+  <data name="Wgsl_Call_MatrixArgInvalidType" xml:space="preserve">
+    <value>{0} の {1} 番目の実引数に {2} は渡せません (スカラーか列のベクトルを渡します)。</value>
+  </data>
+  <data name="Wgsl_Call_ScalarConstructorRequiresScalar" xml:space="preserve">
+    <value>{0} を {1} に変換できません (スカラーの値の作成にはスカラーを渡します)。</value>
+  </data>
+  <data name="Wgsl_Call_SelectRequiresScalarOrVector" xml:space="preserve">
+    <value>select の 1 つ目と 2 つ目の実引数は、スカラーかスカラーのベクトルでなければなりません (構造体・配列・ポインターは選べません)。</value>
+  </data>
+  <data name="Wgsl_Call_SelectTypeMismatch" xml:space="preserve">
+    <value>select の 1 つ目と 2 つ目の実引数の型が合いません ({0} と {1})。</value>
+  </data>
+  <data name="Wgsl_Call_SubgroupBitwiseRequiresInt" xml:space="preserve">
+    <value>{0} の実引数は i32 か u32 (のベクトル) でなければなりませんが、{1} です。</value>
+  </data>
+  <data name="Wgsl_Call_VectorArgTypeMismatch" xml:space="preserve">
+    <value>{0} の {1} 番目の実引数は {2} の値でなければなりませんが、{3} です (WGSL は暗黙に変換しません)。</value>
+  </data>
+  <data name="Wgsl_Call_VectorComponentCountMismatch" xml:space="preserve">
+    <value>{0} から {1} は作れません (成分の数が違います)。</value>
+  </data>
+  <data name="Wgsl_Const_AbstractInt64" xml:space="preserve">
+    <value>抽象的な整数 (64 ビット)</value>
+  </data>
+  <data name="Wgsl_Const_ArraySizeMustBeInteger" xml:space="preserve">
+    <value>配列の大きさは整数 (i32 か u32) の定数式でなければなりませんが、{0} です。</value>
+  </data>
+  <data name="Wgsl_Const_ArraySizeMustBePositive" xml:space="preserve">
+    <value>配列の大きさは 1 以上でなければなりませんが、{0} です。</value>
+  </data>
+  <data name="Wgsl_Const_BroadcastIdRequiresConstExpr" xml:space="preserve">
+    <value>{0} の 2 つ目の実引数 (値を受け取る呼び出しの番号) は定数式でなければなりませんが、{1} の値を使用しています。</value>
+  </data>
+  <data name="Wgsl_Const_ConditionNotBool" xml:space="preserve">
+    <value>{0} の条件は bool でなければなりませんが、{1} です。</value>
+  </data>
+  <data name="Wgsl_Const_ConstAssertConditionNotBool" xml:space="preserve">
+    <value>const_assert の条件は bool でなければなりませんが、{0} です。</value>
+  </data>
+  <data name="Wgsl_Const_ConstAssertFalse" xml:space="preserve">
+    <value>const_assert の条件が false になります。</value>
+  </data>
+  <data name="Wgsl_Const_ConstAssertRequiresConstExpr" xml:space="preserve">
+    <value>const_assert の条件には定数式が必要ですが、{0} の値を使用しています。</value>
+  </data>
+  <data name="Wgsl_Const_ConstExprOverflow" xml:space="preserve">
+    <value>定数式の {0}。</value>
+  </data>
+  <data name="Wgsl_Const_ConstInitRequiresConstExpr" xml:space="preserve">
+    <value>const の '{0}' の初期値には定数式が必要ですが、{1} の値を使用しています。</value>
+  </data>
+  <data name="Wgsl_Const_IndexMustBeInteger" xml:space="preserve">
+    <value>添字は整数 (i32 か u32) でなければなりませんが、{0} です。</value>
+  </data>
+  <data name="Wgsl_Const_IndexNegative" xml:space="preserve">
+    <value>添字 {0} は負の数です。</value>
+  </data>
+  <data name="Wgsl_Const_IndexOutOfRange" xml:space="preserve">
+    <value>添字 {0} が範囲の外です (大きさは {1})。</value>
+  </data>
+  <data name="Wgsl_Const_Int64Word" xml:space="preserve">
+    <value>64 ビットの整数</value>
+  </data>
+  <data name="Wgsl_Const_LiteralOutOfRange" xml:space="preserve">
+    <value>'{0}' は {1} に収まりません。</value>
+  </data>
+  <data name="Wgsl_Const_NegativeShiftAmount" xml:space="preserve">
+    <value>シフトの量 {0} は u32 に収まりません。</value>
+  </data>
+  <data name="Wgsl_Const_OpOverflow" xml:space="preserve">
+    <value>{0} の結果が {1} に収まりません</value>
+  </data>
+  <data name="Wgsl_Const_ParameterKind" xml:space="preserve">
+    <value>仮引数</value>
+  </data>
+  <data name="Wgsl_Const_SelectConditionNotBool" xml:space="preserve">
+    <value>select の 3 つ目の実引数は bool か vecN&lt;bool&gt; でなければなりませんが、{0} です。</value>
+  </data>
+  <data name="Wgsl_Const_ShiftAmountTooLarge" xml:space="preserve">
+    <value>シフトの量 {0} が {1} のビットの幅 ({2}) 以上です。</value>
+  </data>
+  <data name="Wgsl_Const_ValueOutOfTypeRange" xml:space="preserve">
+    <value>{0} は {1} に収まりません。</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcDuplicate" xml:space="preserve">
+    <value>同じ @blend_src を 2 度書いています。@blend_src(0) と @blend_src(1) を 1 つずつ書いてください。</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcInvalidIndexOrLocation" xml:space="preserve">
+    <value>@blend_src は @location(0) のメンバーに、0 と 1 だけを書けます。</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcMustBeOnStructMember" xml:space="preserve">
+    <value>@blend_src はエントリポイントの入出力に直接は書けません。構造体のメンバーに書いてください。</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcNoOtherLocations" xml:space="preserve">
+    <value>@blend_src を書いた構造体の、ほかのメンバーには @location を書けません。</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcNotAllowedInVertex" xml:space="preserve">
+    <value>頂点シェーダーの入出力に @blend_src は使用できません (フラグメントシェーダーの出力だけ)。</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcRequiresBoth" xml:space="preserve">
+    <value>@blend_src を書いた構造体には、@blend_src(0) と @blend_src(1) の 2 つの出力が必要です。</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcTypeMismatch" xml:space="preserve">
+    <value>@blend_src(0) と @blend_src(1) のメンバーは同じ型でなければなりません。</value>
+  </data>
+  <data name="Wgsl_Entry_ClipDistancesInvalidType" xml:space="preserve">
+    <value>@builtin(clip_distances) の型は array&lt;f32, N&gt; (N は 8 以下) でなければなりません。</value>
+  </data>
+  <data name="Wgsl_Entry_ComputeOnlyOperation" xml:space="preserve">
+    <value>{0} は計算シェーダーでだけ使用できます ({1})。</value>
+  </data>
+  <data name="Wgsl_Entry_FragmentOnlyOperation" xml:space="preserve">
+    <value>{0} はフラグメントシェーダーでだけ使用できます ({1})。</value>
+  </data>
+  <data name="Wgsl_Entry_ParameterMissingBinding" xml:space="preserve">
+    <value>エントリポイントの仮引数 '{0}'に @location か @builtin がありません。</value>
+  </data>
+  <data name="Wgsl_Entry_ParameterStructMemberMissingBinding" xml:space="preserve">
+    <value>エントリポイントの仮引数 '{0}'の構造体 {1} のメンバー '{2}' に @location か @builtin がありません。</value>
+  </data>
+  <data name="Wgsl_Entry_ReturnMissingBinding" xml:space="preserve">
+    <value>エントリポイントの戻り値に @location か @builtin がありません。</value>
+  </data>
+  <data name="Wgsl_Entry_ReturnStructMemberMissingBinding" xml:space="preserve">
+    <value>エントリポイントの戻り値の構造体 {0} のメンバー '{1}' に @location か @builtin がありません。</value>
+  </data>
+  <data name="Wgsl_Entry_StageCompute" xml:space="preserve">
+    <value>計算シェーダー</value>
+  </data>
+  <data name="Wgsl_Entry_StageFragment" xml:space="preserve">
+    <value>フラグメントシェーダー</value>
+  </data>
+  <data name="Wgsl_Entry_StageVertex" xml:space="preserve">
+    <value>頂点シェーダー</value>
+  </data>
+  <data name="Wgsl_Entry_UsedFromEntryPoint" xml:space="preserve">
+    <value>{0} '{1}' から使用しています</value>
+  </data>
+  <data name="Wgsl_Entry_VertexMustReturnPosition" xml:space="preserve">
+    <value>頂点シェーダー '{0}' は @builtin(position) を返さなければなりません。</value>
+  </data>
+  <data name="Wgsl_Ext_FixAddEnable" xml:space="preserve">
+    <value>'enable {0};' を追加する</value>
+  </data>
+  <data name="Wgsl_Ext_ListSeparator" xml:space="preserve">
+    <value>・</value>
+  </data>
+  <data name="Wgsl_Ext_UnknownEnable" xml:space="preserve">
+    <value>'{0}' という拡張はありません ({1})。</value>
+  </data>
+  <data name="Wgsl_Ext_UnknownLanguage" xml:space="preserve">
+    <value>'{0}' という言語の拡張はありません ({1})。</value>
+  </data>
+  <data name="Wgsl_Layout_AlignMustBePowerOfTwo" xml:space="preserve">
+    <value>メンバー '{0}' の @align({1}) は 2 の累乗でなければなりません。</value>
+  </data>
+  <data name="Wgsl_Layout_AlignTooSmall" xml:space="preserve">
+    <value>メンバー '{0}' の @align({1}) は、型の揃え ({2}) 以上でなければなりません。</value>
+  </data>
+  <data name="Wgsl_Layout_MemberTypeTooLarge" xml:space="preserve">
+    <value>メンバー '{0}' の型 {1} が大きすぎます (2147483647 バイトまで)。</value>
+  </data>
+  <data name="Wgsl_Layout_SizeTooSmall" xml:space="preserve">
+    <value>メンバー '{0}' の @size({1}) は、型の大きさ ({2}) 以上でなければなりません。</value>
+  </data>
+  <data name="Wgsl_Layout_StructTooLarge" xml:space="preserve">
+    <value>構造体 {0} が大きすぎます (2147483647 バイトまで)。</value>
+  </data>
+  <data name="Wgsl_Layout_TypeTooLarge" xml:space="preserve">
+    <value>型 {0} が大きすぎます (2147483647 バイトまで)。</value>
+  </data>
+  <data name="Wgsl_Layout_UniformArrayStride" xml:space="preserve">
+    <value>var&lt;uniform&gt; の配列の要素の間隔は 16 の倍数でなければなりませんが、{0} の間隔は {1} です。要素を vec4 などにするか、@align(16) の構造体にしてください。</value>
+  </data>
+  <data name="Wgsl_Recursion_Direct" xml:space="preserve">
+    <value>関数 '{0}' が自分自身を呼んでいます。WGSL では再帰の呼び出しができません。</value>
+  </data>
+  <data name="Wgsl_Recursion_Indirect" xml:space="preserve">
+    <value>関数 '{0}' が、ほかの関数を通して自分自身を呼んでいます ({1})。WGSL では再帰の呼び出しができません。</value>
+  </data>
+  <data name="Wgsl_Type_ArrayElementNotAllowed" xml:space="preserve">
+    <value>配列の要素に {0} は使用できません。</value>
+  </data>
+  <data name="Wgsl_Type_ArrayElementRuntimeArray" xml:space="preserve">
+    <value>配列の要素に、大きさを決めない配列 (を含む型) {0} は使用できません。</value>
+  </data>
+  <data name="Wgsl_Type_AtomicElementMustBeInt" xml:space="preserve">
+    <value>アトミックの型は i32 か u32 でなければなりませんが、{0} です。</value>
+  </data>
+  <data name="Wgsl_Type_BindingArrayAddressSpace" xml:space="preserve">
+    <value>var&lt;{0}&gt; に binding_array は使用できません。</value>
+  </data>
+  <data name="Wgsl_Type_BindingArrayElementMustBeStruct" xml:space="preserve">
+    <value>var&lt;{0}&gt; の binding_array の要素は構造体でなければなりませんが、{1} です。</value>
+  </data>
+  <data name="Wgsl_Type_BindingArrayExternalTexture" xml:space="preserve">
+    <value>binding_array の要素に texture_external は使用できません。</value>
+  </data>
+  <data name="Wgsl_Type_CannotConstructAtomic" xml:space="preserve">
+    <value>アトミックの値 {0} は作れません。</value>
+  </data>
+  <data name="Wgsl_Type_CannotConstructOverrideArray" xml:space="preserve">
+    <value>override で大きさを決める配列 {0} の値は作れません。</value>
+  </data>
+  <data name="Wgsl_Type_CannotConstructRuntimeArray" xml:space="preserve">
+    <value>大きさを決めない配列 {0} の値は作れません。</value>
+  </data>
+  <data name="Wgsl_Type_CannotConstructStructWithRuntimeArrayOrAtomic" xml:space="preserve">
+    <value>大きさを決めない配列かアトミックを含む構造体 {0} の値は作れません。</value>
+  </data>
+  <data name="Wgsl_Type_GlobalVarRequiresAddressSpace" xml:space="preserve">
+    <value>アドレス空間を書かない var には、テクスチャ・サンプラーなどの資源の型だけが使用できます ({0})。var&lt;private&gt; などのアドレス空間を書いてください。</value>
+  </data>
+  <data name="Wgsl_Type_Immediate16BitNotAllowed" xml:space="preserve">
+    <value>var&lt;immediate&gt; に 16 ビットの型 (f16・i16・u16) を含む型 {0} は使用できません。</value>
+  </data>
+  <data name="Wgsl_Type_LocalVarTypeNotAllowed" xml:space="preserve">
+    <value>局所の var に {0} は使用できません (ポインター・資源・アトミック・大きさを決めない配列を含む型は置けません)。</value>
+  </data>
+  <data name="Wgsl_Type_MatrixConstructorNeedsTypeArg" xml:space="preserve">
+    <value>型引数も実引数も存在しない {0}() は、要素の型が決まりません。{0}&lt;f32&gt;() のように型引数を書いてください。</value>
+  </data>
+  <data name="Wgsl_Type_MatrixElementMustBeFloat" xml:space="preserve">
+    <value>行列の要素は浮動小数点数の型 (f32・f16) でなければなりませんが、{0} です。</value>
+  </data>
+  <data name="Wgsl_Type_ParamPointerAddressSpace" xml:space="preserve">
+    <value>関数の仮引数のポインターは function か private のアドレス空間でなければなりませんが、{0} です。</value>
+  </data>
+  <data name="Wgsl_Type_ParamRuntimeArray" xml:space="preserve">
+    <value>関数の仮引数 '{0}' に、大きさを決めない配列 (を含む型) {1} は使用できません。</value>
+  </data>
+  <data name="Wgsl_Type_ReturnTypeNotAllowed" xml:space="preserve">
+    <value>関数の戻り値に {0} は使用できません (ポインター・資源・アトミック・大きさを決めない配列を含む型は返せません)。</value>
+  </data>
+  <data name="Wgsl_Type_RuntimeArrayAddressSpace" xml:space="preserve">
+    <value>var&lt;{0}&gt; に大きさを決めない配列 (を含む型) {1} は使用できません。</value>
+  </data>
+  <data name="Wgsl_Type_RuntimeArrayMustBeLastMember" xml:space="preserve">
+    <value>大きさを決めない配列は、構造体の最後のメンバーにだけ書けます ('{0}')。</value>
+  </data>
+  <data name="Wgsl_Type_RuntimeArrayOnlyInStorage" xml:space="preserve">
+    <value>大きさを決めない配列は storage のアドレス空間にだけ置けます ({0})。</value>
+  </data>
+  <data name="Wgsl_Type_SampledTextureElementInvalid" xml:space="preserve">
+    <value>{0} の要素の型は f32・i32・u32 のどれかでなければなりませんが、{1} です。</value>
+  </data>
+  <data name="Wgsl_Type_StructMemberContainsRuntimeArray" xml:space="preserve">
+    <value>大きさを決めない配列を含む構造体 {0} は、構造体のメンバーにできません ('{1}')。</value>
+  </data>
+  <data name="Wgsl_Type_StructMemberNotDataType" xml:space="preserve">
+    <value>構造体のメンバー '{0}' に {1} は使用できません (データの型だけが使用できます)。</value>
+  </data>
+  <data name="Wgsl_Type_UnknownAddressSpace" xml:space="preserve">
+    <value>アドレス空間 '{0}' はありません (private・workgroup・uniform・storage など)。</value>
+  </data>
+  <data name="Wgsl_Type_UnknownStorageTextureAccess" xml:space="preserve">
+    <value>アクセス '{0}' はありません (read・write・read_write)。</value>
+  </data>
+  <data name="Wgsl_Type_UnknownStorageTextureFormat" xml:space="preserve">
+    <value>ストレージのテクスチャの形式 '{0}' はありません (rgba8unorm・r32float など)。</value>
+  </data>
+  <data name="Wgsl_Type_UnknownVarAccess" xml:space="preserve">
+    <value>アクセス '{0}' はありません (read・read_write)。</value>
+  </data>
+  <data name="Wgsl_Type_VarInitializerNotAllowed" xml:space="preserve">
+    <value>var&lt;{0}&gt; の変数に初期値は書けません。</value>
+  </data>
+  <data name="Wgsl_Type_VectorElementMustBeScalar" xml:space="preserve">
+    <value>ベクトルの要素はスカラーの型でなければなりませんが、{0} です。</value>
+  </data>
+</root>

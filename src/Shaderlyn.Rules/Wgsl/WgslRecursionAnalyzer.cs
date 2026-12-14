@@ -55,8 +55,8 @@ internal sealed class WgslRecursionAnalyzer : SemanticRuleAnalyzer
                 }
 
                 string message = path.Count == 1
-                    ? $"関数 '{name}' が自分自身を呼んでいます。WGSL では再帰の呼び出しができません。"
-                    : $"関数 '{name}' が、ほかの関数を通して自分自身を呼んでいます ({string.Join(" → ", [name, .. path])})。WGSL では再帰の呼び出しができません。";
+                    ? SR.FormatWgsl_Recursion_Direct(name)
+                    : SR.FormatWgsl_Recursion_Indirect(name, string.Join(" → ", [name, .. path]));
                 context.ReportDiagnostic(Diagnostic.Create(WgslRuleDescriptors.RecursiveCall, location, message));
             }
         }

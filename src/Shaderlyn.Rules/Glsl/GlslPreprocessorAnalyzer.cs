@@ -72,7 +72,7 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
                 requirement.Report(
                     GlslRuleDescriptors.PreprocessorDirective,
                     undefined.Directive,
-                    $"ES では、#if / #elif の式に定義されていないマクロ '{undefined.Name}' を書けません。");
+                    SR.FormatGlslB_PpEsUndefinedMacro(undefined.Name));
             }
 
             bool versionSeen = false;
@@ -89,11 +89,11 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
                     {
                         if (versionSeen || HasTokenBefore(directive.Directive))
                         {
-                            requirement.Report(GlslRuleDescriptors.PreprocessorDirective, directive.Directive, "#version はファイルの最初に 1 つだけ書けます。");
+                            requirement.Report(GlslRuleDescriptors.PreprocessorDirective, directive.Directive, SR.GlslB_PpVersionMustBeFirst);
                         }
                         else if (requirement.IsEs && requirement.Version >= 300 && HasNonBlankBefore(directive.Directive))
                         {
-                            requirement.Report(GlslRuleDescriptors.PreprocessorDirective, directive.Directive, "ES の 3.00 からは、#version の前にコメントや空の行も書けません。");
+                            requirement.Report(GlslRuleDescriptors.PreprocessorDirective, directive.Directive, SR.GlslB_PpEs300NothingBeforeVersion);
                         }
 
                         if (!versionSeen && DescribeVersionError(requirement, directive.Tokens) is { } versionError)
@@ -115,7 +115,7 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
                     requirement.Report(
                         GlslRuleDescriptors.PreprocessorDirective,
                         directive.Directive,
-                        "#include の前に、GL_GOOGLE_include_directive か GL_ARB_shading_language_include を有効にする必要があります。");
+                        SR.GlslB_PpIncludeExtensionRequired);
                 }
                 else if (directive.Directive.Text is "define" or "undef" && compilation.IsReportable(directive.Directive)
                          && DescribeReservedName(requirement, directive) is { } reserved)
@@ -127,7 +127,7 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
                     requirement.Report(
                         GlslRuleDescriptors.PreprocessorDirective,
                         directive.Directive,
-                        $"#error に到達しました: {string.Join(" ", directive.Tokens.Select(token => token.Text))}");
+                        SR.FormatGlslB_PpErrorDirectiveReached(string.Join(" ", directive.Tokens.Select(token => token.Text))));
                 }
             }
 
@@ -138,14 +138,14 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
                     requirement.Report(
                         GlslRuleDescriptors.PreprocessorDirective,
                         pragma.NameToken,
-                        $"#pragma {pragma.Name} の形が誤っています。#pragma {pragma.Name}(on) か #pragma {pragma.Name}(off) と書いてください。");
+                        SR.FormatGlslB_PpPragmaOnOffInvalid(pragma.Name));
                 }
                 else if (pragma.Name == "STDGL" && requirement.SpirvVersion > 0 && compilation.IsReportable(pragma.NameToken) && !IsInvariantAllPragma(pragma.Tokens))
                 {
                     requirement.Report(
                         GlslRuleDescriptors.PreprocessorDirective,
                         pragma.NameToken,
-                        "#pragma STDGL の形が誤っています。SPIR-V を作るときは #pragma STDGL invariant(all) だけを書けます。");
+                        SR.GlslB_PpPragmaStdglInvalid);
                 }
             }
         }
@@ -170,7 +170,7 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
 
         if (version is not (100 or 300 or 310 or 320 or 110 or 120 or 130 or 140 or 150 or 330 or 400 or 410 or 420 or 430 or 440 or 450 or 460))
         {
-            return $"#version {version} というバージョンはありません。";
+            return SR.FormatGlslB_PpVersionUnknown(version);
         }
 
         if (requirement.SpirvVersion is not > 0)
@@ -178,10 +178,10 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
             return null;
         }
 
-        return es && version < 310 ? "SPIR-V を作るとき、ES のシェーダーは #version 310 es 以上でなければなりません。"
-            : profile == "compatibility" ? "SPIR-V を作るとき、互換のプロファイル (compatibility) は使用できません。"
-            : !es && requirement.Vulkan == true && version < 140 ? "Vulkan 向けの SPIR-V を作るとき、デスクトップのシェーダーは #version 140 以上でなければなりません。"
-            : !es && requirement.Vulkan == false && version < 330 ? "OpenGL 向けの SPIR-V を作るとき、デスクトップのシェーダーは #version 330 以上でなければなりません。"
+        return es && version < 310 ? SR.GlslB_PpSpirvEsMinVersion
+            : profile == "compatibility" ? SR.GlslB_PpSpirvNoCompatibility
+            : !es && requirement.Vulkan == true && version < 140 ? SR.GlslB_PpVulkanSpirvDesktopMinVersion
+            : !es && requirement.Vulkan == false && version < 330 ? SR.GlslB_PpOpenGlSpirvDesktopMinVersion
             : null;
     }
 
@@ -242,8 +242,8 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
                         GlslRuleDescriptors.PreprocessorDirective,
                         Location.Create(text, new Core.Text.TextSpan(start, 1)),
                         number
-                            ? $"数のリテラルが長すぎます ({i - start} 文字。{MaxTokenLength} 文字まで)。"
-                            : $"名前が長すぎます ({i - start} 文字。{MaxTokenLength} 文字まで)。"));
+                            ? SR.FormatGlslB_PpNumericLiteralTooLong(i - start, MaxTokenLength)
+                            : SR.FormatGlslB_PpIdentifierTooLong(i - start, MaxTokenLength)));
                 }
 
                 continue;
@@ -349,12 +349,12 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
 
         if (text.StartsWith("GL_", StringComparison.Ordinal) && !spirv)
         {
-            return $"GL_ で始まる名前 '{text}' は #{directive.Directive.Text} できません。";
+            return SR.FormatGlslB_PpReservedGlPrefix(text, directive.Directive.Text);
         }
 
         if (text == "defined")
         {
-            return $"'defined' は #{directive.Directive.Text} できません。";
+            return SR.FormatGlslB_PpReservedDefined(directive.Directive.Text);
         }
 
         if (!text.Contains("__", StringComparison.Ordinal) || spirv || !requirement.IsEs)
@@ -364,10 +364,10 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
 
         if (requirement.Version < 300)
         {
-            return $"ES の 3.00 より前では、__ を含む名前 '{text}' は #{directive.Directive.Text} できません。";
+            return SR.FormatGlslB_PpReservedDoubleUnderscoreEs(text, directive.Directive.Text);
         }
 
-        return text is "__LINE__" or "__FILE__" or "__VERSION__" ? $"あらかじめ定義された名前 '{text}' は #{directive.Directive.Text} できません。" : null;
+        return text is "__LINE__" or "__FILE__" or "__VERSION__" ? SR.FormatGlslB_PpReservedPredefinedMacro(text, directive.Directive.Text) : null;
     }
 
     /// <summary><c>#extension</c> の形の誤りを述べる。</summary>
@@ -377,31 +377,31 @@ internal sealed class GlslPreprocessorAnalyzer : SemanticRuleAnalyzer
     {
         if (tokens.IsEmpty || tokens[0].Kind != ShaderSyntaxKind.IdentifierToken)
         {
-            return "#extension の後には拡張の名前が必要です。";
+            return SR.GlslB_PpExtensionNameRequired;
         }
 
         if (tokens.Length < 2 || tokens[1].Kind != ShaderSyntaxKind.ColonToken)
         {
-            return $"#extension の拡張の名前 '{tokens[0].Text}' の後には ':' が必要です。";
+            return SR.FormatGlslB_PpExtensionColonRequired(tokens[0].Text);
         }
 
         if (tokens.Length < 3 || tokens[2].Text is not ("require" or "enable" or "warn" or "disable"))
         {
-            string behavior = tokens.Length < 3 ? "(無し)" : $"'{tokens[2].Text}'";
-            return $"#extension の振る舞い {behavior} は書けません。require・enable・warn・disable のどれかを書いてください。";
+            string behavior = tokens.Length < 3 ? SR.GlslB_PpExtensionBehaviorNone : $"'{tokens[2].Text}'";
+            return SR.FormatGlslB_PpExtensionInvalidBehavior(behavior);
         }
 
         if (tokens[0].Text == "all" && tokens[2].Text is "require" or "enable")
         {
-            return $"#extension all には '{tokens[2].Text}' を書けません。warn か disable を書いてください。";
+            return SR.FormatGlslB_PpExtensionAllInvalidBehavior(tokens[2].Text);
         }
 
         // glslang が知らない拡張を require にすると誤り (updateExtensionBehavior の「extension not supported」)。enable などは警告で済む。
         if (tokens[2].Text == "require" && tokens[0].Text != "all" && !GlslKnownExtensions.Names.Contains(tokens[0].Text))
         {
-            return $"拡張 '{tokens[0].Text}' は glslang 16.6.0 が対応していないので、require にできません。";
+            return SR.FormatGlslB_PpExtensionNotSupported(tokens[0].Text);
         }
 
-        return tokens.Length > 3 ? $"#extension の後ろに余分な記述があります: '{tokens[3].Text}'" : null;
+        return tokens.Length > 3 ? SR.FormatGlslB_PpExtensionExtraTokens(tokens[3].Text) : null;
     }
 }

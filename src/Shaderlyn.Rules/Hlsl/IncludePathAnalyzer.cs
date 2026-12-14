@@ -86,7 +86,7 @@ internal sealed class IncludePathAnalyzer : SemanticRuleAnalyzer
     /// </remarks>
     private static string DescribeOutsideBoundary(IncludeReference include)
         => include.OutsideBoundaryPath is { } path
-            ? "読み込んでよい範囲の外にあるため読み込みません。読み込む場合は --include-path (設定ファイルは include-paths) に加えてください。"
+            ? SR.Hlsl_Include_OutsideBoundary
             : string.Empty;
 
     /// <summary>
@@ -166,8 +166,7 @@ internal sealed class IncludePathAnalyzer : SemanticRuleAnalyzer
             || normalized.StartsWith("/Plugin/", StringComparison.Ordinal)
             || normalized.StartsWith("/Project/", StringComparison.Ordinal))
         {
-            return "Unreal の仮想パスを参照しています。設定ファイルの unreal: に、エンジンの場所 (engine) と"
-                + "プロジェクト・プラグインのフォルダー (project / virtual-paths) を書いてください。";
+            return SR.Hlsl_Include_FixUnrealVirtualPath;
         }
 
         if (normalized.StartsWith("Packages/", StringComparison.OrdinalIgnoreCase)
@@ -175,18 +174,17 @@ internal sealed class IncludePathAnalyzer : SemanticRuleAnalyzer
         {
             // CLI は、--unity-project を付けていないなら見つけたプロジェクトを添えた文を作る (DescribeUnresolvedInclude)。
             // ここに来るのは、付けているのにパッケージを引けない場合か、言語サーバーの場合である。
-            return "Unity プロジェクトとして解析する場合は --unity-project でプロジェクトのルートを指定してください"
-                + " (指定済みの場合は、Unity でプロジェクトを 1 度開いて Library/PackageCache を作ってください)。";
+            return SR.Hlsl_Include_FixUnityProject;
         }
 
         // Unity 同梱のヘッダ (UnityCG.cginc / Lighting.cginc など) は、フォルダーを付けずに .cginc で書く。
         if (!normalized.Contains('/', StringComparison.Ordinal)
             && normalized.EndsWith(".cginc", StringComparison.OrdinalIgnoreCase))
         {
-            return $"{path} は Unity Editor 同梱のヘッダです。Unity Editor が見つかりません。--unity-editor で場所を指定してください。";
+            return SR.FormatHlsl_Include_FixUnityEditorHeader(path);
         }
 
-        return "ヘッダの場所を --include-path (設定ファイルは include-paths) に加えてください。";
+        return SR.Hlsl_Include_FixGeneral;
     }
 
     /// <summary>

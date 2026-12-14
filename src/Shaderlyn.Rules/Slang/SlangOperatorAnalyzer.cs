@@ -105,7 +105,11 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
                     context.ReportDiagnostic(Diagnostic.Create(
                         SlangRuleDescriptors.ScalarConditionExpected,
                         conditionLocation,
-                        $"{(conditionAt.Text == "!" ? "演算子 '!' の値" : conditionAt.Text == "?" ? "?: の条件" : $"{conditionAt.Text} の条件")}はスカラーでなければなりません (今は{what})。"));
+                        conditionAt.Text == "!"
+                            ? SR.FormatSlang_Operator_ScalarCondNot(what)
+                            : conditionAt.Text == "?"
+                                ? SR.FormatSlang_Operator_ScalarCondTernary(what)
+                                : SR.FormatSlang_Operator_ScalarCondKeyword(conditionAt.Text, what)));
                 }
 
                 (ShaderSyntaxToken op, ExpressionSyntax left, ExpressionSyntax right)? operation = node switch
@@ -122,7 +126,7 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
                     && branches.QuestionToken.GetLocation() is { } branchLocation)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.WrongOperandTypes, branchLocation,
-                        $"?: の 2 つの枝の型 ({mismatch}) が合いません。片方をもう片方の型へ変換してください。"));
+                        SR.FormatSlang_Operator_TernaryBranchMismatch(mismatch)));
                 }
 
                 // 構造体の値への組み込みの演算子 (int += S、S * 2、S == S、-S)。利用者が演算子を定義していなければ誤り (E39999・E30019)。
@@ -142,7 +146,7 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
                     && structOperator.GetLocation() is { } structLocation)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.WrongOperandTypes, structLocation,
-                        $"演算子 '{structOperator.Text}' は構造体 {structName} の値に使用できません。使用する場合は、operator{structOperator.Text.TrimEnd('=')} を定義してください。"));
+                        SR.FormatSlang_Operator_StructOperator(structOperator.Text, structName, structOperator.Text.TrimEnd('='))));
                     continue;
                 }
 
@@ -156,7 +160,7 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
                     && bitToken.GetLocation() is { } bitLocation)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.WrongOperandTypes, bitLocation,
-                        $"演算子 '{bitToken.Text}' (ビット演算とシフト) には整数の値が必要ですが、{floating} の値を使用しています。"));
+                        SR.FormatSlang_Operator_BitwiseFloat(bitToken.Text, floating)));
                     continue;
                 }
 
@@ -167,7 +171,7 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
                     && complement.OperatorToken.GetLocation() is { } complementLocation)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.WrongOperandTypes, complementLocation,
-                        $"演算子 '~' には整数の値が必要ですが、{complemented} の値を使用しています。"));
+                        SR.FormatSlang_Operator_ComplementFloat(complemented)));
                     continue;
                 }
 
@@ -190,7 +194,9 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
                 context.ReportDiagnostic(Diagnostic.Create(
                     SlangRuleDescriptors.WrongOperandTypes,
                     location,
-                    $"演算子 '{token.Text}' は {Describe(left)} と {Describe(right)} に使用できません。形 (成分の数) をそろえてください{(left.Kind != right.Kind ? " (行列の積は mul で書きます)" : "")}。"));
+                    left.Kind != right.Kind
+                        ? SR.FormatSlang_Operator_ShapeMismatchMatrixMul(token.Text, Describe(left), Describe(right))
+                        : SR.FormatSlang_Operator_ShapeMismatch(token.Text, Describe(left), Describe(right))));
             }
         }
     }
@@ -224,7 +230,7 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
         {
             return !IsScalarLike(trueShape) && !IsScalarLike(falseShape)
                    && (trueShape.Kind != falseShape.Kind || trueShape.Rows != falseShape.Rows || trueShape.Columns != falseShape.Columns)
-                ? $"{whenTrue} と {whenFalse}"
+                ? SR.FormatSlang_Operator_Pair(whenTrue, whenFalse)
                 : null;
         }
 
@@ -235,7 +241,7 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
         {
             return (IsPlainStruct(whenTrue) || trueNumeric || enums.ContainsKey(whenTrue))
                    && (IsPlainStruct(whenFalse) || falseNumeric || enums.ContainsKey(whenFalse))
-                ? $"{whenTrue} と {whenFalse}"
+                ? SR.FormatSlang_Operator_Pair(whenTrue, whenFalse)
                 : null;
         }
 
@@ -246,7 +252,7 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
                    || (enums.ContainsKey(other) && other != enumName));
 
         return Mismatch(whenTrue, whenFalse, falseNumeric, falseShape) || Mismatch(whenFalse, whenTrue, trueNumeric, trueShape)
-            ? $"{whenTrue} と {whenFalse}"
+            ? SR.FormatSlang_Operator_Pair(whenTrue, whenFalse)
             : null;
     }
 
@@ -315,7 +321,7 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
     {
         if (ShapeOf(binder, types, expression) is { } shape)
         {
-            return IsScalarLike(shape) || numericAllowed ? null : $" {Describe(shape)}";
+            return IsScalarLike(shape) || numericAllowed ? null : SR.FormatSlang_Operator_NonScalarNumeric(Describe(shape));
         }
 
         if (expression is IdentifierExpressionSyntax identifier
@@ -332,11 +338,11 @@ internal sealed class SlangOperatorAnalyzer : SemanticRuleAnalyzer
 
         if (structs.Contains(name))
         {
-            return $"構造体 {name}";
+            return SR.FormatSlang_Operator_NonScalarStruct(name);
         }
 
         return types.Classify(name) is ShaderTypeClass.Texture2D or ShaderTypeClass.Texture3D or ShaderTypeClass.TextureCube or ShaderTypeClass.Texture2DArray or ShaderTypeClass.TextureCubeArray or ShaderTypeClass.Buffer or ShaderTypeClass.Sampler
-            ? $"資源の型 {name}"
+            ? SR.FormatSlang_Operator_NonScalarResource(name)
             : null;
     }
 

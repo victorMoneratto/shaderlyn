@@ -64,7 +64,7 @@ internal sealed class WgslAttributeAnalyzer : SemanticRuleAnalyzer
                         {
                             if (function.ReturnType.Name == "void")
                             {
-                                Report(WgslRuleDescriptors.AttributeNotAllowed, must, $"@must_use の関数 '{function.Name}' は値を返しません。戻り値の型を書くか、@must_use を外してください。");
+                                Report(WgslRuleDescriptors.AttributeNotAllowed, must, SR.FormatWgsl_Attr_MustUseOnVoidFunction(function.Name));
                             }
                             else
                             {
@@ -87,7 +87,7 @@ internal sealed class WgslAttributeAnalyzer : SemanticRuleAnalyzer
 
                         if (attributes.FirstOrDefault(a => a.Name.Text == "must_use") is { Name: { } must })
                         {
-                            Report(WgslRuleDescriptors.AttributeNotAllowed, must, "@must_use は、値を返す関数にだけ書けます。");
+                            Report(WgslRuleDescriptors.AttributeNotAllowed, must, SR.Wgsl_Attr_MustUseOnlyOnFunctions);
                         }
 
                         break;
@@ -101,7 +101,7 @@ internal sealed class WgslAttributeAnalyzer : SemanticRuleAnalyzer
 
                             foreach (WgslAttribute attribute in attributes.Where(a => !MemberAttributes.Contains(a.Name.Text)))
                             {
-                                Report(WgslRuleDescriptors.AttributeNotAllowed, attribute.Name, $"構造体のメンバーに @{attribute.Name.Text} は書けません。");
+                                Report(WgslRuleDescriptors.AttributeNotAllowed, attribute.Name, SR.FormatWgsl_Attr_NotAllowedOnStructMember(attribute.Name.Text));
                             }
                         }
 
@@ -119,7 +119,7 @@ internal sealed class WgslAttributeAnalyzer : SemanticRuleAnalyzer
                 if (statement.Expression is InvocationExpressionSyntax { TargetName: { } name, Target: IdentifierExpressionSyntax target } && mustUse.Contains(name))
                 {
                     Report(WgslRuleDescriptors.UnusedMustUseResult, target.Identifier,
-                        $"関数 '{name}' は @must_use なので、戻り値を使用してください (_ = {name}(…); と書くか、let で受けてください)。");
+                        SR.FormatWgsl_Attr_MustUseResultIgnored(name));
                 }
             }
         }
@@ -134,7 +134,7 @@ internal sealed class WgslAttributeAnalyzer : SemanticRuleAnalyzer
         {
             if (!seen.Add(attribute.Name.Text))
             {
-                report(WgslRuleDescriptors.AttributeNotAllowed, attribute.Name, $"@{attribute.Name.Text} を 2 度書いています。");
+                report(WgslRuleDescriptors.AttributeNotAllowed, attribute.Name, SR.FormatWgsl_Attr_Duplicate(attribute.Name.Text));
             }
         }
     }

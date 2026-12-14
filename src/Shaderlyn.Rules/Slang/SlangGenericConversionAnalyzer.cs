@@ -159,7 +159,7 @@ internal sealed class SlangGenericConversionAnalyzer : SemanticRuleAnalyzer
 
                 string shown = string.Concat(type.QualifierTokens.IsDefaultOrEmpty ? [] : type.QualifierTokens.Select(t => t.Text)) + type.NameToken.Text + string.Concat(type.TemplateArguments.IsDefaultOrEmpty ? [] : type.TemplateArguments.Select(t => t.Text).Prepend("<").Append(">")) + string.Concat(type.NestedTypeTokens.Select(t => t.Text));
                 context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.ValueNotConvertible, location, shown, ShaderLiteral.GetKind(literal.Token) == ShaderLiteralKind.Floating ? "float" : "int",
-                    "数は構造体へ暗黙に変換されません。"));
+                    SR.Slang_GenericConv_NumberToStruct));
             }
 
             // 関数のジェネリックの型の仮引数の名前 (<T : IArithmetic> の T)。関数の名前と ( の間のトークンから読む。
@@ -227,7 +227,7 @@ internal sealed class SlangGenericConversionAnalyzer : SemanticRuleAnalyzer
                 }
 
                 context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.ValueNotConvertible, location, target.Name, source.NameToken.Text,
-                    $"ジェネリックの型 {source.NameToken.Text} の値は、具体的な型へ暗黙に変換されません ({target.Name}(x) と書いても、{source.NameToken.Text} の制約に変換の要件が必要です)。"));
+                    SR.FormatSlang_GenericConv_GenericToConcrete(source.NameToken.Text, target.Name)));
             }
 
             foreach (ShaderSyntaxNode node in root.DescendantNodesAndSelf())
@@ -250,9 +250,9 @@ internal sealed class SlangGenericConversionAnalyzer : SemanticRuleAnalyzer
                                     : heapTarget.Contains("Texture", StringComparison.Ordinal) || heapTarget.EndsWith("Buffer", StringComparison.Ordinal) ? heap.Name == "SamplerDescriptorHeap" : false)
                                 && compilation.IsReportable(variable.Initializer) && variable.Initializer.GetLocation() is { } heapLocation)
                             {
-                                context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.ValueNotConvertible, heapLocation, heapTarget, $"{heap.Name} の要素",
-                                    heap.Name == "SamplerDescriptorHeap" ? "SamplerDescriptorHeap からはサンプラーだけを作れます。資源は ResourceDescriptorHeap から作ってください。"
-                                        : "ResourceDescriptorHeap からは資源だけを作れます。サンプラーは SamplerDescriptorHeap から作ってください。"));
+                                context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.ValueNotConvertible, heapLocation, heapTarget, SR.FormatSlang_GenericConv_HeapElement(heap.Name),
+                                    heap.Name == "SamplerDescriptorHeap" ? SR.Slang_GenericConv_SamplerHeapOnly
+                                        : SR.Slang_GenericConv_ResourceHeapOnly));
                                 continue;
                             }
 
@@ -286,7 +286,7 @@ internal sealed class SlangGenericConversionAnalyzer : SemanticRuleAnalyzer
 
         if (targetTexture && sourceTexture && target.TypeName != source.TypeName)
         {
-            return "テクスチャの種類 (次元) の違う値は代入できません。";
+            return SR.Slang_GenericConv_TextureDimensionMismatch;
         }
 
         if (target.TypeName != source.TypeName
@@ -305,7 +305,7 @@ internal sealed class SlangGenericConversionAnalyzer : SemanticRuleAnalyzer
             return null;
         }
 
-        return "型引数の違うジェネリックの型どうしは、暗黙に変換されません。";
+        return SR.Slang_GenericConv_DifferentTypeArgs;
     }
 
     private static string[] Normalize(string arguments) => [.. arguments.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)];

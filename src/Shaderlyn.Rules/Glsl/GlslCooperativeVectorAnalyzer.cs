@@ -80,13 +80,13 @@ internal sealed class GlslCooperativeVectorAnalyzer : SemanticRuleAnalyzer
                                                               && element.Index is LiteralExpressionSyntax { Token: { Kind: ShaderSyntaxKind.NumericLiteralToken } token }
                                                               && long.TryParse(token.Text.TrimEnd('u', 'U'), NumberStyles.None, CultureInfo.InvariantCulture, out long index)
                                                               && index >= count:
-                    requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, index.ToString(CultureInfo.InvariantCulture), $"{vector} の要素は 0 から {count - 1}");
+                    requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, index.ToString(CultureInfo.InvariantCulture), SR.FormatGlslA_CoopVec_ElementRange(vector, count - 1));
                     break;
 
                 case MemberAccessExpressionSyntax member when member.Parent is not InvocationExpressionSyntax { Target: var target } || target != member:
                     if (TypeOf(binder, member.Target) is { } swizzled)
                     {
-                        requirement.Report(HlslRuleDescriptors.MemberNotFound, member.NameToken, swizzled.ToString(), $"成分 '{member.Name}' ", "協調ベクトルには成分の選択を書けません。");
+                        requirement.Report(HlslRuleDescriptors.MemberNotFound, member.NameToken, swizzled.ToString(), SR.FormatGlslA_CoopVec_Component(member.Name), SR.GlslA_CoopVec_NoSwizzle);
                     }
 
                     break;
@@ -113,7 +113,7 @@ internal sealed class GlslCooperativeVectorAnalyzer : SemanticRuleAnalyzer
         {
             if (IsVariable(binder, arguments[index]))
             {
-                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, callee.Identifier, callee.Name, index + 1, $"定数の式 ({name}) でなければなりません");
+                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, callee.Identifier, callee.Name, index + 1, SR.FormatGlslA_CoopVec_ConstExprArg(name));
             }
         }
 
@@ -123,7 +123,7 @@ internal sealed class GlslCooperativeVectorAnalyzer : SemanticRuleAnalyzer
             {
                 if (Canonical(first.Element) != Canonical(second.Element))
                 {
-                    requirement.Report(GlslRuleDescriptors.NoMatchingBuiltin, callee.Identifier, callee.Name, $"要素の型の違う協調ベクトル ({first}, {second})");
+                    requirement.Report(GlslRuleDescriptors.NoMatchingBuiltin, callee.Identifier, callee.Name, SR.FormatGlslA_CoopVec_ElementTypeMismatch(first, second));
                 }
             }
             else if (binder.GetTypesByConfiguration(arguments[1]) is [{ Type: { } other }] && binder.TypeSystem.TryDescribeNumeric(other, out _))

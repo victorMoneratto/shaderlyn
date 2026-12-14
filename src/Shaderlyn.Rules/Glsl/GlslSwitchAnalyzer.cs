@@ -84,16 +84,16 @@ internal sealed class GlslSwitchAnalyzer : SemanticRuleAnalyzer
                         GlslRuleDescriptors.SwitchStatement,
                         label.Keyword,
                         HasAncestor<SwitchStatementSyntax>(label)
-                            ? $"'{label.Keyword.Text}' は switch の波括弧の中にそのまま書かなければなりません。波括弧や if などの中には書けません。"
-                            : $"'{label.Keyword.Text}' は switch の外には書けません。");
+                            ? SR.FormatGlslB_SwitchLabelNested(label.Keyword.Text)
+                            : SR.FormatGlslB_SwitchLabelOutside(label.Keyword.Text));
                     break;
 
                 case JumpStatementSyntax { Keyword.Text: "break" } jump when !HasAncestor<ForStatementSyntax, WhileStatementSyntax, DoWhileStatementSyntax, SwitchStatementSyntax>(jump):
-                    requirement.Report(GlslRuleDescriptors.SwitchStatement, jump.Keyword, "break はループか switch の中にだけ書けます。");
+                    requirement.Report(GlslRuleDescriptors.SwitchStatement, jump.Keyword, SR.GlslB_BreakOnlyInLoopOrSwitch);
                     break;
 
                 case JumpStatementSyntax { Keyword.Text: "continue" } jump when !HasAncestor<ForStatementSyntax, WhileStatementSyntax, DoWhileStatementSyntax, ForStatementSyntax>(jump):
-                    requirement.Report(GlslRuleDescriptors.SwitchStatement, jump.Keyword, "continue はループの中にだけ書けます。");
+                    requirement.Report(GlslRuleDescriptors.SwitchStatement, jump.Keyword, SR.GlslB_ContinueOnlyInLoop);
                     break;
 
                 // discard と terminateInvocation と demote は、フラグメントシェーダーにだけ書ける (glslang の requireStage)。
@@ -131,7 +131,7 @@ internal sealed class GlslSwitchAnalyzer : SemanticRuleAnalyzer
         requirement.RequireExtensions(
             attributes[0].NameToken,
             loop ? ["GL_EXT_control_flow_attributes", "GL_EXT_control_flow_attributes2", "GL_QCOM_multiple_wait_queues"] : ["GL_EXT_control_flow_attributes"],
-            "文の属性 ([[…]])");
+            SR.GlslB_FeatureStatementAttributes);
 
         foreach (AttributeSyntax attribute in attributes)
         {
@@ -139,7 +139,7 @@ internal sealed class GlslSwitchAnalyzer : SemanticRuleAnalyzer
                 && attribute.Name == "dependency_length"
                 && attribute.ArgumentTokens is [{ Kind: ShaderSyntaxKind.MinusToken }, { Kind: ShaderSyntaxKind.NumericLiteralToken }] or [{ Text: "0" }])
             {
-                requirement.Report(GlslRuleDescriptors.ArgumentOutOfRange, attribute.NameToken, "dependency_length の値", "正の数");
+                requirement.Report(GlslRuleDescriptors.ArgumentOutOfRange, attribute.NameToken, SR.GlslB_SwitchDependencyLengthValue, SR.GlslB_SwitchPositiveNumber);
             }
         }
     }
@@ -160,7 +160,7 @@ internal sealed class GlslSwitchAnalyzer : SemanticRuleAnalyzer
             {
                 if (!labelSeen && CertainlyMakesCode(child) && child.FirstToken is { } first)
                 {
-                    requirement.Report(GlslRuleDescriptors.SwitchStatement, first, "switch の最初の case / default より前に文は書けません。");
+                    requirement.Report(GlslRuleDescriptors.SwitchStatement, first, SR.GlslB_SwitchStatementBeforeLabel);
                     labelSeen = true;
                 }
 
@@ -178,12 +178,12 @@ internal sealed class GlslSwitchAnalyzer : SemanticRuleAnalyzer
                 }
                 else
                 {
-                    requirement.Report(GlslRuleDescriptors.SwitchStatement, label.Keyword, "1 つの switch に default は 1 つしか書けません。");
+                    requirement.Report(GlslRuleDescriptors.SwitchStatement, label.Keyword, SR.GlslB_SwitchDuplicateDefault);
                 }
             }
             else if (evaluator.Evaluate(label.Value) is { Kind: GlslConstantKind.Int or GlslConstantKind.Uint } value && !values.Add(value.Value))
             {
-                requirement.Report(GlslRuleDescriptors.SwitchStatement, label.Keyword, $"case の値 {value.Integer} が重なっています。");
+                requirement.Report(GlslRuleDescriptors.SwitchStatement, label.Keyword, SR.FormatGlslB_SwitchDuplicateCase(value.Integer));
             }
         }
 
@@ -193,7 +193,7 @@ internal sealed class GlslSwitchAnalyzer : SemanticRuleAnalyzer
 
         if (lastLabel >= 0 && error && statement.Statements.Skip(lastLabel + 1).All(CertainlyMakesNoCode))
         {
-            requirement.Report(GlslRuleDescriptors.SwitchStatement, statement.SwitchKeyword, "switch の最後の case / default の後に文がありません。");
+            requirement.Report(GlslRuleDescriptors.SwitchStatement, statement.SwitchKeyword, SR.GlslB_SwitchNoStatementAfterLastLabel);
         }
     }
 

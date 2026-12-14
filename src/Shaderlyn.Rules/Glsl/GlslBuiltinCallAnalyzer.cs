@@ -82,7 +82,7 @@ internal sealed class GlslBuiltinCallAnalyzer : SemanticRuleAnalyzer
                 && compilation.GetExpressionTypeBinder(program).GetTypesByConfiguration(sampler) is [{ Type: "sampler2DArrayShadow" }])
             {
                 s.Requirement.Report(GlslRuleDescriptors.NotAvailable, callee.Identifier,
-                    s.Requirement.IsEs ? "textureOffset は、ES では sampler2DArrayShadow を取れません。" : "textureOffset は、4.20 以前では sampler2DArrayShadow を取れません。");
+                    s.Requirement.IsEs ? SR.GlslA_BuiltinCall_TextureOffsetShadowEs : SR.GlslA_BuiltinCall_TextureOffsetShadow420);
                 continue;
             }
 
@@ -108,7 +108,7 @@ internal sealed class GlslBuiltinCallAnalyzer : SemanticRuleAnalyzer
 
         if (types.IsBuiltinFunctionOfOtherStage(name) && requirement.Stage is { } stage)
         {
-            requirement.Report(GlslRuleDescriptors.NotAvailableInStage, callee.Identifier, $"組み込み関数 '{name}'", GlslRequirements.DescribeStage(stage));
+            requirement.Report(GlslRuleDescriptors.NotAvailableInStage, callee.Identifier, SR.FormatGlslA_BuiltinCall_BuiltinFunction(name), GlslRequirements.DescribeStage(stage));
             return;
         }
 
@@ -116,8 +116,8 @@ internal sealed class GlslBuiltinCallAnalyzer : SemanticRuleAnalyzer
             GlslRuleDescriptors.NotAvailable,
             callee.Identifier,
             name.StartsWith("texture", StringComparison.Ordinal) && GlslKeywords.IsBuiltInType(name)
-                ? $"組み込み関数 '{name}' は、この #version とプロファイルにはありません。texture などを使用してください。"
-                : $"組み込み関数 '{name}' は、この #version とプロファイルにはありません。");
+                ? SR.FormatGlslA_BuiltinCall_UnavailableUseTexture(name)
+                : SR.FormatGlslA_BuiltinCall_Unavailable(name));
     }
 
     private static void Check(

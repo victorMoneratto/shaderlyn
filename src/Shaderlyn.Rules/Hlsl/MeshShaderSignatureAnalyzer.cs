@@ -72,7 +72,7 @@ internal sealed class MeshShaderSignatureAnalyzer : SemanticRuleAnalyzer
     private static void Check(FunctionDeclarationSyntax function, ImmutableArray<SystemValueCompiler> compilers, Action<ShaderSyntaxToken, string, string> report)
     {
         // DXC と slangc が誤りにするもの。FXC はメッシュシェーダーをコンパイルできない。
-        string both = string.Join("・", compilers.Where(c => c != SystemValueCompiler.Fxc).Select(c => c == SystemValueCompiler.Dxc ? "DXC" : "slangc"));
+        string both = string.Join(SR.Hlsl_CompilerListSeparator, compilers.Where(c => c != SystemValueCompiler.Fxc).Select(c => c == SystemValueCompiler.Dxc ? "DXC" : "slangc"));
         bool slang = compilers.Contains(SystemValueCompiler.Slang);
 
         if (both.Length == 0)
@@ -82,7 +82,7 @@ internal sealed class MeshShaderSignatureAnalyzer : SemanticRuleAnalyzer
 
         if (!function.Attributes.Any(a => string.Equals(a.Name, "outputtopology", StringComparison.OrdinalIgnoreCase)))
         {
-            report(function.NameToken, $"メッシュシェーダー '{function.Name}' に [outputtopology(\"triangle\")] などの属性がありません", both);
+            report(function.NameToken, SR.FormatHlsl_Mesh_MissingOutputTopology(function.Name), both);
         }
 
         bool vertices = false;
@@ -102,13 +102,13 @@ internal sealed class MeshShaderSignatureAnalyzer : SemanticRuleAnalyzer
 
             if (!parameter.IsArray)
             {
-                report(parameter.NameToken, $"'{parameter.Name}' (out {kind}) は配列にしてください ({parameter.Name}[3] など)", both);
+                report(parameter.NameToken, SR.FormatHlsl_Mesh_OutputMustBeArray(parameter.Name, kind), both);
                 continue;
             }
 
             if (HasEmptyRank(parameter))
             {
-                report(parameter.NameToken, $"'{parameter.Name}' (out {kind}) の配列の大きさを書いてください", both);
+                report(parameter.NameToken, SR.FormatHlsl_Mesh_OutputMissingArraySize(parameter.Name, kind), both);
                 continue;
             }
 
@@ -118,7 +118,7 @@ internal sealed class MeshShaderSignatureAnalyzer : SemanticRuleAnalyzer
 
         if (slang && !(vertices && indices))
         {
-            report(function.NameToken, $"メッシュシェーダー '{function.Name}' には、頂点の出力 (out vertices / OutputVertices) とインデックスの出力 (out indices / OutputIndices) の両方が必要です", "slangc");
+            report(function.NameToken, SR.FormatHlsl_Mesh_MissingVerticesOrIndices(function.Name), "slangc");
         }
     }
 

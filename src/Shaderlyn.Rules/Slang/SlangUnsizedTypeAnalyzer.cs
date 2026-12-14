@@ -109,13 +109,13 @@ internal sealed class SlangUnsizedTypeAnalyzer : SemanticRuleAnalyzer
 
                     if (i < fields.Length - 1)
                     {
-                        Report(variable.NameToken, $"大きさの決まらない型のフィールド '{variable.Name}' は、構造体の最後のフィールドにしか置けません。");
+                        Report(variable.NameToken, SR.FormatSlang_Unsized_FieldMustBeLast(variable.Name));
                     }
                 }
 
                 if (nested)
                 {
-                    Report(structure.NameToken, $"構造体 {structure.Name} は、大きさの決まらない構造体をフィールドに持てません。大きさを決めない配列は、外側の構造体に直接置いてください。");
+                    Report(structure.NameToken, SR.FormatSlang_Unsized_NestedUnsizedStruct(structure.Name));
                 }
             }
 
@@ -133,12 +133,12 @@ internal sealed class SlangUnsizedTypeAnalyzer : SemanticRuleAnalyzer
                 {
                     if (ranks[i].Kind is ShaderSyntaxKind.SlashToken or ShaderSyntaxKind.PercentToken && ranks[i + 1] is { Kind: ShaderSyntaxKind.NumericLiteralToken, Text: "0" })
                     {
-                        ReportWith(SlangRuleDescriptors.InvalidArraySize, ranks[i], "配列の大きさの式が 0 で割っています。");
+                        ReportWith(SlangRuleDescriptors.InvalidArraySize, ranks[i], SR.Slang_Unsized_ArraySizeDivByZero);
                     }
                     else if (ranks[i].Kind == ShaderSyntaxKind.MinusToken && ranks[i - 1].Kind == ShaderSyntaxKind.OpenBracketToken
                              && ranks[i + 1].Kind == ShaderSyntaxKind.NumericLiteralToken && i + 2 < ranks.Length && ranks[i + 2].Kind == ShaderSyntaxKind.CloseBracketToken)
                     {
-                        ReportWith(SlangRuleDescriptors.InvalidArraySize, ranks[i], "配列の大きさは負の数にできません。");
+                        ReportWith(SlangRuleDescriptors.InvalidArraySize, ranks[i], SR.Slang_Unsized_ArraySizeNegative);
                     }
                 }
 
@@ -153,8 +153,8 @@ internal sealed class SlangUnsizedTypeAnalyzer : SemanticRuleAnalyzer
                             if (unsizedArray || unsizedStruct)
                             {
                                 Report(variable.NameToken, unsizedArray
-                                    ? $"局所変数の '{variable.Name}' は、大きさを書かない配列にできません。大きさを書くか、初期値を書いてください。"
-                                    : $"局所変数の '{variable.Name}' の型 {declaration.Type.Name} は、大きさの決まらない構造体です (最後のフィールドが大きさを決めない配列)。");
+                                    ? SR.FormatSlang_Unsized_LocalUnsizedArray(variable.Name)
+                                    : SR.FormatSlang_Unsized_LocalUnsizedStruct(variable.Name, declaration.Type.Name));
                             }
                         }
 
@@ -164,14 +164,14 @@ internal sealed class SlangUnsizedTypeAnalyzer : SemanticRuleAnalyzer
                                               && !type.TemplateArguments.IsDefault
                                               && type.TemplateArguments is [{ Kind: ShaderSyntaxKind.IdentifierToken } element]
                                               && IsUnsizedStruct(element.Text, 0):
-                        Report(type.NameToken, $"{type.NameToken.Text} の要素に、大きさの決まらない構造体 {element.Text} は使用できません。");
+                        Report(type.NameToken, SR.FormatSlang_Unsized_BufferElement(type.NameToken.Text, element.Text));
                         break;
 
                     // countof(gArr) の gArr が大きさを決めない配列 (E30083)。
                     case InvocationExpressionSyntax { TargetName: "countof" } count when count.ArgumentExpressions.ToArray() is [IdentifierExpressionSyntax counted]
                         && compilation.GetExpressionTypeBinder(program).ResolveName(counted).Candidates is [{ Declarator: VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax countedDeclaration } countedVariable }]
                         && OutermostRankIsEmpty(countedVariable, countedDeclaration.Type):
-                        Report(counted.Identifier, $"大きさを決めない配列 '{counted.Name}' の要素の数は、countof で求められません。");
+                        Report(counted.Identifier, SR.FormatSlang_Unsized_CountofUnsizedArray(counted.Name));
                         break;
 
                     case ConstantBufferDeclarationSyntax buffer:
@@ -179,7 +179,7 @@ internal sealed class SlangUnsizedTypeAnalyzer : SemanticRuleAnalyzer
                         {
                             foreach (VariableDeclaratorSyntax variable in member.Variables.Where(v => OutermostRankIsEmpty(v, member.Type)))
                             {
-                                Report(variable.NameToken, $"定数バッファーのメンバー '{variable.Name}' は、大きさを書かない配列にできません。");
+                                Report(variable.NameToken, SR.FormatSlang_Unsized_CBufferUnsizedArray(variable.Name));
                             }
                         }
 

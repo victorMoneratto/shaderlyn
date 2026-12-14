@@ -141,7 +141,6 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
         ModeState state,
         Action<DiagnosticDescriptor, ShaderSyntaxToken, string> report)
     {
-        string kind = isStencil ? "ステンシルのモード" : "描画のモード";
         ImmutableArray<GodotMode> modes = shaderType is null
             ? [.. GodotBuiltins.Instance.ShaderTypes.SelectMany(t => isStencil ? GodotBuiltins.Instance.GetStencilModes(t) : GodotBuiltins.Instance.GetRenderModes(t))]
             : isStencil ? GodotBuiltins.Instance.GetStencilModes(shaderType) : GodotBuiltins.Instance.GetRenderModes(shaderType);
@@ -161,13 +160,13 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 if (state.Reference is { } previous)
                 {
-                    report(GodotRuleDescriptors.InvalidMode, token, $"ステンシルの参照値は 1 つだけ書けます (すでに {previous} を書いています)。");
+                    report(GodotRuleDescriptors.InvalidMode, token, SR.FormatGodot_Decl_DuplicateStencilReference(previous));
                     return;
                 }
 
                 if (reference > 255)
                 {
-                    report(GodotRuleDescriptors.InvalidMode, token, $"ステンシルの参照値は 255 までです (今は {reference})。");
+                    report(GodotRuleDescriptors.InvalidMode, token, SR.FormatGodot_Decl_StencilReferenceOutOfRange(reference));
                     return;
                 }
 
@@ -179,7 +178,7 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 if (i > 1)
                 {
-                    report(GodotRuleDescriptors.InvalidMode, token, $"{kind}の名前が必要です。");
+                    report(GodotRuleDescriptors.InvalidMode, token, isStencil ? SR.Godot_Decl_StencilModeNameExpected : SR.Godot_Decl_RenderModeNameExpected);
                 }
 
                 return;
@@ -189,7 +188,9 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (!state.Written.Add(name))
             {
-                report(GodotRuleDescriptors.InvalidMode, token, $"{kind} '{name}' を 2 度書いています。");
+                report(GodotRuleDescriptors.InvalidMode, token, isStencil
+                    ? SR.FormatGodot_Decl_DuplicateStencilMode(name)
+                    : SR.FormatGodot_Decl_DuplicateRenderMode(name));
                 return;
             }
 
@@ -214,7 +215,9 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
                     if (state.Groups.TryGetValue(mode.Name, out string? defined))
                     {
-                        report(GodotRuleDescriptors.InvalidMode, token, $"{kind} '{name}' は書けません。'{mode.Name}' はすでに '{defined}' にしています。");
+                        report(GodotRuleDescriptors.InvalidMode, token, isStencil
+                            ? SR.FormatGodot_Decl_ConflictingStencilMode(name, mode.Name, defined)
+                            : SR.FormatGodot_Decl_ConflictingRenderMode(name, mode.Name, defined));
                         return;
                     }
 
@@ -225,8 +228,14 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (!found)
             {
-                string where = shaderType is null ? string.Empty : $"{shaderType} のシェーダーの";
-                report(GodotRuleDescriptors.InvalidMode, token, $"'{name}' は{where}{kind}ではありません。");
+                string message = (shaderType, isStencil) switch
+                {
+                    (null, true) => SR.FormatGodot_Decl_UnknownStencilMode(name),
+                    (null, false) => SR.FormatGodot_Decl_UnknownRenderMode(name),
+                    (_, true) => SR.FormatGodot_Decl_UnknownStencilModeForShaderType(name, shaderType),
+                    (_, false) => SR.FormatGodot_Decl_UnknownRenderModeForShaderType(name, shaderType),
+                };
+                report(GodotRuleDescriptors.InvalidMode, token, message);
                 return;
             }
         }
@@ -241,13 +250,13 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (!IsBuiltInType(type.Name) && !structs.Contains(type.Name))
             {
-                report(GodotRuleDescriptors.TypeNotAllowed, type.NameToken, $"'{type.Name}' は型ではありません。");
+                report(GodotRuleDescriptors.TypeNotAllowed, type.NameToken, SR.FormatGodot_Decl_NotAType(type.Name));
                 return;
             }
 
             if (type.Name == "void" || IsSampler(type.Name))
             {
-                report(GodotRuleDescriptors.TypeNotAllowed, type.NameToken, $"構造体のメンバーに {type.Name} の型は使用できません。");
+                report(GodotRuleDescriptors.TypeNotAllowed, type.NameToken, SR.FormatGodot_Decl_StructMemberTypeNotAllowed(type.Name));
                 return;
             }
         }
@@ -277,19 +286,19 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
         if (instance && shaderType is not (null or "spatial" or "canvas_item"))
         {
             report(GodotRuleDescriptors.QualifierNotAllowed, variable.ModifierTokens.First(t => t.TextIs("instance")),
-                $"instance uniform は、{shaderType} のシェーダーでは使用できません (spatial と canvas_item だけ)。");
+                SR.FormatGodot_Decl_InstanceUniformShaderType(shaderType));
             return;
         }
 
         if (structs.Contains(type))
         {
-            report(GodotRuleDescriptors.TypeNotAllowed, typeSyntax.NameToken, "uniform に構造体の型は使用できません。");
+            report(GodotRuleDescriptors.TypeNotAllowed, typeSyntax.NameToken, SR.Godot_Decl_UniformStructNotAllowed);
             return;
         }
 
         if (type == "void")
         {
-            report(GodotRuleDescriptors.TypeNotAllowed, typeSyntax.NameToken, "uniform に void の型は使用できません。");
+            report(GodotRuleDescriptors.TypeNotAllowed, typeSyntax.NameToken, SR.Godot_Decl_UniformVoidNotAllowed);
             return;
         }
 
@@ -303,19 +312,19 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
         if (instance && sampler)
         {
-            report(GodotRuleDescriptors.QualifierNotAllowed, typeSyntax.NameToken, "instance uniform にサンプラーの型は使用できません。");
+            report(GodotRuleDescriptors.QualifierNotAllowed, typeSyntax.NameToken, SR.Godot_Decl_InstanceUniformSamplerNotAllowed);
             return;
         }
 
         if (instance && type is "mat2" or "mat3" or "mat4")
         {
-            report(GodotRuleDescriptors.QualifierNotAllowed, typeSyntax.NameToken, "instance uniform に行列の型は使用できません。");
+            report(GodotRuleDescriptors.QualifierNotAllowed, typeSyntax.NameToken, SR.Godot_Decl_InstanceUniformMatrixNotAllowed);
             return;
         }
 
         if (array && (global || instance))
         {
-            report(GodotRuleDescriptors.QualifierNotAllowed, declarator.NameToken, $"{(global ? "global" : "instance")} uniform は配列にできません。");
+            report(GodotRuleDescriptors.QualifierNotAllowed, declarator.NameToken, SR.FormatGodot_Decl_QualifiedUniformArrayNotAllowed(global ? "global" : "instance"));
             return;
         }
 
@@ -326,7 +335,7 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
         if (instance && !customIndex && ++instanceUniforms > MaxInstanceUniforms)
         {
-            report(GodotRuleDescriptors.InvalidUniformHint, declarator.NameToken, $"instance uniform は {MaxInstanceUniforms} 個までです。");
+            report(GodotRuleDescriptors.InvalidUniformHint, declarator.NameToken, SR.FormatGodot_Decl_TooManyInstanceUniforms(MaxInstanceUniforms));
             return;
         }
 
@@ -334,13 +343,13 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
         {
             if (array)
             {
-                report(GodotRuleDescriptors.InvalidUniformHint, first, "配列の uniform には既定値を書けません。");
+                report(GodotRuleDescriptors.InvalidUniformHint, first, SR.Godot_Decl_UniformArrayDefaultNotAllowed);
                 return;
             }
 
             if (binder.GetTypesByConfiguration(initializer) is [{ Type: { } valueType }] && !ConvertsConstant(valueType, type, initializer))
             {
-                report(GodotRuleDescriptors.InvalidUniformHint, first, $"既定値 ({valueType}) を {type} に変換できません。");
+                report(GodotRuleDescriptors.InvalidUniformHint, first, SR.FormatGodot_Decl_UniformDefaultTypeMismatch(valueType, type));
             }
         }
     }
@@ -379,7 +388,7 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (array && !ArrayHints.Contains(name))
             {
-                return Error(at, $"配列の uniform にはヒント '{name}' を使用できません。");
+                return Error(at, SR.FormatGodot_Decl_UniformArrayHintNotAllowed(name));
             }
 
             switch (name)
@@ -387,14 +396,14 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                 case "source_color":
                     if (type is not ("vec3" or "vec4") && !sampler)
                     {
-                        return Error(at, "source_color は vec3・vec4・サンプラーの uniform にだけ使用できます。");
+                        return Error(at, SR.Godot_Decl_SourceColorType);
                     }
 
                     if (sampler)
                     {
                         if (useColor)
                         {
-                            return Error(at, "ヒント 'source_color' を 2 度書いています。");
+                            return Error(at, SR.FormatGodot_Decl_DuplicateHint("source_color"));
                         }
 
                         useColor = true;
@@ -409,12 +418,12 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                 case "color_conversion_disabled":
                     if (type is not ("vec3" or "vec4"))
                     {
-                        return Error(at, "color_conversion_disabled は vec3 と vec4 の uniform にだけ使用できます。");
+                        return Error(at, SR.Godot_Decl_ColorConversionDisabledType);
                     }
 
                     if (hint != "source_color")
                     {
-                        return Error(at, "color_conversion_disabled の前には source_color が必要です。");
+                        return Error(at, SR.Godot_Decl_ColorConversionDisabledRequiresSourceColor);
                     }
 
                     hint = null;
@@ -424,12 +433,12 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                 case "hint_range":
                     if (type is not ("float" or "int"))
                     {
-                        return Error(at, "hint_range は float と int の uniform にだけ使用できます。");
+                        return Error(at, SR.Godot_Decl_HintRangeType);
                     }
 
                     if (semantic.ArgumentTokens.FirstOrDefault(t => t.Kind == ShaderSyntaxKind.IdentifierToken && !constants.Contains(t.Text)) is { } unknown)
                     {
-                        return Error(unknown, $"'{unknown.Text}' は定数ではありません。hint_range の引数には数か定数を書きます。");
+                        return Error(unknown, SR.FormatGodot_Decl_HintRangeArgMustBeConstant(unknown.Text));
                     }
 
                     newHint = name;
@@ -438,12 +447,12 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                 case "hint_enum":
                     if (type != "int")
                     {
-                        return Error(at, "hint_enum は int の uniform にだけ使用できます。");
+                        return Error(at, SR.Godot_Decl_HintEnumType);
                     }
 
                     if (semantic.ArgumentTokens.FirstOrDefault(t => t.Kind is not (ShaderSyntaxKind.StringLiteralToken or ShaderSyntaxKind.CommaToken)) is { } notString)
                     {
-                        return Error(notString, "hint_enum の引数には文字列を書きます。");
+                        return Error(notString, SR.Godot_Decl_HintEnumArgMustBeString);
                     }
 
                     newHint = name;
@@ -452,19 +461,19 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                 case "instance_index":
                     if (customIndex)
                     {
-                        return Error(at, "instance_index は 1 度だけ書けます。");
+                        return Error(at, SR.Godot_Decl_DuplicateInstanceIndex);
                     }
 
                     if (semantic.ArgumentTokens.FirstOrDefault() is { } index)
                     {
                         if (index.Kind == ShaderSyntaxKind.MinusToken)
                         {
-                            return Error(index, "instance_index は負の数にできません。");
+                            return Error(index, SR.Godot_Decl_NegativeInstanceIndex);
                         }
 
                         if (GodotLiterals.TryParseInteger(index.Text, out long value) && value >= MaxInstanceUniforms)
                         {
-                            return Error(index, $"instance_index は 0 から {MaxInstanceUniforms - 1} までです (今は {value})。");
+                            return Error(index, SR.FormatGodot_Decl_InstanceIndexOutOfRange(MaxInstanceUniforms - 1, value));
                         }
                     }
 
@@ -472,18 +481,18 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                     break;
 
                 case "hint_screen_texture" when shaderType is not (null or "spatial" or "canvas_item"):
-                    return Error(at, $"hint_screen_texture は、{shaderType} のシェーダーでは使用できません。");
+                    return Error(at, SR.FormatGodot_Decl_HintNotAllowedInShaderType("hint_screen_texture", shaderType));
 
                 case "hint_normal_roughness_texture" when renderer != GodotRenderer.ForwardPlus:
                     report(GodotRuleDescriptors.NotAvailableInRenderer, at,
-                        $"hint_normal_roughness_texture は Forward+ のレンダラーでだけ使用できます (今は {renderer.DisplayName()})。");
+                        SR.FormatGodot_Decl_NormalRoughnessTextureForwardPlusOnly(renderer.DisplayName()));
                     return false;
 
                 case "hint_normal_roughness_texture" or "hint_depth_texture" when shaderType is not (null or "spatial"):
-                    return Error(at, $"{name} は、{shaderType} のシェーダーでは使用できません。");
+                    return Error(at, SR.FormatGodot_Decl_HintNotAllowedInShaderType(name, shaderType));
 
                 case "hint_blit_source0" or "hint_blit_source1" or "hint_blit_source2" or "hint_blit_source3" when shaderType is not (null or "texture_blit"):
-                    return Error(at, $"hint_blit_source は、{shaderType} のシェーダーでは使用できません。");
+                    return Error(at, SR.FormatGodot_Decl_HintNotAllowedInShaderType("hint_blit_source", shaderType));
 
                 case var _ when name.StartsWith("filter_", StringComparison.Ordinal):
                     newFilter = name;
@@ -506,7 +515,7 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if ((newFilter is not null || newRepeat is not null || samplerHint) && !sampler)
             {
-                return Error(at, $"ヒント '{name}' はサンプラーの uniform にだけ使用できます。");
+                return Error(at, SR.FormatGodot_Decl_SamplerHintRequiresSampler(name));
             }
 
             if (newHint is not null)
@@ -514,8 +523,8 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                 if (hint is not null)
                 {
                     return Error(at, hint == newHint
-                        ? $"ヒント '{newHint}' を 2 度書いています。"
-                        : $"ヒント '{newHint}' は書けません。ヒントはすでに '{hint}' にしています。");
+                        ? SR.FormatGodot_Decl_DuplicateHint(newHint)
+                        : SR.FormatGodot_Decl_ConflictingHint(newHint, hint));
                 }
 
                 hint = newHint;
@@ -526,8 +535,8 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                 if (filter is not null)
                 {
                     return Error(at, filter == newFilter
-                        ? $"フィルター '{newFilter}' を 2 度書いています。"
-                        : $"フィルター '{newFilter}' は書けません。フィルターはすでに '{filter}' にしています。");
+                        ? SR.FormatGodot_Decl_DuplicateFilter(newFilter)
+                        : SR.FormatGodot_Decl_ConflictingFilter(newFilter, filter));
                 }
 
                 filter = newFilter;
@@ -538,8 +547,8 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
                 if (repeat is not null)
                 {
                     return Error(at, repeat == newRepeat
-                        ? $"繰り返しの指定 '{newRepeat}' を 2 度書いています。"
-                        : $"繰り返しの指定 '{newRepeat}' は書けません。すでに '{repeat}' にしています。");
+                        ? SR.FormatGodot_Decl_DuplicateRepeat(newRepeat)
+                        : SR.FormatGodot_Decl_ConflictingRepeat(newRepeat, repeat));
                 }
 
                 repeat = newRepeat;
@@ -559,7 +568,7 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
         if (shaderType is "particles" or "sky" or "fog")
         {
             report(GodotRuleDescriptors.QualifierNotAllowed, variable.ModifierTokens.First(t => t.TextIs("varying")),
-                $"varying は、{shaderType} のシェーダーでは使用できません。");
+                SR.FormatGodot_Decl_VaryingNotAllowedInShaderType(shaderType));
             return;
         }
 
@@ -567,11 +576,11 @@ internal sealed class GodotDeclarationAnalyzer : SemanticRuleAnalyzer
 
         if (structs.Contains(type.Name))
         {
-            report(GodotRuleDescriptors.TypeNotAllowed, type.NameToken, "varying に構造体の型は使用できません。");
+            report(GodotRuleDescriptors.TypeNotAllowed, type.NameToken, SR.Godot_Decl_VaryingStructNotAllowed);
         }
         else if (type.Name == "void" || (IsBuiltInType(type.Name) && !ValueTypes.Contains(type.Name)))
         {
-            report(GodotRuleDescriptors.TypeNotAllowed, type.NameToken, $"varying に {type.Name} の型は使用できません。");
+            report(GodotRuleDescriptors.TypeNotAllowed, type.NameToken, SR.FormatGodot_Decl_VaryingTypeNotAllowed(type.Name));
         }
     }
 

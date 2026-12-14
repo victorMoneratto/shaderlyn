@@ -1,0 +1,1209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Slang_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Slang_BuiltinForm_BitCastInterface" xml:space="preserve">
+    <value>bit_cast cannot produce a value of interface type {0} (which has no concrete type). Use a concrete type instead.</value>
+  </data>
+  <data name="Slang_BuiltinForm_RegisterMissingNumber" xml:space="preserve">
+    <value>register({0}) requires a register number (such as {0}0).</value>
+  </data>
+  <data name="Slang_BuiltinForm_RegisterSecondNotSpace" xml:space="preserve">
+    <value>The second argument of register must be a register space with a number (such as space0; {0} is not a space).</value>
+  </data>
+  <data name="Slang_BuiltinForm_SpaceMissingNumber" xml:space="preserve">
+    <value>Specify a number after space (such as space0).</value>
+  </data>
+  <data name="Slang_BuiltinForm_SizeofLayout" xml:space="preserve">
+    <value>The second argument of {0} must be a data layout type implementing IBufferDataLayout (such as DefaultDataLayout or Std430DataLayout).</value>
+  </data>
+  <data name="Slang_BuiltinForm_BitCastSizeMismatch" xml:space="preserve">
+    <value>bit_cast types have different sizes ({0} is {1} bytes, {2} is {3} bytes).</value>
+  </data>
+  <data name="Slang_BuiltinForm_UnknownShaderStage" xml:space="preserve">
+    <value>Unknown shader stage name in [shader("{0}")] (expected compute, vertex, fragment, etc.).</value>
+  </data>
+  <data name="Slang_BuiltinForm_EntryPointThrows" xml:space="preserve">
+    <value>Entry point '{0}' cannot be declared with throws. Handle errors inside the function with try/catch.</value>
+  </data>
+  <data name="Slang_BuiltinForm_ThreadIdSemanticType" xml:space="preserve">
+    <value>Parameter with semantic {0} must have a 1- to 3-component int or uint type ({1} is not allowed).</value>
+  </data>
+  <data name="Slang_ConformanceCycle_Struct" xml:space="preserve">
+    <value>Fields of struct '{0}' form a circular reference back to a conformed interface ({1}).</value>
+  </data>
+  <data name="Slang_ConformanceCycle_Interface" xml:space="preserve">
+    <value>Every type conforming to interface '{0}' references '{0}' through its fields, creating a cycle with no finite value size.</value>
+  </data>
+  <data name="Slang_ConstArg_FloatAsIntNotFloat" xml:space="preserve">
+    <value>The argument to __floatAsInt must be a floating-point literal (a non-floating-point value was passed).</value>
+  </data>
+  <data name="Slang_ConstArg_FloatAsIntNotConstant" xml:space="preserve">
+    <value>The argument to __floatAsInt must be a floating-point literal (a non-constant value was passed).</value>
+  </data>
+  <data name="Slang_ConstArg_RoleAlignment" xml:space="preserve">
+    <value>alignment</value>
+  </data>
+  <data name="Slang_ConstArg_RoleMustBeConstant" xml:space="preserve">
+    <value>The {1} argument of {0} must be a compile-time constant (uses {2}).</value>
+  </data>
+  <data name="Slang_ConstArg_ForceUnrollNegative" xml:space="preserve">
+    <value>Cannot unroll loop because [ForceUnroll] count (-{0}) is negative.</value>
+  </data>
+  <data name="Slang_ConstArg_ForceUnrollNonConstant" xml:space="preserve">
+    <value>Cannot unroll [ForceUnroll] loop because its iteration count is not constant (condition compares against {0}). Remove [ForceUnroll] if the iteration count is not known at compile time.</value>
+  </data>
+  <data name="Slang_ConstArg_ConstexprParam" xml:space="preserve">
+    <value>Parameter {1} of '{0}' is constexpr, so the argument must be a compile-time constant (uses {2}).</value>
+  </data>
+  <data name="Slang_ConstArg_NonConstexprParam" xml:space="preserve">
+    <value>non-constexpr parameter '{0}'</value>
+  </data>
+  <data name="Slang_ConstArg_EntryPointParam" xml:space="preserve">
+    <value>entry-point parameter '{0}'</value>
+  </data>
+  <data name="Slang_ConstArg_CBufferMember" xml:space="preserve">
+    <value>constant buffer member '{0}'</value>
+  </data>
+  <data name="Slang_ConstArg_UniformVar" xml:space="preserve">
+    <value>uniform '{0}'</value>
+  </data>
+  <data name="Slang_ConstArg_LoopVar" xml:space="preserve">
+    <value>loop variable '{0}'</value>
+  </data>
+  <data name="Slang_ConstArg_ReassignedVar" xml:space="preserve">
+    <value>reassigned variable '{0}'</value>
+  </data>
+  <data name="Slang_ControlFlow_AssignmentInCondition" xml:space="preserve">
+    <value>Assignment is not allowed directly in a condition. Use '==' for comparison, or wrap the assignment in parentheses ((a = b)) to use the assigned value.</value>
+  </data>
+  <data name="Slang_ControlFlow_BreakOutside" xml:space="preserve">
+    <value>break can only be used inside a loop or switch statement.</value>
+  </data>
+  <data name="Slang_ControlFlow_ContinueOutside" xml:space="preserve">
+    <value>continue can only be used inside a loop.</value>
+  </data>
+  <data name="Slang_ControlFlow_SwitchType" xml:space="preserve">
+    <value>switch condition must be an integer or enum type (found {0}).</value>
+  </data>
+  <data name="Slang_ControlFlow_DuplicateDefault" xml:space="preserve">
+    <value>A switch statement can only have one default label.</value>
+  </data>
+  <data name="Slang_ControlFlow_DuplicateCase" xml:space="preserve">
+    <value>Duplicate case value {0} in the same switch statement.</value>
+  </data>
+  <data name="Slang_ControlFlow_CaseNotConstant" xml:space="preserve">
+    <value>case value must be a compile-time constant ({0} '{1}' is not constant).</value>
+  </data>
+  <data name="Slang_ControlFlow_KindParameter" xml:space="preserve">
+    <value>parameter</value>
+  </data>
+  <data name="Slang_ControlFlow_KindUniform" xml:space="preserve">
+    <value>uniform variable</value>
+  </data>
+  <data name="Slang_ControlFlow_KindLocal" xml:space="preserve">
+    <value>local variable</value>
+  </data>
+  <data name="Slang_CustomDeriv_NonDiffCallBackward" xml:space="preserve">
+    <value>Result of non-backward-differentiable function '{1}' flows into the return value of backward-differentiable function '{0}'. Mark '{1}' with [Differentiable], or wrap the call with no_diff {1}(...) if differentiation is not needed.</value>
+  </data>
+  <data name="Slang_CustomDeriv_NonDiffCallForward" xml:space="preserve">
+    <value>Result of non-forward-differentiable function '{1}' flows into the return value of forward-differentiable function '{0}'. Mark '{1}' with [ForwardDifferentiable], or wrap the call with no_diff {1}(...) if differentiation is not needed.</value>
+  </data>
+  <data name="Slang_CustomDeriv_PrimalSubstituteBackward" xml:space="preserve">
+    <value>'{0}' is backward-differentiable, so its primal substitute '{1}' must also be marked [Differentiable].</value>
+  </data>
+  <data name="Slang_CustomDeriv_PrimalSubstituteForward" xml:space="preserve">
+    <value>'{0}' is forward-differentiable, so its primal substitute '{1}' must also be marked [ForwardDifferentiable].</value>
+  </data>
+  <data name="Slang_CustomDeriv_StaticMethodMustBeStatic" xml:space="preserve">
+    <value>Custom derivative '{1}' of static method '{0}' must also be static.</value>
+  </data>
+  <data name="Slang_CustomDeriv_SignatureMismatch" xml:space="preserve">
+    <value>Signature of custom derivative '{0}' does not match the expected signature for '{1}'. {2}</value>
+  </data>
+  <data name="Slang_CustomDeriv_RequirementCannotHaveDerivative" xml:space="preserve">
+    <value>Cannot attach a custom derivative to an interface requirement. Define the derivative on conforming types instead.</value>
+  </data>
+  <data name="Slang_CustomDeriv_RequirementCannotBeDerivative" xml:space="preserve">
+    <value>An interface requirement cannot be used as a custom derivative.</value>
+  </data>
+  <data name="Slang_CustomDeriv_ConstRefParam" xml:space="preserve">
+    <value>Differentiable parameter '{0}' of a differentiable function cannot be declared __constref.</value>
+  </data>
+  <data name="Slang_CustomDeriv_ConstRefMethod" xml:space="preserve">
+    <value>A differentiable method on an IDifferentiable type cannot be marked [constref].</value>
+  </data>
+  <data name="Slang_CustomDeriv_BackwardInDifferentiable" xml:space="preserve">
+    <value>Cannot call backward differentiation ({1}) inside differentiable function '{0}'. The result of backward differentiation cannot be differentiated again.</value>
+  </data>
+  <data name="Slang_CustomDeriv_BackwardLetArgument" xml:space="preserve">
+    <value>Argument '{0}' to backward differentiation is a let binding and cannot receive derivatives. Declare it with var instead.</value>
+  </data>
+  <data name="Slang_CustomDeriv_NonExportedDerivative" xml:space="preserve">
+    <value>'{0}' comes from a module imported without __exported import, so it cannot be the custom derivative of public function '{1}'. Re-export that module with __exported import or define the derivative in this module.</value>
+  </data>
+  <data name="Slang_CustomDeriv_InterfaceReqBackward" xml:space="preserve">
+    <value>'{0}' implements a backward-differentiable interface requirement and must be marked [Differentiable].</value>
+  </data>
+  <data name="Slang_CustomDeriv_InterfaceReqForward" xml:space="preserve">
+    <value>'{0}' implements a forward-differentiable interface requirement and must be marked [ForwardDifferentiable] or [Differentiable].</value>
+  </data>
+  <data name="Slang_CustomDeriv_ParamCountMismatch" xml:space="preserve">
+    <value>Expected {0} parameter(s) ({1}), but found {2}.</value>
+  </data>
+  <data name="Slang_CustomDeriv_ParamTypeMismatch" xml:space="preserve">
+    <value>Expected parameter {0} to have type {1}, but found {2}.</value>
+  </data>
+  <data name="Slang_CustomDeriv_ParamTypeMismatchOrDiff" xml:space="preserve">
+    <value>Expected parameter {0} to have type {1} (or {2}.Differential), but found {3}.</value>
+  </data>
+  <data name="Slang_CustomDeriv_NoDiffOnlyCalls" xml:space="preserve">
+    <value>no_diff can only be applied to a function call (such as no_diff f(x)).</value>
+  </data>
+  <data name="Slang_CustomDeriv_NoDiffInNonDiffFunc" xml:space="preserve">
+    <value>no_diff cannot be used inside non-differentiable function '{0}'.</value>
+  </data>
+  <data name="Slang_DiffType_BothValueAndPtr" xml:space="preserve">
+    <value>{0} cannot conform to both IDifferentiable and IDifferentiablePtrType.</value>
+  </data>
+  <data name="Slang_DiffType_DifferentialNotSelf" xml:space="preserve">
+    <value>Differential type {1} of {0} must be its own differential ({1}.Differential is {2}).</value>
+  </data>
+  <data name="Slang_DiffType_DerivativeMemberNonDiffField" xml:space="preserve">
+    <value>Field with [DerivativeMember] has non-differentiable type ({0}).</value>
+  </data>
+  <data name="Slang_DiffType_DerivativeMemberNotFound" xml:space="preserve">
+    <value>[DerivativeMember] must reference a field of differential type {0} ({1} is not a field of {0}).</value>
+  </data>
+  <data name="Slang_DiffType_FieldNeedsDerivativeMember" xml:space="preserve">
+    <value>Differentiable field '{0}' must specify its matching field on {1} with [DerivativeMember({1}.field)] or be marked no_diff.</value>
+  </data>
+  <data name="Slang_DiffType_DerivativeMemberOnlyOnFields" xml:space="preserve">
+    <value>[DerivativeMember] can only be applied to type fields.</value>
+  </data>
+  <data name="Slang_DiffType_ExtensionSynthesisField" xml:space="preserve">
+    <value>Field '{0}' is differentiable under the extension constraints but not in the definition of {1}, so synthesized dzero and dadd will exclude it. Implement dzero and dadd in the extension, or mark the field no_diff.</value>
+  </data>
+  <data name="Slang_EntryVarying_Param" xml:space="preserve">
+    <value>Parameter '{0}': {1}</value>
+  </data>
+  <data name="Slang_EntryVarying_Return" xml:space="preserve">
+    <value>Return value of entry point '{0}': {1}</value>
+  </data>
+  <data name="Slang_EntryVarying_StructField" xml:space="preserve">
+    <value>field '{1}' of struct {0}: {2}</value>
+  </data>
+  <data name="Slang_EntryVarying_NeverVarying" xml:space="preserve">
+    <value>type {0} cannot be used for entry-point inputs or outputs.</value>
+  </data>
+  <data name="Slang_EntryVarying_NoVertexOrPixel" xml:space="preserve">
+    <value>type {0} cannot be used for vertex or pixel shader inputs or outputs.</value>
+  </data>
+  <data name="Slang_EntryVarying_MeshOnly" xml:space="preserve">
+    <value>type {0} can only be used for mesh shader outputs.</value>
+  </data>
+  <data name="Slang_EntryVarying_GeometryOnly" xml:space="preserve">
+    <value>type {0} can only be used for geometry shader outputs.</value>
+  </data>
+  <data name="Slang_EntryVarying_OutputIndicesElement" xml:space="preserve">
+    <value>OutputIndices elements must be uint, uint2, or uint3 ({0} is not allowed).</value>
+  </data>
+  <data name="Slang_EntryVarying_MatrixDims" xml:space="preserve">
+    <value>matrix dimensions must be between 1 and 4 (matrix&lt;..., {0}, {1}&gt; cannot be used for inputs or outputs).</value>
+  </data>
+  <data name="Slang_ErrorHandling_ThrowInDefer" xml:space="preserve">
+    <value>throw inside defer must be caught within the defer block (errors cannot escape defer).</value>
+  </data>
+  <data name="Slang_ErrorHandling_TryInDefer" xml:space="preserve">
+    <value>try inside defer must be caught within the defer block (errors cannot escape defer).</value>
+  </data>
+  <data name="Slang_ErrorHandling_UncaughtThrow" xml:space="preserve">
+    <value>Uncaught throw in a function without throws. Add throws to the function or handle it with do { ... } catch.</value>
+  </data>
+  <data name="Slang_ErrorHandling_UncaughtTry" xml:space="preserve">
+    <value>Uncaught try in a function without throws. Add throws to the function or handle it with do { ... } catch.</value>
+  </data>
+  <data name="Slang_ErrorHandling_WrongThrownType" xml:space="preserve">
+    <value>Function is declared to throw {0}, but throws a value of type {1}.</value>
+  </data>
+  <data name="Slang_GenericConv_NumberToStruct" xml:space="preserve">
+    <value>A numeric value cannot be implicitly converted to a struct.</value>
+  </data>
+  <data name="Slang_GenericConv_GenericToConcrete" xml:space="preserve">
+    <value>A value of generic type {0} cannot be implicitly converted to a concrete type (even {1}(x) requires a conversion constraint on {0}).</value>
+  </data>
+  <data name="Slang_GenericConv_HeapElement" xml:space="preserve">
+    <value>an element of {0}</value>
+  </data>
+  <data name="Slang_GenericConv_SamplerHeapOnly" xml:space="preserve">
+    <value>SamplerDescriptorHeap can only produce samplers. Use ResourceDescriptorHeap for resources.</value>
+  </data>
+  <data name="Slang_GenericConv_ResourceHeapOnly" xml:space="preserve">
+    <value>ResourceDescriptorHeap can only produce resources. Use SamplerDescriptorHeap for samplers.</value>
+  </data>
+  <data name="Slang_GenericConv_TextureDimensionMismatch" xml:space="preserve">
+    <value>Cannot assign a texture of a different kind or dimension.</value>
+  </data>
+  <data name="Slang_GenericConv_DifferentTypeArgs" xml:space="preserve">
+    <value>Generic types with different type arguments cannot be implicitly converted.</value>
+  </data>
+  <data name="Slang_ImportScope_NotInNamespace" xml:space="preserve">
+    <value>in namespace {0}</value>
+  </data>
+  <data name="Slang_ImportScope_OnlyInIndirectModule" xml:space="preserve">
+    <value>in this module (only declared in indirectly imported module {0})</value>
+  </data>
+  <data name="Slang_ImportScope_OnlyInNamespace" xml:space="preserve">
+    <value>in this scope (only declared in namespace {0})</value>
+  </data>
+  <data name="Slang_InitList_RemovedVectorShort2026" xml:space="preserve">
+    <value>Initializer list for {0} containing a vector with too few components ({1} provided, {2} required) was removed in language version 2026. Provide the missing components.</value>
+  </data>
+  <data name="Slang_InitList_ResourceVariable" xml:space="preserve">
+    <value>Cannot use an initializer list for a variable of resource type {0}.</value>
+  </data>
+  <data name="Slang_InitList_InheritsBaseWithInit" xml:space="preserve">
+    <value>{0} inherits from struct {1}, which defines __init, so an initializer list cannot be used. Define and call __init instead.</value>
+  </data>
+  <data name="Slang_InitList_NoMatchingInit" xml:space="preserve">
+    <value>Initializer list for {0} invokes __init, but no overload accepts {1} element(s) (expected {2} parameter(s)).</value>
+  </data>
+  <data name="Slang_InitList_ExceedsVisibleFields" xml:space="preserve">
+    <value>Initializer list for {0} can only initialize the {1} field(s) with visibility at least as wide as {0} (private/internal fields are excluded from the synthesized __init).</value>
+  </data>
+  <data name="Slang_InitList_ResourceFieldMissing" xml:space="preserve">
+    <value>Resource field '{1}' ({2}) of {0} has no default value and must be provided in the initializer list.</value>
+  </data>
+  <data name="Slang_InitList_ScalarInitTooMany" xml:space="preserve">
+    <value>{0}.__init expects a single scalar argument, so an initializer list with {1} elements cannot be passed.</value>
+  </data>
+  <data name="Slang_Lambda_CapturedNotWritable" xml:space="preserve">
+    <value>Captured variable '{0}' cannot be modified inside a lambda expression.</value>
+  </data>
+  <data name="Slang_Lambda_CannotCaptureNonCopyable" xml:space="preserve">
+    <value>Cannot capture '{1}' of non-copyable type ({0}) in a lambda expression.</value>
+  </data>
+  <data name="Slang_Lambda_ReturnTypeMismatch" xml:space="preserve">
+    <value>Return types in the lambda expression do not match (integer and floating-point). Make all return values use the same type.</value>
+  </data>
+  <data name="Slang_LangDirective_MixLanguageAndVersion" xml:space="preserve">
+    <value>Cannot mix Slang #language and GLSL #version directives in the same translation unit (conflicts with {0}). Remove #version from Slang files.</value>
+  </data>
+  <data name="Slang_LangDirective_ConflictingVersion" xml:space="preserve">
+    <value>Cannot specify conflicting #language versions in the same translation unit (conflicts with {0}).</value>
+  </data>
+  <data name="Slang_LangDirective_DirectiveAtLine" xml:space="preserve">
+    <value>#{1} on line {0}</value>
+  </data>
+  <data name="Slang_LangDirective_EarlierDirective" xml:space="preserve">
+    <value>earlier #{0}</value>
+  </data>
+  <data name="Slang_LangDirective_UnknownLanguage" xml:space="preserve">
+    <value>#language only accepts a Slang version ('{0}' is not a recognized language). Write e.g. #language 2026.</value>
+  </data>
+  <data name="Slang_LangDirective_MissingVersion" xml:space="preserve">
+    <value>Specify a version for #language (such as #language 2026).</value>
+  </data>
+  <data name="Slang_LangDirective_UnknownVersion" xml:space="preserve">
+    <value>'{0}' is not a valid Slang version. Use 2018, 2025, 2026, legacy, or latest.</value>
+  </data>
+  <data name="Slang_LangDirective_VersionMustBeInt" xml:space="preserve">
+    <value>#language version must be an integer (such as #language 2026).</value>
+  </data>
+  <data name="Slang_Literal_InvalidUtf8" xml:space="preserve">
+    <value>File contains invalid UTF-8 bytes. Re-save the file as UTF-8.</value>
+  </data>
+  <data name="Slang_Literal_IntegerOverflow64" xml:space="preserve">
+    <value>Integer literal {0} is too large to fit in a 64-bit integer.</value>
+  </data>
+  <data name="Slang_Literal_TrailingBackslash" xml:space="preserve">
+    <value>Incomplete escape sequence: nothing follows '\'.</value>
+  </data>
+  <data name="Slang_Literal_InvalidBracedEscape" xml:space="preserve">
+    <value>Invalid escape sequence '{0}'. Write hexadecimal digits inside {{ }}.</value>
+  </data>
+  <data name="Slang_Literal_EscapeOverflow32" xml:space="preserve">
+    <value>Escape sequence '{0}' value does not fit in 32 bits.</value>
+  </data>
+  <data name="Slang_Literal_HexEscapeMissingDigits" xml:space="preserve">
+    <value>Escape sequence '\x' requires at least one hexadecimal digit.</value>
+  </data>
+  <data name="Slang_Literal_UnicodeEscapeDigitCount" xml:space="preserve">
+    <value>Escape sequence '\{0}' requires exactly {1} hexadecimal digits.</value>
+  </data>
+  <data name="Slang_Literal_UnknownEscape" xml:space="preserve">
+    <value>Invalid escape sequence '\{0}'.</value>
+  </data>
+  <data name="Slang_Literal_EmptyChar" xml:space="preserve">
+    <value>Empty character literal.</value>
+  </data>
+  <data name="Slang_Literal_MultiChar" xml:space="preserve">
+    <value>Character literal must contain exactly one character (use " " for a string literal).</value>
+  </data>
+  <data name="Slang_Literal_HexEscapeOutOfByte" xml:space="preserve">
+    <value>Value {1} (0x{2}) of escape sequence '{0}' in string literal does not fit in one byte (0-255).</value>
+  </data>
+  <data name="Slang_Literal_UnicodeOutOfUtf8" xml:space="preserve">
+    <value>Code point {1} (0x{2}) of escape sequence '{0}' in string literal cannot be encoded as UTF-8.</value>
+  </data>
+  <data name="Slang_MemberUse_NonStaticFieldViaType" xml:space="preserve">
+    <value>Cannot access non-static field '{1}' through type name {0}. Access it through an instance instead.</value>
+  </data>
+  <data name="Slang_MemberUse_ArrowRequiresPointer" xml:space="preserve">
+    <value>'-&gt;' can only be used on pointers ({0} is not a pointer; use '.').</value>
+  </data>
+  <data name="Slang_MemberUse_SizeofFunction" xml:space="preserve">
+    <value>sizeof expects a type or value (cannot pass function '{0}').</value>
+  </data>
+  <data name="Slang_MemberUse_SubscriptOnScalar" xml:space="preserve">
+    <value>Cannot subscript scalar value '{0}' of type {1}.</value>
+  </data>
+  <data name="Slang_MemberUse_ThisInStaticMethod" xml:space="preserve">
+    <value>Cannot use 'this' inside static method '{0}'.</value>
+  </data>
+  <data name="Slang_MemberUse_NonStaticMethodFromStatic" xml:space="preserve">
+    <value>Cannot call non-static method '{1}' from static method '{0}'.</value>
+  </data>
+  <data name="Slang_MemberUse_NonStaticFieldFromStatic" xml:space="preserve">
+    <value>Cannot access non-static field '{1}' from static method '{0}'.</value>
+  </data>
+  <data name="Slang_ModuleError_ExportImport" xml:space="preserve">
+    <value>Cannot use export with import. Use __exported import to re-export declarations from an imported module.</value>
+  </data>
+  <data name="Slang_ModuleError_ExperimentalModule" xml:space="preserve">
+    <value>{0} is an experimental module. Set slang: experimental-features to true in the configuration file if you pass -experimental-feature to slangc.</value>
+  </data>
+  <data name="Slang_ModuleError_ImportedModuleSyntaxError" xml:space="preserve">
+    <value>Cannot import module ({0}) because it contains syntax errors.</value>
+  </data>
+  <data name="Slang_MutatingCall_FromNonMutating" xml:space="preserve">
+    <value>Cannot call [mutating] method '{1}' from non-[mutating] method '{0}'.</value>
+  </data>
+  <data name="Slang_MutatingCall_ImmutableReceiver" xml:space="preserve">
+    <value>Cannot call [mutating] method '{2}' on immutable {0} '{1}'.</value>
+  </data>
+  <data name="Slang_MutatingCall_KindCBufferMember" xml:space="preserve">
+    <value>constant buffer member</value>
+  </data>
+  <data name="Slang_MutatingCall_KindUniform" xml:space="preserve">
+    <value>uniform value</value>
+  </data>
+  <data name="Slang_MutatingCall_KindNonCopyableInParam" xml:space="preserve">
+    <value>in parameter of non-copyable type ([__NonCopyableType])</value>
+  </data>
+  <data name="Slang_MutatingCall_KindWrapperValue" xml:space="preserve">
+    <value>{0} value</value>
+  </data>
+  <data name="Slang_Mutation_FieldInNonMutatingMethod" xml:space="preserve">
+    <value>Method '{0}' is not [mutating], so it cannot modify field '{1}'. Add [mutating] to the method if it should mutate state.</value>
+  </data>
+  <data name="Slang_Mutation_ReadOnlyResource" xml:space="preserve">
+    <value>'{0}' is a read-only resource ({1}); {2}. Use RW{1} if you need write access.</value>
+  </data>
+  <data name="Slang_Mutation_HowWrite" xml:space="preserve">
+    <value>its elements cannot be written to</value>
+  </data>
+  <data name="Slang_Mutation_HowAddress" xml:space="preserve">
+    <value>cannot take the address of its elements</value>
+  </data>
+  <data name="Slang_Mutation_HowInterlocked" xml:space="preserve">
+    <value>its elements cannot be modified with Interlocked intrinsics</value>
+  </data>
+  <data name="Slang_Mutation_HowOutInoutArg" xml:space="preserve">
+    <value>its elements cannot be passed as an out/inout argument to '{0}'</value>
+  </data>
+  <data name="Slang_Operator_ScalarCondNot" xml:space="preserve">
+    <value>Operand of '!' must be a scalar (found {0}).</value>
+  </data>
+  <data name="Slang_Operator_ScalarCondTernary" xml:space="preserve">
+    <value>Condition of '?:' must be a scalar (found {0}).</value>
+  </data>
+  <data name="Slang_Operator_ScalarCondKeyword" xml:space="preserve">
+    <value>Condition of '{0}' must be a scalar (found {1}).</value>
+  </data>
+  <data name="Slang_Operator_TernaryBranchMismatch" xml:space="preserve">
+    <value>Incompatible branch types in '?:' ({0}). Convert one branch to match the other.</value>
+  </data>
+  <data name="Slang_Operator_StructOperator" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to struct {1}. Define operator{2} to support it.</value>
+  </data>
+  <data name="Slang_Operator_BitwiseFloat" xml:space="preserve">
+    <value>Bitwise or shift operator '{0}' requires integer operands, but found {1}.</value>
+  </data>
+  <data name="Slang_Operator_ComplementFloat" xml:space="preserve">
+    <value>Operator '~' requires an integer operand, but found {0}.</value>
+  </data>
+  <data name="Slang_Operator_ShapeMismatch" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to {1} and {2}. Match their dimensions.</value>
+  </data>
+  <data name="Slang_Operator_ShapeMismatchMatrixMul" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to {1} and {2}. Match their dimensions (use mul for matrix multiplication).</value>
+  </data>
+  <data name="Slang_Operator_Pair" xml:space="preserve">
+    <value>{0} and {1}</value>
+  </data>
+  <data name="Slang_Operator_NonScalarNumeric" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Slang_Operator_NonScalarStruct" xml:space="preserve">
+    <value>struct {0}</value>
+  </data>
+  <data name="Slang_Operator_NonScalarResource" xml:space="preserve">
+    <value>resource type {0}</value>
+  </data>
+  <data name="Slang_Pack_EachOnNonPack" xml:space="preserve">
+    <value>Type parameter {0} is not a variadic pack (each {0}), so 'each' cannot be applied to it.</value>
+  </data>
+  <data name="Slang_Pack_NonEmptyOptional" xml:space="preserve">
+    <value>A nonempty constraint cannot be optional.</value>
+  </data>
+  <data name="Slang_Pack_FirstLastMayBeEmpty" xml:space="preserve">
+    <value>Pack {0} may be empty, so {1} cannot be used. Add a where nonempty({0}) constraint to the function.</value>
+  </data>
+  <data name="Slang_Pack_CallEmptyArgs" xml:space="preserve">
+    <value>'{0}' requires where nonempty(...), so it cannot be called with arguments that produce an empty pack.</value>
+  </data>
+  <data name="Slang_Pack_ExpandWithoutEach" xml:space="preserve">
+    <value>expand expression contains no 'each' pack to expand.</value>
+  </data>
+  <data name="Slang_Pack_EmptyTupleIntrinsic" xml:space="preserve">
+    <value>{0} cannot be used on an empty tuple.</value>
+  </data>
+  <data name="Slang_Pack_CallEmptyTypeArgsAngle" xml:space="preserve">
+    <value>'{0}' requires where nonempty(...), so it cannot be called with empty type arguments (&lt;&gt;).</value>
+  </data>
+  <data name="Slang_Pack_CountofOptional" xml:space="preserve">
+    <value>A countof(...) constraint cannot be optional.</value>
+  </data>
+  <data name="Slang_Pack_CountofMustBeLeft" xml:space="preserve">
+    <value>Write countof(...) on the left-hand side of the constraint (where countof(T) == N).</value>
+  </data>
+  <data name="Slang_Pack_CountofOperator" xml:space="preserve">
+    <value>Use '==' in a countof(...) constraint ('{0}' is not allowed).</value>
+  </data>
+  <data name="Slang_Pack_CountofNotPack" xml:space="preserve">
+    <value>{0} in a countof(...) constraint must be a variadic pack parameter of this declaration.</value>
+  </data>
+  <data name="Slang_Pack_CountofRightInvalid" xml:space="preserve">
+    <value>The right-hand side of a countof(...) constraint must be a compile-time integer constant or value parameter ('{0}(...)' is not allowed).</value>
+  </data>
+  <data name="Slang_Pack_CountofMismatch" xml:space="preserve">
+    <value>Pack length ({1}) in call to '{0}' does not match the countof(...) constraint ({2}).</value>
+  </data>
+  <data name="Slang_Pack_ForwardPackMayBeEmpty" xml:space="preserve">
+    <value>Pack {0} may be empty and cannot be passed to '{1}', which requires where nonempty(...).</value>
+  </data>
+  <data name="Slang_Pack_ForwardTrimMayBeEmpty" xml:space="preserve">
+    <value>Result of {0} may be empty and cannot be passed to '{1}', which requires where nonempty(...).</value>
+  </data>
+  <data name="Slang_Pack_ForwardEmptyTypeArgs" xml:space="preserve">
+    <value>'{0}' requires where nonempty(...), so it cannot be called with an empty type argument.</value>
+  </data>
+  <data name="Slang_Pointer_AddressOfInterface" xml:space="preserve">
+    <value>Cannot take the address of a value of interface type {0} as a pointer.</value>
+  </data>
+  <data name="Slang_Pointer_ImplicitConversion" xml:space="preserve">
+    <value>Pointers with different element types, access modes, or address spaces cannot be implicitly converted. Convert explicitly with Ptr&lt;...&gt;(p).</value>
+  </data>
+  <data name="Slang_Pointer_AddressOfReadOnlyResource" xml:space="preserve">
+    <value>Cannot take the address of an element in a read-only resource.</value>
+  </data>
+  <data name="Slang_Pointer_AddressOfLocalOnGpu" xml:space="preserve">
+    <value>Cannot take the address of local variable or parameter '{0}' on a GPU target.</value>
+  </data>
+  <data name="Slang_Pointer_WriteThroughReadOnly" xml:space="preserve">
+    <value>Cannot write through a pointer with Access::Read.</value>
+  </data>
+  <data name="Slang_Pointer_ReadOnlyToOutInout" xml:space="preserve">
+    <value>Cannot pass a dereferenced Access::Read pointer to out/inout parameter '{0}'.</value>
+  </data>
+  <data name="Slang_Removed_Always" xml:space="preserve">
+    <value>'{0}' has been removed.</value>
+  </data>
+  <data name="Slang_Removed_AlwaysWithReason" xml:space="preserve">
+    <value>'{0}' has been removed: {1}.</value>
+  </data>
+  <data name="Slang_Removed_SinceVersion" xml:space="preserve">
+    <value>'{0}' was removed in language version {1}.</value>
+  </data>
+  <data name="Slang_Removed_SinceVersionWithReason" xml:space="preserve">
+    <value>'{0}' was removed in language version {1}: {2}.</value>
+  </data>
+  <data name="Slang_Statement_SwitchLabelDirectChild" xml:space="preserve">
+    <value>{0} label must be a direct child of a switch body.</value>
+  </data>
+  <data name="Slang_Statement_NoDiscardOnVoid" xml:space="preserve">
+    <value>'{0}' returns void and cannot be marked [NoDiscard] (there is no return value to discard).</value>
+  </data>
+  <data name="Slang_Statement_NoDiscardOperator" xml:space="preserve">
+    <value>Result of [NoDiscard] operator '{0}' must not be discarded.</value>
+  </data>
+  <data name="Slang_Statement_NoDiscardFunction" xml:space="preserve">
+    <value>Return value of [NoDiscard] function '{0}' must not be discarded (assign it to a variable if intentionally unused).</value>
+  </data>
+  <data name="Slang_Statement_CyclicStaticConst" xml:space="preserve">
+    <value>Initializer of static const '{0}' depends on its own value.</value>
+  </data>
+  <data name="Slang_Unsized_FieldMustBeLast" xml:space="preserve">
+    <value>Field '{0}' of unsized type must be the last field in the struct.</value>
+  </data>
+  <data name="Slang_Unsized_NestedUnsizedStruct" xml:space="preserve">
+    <value>Struct {0} cannot contain a field of an unsized struct type. Place the unsized array directly in the outer struct.</value>
+  </data>
+  <data name="Slang_Unsized_ArraySizeDivByZero" xml:space="preserve">
+    <value>Array size expression divides by zero.</value>
+  </data>
+  <data name="Slang_Unsized_ArraySizeNegative" xml:space="preserve">
+    <value>Array size cannot be negative.</value>
+  </data>
+  <data name="Slang_Unsized_LocalUnsizedArray" xml:space="preserve">
+    <value>Local variable '{0}' cannot be an unsized array. Specify a size or provide an initializer.</value>
+  </data>
+  <data name="Slang_Unsized_LocalUnsizedStruct" xml:space="preserve">
+    <value>Local variable '{0}' has unsized struct type {1} (its last field is an unsized array).</value>
+  </data>
+  <data name="Slang_Unsized_BufferElement" xml:space="preserve">
+    <value>Unsized struct {1} cannot be used as the element type of {0}.</value>
+  </data>
+  <data name="Slang_Unsized_CountofUnsizedArray" xml:space="preserve">
+    <value>Cannot use countof on unsized array '{0}'.</value>
+  </data>
+  <data name="Slang_Unsized_CBufferUnsizedArray" xml:space="preserve">
+    <value>Constant buffer member '{0}' cannot be an unsized array.</value>
+  </data>
+  <data name="Slang_UserAttr_InvalidTarget" xml:space="preserve">
+    <value>Attribute [{0}] can only be applied to {1} ({2}).</value>
+  </data>
+  <data name="Slang_UserAttr_ArgCountExact" xml:space="preserve">
+    <value>Attribute [{0}] expects {1} argument(s), but {2} were provided.</value>
+  </data>
+  <data name="Slang_UserAttr_ArgCountRange" xml:space="preserve">
+    <value>Attribute [{0}] expects between {1} and {2} arguments, but {3} were provided.</value>
+  </data>
+  <data name="Slang_UserAttr_ArgExpectsNonString" xml:space="preserve">
+    <value>Argument {1} of attribute [{0}] initializes a field of type {2} and cannot be a string.</value>
+  </data>
+  <data name="Slang_UserAttr_ArgExpectsString" xml:space="preserve">
+    <value>Argument {1} of attribute [{0}] initializes a field of type {2} and must be a string.</value>
+  </data>
+  <data name="Slang_UserAttr_TargetStruct" xml:space="preserve">
+    <value>struct declarations</value>
+  </data>
+  <data name="Slang_UserAttr_TargetVar" xml:space="preserve">
+    <value>variables and fields</value>
+  </data>
+  <data name="Slang_UserAttr_TargetFunction" xml:space="preserve">
+    <value>functions</value>
+  </data>
+  <data name="Slang_UserAttr_TargetParam" xml:space="preserve">
+    <value>parameters</value>
+  </data>
+  <data name="Slang_DeclPlace_StructInReturnType" xml:space="preserve">
+    <value>Cannot define a struct in a function return type. Declare the struct first and refer to it by name.</value>
+  </data>
+  <data name="Slang_DeclPlace_StructInTypePos" xml:space="preserve">
+    <value>Cannot define a struct in a type position. Declare the struct first and refer to it by name.</value>
+  </data>
+  <data name="Slang_DeclPlace_ExtensionGenericDefault" xml:space="preserve">
+    <value>Generic parameters of {0} cannot have default values (parameters are determined by the extended type).</value>
+  </data>
+  <data name="Slang_DeclPlace_OperatorInExtension" xml:space="preserve">
+    <value>Operator operator{0} cannot be declared inside an extension. Declare it at global scope instead.</value>
+  </data>
+  <data name="Slang_DeclPlace_ZeroArgInit" xml:space="preserve">
+    <value>parameterless __init</value>
+  </data>
+  <data name="Slang_DeclPlace_NotAllowedInContainer" xml:space="preserve">
+    <value>{1} is not allowed inside {0}.</value>
+  </data>
+  <data name="Slang_DeclPlace_NonStaticFieldInInterface" xml:space="preserve">
+    <value>Non-static field '{0}' is not allowed in an interface. Use static const for value requirements.</value>
+  </data>
+  <data name="Slang_DeclPlace_NonStaticFieldInExtension" xml:space="preserve">
+    <value>Non-static field '{0}' is not allowed in an extension. Extensions can only add methods, static members, and types.</value>
+  </data>
+  <data name="Slang_DeclPlace_NestedFunction" xml:space="preserve">
+    <value>Cannot define nested function '{0}' inside another function.</value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerStruct" xml:space="preserve">
+    <value>a struct</value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerInterface" xml:space="preserve">
+    <value>an interface</value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerExtension" xml:space="preserve">
+    <value>an extension</value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerNamespace" xml:space="preserve">
+    <value>a namespace</value>
+  </data>
+  <data name="Slang_DeclPlace_ContainerGlobal" xml:space="preserve">
+    <value>global scope</value>
+  </data>
+  <data name="Slang_Deriv_MaybeDifferentiableOnlyInterface" xml:space="preserve">
+    <value>[MaybeDifferentiable] can only be applied to interface requirements.</value>
+  </data>
+  <data name="Slang_Deriv_TreatAsDifferentiableNotInterface" xml:space="preserve">
+    <value>[TreatAsDifferentiable] cannot be applied to interface requirements.</value>
+  </data>
+  <data name="Slang_Deriv_UndeclaredAnywhere" xml:space="preserve">
+    <value>anywhere</value>
+  </data>
+  <data name="Slang_Deriv_VectorCondInDiff" xml:space="preserve">
+    <value>Cannot use '?:' with a vector condition ({0}) inside a differentiable function. Use select(condition, trueValue, falseValue) instead.</value>
+  </data>
+  <data name="Slang_Deriv_MatrixCondInDiff" xml:space="preserve">
+    <value>Cannot use '?:' with a matrix condition ({0}) inside a differentiable function. Use select(condition, trueValue, falseValue) instead.</value>
+  </data>
+  <data name="Slang_Deriv_CudaKernelReturnVoid" xml:space="preserve">
+    <value>[CudaKernel] function '{0}' must return void ({1} is not allowed).</value>
+  </data>
+  <data name="Slang_Deriv_CudaKernelDiffParam" xml:space="preserve">
+    <value>Parameter '{0}' of differentiable [CudaKernel] function cannot have differentiable type ({1}). Mark it no_diff or pass it through TensorView.</value>
+  </data>
+  <data name="Slang_Deriv_GroupLinearThreads" xml:space="preserve">
+    <value>[numthreads] with [DerivativeGroupLinear] requires total thread count ({0}) to be a multiple of 4.</value>
+  </data>
+  <data name="Slang_Deriv_GroupQuadThreads" xml:space="preserve">
+    <value>[numthreads] with [DerivativeGroupQuad] requires x and y ({0}, {1}) to be multiples of 2.</value>
+  </data>
+  <data name="Slang_Deriv_LoopNeedsCount" xml:space="preserve">
+    <value>Cannot determine iteration count of {0} in a differentiable function. Add [MaxIters(n)] or [ForceUnroll], or use a for loop with a constant bound and constant step.</value>
+  </data>
+  <data name="Slang_Deriv_LoopWhile" xml:space="preserve">
+    <value>while loop</value>
+  </data>
+  <data name="Slang_Deriv_LoopDo" xml:space="preserve">
+    <value>do-while loop</value>
+  </data>
+  <data name="Slang_Deriv_LoopForNoConstInit" xml:space="preserve">
+    <value>for loop without a constant-initialized counter variable</value>
+  </data>
+  <data name="Slang_Deriv_LoopForNonConstCond" xml:space="preserve">
+    <value>for loop whose condition does not compare '{0}' against a constant</value>
+  </data>
+  <data name="Slang_Deriv_LoopForNonConstStep" xml:space="preserve">
+    <value>for loop that does not step '{0}' by a constant</value>
+  </data>
+  <data name="Slang_Deriv_LoopForModifiedInBody" xml:space="preserve">
+    <value>for loop that modifies '{0}' inside its body</value>
+  </data>
+  <data name="Slang_DeclForm_UnnamedEnumClass" xml:space="preserve">
+    <value>Unnamed enum class is not allowed. Give the enum a name or remove 'class'.</value>
+  </data>
+  <data name="Slang_DeclForm_EnumBaseMustBeInt" xml:space="preserve">
+    <value>Enum underlying type must be an integer type ({0} is not allowed).</value>
+  </data>
+  <data name="Slang_DeclForm_PayloadStageName" xml:space="preserve">
+    <value>Invalid stage name '{1}' in payload access qualifier {0}(...). Expected anyhit, closesthit, miss, or caller.</value>
+  </data>
+  <data name="Slang_DeclForm_TypedefVolatile" xml:space="preserve">
+    <value>volatile cannot be used on a typedef.</value>
+  </data>
+  <data name="Slang_DeclForm_VoidVariable" xml:space="preserve">
+    <value>Variable cannot have type void.</value>
+  </data>
+  <data name="Slang_DeclForm_PointerCoherent" xml:space="preserve">
+    <value>{0} cannot be applied to a pointer.</value>
+  </data>
+  <data name="Slang_DeclForm_CPointerConstexpr" xml:space="preserve">
+    <value>{0} cannot be applied to a C-style pointer.</value>
+  </data>
+  <data name="Slang_DeclForm_GroupsharedField" xml:space="preserve">
+    <value>Struct fields cannot be declared groupshared. Declare a global variable instead.</value>
+  </data>
+  <data name="Slang_DeclForm_StaticResourceInitializer" xml:space="preserve">
+    <value>Global static variable of type {0} cannot have an initializer containing a resource. Use the resource inside a function or make the variable non-static.</value>
+  </data>
+  <data name="Slang_DeclForm_GroupsharedInitializer" xml:space="preserve">
+    <value>groupshared variable '{0}' cannot have an initializer. Assign its value inside a function.</value>
+  </data>
+  <data name="Slang_DeclForm_StaticConstNeedsInitializer" xml:space="preserve">
+    <value>static const variable '{0}' requires an initializer.</value>
+  </data>
+  <data name="Slang_DeclForm_SpecConstType" xml:space="preserve">
+    <value>Specialization constant must have a scalar or enum type ({0} is not allowed).</value>
+  </data>
+  <data name="Slang_DeclForm_SpecConstStatic" xml:space="preserve">
+    <value>Specialization constant '{0}' cannot be static.</value>
+  </data>
+  <data name="Slang_DeclForm_SpecConstAndPushConstant" xml:space="preserve">
+    <value>'{0}' cannot be both a push constant and a specialization constant.</value>
+  </data>
+  <data name="Slang_DeclForm_VkLocationOnResource" xml:space="preserve">
+    <value>[[vk::location]] can only be applied to stage inputs/outputs. Use [[vk::binding(...)]] for {0}.</value>
+  </data>
+  <data name="Slang_DeclForm_ParameterBlockBindingZero" xml:space="preserve">
+    <value>ParameterBlock consumes an entire descriptor set, so binding index b in [[vk::binding(b, s)]] must be 0 (found {0}).</value>
+  </data>
+  <data name="Slang_DeclForm_BitFieldType" xml:space="preserve">
+    <value>Bit-field must have an integer type ({0} is not allowed).</value>
+  </data>
+  <data name="Slang_DeclForm_BitFieldWidth" xml:space="preserve">
+    <value>Bit-field width ({0}) exceeds the width of type {1} ({2} bits).</value>
+  </data>
+  <data name="Slang_DeclForm_NumThreadsMin" xml:space="preserve">
+    <value>[numthreads] dimensions must be at least 1.</value>
+  </data>
+  <data name="Slang_DeclForm_WaveSizeValue" xml:space="preserve">
+    <value>[WaveSize] must be a power of 2 between 4 and 128 ({0} is not allowed).</value>
+  </data>
+  <data name="Slang_DeclForm_ComGuid" xml:space="preserve">
+    <value>Invalid GUID ({0}) in [COM]. Provide 32 hexadecimal digits (hyphens allowed).</value>
+  </data>
+  <data name="Slang_DeclForm_RemovedSinceRange" xml:space="preserve">
+    <value>[RemovedSince] version ({0}) is out of the valid range (-1 to 9999).</value>
+  </data>
+  <data name="Slang_DeclForm_UnscopedEnumConflict" xml:space="preserve">
+    <value>[UnscopedEnum] conflicts with enum {0} (remove '{0}' for unscoped enumerators).</value>
+  </data>
+  <data name="Slang_DeclForm_VkOffsetOnlyFields" xml:space="preserve">
+    <value>[[vk::offset]] can only be applied to struct fields.</value>
+  </data>
+  <data name="Slang_DeclForm_BuiltinOnlyStdModule" xml:space="preserve">
+    <value>{0} can only be used inside the Slang standard library.</value>
+  </data>
+  <data name="Slang_DeclForm_DynOnTypeDecl" xml:space="preserve">
+    <value>dyn cannot be applied to {0} (use dyn on interfaces and variables of interface type).</value>
+  </data>
+  <data name="Slang_DeclForm_DynOnFunction" xml:space="preserve">
+    <value>dyn cannot be applied to a function (use dyn on interfaces and variables of interface type).</value>
+  </data>
+  <data name="Slang_Decl_ResourceInContainerDirect" xml:space="preserve">
+    <value>Cannot wrap resource type {1} in {0}.</value>
+  </data>
+  <data name="Slang_Decl_ResourceInContainerIndirect" xml:space="preserve">
+    <value>Cannot wrap {1} (which contains a resource) in {0}.</value>
+  </data>
+  <data name="Slang_Decl_InvalidTexelType" xml:space="preserve">
+    <value>Element type of {0} must be a non-bool scalar or vector ({1} is {2}).</value>
+  </data>
+  <data name="Slang_Decl_OperatorInType" xml:space="preserve">
+    <value>Operator operator{0} cannot be declared inside type {1}. Declare it at global scope with two parameters (or one for unary operators).</value>
+  </data>
+  <data name="Slang_Decl_StaticConstNotConstant" xml:space="preserve">
+    <value>Initializer of static const '{0}' must be a constant expression, but uses {1}.</value>
+  </data>
+  <data name="Slang_Decl_ClassShaderParam" xml:space="preserve">
+    <value>Class type {0} cannot be used as a shader parameter (non-static global variable '{1}'). Use a struct instead.</value>
+  </data>
+  <data name="Slang_Decl_ArrayOfNonAddressable" xml:space="preserve">
+    <value>'{0}' cannot be an array ({1}).</value>
+  </data>
+  <data name="Slang_Decl_LocalGroupshared" xml:space="preserve">
+    <value>Local variables cannot be declared groupshared. Declare it at global scope instead.</value>
+  </data>
+  <data name="Slang_Decl_ReferenceField" xml:space="preserve">
+    <value>Reference type {0}&lt;...&gt; cannot be used as a struct field. Use the value type directly instead.</value>
+  </data>
+  <data name="Slang_Decl_RefModifierOnField" xml:space="preserve">
+    <value>{0} cannot be applied to a struct field.</value>
+  </data>
+  <data name="Slang_Decl_RedeclarationFileLine" xml:space="preserve">
+    <value>{1} ({0})</value>
+  </data>
+  <data name="Slang_Decl_IntersectionOutInoutParam" xml:space="preserve">
+    <value>Parameter '{0}' of an intersection entry point cannot be out or inout. Pass intersection attributes through ReportHit.</value>
+  </data>
+  <data name="Slang_Decl_RayTracingPayloadInout" xml:space="preserve">
+    <value>Parameter '{1}' of a {0} entry point must be inout (in parameters are not allowed).</value>
+  </data>
+  <data name="Slang_Decl_TexelKindMatrix" xml:space="preserve">
+    <value>a matrix</value>
+  </data>
+  <data name="Slang_Decl_TexelKindBool" xml:space="preserve">
+    <value>a boolean</value>
+  </data>
+  <data name="Slang_Decl_TexelKindResource" xml:space="preserve">
+    <value>a resource type</value>
+  </data>
+  <data name="Slang_Decl_TexelKindStruct" xml:space="preserve">
+    <value>a struct</value>
+  </data>
+  <data name="Slang_Decl_DuplicateSingletonAttr" xml:space="preserve">
+    <value>[{0}] can only be specified once.</value>
+  </data>
+  <data name="Slang_Decl_DuplicateVisibility" xml:space="preserve">
+    <value>Only one visibility modifier is allowed ({0}).</value>
+  </data>
+  <data name="Slang_Decl_GlobalConstexprNeedsStatic" xml:space="preserve">
+    <value>Global constexpr variable '{0}' requires static (write static constexpr).</value>
+  </data>
+  <data name="Slang_Decl_FixAddStatic" xml:space="preserve">
+    <value>Add static</value>
+  </data>
+  <data name="Slang_Decl_GlobalConstNeedsStatic" xml:space="preserve">
+    <value>Global const variable '{0}' requires static (write static const). A non-static const is a uniform and cannot have an initializer.</value>
+  </data>
+  <data name="Slang_Decl_UniformWithInitializer" xml:space="preserve">
+    <value>uniform variable '{0}' cannot have an initializer; its value is provided by the application.</value>
+  </data>
+  <data name="Slang_Decl_NonConstMethodCall" xml:space="preserve">
+    <value>call to method '{0}'</value>
+  </data>
+  <data name="Slang_Decl_NonConstFunctionCall" xml:space="preserve">
+    <value>call to function '{0}'</value>
+  </data>
+  <data name="Slang_Decl_NonConstVariable" xml:space="preserve">
+    <value>non-constant '{0}'</value>
+  </data>
+  <data name="Slang_Decl_RegisterKindMismatch" xml:space="preserve">
+    <value>{0} requires a '{1}' register, but found {2}.</value>
+  </data>
+  <data name="Slang_Decl_NonAddrParameterBlock" xml:space="preserve">
+    <value>ParameterBlock is not addressable</value>
+  </data>
+  <data name="Slang_Decl_NonAddrUnsizedOfUnsized" xml:space="preserve">
+    <value>array of unsized arrays is not allowed</value>
+  </data>
+  <data name="Slang_Decl_NonAddrStructContainsPBOrUnsized" xml:space="preserve">
+    <value>struct {0} contains a ParameterBlock or unsized array</value>
+  </data>
+  <data name="Slang_Decl_NonAddrStructContainsNonArrayable" xml:space="preserve">
+    <value>struct {0} contains a type that cannot be in an array</value>
+  </data>
+  <data name="Slang_GenericDecl_ExtendInterface" xml:space="preserve">
+    <value>Cannot extend interface {0} directly. Use extension&lt;T : {0}&gt; T to extend all conforming types.</value>
+  </data>
+  <data name="Slang_GenericDecl_GenericEntryPoint" xml:space="preserve">
+    <value>Generic parameters of entry point '{0}' cannot be resolved. Set slang: generic-entry-points to true in the configuration file if you specialize them via slangc -specialize or the API.</value>
+  </data>
+  <data name="Slang_GenericDecl_WhereConstraintBuiltIn" xml:space="preserve">
+    <value>{0} is a built-in type and cannot be used as a constraint. For a value parameter, write let {1} : {0}.</value>
+  </data>
+  <data name="Slang_GenericDecl_ConstraintStruct" xml:space="preserve">
+    <value>{0} is a struct and cannot be used as a constraint. Use an interface instead.</value>
+  </data>
+  <data name="Slang_GenericDecl_UnconstrainedExtensionParam" xml:space="preserve">
+    <value>Unconstrained type parameter {0} cannot be extended. Add a constraint such as extension&lt;{0} : IFoo&gt; {0}.</value>
+  </data>
+  <data name="Slang_GenericDecl_UnusedExtensionParam" xml:space="preserve">
+    <value>Extension type parameter {0} does not appear in the extended type ({1}).</value>
+  </data>
+  <data name="Slang_GenericDecl_NotGenericFunction" xml:space="preserve">
+    <value>'{0}' is not a generic function and cannot take type arguments (&lt;...&gt;).</value>
+  </data>
+  <data name="Slang_GenericDecl_InterfaceReqInitializer" xml:space="preserve">
+    <value>Interface requirement '{0}' cannot have an initializer. Define its value on conforming types instead.</value>
+  </data>
+  <data name="Slang_GenericDecl_MissingTypeArgs" xml:space="preserve">
+    <value>Generic type {0} requires type arguments ({0}&lt;...&gt;).</value>
+  </data>
+  <data name="Slang_GenericDecl_GlobalGenericParamUsed" xml:space="preserve">
+    <value>Global generic parameter '{0}' is used in code reachable from an entry point without specialization (slangc E38207). Set slang: generic-entry-points to true in the configuration file if you specialize it via slangc -specialize or the API.</value>
+  </data>
+  <data name="Slang_GenericDecl_EmptyBufferTypeArgs" xml:space="preserve">
+    <value>{0}&lt;&gt; requires an element type (such as {0}&lt;float&gt;).</value>
+  </data>
+  <data name="Slang_GenericDecl_ArityExact" xml:space="preserve">
+    <value>Generic type {0} expects {1} type argument(s), but {2} were provided.</value>
+  </data>
+  <data name="Slang_GenericDecl_ArityAtLeast" xml:space="preserve">
+    <value>Generic type {0} expects at least {1} type argument(s), but {2} were provided.</value>
+  </data>
+  <data name="Slang_GenericDecl_ArityRange" xml:space="preserve">
+    <value>Generic type {0} expects between {1} and {2} type arguments, but {3} were provided.</value>
+  </data>
+  <data name="Slang_GenericDecl_PackGroupDivisibility" xml:space="preserve">
+    <value>Cannot evenly distribute {2} type argument(s) across the {1} variadic packs of generic type {0}.</value>
+  </data>
+  <data name="Slang_GenericDecl_BrokenDefaultTypeArg" xml:space="preserve">
+    <value>Default type argument {1} of generic type {0} references a member of an unconstrained type parameter. Provide the type argument explicitly or add a constraint.</value>
+  </data>
+  <data name="Slang_GenericDecl_ValueForTypeParam" xml:space="preserve">
+    <value>Parameter {1} of generic type {0} is a type parameter and expects a type, not a value.</value>
+  </data>
+  <data name="Slang_GenericDecl_NonEmptyNotPack" xml:space="preserve">
+    <value>nonempty(...) requires a variadic pack parameter declared with 'each' ({0} is not one).</value>
+  </data>
+  <data name="Slang_GenericDecl_NonEmptyOuterPack" xml:space="preserve">
+    <value>nonempty(...) must reference a variadic pack parameter of this declaration ({0} belongs to an outer declaration).</value>
+  </data>
+  <data name="Slang_GenericDecl_WhereLeftTrim" xml:space="preserve">
+    <value>The result of {0}(...) cannot appear on the left-hand side of a where constraint. Use a generic type parameter.</value>
+  </data>
+  <data name="Slang_GenericDecl_WhereLeftBuiltIn" xml:space="preserve">
+    <value>The left-hand side of a where constraint must be a generic type parameter ({0} is a built-in type).</value>
+  </data>
+  <data name="Slang_GenericDecl_EqualsRightConjunction" xml:space="preserve">
+    <value>An interface conjunction (&amp;) cannot appear on the right-hand side of a '==' constraint. Use a concrete type or a ':' constraint.</value>
+  </data>
+  <data name="Slang_GenericDecl_EqualsRightInterface" xml:space="preserve">
+    <value>Interface {0} cannot appear on the right-hand side of a '==' constraint. Use a concrete type or a ':' constraint.</value>
+  </data>
+  <data name="Slang_GenericDecl_ParamAfterPack" xml:space="preserve">
+    <value>Parameter {1} cannot follow variadic pack parameter {0}. Place the variadic pack last.</value>
+  </data>
+  <data name="Slang_GenericDecl_ForwardRefInDefault" xml:space="preserve">
+    <value>Default value references later parameter {0}. Declare {0} before {1}.</value>
+  </data>
+  <data name="Slang_GenericDecl_ValueParamMissingType" xml:space="preserve">
+    <value>Value parameter {0} requires a type annotation (such as let {0} : int).</value>
+  </data>
+  <data name="Slang_GenericDecl_ValueParamFloatType" xml:space="preserve">
+    <value>Value parameter cannot have type {0}. Use an integer, enum, or bool type.</value>
+  </data>
+  <data name="Slang_GenericDecl_ParamConstraintBuiltIn" xml:space="preserve">
+    <value>{0} cannot be used as a constraint. For a value parameter, write let {1} : {0}.</value>
+  </data>
+  <data name="Slang_GenericDecl_ParamConstraintBuiltInPack" xml:space="preserve">
+    <value>{0} cannot be used as a constraint. For a variadic value parameter, write let each {1} : {0}.</value>
+  </data>
+  <data name="Slang_GenericDecl_ForwardRefInConstraint" xml:space="preserve">
+    <value>Constraint references later parameter {0}. Declare {0} before {1}.</value>
+  </data>
+  <data name="Slang_Visibility_PrivateSubscript" xml:space="preserve">
+    <value>__subscript of {0} is private and cannot be accessed outside {0}.</value>
+  </data>
+  <data name="Slang_Visibility_PrivateMember" xml:space="preserve">
+    <value>'{0}' is a private member of {1} and cannot be accessed outside {1}.</value>
+  </data>
+  <data name="Slang_Visibility_NonPublicModuleDecl" xml:space="preserve">
+    <value>'{0}' is not public in module {1} and cannot be accessed from this module.</value>
+  </data>
+  <data name="Slang_Visibility_NonPublicModuleInit" xml:space="preserve">
+    <value>__init of {0} is not public in module {1} and cannot be called from this module.</value>
+  </data>
+  <data name="Slang_Visibility_NonPublicModuleMember" xml:space="preserve">
+    <value>'{0}' is not a public member of {2} in module {1} and cannot be accessed from this module.</value>
+  </data>
+  <data name="Slang_Visibility_NonPublicModuleNestedDecl" xml:space="preserve">
+    <value>'{0}' is not a public declaration of {2} in module {1} and cannot be accessed from this module.</value>
+  </data>
+  <data name="Slang_Visibility_PublicFuncReturnNotPublic" xml:space="preserve">
+    <value>Return type {1} of public function '{0}' is not public.</value>
+  </data>
+  <data name="Slang_Visibility_PublicFuncParamNotPublic" xml:space="preserve">
+    <value>Parameter type {1} of public function '{0}' is not public.</value>
+  </data>
+  <data name="Slang_Visibility_TopLevelCannotBePrivate" xml:space="preserve">
+    <value>'{0}' is not a type member and cannot be declared private.</value>
+  </data>
+  <data name="Slang_Visibility_GlobalVarCannotBePrivate" xml:space="preserve">
+    <value>Global variables are not type members and cannot be declared private.</value>
+  </data>
+  <data name="Slang_Visibility_PublicVarTypeNotPublic" xml:space="preserve">
+    <value>Type {0} of public variable is not public.</value>
+  </data>
+  <data name="Slang_Visibility_PublicTypealiasNotPublic" xml:space="preserve">
+    <value>Target type {0} of public typealias is not public.</value>
+  </data>
+  <data name="Slang_Visibility_PublicPropertyTypeNotPublic" xml:space="preserve">
+    <value>Type {1} of public property '{0}' is not public.</value>
+  </data>
+  <data name="Slang_Visibility_PublicMemberInNonPublicParent" xml:space="preserve">
+    <value>Member '{0}' is declared public, but enclosing type {1} is not public. A member cannot be more visible than its enclosing declaration.</value>
+  </data>
+  <data name="Slang_Visibility_PublicFieldTypeNotPublic" xml:space="preserve">
+    <value>Type {1} of public field '{0}' is not public.</value>
+  </data>
+  <data name="Slang_Visibility_PublicStructExposesNonPublic" xml:space="preserve">
+    <value>A public member of public type {0} exposes a non-public type.</value>
+  </data>
+  <data name="Slang_Visibility_FallbackType" xml:space="preserve">
+    <value>the target type</value>
+  </data>
+  <data name="Slang_Visibility_PublicMemberInNonPublicExtension" xml:space="preserve">
+    <value>Member '{0}' is declared public, but the extension of {1} is not public. A member cannot be more visible than its enclosing declaration.</value>
+  </data>
+  <data name="Slang_Conformance_NotConforming" xml:space="preserve">
+    <value>{0} does not conform to interface {1} and cannot be used for type parameter {3} of {2}. Add {1} to the inheritance list of {0} or via extension {0} : {1}.</value>
+  </data>
+  <data name="Slang_Conformance_TypeParamConstraintMissing" xml:space="preserve">
+    <value>Constraints on type parameter {0} do not imply interface {1}, so it cannot be passed for type parameter {3} of {2}. Add where {0} : {1} (where optional is not sufficient).</value>
+  </data>
+  <data name="Slang_Conformance_CannotSpecializeInterfaceArg" xml:space="preserve">
+    <value>Cannot specialize type parameter {2} of {1} with interface type {0}. Pass a value of a concrete type instead.</value>
+  </data>
+  <data name="Slang_Conformance_ConflictSize" xml:space="preserve">
+    <value>Conflicting sizes ({2} and {3}) inferred for parameter {1} of {0}.</value>
+  </data>
+  <data name="Slang_Conformance_ConflictType" xml:space="preserve">
+    <value>Conflicting types ({2} and {3}) inferred for parameter {1} of {0}.</value>
+  </data>
+  <data name="Slang_Conformance_WhereTypesNotEqual" xml:space="preserve">
+    <value>{0} and {1} are different types, violating constraint where {0} == {1} on {2}.</value>
+  </data>
+  <data name="Slang_Conformance_WhereParamEquals" xml:space="preserve">
+    <value>{0} is not {1}, violating constraint where {3} == {1} on {2}.</value>
+  </data>
+  <data name="Slang_Conformance_WhereConvertible" xml:space="preserve">
+    <value>Struct {0} is not convertible to {1}, violating constraint where {1}({3}) on {2}.</value>
+  </data>
+  <data name="Slang_Conformance_WhereHasDiffTypeInfo" xml:space="preserve">
+    <value>Struct {0} does not conform to IDifferentiable, violating constraint where __hasDiffTypeInfo({2}) on {1}.</value>
+  </data>
+  <data name="Slang_Conformance_AssocNotConforming" xml:space="preserve">
+    <value>{0}.{1} ({2}) does not conform to interface {3}, violating constraint where {5}.{1} : {3} on {4}.</value>
+  </data>
+  <data name="Slang_Conformance_AssocNotEqual" xml:space="preserve">
+    <value>{0}.{1} is {2}, violating constraint where {4}.{1} == {5} on {3}.</value>
+  </data>
+  <data name="Slang_Conformance_AssocExternUndetermined" xml:space="preserve">
+    <value>Associated type {1} of extern struct {0} is unknown, violating constraint where {3}.{1} == {4} on {2}.</value>
+  </data>
+  <data name="Slang_Conformance_FuncReturnVectorNotInferred" xml:space="preserve">
+    <value>Cannot infer type parameter {1} of {0} from arguments (argument function returns {2}, which is not vector&lt;..., {1}&gt;). Specify type arguments explicitly as {0}&lt;...&gt;(...) or pass a function returning a vector.</value>
+  </data>
+  <data name="Slang_Conformance_TypeParamNotInferred" xml:space="preserve">
+    <value>Cannot infer type parameter {1} of {0} from arguments. Specify type arguments explicitly as {0}&lt;...&gt;(...).</value>
+  </data>
+  <data name="Slang_Conformance_ConcreteForOutInterface" xml:space="preserve">
+    <value>Cannot pass a concrete type value to {0} parameter of interface type {2}. Pass an interface value, or make the parameter generic with T {1} and where T : {2}.</value>
+  </data>
+  <data name="Slang_Conformance_ExceedsAnyValueSize" xml:space="preserve">
+    <value>Size of {0} ({1} bytes) exceeds interface [anyValueSize({2})].</value>
+  </data>
+  <data name="Slang_Conformance_RecursiveStaticConst" xml:space="preserve">
+    <value>static const initializer recursively references another specialization of {0} without a base case, causing infinite evaluation.</value>
+  </data>
+  <data name="Slang_Conformance_AssocConstraintMissing" xml:space="preserve">
+    <value>Constraints on associated type {0} do not imply interface {1}, so it cannot be used for type parameter {3} of {2}. Declare associatedtype {0} : {1}.</value>
+  </data>
+  <data name="Slang_Conformance_ThisConstraintViolated" xml:space="preserve">
+    <value>{0}.{1} is {2}, violating __constraint {1} == This on interface {3} ({1} must be {0}).</value>
+  </data>
+  <data name="Slang_Conformance_NoMatchingGenericOverload" xml:space="preserve">
+    <value>{1} does not satisfy any overload's type parameter constraints ({0}).</value>
+  </data>
+  <data name="Slang_Conformance_LoadInterfaceType" xml:space="preserve">
+    <value>Cannot specialize Load with interface type {0}. Load a concrete type instead.</value>
+  </data>
+  <data name="Slang_Conformance_MethodExplicitInterfaceArg" xml:space="preserve">
+    <value>Cannot specialize type parameter of {1} with interface type {0}. Pass a concrete type instead.</value>
+  </data>
+  <data name="Slang_Conformance_MethodExistentialArg" xml:space="preserve">
+    <value>Cannot specialize type parameter of {1} with a value of interface type {0}. Pass a value of a concrete type instead.</value>
+  </data>
+  <data name="Slang_Conformance_ExtensionMethodOnExistential" xml:space="preserve">
+    <value>Cannot call extension method {0} on a value of interface type {1} (cannot specialize generic receiver). Call it on a concrete type value instead.</value>
+  </data>
+  <data name="Slang_Conformance_FuncExistentialAssocArg" xml:space="preserve">
+    <value>Cannot specialize type parameter {1} of {0} with a value of an existential associated type (returned by a method on an interface value).</value>
+  </data>
+  <data name="Slang_Conformance_FuncExistentialArg" xml:space="preserve">
+    <value>Cannot specialize type parameter {2} of {1} with a value of existential interface type {0}. Pass a value of a concrete type instead.</value>
+  </data>
+  <data name="Slang_TypeDecl_OperatorOnUnconstrainedGeneric" xml:space="preserve">
+    <value>Operator {1} cannot be applied to unconstrained generic type {0}. Add a constraint such as IArithmetic to {0}.</value>
+  </data>
+  <data name="Slang_TypeDecl_CyclicStructValue" xml:space="preserve">
+    <value>Struct {0} recursively contains itself by value through its fields. Use a pointer or remove the cyclic field.</value>
+  </data>
+  <data name="Slang_TypeDecl_ReadOnlyPropertyWrite" xml:space="preserve">
+    <value>Property '{0}' only defines get and cannot be written to. Add a set accessor.</value>
+  </data>
+  <data name="Slang_TypeDecl_ClassRequiresNew" xml:space="preserve">
+    <value>Instances of class {0} must be constructed with new (new {0}(...)).</value>
+  </data>
+  <data name="Slang_TypeDecl_FixAddNew" xml:space="preserve">
+    <value>Add new</value>
+  </data>
+  <data name="Slang_TypeDecl_SubscriptMissingReturnArrow" xml:space="preserve">
+    <value>__subscript must declare its return type with '-&gt;' (such as __subscript(int i) -&gt; float).</value>
+  </data>
+  <data name="Slang_TypeDecl_AsRightInterface" xml:space="preserve">
+    <value>Interface {0} cannot be used on the right-hand side of 'as'. Assign the value to a variable of the interface type instead.</value>
+  </data>
+  <data name="Slang_TypeDecl_IsOnUnconstrainedGeneric" xml:space="preserve">
+    <value>Cannot test interface conformance ({0}) with 'is' on an unconstrained generic type.</value>
+  </data>
+  <data name="Slang_TypeDecl_IsAsUnrelatedConcrete" xml:space="preserve">
+    <value>'{0}' cannot be used between unrelated concrete types ({1} and {2}); at least one must be an interface type.</value>
+  </data>
+  <data name="Slang_TypeDecl_ComInterfaceAssocType" xml:space="preserve">
+    <value>A [COM] interface cannot declare an associatedtype requirement.</value>
+  </data>
+  <data name="Slang_TypeDecl_StructCannotConformCom" xml:space="preserve">
+    <value>A struct cannot conform to [COM] interface {0}. Declare it as a class instead.</value>
+  </data>
+  <data name="Slang_TypeDecl_DerivedComNeedsCom" xml:space="preserve">
+    <value>Interface {1} inherits from [COM] interface {0} and must also be marked [COM].</value>
+  </data>
+  <data name="Slang_TypeDecl_OverrideInInterface" xml:space="preserve">
+    <value>override cannot be used on an interface requirement.</value>
+  </data>
+  <data name="Slang_TypeDecl_InitBodyInInterface" xml:space="preserve">
+    <value>An interface __init requirement cannot have a body.</value>
+  </data>
+  <data name="Slang_TypeDecl_InterfacePartialAccessorDefault" xml:space="preserve">
+    <value>When providing default implementations for interface {0} accessors, all accessors must have bodies ({1} has no body).</value>
+  </data>
+  <data name="Slang_TypeDecl_InterfacePropertyBodyNotAllowed" xml:space="preserve">
+    <value>Interface {0} requirement ({1}) cannot have a body.</value>
+  </data>
+  <data name="Slang_TypeDecl_CapabilityNotAllowed" xml:space="preserve">
+    <value>'{0}' uses capability {1}, which is not permitted by the interface requirement (only {2} allowed).</value>
+  </data>
+  <data name="Slang_TypeDecl_ClassInheritsStruct" xml:space="preserve">
+    <value>A class can only inherit from a class or interface ({0} is a struct).</value>
+  </data>
+  <data name="Slang_TypeDecl_StructInheritsClass" xml:space="preserve">
+    <value>A struct cannot inherit from class {0}.</value>
+  </data>
+  <data name="Slang_TypeDecl_StructInheritsNonInterface2026" xml:space="preserve">
+    <value>In #lang 2026, a struct cannot inherit from non-interface type {0}.</value>
+  </data>
+  <data name="Slang_TypeDecl_MultipleBaseStructs" xml:space="preserve">
+    <value>A struct can inherit from at most one struct ({0} is a second base struct).</value>
+  </data>
+  <data name="Slang_TypeDecl_BaseStructMustBeFirst" xml:space="preserve">
+    <value>Base struct {0} must appear first in the inheritance list.</value>
+  </data>
+  <data name="Slang_TypeDecl_AccessorParamsOnlySet" xml:space="preserve">
+    <value>{0} cannot have parameters (only set accepts a parameter).</value>
+  </data>
+  <data name="Slang_TypeDecl_SetSingleParam" xml:space="preserve">
+    <value>set accessor can only take one parameter.</value>
+  </data>
+  <data name="Slang_TypeDecl_AccessorParamNeedsType" xml:space="preserve">
+    <value>Parameter '{0}' requires a type annotation (such as set(float v) or set(v : float)).</value>
+  </data>
+  <data name="Slang_TypeDecl_SetParamTypeMismatch" xml:space="preserve">
+    <value>set parameter type ({0}) does not match property type ({1}).</value>
+  </data>
+  <data name="Slang_TypeDecl_MissingInterfaceReq" xml:space="preserve">
+    <value>{0} does not implement interface requirement '{1}'.</value>
+  </data>
+  <data name="Slang_TypeDecl_MutatingMismatch" xml:space="preserve">
+    <value>Interface requirement '{0}' is not [mutating] and cannot be satisfied by a [mutating] method.</value>
+  </data>
+  <data name="Slang_TypeDecl_StaticReqMismatch" xml:space="preserve">
+    <value>Interface requirement '{0}' is static and cannot be satisfied by a non-static method.</value>
+  </data>
+  <data name="Slang_TypeDecl_NonStaticReqMismatch" xml:space="preserve">
+    <value>Interface requirement '{0}' is not static and cannot be satisfied by a static method.</value>
+  </data>
+  <data name="Slang_TypeDecl_ThrowsMismatch" xml:space="preserve">
+    <value>Interface requirement '{0}' is not declared throws and cannot be satisfied by a throws method.</value>
+  </data>
+  <data name="Slang_TypeDecl_NonEmptyMismatch" xml:space="preserve">
+    <value>where nonempty(...) constraints do not match interface requirement '{0}'. Match the requirement's constraints.</value>
+  </data>
+  <data name="Slang_TypeDecl_StrongerConstraint" xml:space="preserve">
+    <value>Implementation adds constraint ({1}) not present on interface requirement '{0}'. An implementation cannot require stronger constraints.</value>
+  </data>
+  <data name="Slang_TypeDecl_OverrideNoBase" xml:space="preserve">
+    <value>No matching base method (with the same name and parameter count) found for override '{0}'.</value>
+  </data>
+  <data name="Slang_TypeDecl_MissingOverride" xml:space="preserve">
+    <value>'{0}' replaces a default interface implementation and must be marked override.</value>
+  </data>
+  <data name="Slang_TypeDecl_FixAddOverride" xml:space="preserve">
+    <value>Add override</value>
+  </data>
+</root>

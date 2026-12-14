@@ -597,7 +597,7 @@ internal sealed partial class GlslRequirements
             case "subroutine":
                 SpvRemoved(at, "subroutine");
                 GlobalCheck(at, global, "subroutine");
-                Report(GlslRuleDescriptors.NotAvailable, at, "'subroutine' は glslang がまだ実装していないので、コンパイルの誤りになります。");
+                Report(GlslRuleDescriptors.NotAvailable, at, SR.GlslB_KwSubroutineUnimplemented);
                 break;
 
             case "taskPayloadSharedEXT":
@@ -720,7 +720,7 @@ internal sealed partial class GlslRequirements
     {
         if (!global)
         {
-            Report(GlslRuleDescriptors.QualifierNotAllowed, at, $"'{feature}' は関数の中に書けません。関数の外の宣言にだけ付けられます。");
+            Report(GlslRuleDescriptors.QualifierNotAllowed, at, SR.FormatGlslB_KwGlobalScopeOnly(feature));
         }
     }
 
@@ -733,7 +733,7 @@ internal sealed partial class GlslRequirements
     {
         if ((Profile & profiles) != 0 && Version >= removedVersion)
         {
-            Report(GlslRuleDescriptors.NotAvailable, at, $"'{feature}' は {DescribeProfile()} の #version {removedVersion} で取り除かれました。");
+            Report(GlslRuleDescriptors.NotAvailable, at, SR.FormatGlslB_KwRemovedInVersion(feature, DescribeProfile(), removedVersion));
         }
     }
 
@@ -744,7 +744,7 @@ internal sealed partial class GlslRequirements
     {
         if (SpirvVersion > 0)
         {
-            Report(GlslRuleDescriptors.NotAvailable, at, $"'{feature}' は SPIR-V を作るときには使用できません。");
+            Report(GlslRuleDescriptors.NotAvailable, at, SR.FormatGlslB_KwSpvRemoved(feature));
         }
     }
 
@@ -755,7 +755,7 @@ internal sealed partial class GlslRequirements
     {
         if (Vulkan == true)
         {
-            Report(GlslRuleDescriptors.NotAvailable, at, $"'{feature}' は Vulkan 向けの GLSL では使用できません。");
+            Report(GlslRuleDescriptors.NotAvailable, at, SR.FormatGlslB_KwVulkanRemoved(feature));
         }
     }
 
@@ -766,7 +766,7 @@ internal sealed partial class GlslRequirements
     {
         if (Vulkan == false)
         {
-            Report(GlslRuleDescriptors.NotAvailable, at, $"'{feature}' は Vulkan 向けの GLSL でだけ使用できます。設定ファイルの glsl: target が Vulkan か確認してください。");
+            Report(GlslRuleDescriptors.NotAvailable, at, SR.FormatGlslB_KwVulkanRequired(feature));
         }
     }
 
@@ -777,7 +777,7 @@ internal sealed partial class GlslRequirements
     {
         if (SpirvVersion == 0)
         {
-            Report(GlslRuleDescriptors.NotAvailable, at, $"'{feature}' は SPIR-V を作るときにだけ使用できます。");
+            Report(GlslRuleDescriptors.NotAvailable, at, SR.FormatGlslB_KwSpvRequired(feature));
         }
     }
 
@@ -875,7 +875,7 @@ internal sealed partial class GlslRequirements
             return;
         }
 
-        const string feature = "配列の配列";
+        string feature = SR.GlslB_FeatureArraysOfArrays;
         RequireProfile(at, GlslProfileMask.Es | GlslProfileMask.Core | GlslProfileMask.Compatibility, feature);
         ProfileRequires(at, GlslProfileMask.Es, 310, [], feature);
         ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 430, [], feature);

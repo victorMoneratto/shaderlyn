@@ -124,9 +124,9 @@ internal sealed class GlslCallLocationAnalyzer : SemanticRuleAnalyzer
         {
             InvocationExpressionSyntax { Target: IdentifierExpressionSyntax function } call
                 when !ReferenceEquals(call.Target, node) && !compilation.GetFunctionDeclarations(function.Name, program).IsEmpty
-                => "利用者の関数の実引数",
-            ConditionalExpressionSyntax conditional when !ReferenceEquals(conditional.Condition, node) => "?: の枝",
-            BinaryExpressionSyntax { OperatorToken.Text: "," } => "カンマの演算子の項",
+                => SR.GlslA_CallLoc_PlaceUserFunctionArg,
+            ConditionalExpressionSyntax conditional when !ReferenceEquals(conditional.Condition, node) => SR.GlslA_CallLoc_PlaceTernaryBranch,
+            BinaryExpressionSyntax { OperatorToken.Text: "," } => SR.GlslA_CallLoc_PlaceCommaOperand,
             _ => null,
         };
 
@@ -136,7 +136,7 @@ internal sealed class GlslCallLocationAnalyzer : SemanticRuleAnalyzer
                 GlslRuleDescriptors.CallNotAllowedHere,
                 callee.Identifier,
                 callee.Name,
-                $"使用する場所 (組み込み関数の実引数など) に直接書かなければなりません。{place}には書けません");
+                SR.FormatGlslA_CallLoc_SamplerDirectUse(place));
         }
     }
 
@@ -150,25 +150,25 @@ internal sealed class GlslCallLocationAnalyzer : SemanticRuleAnalyzer
             .OfType<ReturnStatementSyntax>()
             .Any(r => r.Expression is null && r.Span.End <= callee.Span.Start);
 
-        string? problem = callee.Name == Barrier && nested ? "流れを分ける文 (if・ループ・switch・?:) の中では呼べません"
-            : !inMain ? "main の中でしか呼べません"
-            : afterReturn ? "main の return の後では呼べません"
-            : nested ? "流れを分ける文 (if・ループ・switch・?:) の中では呼べません"
+        string? problem = callee.Name == Barrier && nested ? SR.GlslA_CallLoc_NotInFlowControl
+            : !inMain ? SR.GlslA_CallLoc_OnlyInMain
+            : afterReturn ? SR.GlslA_CallLoc_NotAfterReturn
+            : nested ? SR.GlslA_CallLoc_NotInFlowControl
             : null;
 
         // 呼んだ回数は、場所の誤りがあっても数える (glslang と同じ)。
         switch (callee.Name)
         {
             case BeginInterlock:
-                problem ??= state.BeginCount > 0 ? "1 回しか呼べません"
-                    : state.EndCount > 0 ? "endInvocationInterlockARB() より前に呼ばなければなりません"
+                problem ??= state.BeginCount > 0 ? SR.GlslA_CallLoc_OnlyOnce
+                    : state.EndCount > 0 ? SR.GlslA_CallLoc_BeginBeforeEnd
                     : null;
                 state.BeginCount++;
                 break;
 
             case EndInterlock:
-                problem ??= state.EndCount > 0 ? "1 回しか呼べません"
-                    : state.BeginCount == 0 ? "beginInvocationInterlockARB() の後で呼ばなければなりません"
+                problem ??= state.EndCount > 0 ? SR.GlslA_CallLoc_OnlyOnce
+                    : state.BeginCount == 0 ? SR.GlslA_CallLoc_EndAfterBegin
                     : null;
                 state.EndCount++;
                 break;

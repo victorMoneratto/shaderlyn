@@ -74,7 +74,7 @@ internal sealed class GlslStringArgumentAnalyzer : SemanticRuleAnalyzer
                 case InvocationExpressionSyntax { Target: IdentifierExpressionSyntax callee } constructor
                     when compilation.TypeSystem.ForTree(program.Tree) is GlslTypeSystem types && types.TryDescribeNumeric(callee.Name, out _)
                          && constructor.ArgumentExpressions.Any(a => a is LiteralExpressionSyntax { Token.Kind: ShaderSyntaxKind.StringLiteralToken }):
-                    requirement.Report(GlslRuleDescriptors.NoMatchingBuiltin, callee.Identifier, callee.Name, "文字列");
+                    requirement.Report(GlslRuleDescriptors.NoMatchingBuiltin, callee.Identifier, callee.Name, SR.GlslB_TypeString);
                     break;
 
                 default:
@@ -89,7 +89,7 @@ internal sealed class GlslStringArgumentAnalyzer : SemanticRuleAnalyzer
         // abortEXT() は実引数を省ける。
         if (arguments is not [LiteralExpressionSyntax { Token.Kind: ShaderSyntaxKind.StringLiteralToken }, ..] && !(callee.Name == "abortEXT" && arguments.Length == 0))
         {
-            requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, callee.Identifier, callee.Name, 1, "文字列のリテラルでなければなりません (括弧で囲んだものと、定数の変数は書けません)");
+            requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, callee.Identifier, callee.Name, 1, SR.GlslB_StringFirstArgLiteralRequired);
             return;
         }
 
@@ -102,10 +102,10 @@ internal sealed class GlslStringArgumentAnalyzer : SemanticRuleAnalyzer
         {
             string? problem = arguments[i] switch
             {
-                LiteralExpressionSyntax { Token.Kind: ShaderSyntaxKind.StringLiteralToken } => "文字列にできません。文字列は 1 つ目の実引数にだけ書けます",
-                _ when TypeOf(binder, arguments[i]) is { } type && IsOpaque(type) => $"不透明な型 ({type}) にできません",
-                _ when IsUnsizedArray(arguments[i]) => "大きさの決まっていない配列にできません",
-                _ when ContainsBool(binder, program, arguments[i]) => "bool を含む構造体と配列にできません",
+                LiteralExpressionSyntax { Token.Kind: ShaderSyntaxKind.StringLiteralToken } => SR.GlslB_AbortArgNotString,
+                _ when TypeOf(binder, arguments[i]) is { } type && IsOpaque(type) => SR.FormatGlslB_AbortArgNotOpaque(type),
+                _ when IsUnsizedArray(arguments[i]) => SR.GlslB_AbortArgNotUnsizedArray,
+                _ when ContainsBool(binder, program, arguments[i]) => SR.GlslB_AbortArgNotBoolAggregate,
                 _ => null,
             };
 
@@ -132,12 +132,12 @@ internal sealed class GlslStringArgumentAnalyzer : SemanticRuleAnalyzer
             {
                 if (i + 2 >= literal.Length - 1 || !char.IsAsciiHexDigit(literal[i + 2]))
                 {
-                    return "\\x の後には 16 進数の桁が必要です";
+                    return SR.GlslB_StringEscapeHexRequired;
                 }
             }
             else if (next is not ('\\' or '"' or '\'' or '?' or 'a' or 'b' or 'f' or 'n' or 'r' or 't' or 'v') && next is not (>= '0' and <= '7'))
             {
-                return $"知らないエスケープ (\\{next}) です";
+                return SR.FormatGlslB_StringEscapeUnknown(next);
             }
 
             i++;

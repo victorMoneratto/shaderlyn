@@ -102,7 +102,7 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
                 switch (node)
                 {
                     case EnumDeclarationSyntax { ScopeKeyword: { } scope, NameToken: null }:
-                        Report(SlangRuleDescriptors.DeclarationNotAllowed, scope, "名前が存在しない enum class は書けません。名前を付けるか、class を外してください。");
+                        Report(SlangRuleDescriptors.DeclarationNotAllowed, scope, SR.Slang_DeclForm_UnnamedEnumClass);
                         break;
 
                     case EnumDeclarationSyntax enumeration
@@ -110,7 +110,7 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
                              && types.TryDescribeNumeric(tag.Text, out ShaderNumericShape shape)
                              && !SlangConstants.IsIntegerType(tag.Text)
                              && (shape.Kind != ShaderNumericKind.Scalar || !SlangConstants.IsIntegerType(shape.BaseName)):
-                        Report(SlangRuleDescriptors.InvalidDeclarationType, tag, $"列挙型の基の型は整数でなければなりません ({tag.Text} は使用できません)。");
+                        Report(SlangRuleDescriptors.InvalidDeclarationType, tag, SR.FormatSlang_DeclForm_EnumBaseMustBeInt(tag.Text));
                         break;
 
                     // 関数の仮引数 (エントリポイントの uniform の仮引数) の [[vk::binding]]・[[vk::location]]。
@@ -123,13 +123,13 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
                         foreach (ShaderSyntaxToken stage in access.ArgumentTokens.Where(t => t.Kind == ShaderSyntaxKind.IdentifierToken && t.Text is not ("anyhit" or "closesthit" or "miss" or "caller")))
                         {
                             Report(SlangRuleDescriptors.InvalidAttributeValue, stage,
-                                $"ペイロードのアクセス修飾子 {access.Name}(…) のステージ名 '{stage.Text}' は使用できません。anyhit・closesthit・miss・caller のどれかを書いてください。");
+                                SR.FormatSlang_DeclForm_PayloadStageName(access.Name, stage.Text));
                         }
 
                         break;
 
                     case TypedefDeclarationSyntax typedef when typedef.Tokens.FirstOrDefault(t => t.Text == "volatile") is { } volatileToken:
-                        Report(SlangRuleDescriptors.ModifierNotAllowed, volatileToken, "typedef に volatile は書けません。");
+                        Report(SlangRuleDescriptors.ModifierNotAllowed, volatileToken, SR.Slang_DeclForm_TypedefVolatile);
                         break;
 
                     case VariableDeclarationSyntax declaration:
@@ -160,25 +160,25 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
 
         if ((local || global || field) && type.Name == "void" && !type.IsPointer && type.NestedTypeTokens.IsDefaultOrEmpty)
         {
-            report(SlangRuleDescriptors.InvalidDeclarationType, type.NameToken, "変数の型に void は使用できません。");
+            report(SlangRuleDescriptors.InvalidDeclarationType, type.NameToken, SR.Slang_DeclForm_VoidVariable);
         }
 
         if (type.IsPointer || type.NameToken.Text == "Ptr")
         {
             if (modifiers.FirstOrDefault(t => t.Text is "coherent" or "globallycoherent") is { } coherent)
             {
-                report(SlangRuleDescriptors.ModifierNotAllowed, coherent, $"ポインターに {coherent.Text} は書けません。");
+                report(SlangRuleDescriptors.ModifierNotAllowed, coherent, SR.FormatSlang_DeclForm_PointerCoherent(coherent.Text));
             }
 
             if (type.IsPointer && modifiers.FirstOrDefault(t => t.Text is "constexpr") is { } constant)
             {
-                report(SlangRuleDescriptors.ModifierNotAllowed, constant, $"C の書き方のポインターに {constant.Text} は書けません。");
+                report(SlangRuleDescriptors.ModifierNotAllowed, constant, SR.FormatSlang_DeclForm_CPointerConstexpr(constant.Text));
             }
         }
 
         if (field && !isStatic && modifiers.FirstOrDefault(t => t.Text == "groupshared") is { } sharedField)
         {
-            report(SlangRuleDescriptors.ModifierNotAllowed, sharedField, "構造体のフィールドに groupshared は書けません。関数の外の変数にしてください。");
+            report(SlangRuleDescriptors.ModifierNotAllowed, sharedField, SR.Slang_DeclForm_GroupsharedField);
         }
 
         // 関数の外の static の資源 (と資源を持つ構造体) の初期値 (E30076)。資源は定数のように作れない。
@@ -186,14 +186,14 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
             && (IsResourceName(type.NameToken.Text) || resourceStructs.Contains(type.NameToken.Text)))
         {
             report(SlangRuleDescriptors.ModifierNotAllowed, declaration.Variables.First(v => v.Initializer is not null).NameToken,
-                $"関数の外の static の変数 ({type.NameToken.Text}) に、資源を含む初期値は書けません。資源は関数の中で使用するか、static でない変数にしてください。");
+                SR.FormatSlang_DeclForm_StaticResourceInitializer(type.NameToken.Text));
         }
 
         if (modifiers.Any(t => t.Text == "groupshared"))
         {
             foreach (VariableDeclaratorSyntax variable in declaration.Variables.Where(v => v.Initializer is not null))
             {
-                report(SlangRuleDescriptors.ModifierNotAllowed, variable.NameToken, $"groupshared の '{variable.Name}' に初期値は書けません。値は関数の中で入れてください。");
+                report(SlangRuleDescriptors.ModifierNotAllowed, variable.NameToken, SR.FormatSlang_DeclForm_GroupsharedInitializer(variable.Name));
             }
         }
 
@@ -201,7 +201,7 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
         {
             foreach (VariableDeclaratorSyntax variable in declaration.Variables.Where(v => v.Initializer is null))
             {
-                report(SlangRuleDescriptors.StaticConstWithoutInitializer, variable.NameToken, $"static const の '{variable.Name}' には初期値が必要です。");
+                report(SlangRuleDescriptors.StaticConstWithoutInitializer, variable.NameToken, SR.FormatSlang_DeclForm_StaticConstNeedsInitializer(variable.Name));
             }
         }
 
@@ -225,18 +225,18 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
 
             if (!scalar && !type.IsPointer)
             {
-                report(SlangRuleDescriptors.InvalidDeclarationType, specialization, $"特殊化定数の型は、スカラーか列挙型でなければなりません ({type.Name} は使用できません)。");
+                report(SlangRuleDescriptors.InvalidDeclarationType, specialization, SR.FormatSlang_DeclForm_SpecConstType(type.Name));
             }
 
             foreach (VariableDeclaratorSyntax variable in declaration.Variables)
             {
                 if (isStatic)
                 {
-                    report(SlangRuleDescriptors.ModifierNotAllowed, variable.NameToken, $"特殊化定数の '{variable.Name}' は static にできません。");
+                    report(SlangRuleDescriptors.ModifierNotAllowed, variable.NameToken, SR.FormatSlang_DeclForm_SpecConstStatic(variable.Name));
                 }
                 else if (attributes.Any(a => a.Text == "push_constant"))
                 {
-                    report(SlangRuleDescriptors.ModifierNotAllowed, variable.NameToken, $"'{variable.Name}' を push constant と特殊化定数の両方にはできません。");
+                    report(SlangRuleDescriptors.ModifierNotAllowed, variable.NameToken, SR.FormatSlang_DeclForm_SpecConstAndPushConstant(variable.Name));
                 }
             }
         }
@@ -274,7 +274,7 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
             if (attribute.Text == "location" && resource)
             {
                 report(SlangRuleDescriptors.ModifierNotAllowed, attribute,
-                    $"[[vk::location]] は入出力にだけ書けます。{type.NameToken.Text} の配置は [[vk::binding(…)]] で書いてください。");
+                    SR.FormatSlang_DeclForm_VkLocationOnResource(type.NameToken.Text));
             }
 
             // [[vk::binding(2, 1)]] の 2。
@@ -283,7 +283,7 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
                 && tokens[at + 2].Kind == ShaderSyntaxKind.NumericLiteralToken && tokens[at + 2].Text != "0")
             {
                 report(SlangRuleDescriptors.InvalidAttributeValue, attribute,
-                    $"ParameterBlock は記述子のセットを丸ごと使うので、[[vk::binding(b, s)]] の b は 0 にしてください ({tokens[at + 2].Text} が書かれています)。");
+                    SR.FormatSlang_DeclForm_ParameterBlockBindingZero(tokens[at + 2].Text));
             }
         }
     }
@@ -322,7 +322,7 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
 
         if (known && (!SlangConstants.IsIntegerType(name) || name == "bool"))
         {
-            report(SlangRuleDescriptors.InvalidDeclarationType, variable.NameToken, $"ビットフィールドの型は整数でなければなりません ({type.Name} は使用できません)。");
+            report(SlangRuleDescriptors.InvalidDeclarationType, variable.NameToken, SR.FormatSlang_DeclForm_BitFieldType(type.Name));
             return;
         }
 
@@ -337,7 +337,7 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
 
         if (size is { } limit && bits > limit)
         {
-            report(SlangRuleDescriptors.InvalidDeclarationType, variable.NameToken, $"ビットフィールドの幅 ({bits}) が、型 {type.Name} の幅 ({limit}) を超えています。");
+            report(SlangRuleDescriptors.InvalidDeclarationType, variable.NameToken, SR.FormatSlang_DeclForm_BitFieldWidth(bits, type.Name, limit));
         }
     }
 
@@ -452,19 +452,19 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
             switch (name.Text)
             {
                 case "numthreads" when values.Any(v => v is < 1):
-                    report(SlangRuleDescriptors.InvalidAttributeValue, name, "[numthreads] の値は 1 以上でなければなりません。");
+                    report(SlangRuleDescriptors.InvalidAttributeValue, name, SR.Slang_DeclForm_NumThreadsMin);
                     break;
 
                 case "WaveSize" when values.Length > 0 && values[0] is { } size && (size is < 4 or > 128 || (size & (size - 1)) != 0):
-                    report(SlangRuleDescriptors.InvalidAttributeValue, name, $"[WaveSize] の値は、4 から 128 までの 2 の累乗でなければなりません ({size} は使用できません)。");
+                    report(SlangRuleDescriptors.InvalidAttributeValue, name, SR.FormatSlang_DeclForm_WaveSizeValue(size));
                     break;
 
                 case "COM" when arguments is [[{ Kind: ShaderSyntaxKind.StringLiteralToken } guid]] && !IsGuid(guid.Text):
-                    report(SlangRuleDescriptors.InvalidAttributeValue, name, $"[COM] の GUID ({guid.Text}) の書き方が正しくありません。16 進数 32 桁を書いてください (- で区切れます)。");
+                    report(SlangRuleDescriptors.InvalidAttributeValue, name, SR.FormatSlang_DeclForm_ComGuid(guid.Text));
                     break;
 
                 case "RemovedSince" when values.Length > 0 && values[0] is { } version && version is < -1 or > 9999:
-                    report(SlangRuleDescriptors.InvalidAttributeValue, name, $"[RemovedSince] のバージョン ({version}) が、使用できる範囲 (-1 から 9999) の外です。");
+                    report(SlangRuleDescriptors.InvalidAttributeValue, name, SR.FormatSlang_DeclForm_RemovedSinceRange(version));
                     break;
             }
         }
@@ -489,18 +489,18 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
                 && NextDeclarationKeyword(tokens, i) is { } keyword && keyword + 1 < tokens.Length
                 && tokens[keyword].Text == "enum" && tokens[keyword + 1].Text is "class" or "struct")
             {
-                report(SlangRuleDescriptors.ModifierNotAllowed, token, $"[UnscopedEnum] は enum {tokens[keyword + 1].Text} と重なります (列挙子を修飾しないで書く場合は、{tokens[keyword + 1].Text} を外してください)。");
+                report(SlangRuleDescriptors.ModifierNotAllowed, token, SR.FormatSlang_DeclForm_UnscopedEnumConflict(tokens[keyword + 1].Text));
             }
             else if (token.Text == "offset" && i > 1 && tokens[i - 1].Kind == ShaderSyntaxKind.ColonColonToken && tokens[i - 2].Text == "vk"
                      && NextDeclarationKeyword(tokens, i) is { } next
                      && (tokens[next].Text == "struct" || bodies.Any(b => i > b.Open && i < b.Close)))
             {
-                report(SlangRuleDescriptors.ModifierNotAllowed, token, "[[vk::offset]] は、構造体のフィールドにだけ書けます。");
+                report(SlangRuleDescriptors.ModifierNotAllowed, token, SR.Slang_DeclForm_VkOffsetOnlyFields);
             }
             else if (token.Text is "__magic_type" or "__magic_enum" or "__builtin_type" or "__builtin_requirement"
                      && i + 1 < tokens.Length && tokens[i + 1].Kind == ShaderSyntaxKind.OpenParenToken)
             {
-                report(SlangRuleDescriptors.ModifierNotAllowed, token, $"{token.Text} は、slangc の標準のモジュールの中でだけ書けます。");
+                report(SlangRuleDescriptors.ModifierNotAllowed, token, SR.FormatSlang_DeclForm_BuiltinOnlyStdModule(token.Text));
             }
             else if (token.Text == "dyn" && i + 1 < tokens.Length
                      && (tokens[i + 1].Text is "struct" or "enum" or "class"
@@ -510,8 +510,8 @@ internal sealed class SlangDeclarationFormAnalyzer : SemanticRuleAnalyzer
                              && !bodies.Any(b => i > b.Open && i < b.Close))))
             {
                 report(SlangRuleDescriptors.ModifierNotAllowed, token, tokens[i + 1].Text is "struct" or "enum" or "class"
-                    ? $"{tokens[i + 1].Text} に dyn は書けません (dyn はインターフェイスと、その型の変数に書きます)。"
-                    : "関数に dyn は書けません (dyn はインターフェイスと、その型の変数に書きます)。");
+                    ? SR.FormatSlang_DeclForm_DynOnTypeDecl(tokens[i + 1].Text)
+                    : SR.Slang_DeclForm_DynOnFunction);
             }
         }
     }

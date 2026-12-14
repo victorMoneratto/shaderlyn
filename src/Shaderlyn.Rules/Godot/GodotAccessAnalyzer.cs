@@ -129,7 +129,7 @@ internal sealed class GodotAccessAnalyzer : SemanticRuleAnalyzer
                 if (qualifiers is ["out" or "inout"] && access.FindNotWritable(arguments[i]) is { } token)
                 {
                     report(GodotRuleDescriptors.InvalidOutArgument, token,
-                        $"{qualifiers[0]} の仮引数には、書き込める変数を渡します (定数・uniform・式は渡せません)。");
+                        SR.FormatGodot_Access_OutParameterRequiresWritable(qualifiers[0]));
                 }
             }
 
@@ -144,7 +144,7 @@ internal sealed class GodotAccessAnalyzer : SemanticRuleAnalyzer
                 if (access.FindNotWritable(arguments[index]) is { } token)
                 {
                     report(GodotRuleDescriptors.InvalidOutArgument, token,
-                        $"組み込み関数 '{callee.Name}' の {index + 1} 番目の実引数は out なので、書き込める変数を渡します。");
+                        SR.FormatGodot_Access_BuiltinOutArgumentRequiresWritable(callee.Name, index + 1));
                 }
             }
         }
@@ -175,21 +175,21 @@ internal sealed class GodotAccessAnalyzer : SemanticRuleAnalyzer
                     case MemberAccessExpressionSyntax member:
                         if (HasDuplicateSwizzle(member))
                         {
-                            return (member.NameToken, $"同じ成分を 2 度選んだスウィズル '{member.Name}' には書き込めません。");
+                            return (member.NameToken, SR.FormatGodot_Access_DuplicateSwizzleWrite(member.Name));
                         }
 
                         target = member.Target;
                         continue;
 
                     case InvocationExpressionSyntax invocation when invocation.Target.FirstToken is { } first:
-                        return (first, "関数の呼び出しの結果には書き込めません。");
+                        return (first, SR.Godot_Access_CallResultReadOnly);
 
                     case IdentifierExpressionSyntax identifier:
                         return KindOf(identifier) switch
                         {
-                            NameKind.Uniform => (identifier.Identifier, $"uniform '{identifier.Name}' には書き込めません。"),
-                            NameKind.Constant => (identifier.Identifier, $"定数 '{identifier.Name}' は書き換えられません。"),
-                            NameKind.ReadOnlyBuiltin => (identifier.Identifier, $"組み込みの '{identifier.Name}' は、{function} 関数の中では書き換えられません。"),
+                            NameKind.Uniform => (identifier.Identifier, SR.FormatGodot_Access_UniformReadOnly(identifier.Name)),
+                            NameKind.Constant => (identifier.Identifier, SR.FormatGodot_Access_ConstantReadOnly(identifier.Name)),
+                            NameKind.ReadOnlyBuiltin => (identifier.Identifier, SR.FormatGodot_Access_BuiltinReadOnlyInFunction(identifier.Name, function)),
                             _ => null,
                         };
 

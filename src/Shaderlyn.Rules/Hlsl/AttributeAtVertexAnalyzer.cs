@@ -80,9 +80,9 @@ internal sealed class AttributeAtVertexAnalyzer : SemanticRuleAnalyzer
 
                     context.ReportDiagnostic(compilation.IsSlang
                         ? Diagnostic.Create(Slang.SlangRuleDescriptors.AttributeAtVertexInput, location,
-                            $"GetAttributeAtVertex には、nointerpolation か pervertex を付けたエントリポイントの入力を直接渡してください ({problem})。")
+                            SR.FormatHlsl_AttrAtVertex_SlangMessage(problem))
                         : Diagnostic.Create(HlslRuleDescriptors.AttributeAtVertexInput, location,
-                            $"GetAttributeAtVertex には、nointerpolation を付けたエントリポイントの入力を直接渡してください ({problem}。DXC がコンパイルの誤りにします)。"));
+                            SR.FormatHlsl_AttrAtVertex_HlslMessage(problem)));
                 }
             }
         }
@@ -114,8 +114,8 @@ internal sealed class AttributeAtVertexAnalyzer : SemanticRuleAnalyzer
             case VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax declaration } variable:
                 return declaration.Parent switch
                 {
-                    LocalDeclarationStatementSyntax when slang => $"局所変数 '{variable.Name}' を渡しています",
-                    CompilationUnitSyntax or NamespaceDeclarationSyntax or ConstantBufferDeclarationSyntax => $"グローバル変数 '{variable.Name}' を渡しています",
+                    LocalDeclarationStatementSyntax when slang => SR.FormatHlsl_AttrAtVertex_LocalVariable(variable.Name),
+                    CompilationUnitSyntax or NamespaceDeclarationSyntax or ConstantBufferDeclarationSyntax => SR.FormatHlsl_AttrAtVertex_GlobalVariable(variable.Name),
                     _ => null,
                 };
 
@@ -136,7 +136,7 @@ internal sealed class AttributeAtVertexAnalyzer : SemanticRuleAnalyzer
             if (program.Structs.FirstOrDefault(s => s.Keyword.Text is "struct" && s.Name == type) is not { } structure)
             {
                 // ベクトルの成分 (c.x)。slangc は誤りにする。
-                return slang ? $"入力 '{name}' の成分 '{member}' を渡しています" : null;
+                return slang ? SR.FormatHlsl_AttrAtVertex_InputComponent(name, member) : null;
             }
 
             if (structure.Fields.FirstOrDefault(f => f.Variables.Any(v => v.Name == member)) is not { } field)
@@ -154,7 +154,7 @@ internal sealed class AttributeAtVertexAnalyzer : SemanticRuleAnalyzer
             return null;
         }
 
-        return $"入力 '{name}' に nointerpolation がありません";
+        return SR.FormatHlsl_AttrAtVertex_MissingNoInterpolation(name);
     }
 
     private static bool IsNotInterpolated(IEnumerable<ShaderSyntaxToken> modifiers) => modifiers.Any(t => t.Text is "nointerpolation" or "pervertex");

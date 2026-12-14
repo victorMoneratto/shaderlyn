@@ -154,7 +154,7 @@ internal sealed class GlslAccessAnalyzer : SemanticRuleAnalyzer
             if (uses.Any(u => u.Name == "gl_FragColor") && uses.Any(u => u.Name == "gl_FragData"))
             {
                 IdentifierExpressionSyntax second = uses.First(u => u.Name != uses[0].Name);
-                requirement.Report(GlslRuleDescriptors.NotWritable, second.Identifier, $"'{second.Name}'", "gl_FragColor と gl_FragData の両方は使用できません");
+                requirement.Report(GlslRuleDescriptors.NotWritable, second.Identifier, $"'{second.Name}'", SR.GlslA_Access_FragColorAndFragData);
             }
         }
     }
@@ -239,7 +239,7 @@ internal sealed class GlslAccessAnalyzer : SemanticRuleAnalyzer
                                  && ReferenceEquals(identifier.Identifier.Source, program.Tree.Text) && early < identifier.Identifier.Span.Start)
                         {
                             // glslang の lValueErrorCheck の「can't modify gl_FragDepth if using early_fragment_tests」。
-                            requirement.Report(GlslRuleDescriptors.NotWritable, at, "'gl_FragDepth'", "early_fragment_tests を宣言した後");
+                            requirement.Report(GlslRuleDescriptors.NotWritable, at, "'gl_FragDepth'", SR.GlslA_Access_AfterEarlyFragmentTests);
                         }
 
                         return;
@@ -248,7 +248,7 @@ internal sealed class GlslAccessAnalyzer : SemanticRuleAnalyzer
                     case BinaryExpressionSyntax or AssignmentExpressionSyntax or ConditionalExpressionSyntax
                         or InvocationExpressionSyntax or LiteralExpressionSyntax or CastExpressionSyntax
                         or PrefixUnaryExpressionSyntax or PostfixUnaryExpressionSyntax when !viaMember:
-                        requirement.Report(GlslRuleDescriptors.NotWritable, at, "この式", "変数でない値");
+                        requirement.Report(GlslRuleDescriptors.NotWritable, at, SR.GlslA_Access_ThisExpression, SR.GlslA_Access_NotLValue);
                         return;
 
                     default:
@@ -306,7 +306,7 @@ internal sealed class GlslAccessAnalyzer : SemanticRuleAnalyzer
 
             if (perVertexOutput)
             {
-                requirement.Report(GlslRuleDescriptors.NotWritable, at, $"'{array.Name}' の要素", "頂点ごとの出力は gl_InvocationID で参照した要素にしか書き込めません");
+                requirement.Report(GlslRuleDescriptors.NotWritable, at, SR.FormatGlslA_Access_ElementOf(array.Name), SR.GlslA_Access_PerVertexOutputInvocationId);
             }
         }
 
@@ -329,8 +329,8 @@ internal sealed class GlslAccessAnalyzer : SemanticRuleAnalyzer
                        && variables.All(v => v.Storage == first.Storage)
                        && first.Storage switch
                        {
-                           "in" when BuiltinInputs.Contains(name) => "ステージの入力",
-                           "const" => "定数",
+                           "in" when BuiltinInputs.Contains(name) => SR.GlslA_Access_StageInput,
+                           "const" => SR.GlslA_Access_Constant,
                            "uniform" => "uniform",
                            _ => null,
                        } is { } builtin
@@ -341,10 +341,10 @@ internal sealed class GlslAccessAnalyzer : SemanticRuleAnalyzer
             switch (resolution)
             {
                 case { Kind: DeclaredNameKind.Local, Candidates: [{ Declarator: ParameterSyntax parameter }] }:
-                    return new Base(name, parameter.ModifierTokens.Any(t => t.Text == "const") ? "const の仮引数" : null, WriteOnly: false);
+                    return new Base(name, parameter.ModifierTokens.Any(t => t.Text == "const") ? SR.GlslA_Access_ConstParameter : null, WriteOnly: false);
 
                 case { Kind: DeclaredNameKind.Local, Candidates: [{ Declarator: VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax declaration } }] }:
-                    return new Base(name, declaration.HasModifier("const") ? "const の変数" : null, WriteOnly: false);
+                    return new Base(name, declaration.HasModifier("const") ? SR.GlslA_Access_ConstVariable : null, WriteOnly: false);
 
                 case { Kind: DeclaredNameKind.Global, Candidates: [{ Declarator: VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax declaration } }] }:
                     return declaration.Parent switch
@@ -377,13 +377,13 @@ internal sealed class GlslAccessAnalyzer : SemanticRuleAnalyzer
         {
             GlslShaderStage? stage = requirement.Stage;
             string? reason =
-                HasStorage(modifiers, "const") ? "const の変数"
+                HasStorage(modifiers, "const") ? SR.GlslA_Access_ConstVariable
                 : HasStorage(modifiers, "uniform") ? "uniform"
-                : HasStorage(modifiers, "in") || HasStorage(modifiers, "attribute") || HasStorage(modifiers, "varying") && stage != GlslShaderStage.Vertex ? "ステージの入力"
-                : HasStorage(modifiers, "buffer") && HasStorage(modifiers, "readonly") ? "readonly の buffer"
-                : HasStorage(modifiers, "buffer") && modifiers.Any(m => m.Text is "shaderRecordEXT" or "shaderRecordNV") ? "shaderRecordEXT の buffer"
-                : (HasStorage(modifiers, "hitAttributeEXT") || HasStorage(modifiers, "hitAttributeNV")) && stage != GlslShaderStage.Intersection ? "交差のシェーダーでない所の hitAttributeEXT"
-                : HasStorage(modifiers, "taskPayloadSharedEXT") && stage == GlslShaderStage.Mesh ? "メッシュシェーダーの taskPayloadSharedEXT"
+                : HasStorage(modifiers, "in") || HasStorage(modifiers, "attribute") || HasStorage(modifiers, "varying") && stage != GlslShaderStage.Vertex ? SR.GlslA_Access_StageInput
+                : HasStorage(modifiers, "buffer") && HasStorage(modifiers, "readonly") ? SR.GlslA_Access_ReadOnlyBuffer
+                : HasStorage(modifiers, "buffer") && modifiers.Any(m => m.Text is "shaderRecordEXT" or "shaderRecordNV") ? SR.GlslA_Access_ShaderRecordBuffer
+                : (HasStorage(modifiers, "hitAttributeEXT") || HasStorage(modifiers, "hitAttributeNV")) && stage != GlslShaderStage.Intersection ? SR.GlslA_Access_HitAttributeOutsideIntersection
+                : HasStorage(modifiers, "taskPayloadSharedEXT") && stage == GlslShaderStage.Mesh ? SR.GlslA_Access_MeshTaskPayload
                 : null;
 
             return new Base(name, reason, WriteOnly: isBlock && HasStorage(modifiers, "buffer") && HasStorage(modifiers, "writeonly"));

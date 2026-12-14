@@ -78,17 +78,17 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
                     switch (attribute.Name)
                     {
                         case "MaybeDifferentiable" when !inInterface:
-                            Report(SlangRuleDescriptors.ModifierNotAllowed, attribute.NameToken, "[MaybeDifferentiable] は、インターフェイスの要件にだけ書けます。");
+                            Report(SlangRuleDescriptors.ModifierNotAllowed, attribute.NameToken, SR.Slang_Deriv_MaybeDifferentiableOnlyInterface);
                             break;
 
                         case "TreatAsDifferentiable" when inInterface:
-                            Report(SlangRuleDescriptors.ModifierNotAllowed, attribute.NameToken, "[TreatAsDifferentiable] は、インターフェイスの要件には書けません。");
+                            Report(SlangRuleDescriptors.ModifierNotAllowed, attribute.NameToken, SR.Slang_Deriv_TreatAsDifferentiableNotInterface);
                             break;
 
                         case var name when DerivativeAttributes.Contains(name)
                                            && attribute.ArgumentTokens is [{ Kind: ShaderSyntaxKind.IdentifierToken } target]
                                            && IsUndeclaredFunction(compilation, program, target.Text):
-                            Report(HlslRuleDescriptors.UndeclaredIdentifier, target, target.Text, "どこにも");
+                            Report(HlslRuleDescriptors.UndeclaredIdentifier, target, target.Text, SR.Slang_Deriv_UndeclaredAnywhere);
                             break;
                     }
                 }
@@ -142,7 +142,9 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
                 && shape.Kind is ShaderNumericKind.Vector or ShaderNumericKind.Matrix)
             {
                 report(SlangRuleDescriptors.WrongOperandTypes, conditional.QuestionToken,
-                    [$"微分する関数の中では、{(shape.Kind == ShaderNumericKind.Vector ? "ベクトル" : "行列")} ({name}) を条件にした ?: は使用できません。select(条件, 真の値, 偽の値) を使用してください。"]);
+                    [shape.Kind == ShaderNumericKind.Vector
+                        ? SR.FormatSlang_Deriv_VectorCondInDiff(name)
+                        : SR.FormatSlang_Deriv_MatrixCondInDiff(name)]);
             }
         }
     }
@@ -160,7 +162,7 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
 
         if (function.ReturnType.NameToken.Text != "void" && function.ReturnType.OpenAngle is null)
         {
-            report(SlangRuleDescriptors.InvalidDeclarationType, function.NameToken, [$"[CudaKernel] の関数 '{function.Name}' の戻り値は void にしてください ({function.ReturnType.NameToken.Text} は使用できません)。"]);
+            report(SlangRuleDescriptors.InvalidDeclarationType, function.NameToken, [SR.FormatSlang_Deriv_CudaKernelReturnVoid(function.Name, function.ReturnType.NameToken.Text)]);
         }
 
         if (!function.Attributes.Any(a => a.Name is "Differentiable" or "ForwardDifferentiable" or "BackwardDifferentiable"))
@@ -178,7 +180,7 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
             if (!noDiff && (floating || differentiableStructs.Contains(type)))
             {
                 report(SlangRuleDescriptors.InvalidDeclarationType, parameter.NameToken,
-                    [$"微分する [CudaKernel] の関数の仮引数 '{parameter.Name}' は、微分する型 ({type}) にできません。no_diff を付けるか、TensorView などで渡してください。"]);
+                    [SR.FormatSlang_Deriv_CudaKernelDiffParam(parameter.Name, type)]);
             }
         }
     }
@@ -198,11 +200,11 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
 
         if (linear && x * y * z % 4 != 0)
         {
-            report(SlangRuleDescriptors.InvalidAttributeValue, function.NameToken, [$"[DerivativeGroupLinear] の [numthreads] は、スレッドの数の積 ({x * y * z}) が 4 の倍数でなければなりません。"]);
+            report(SlangRuleDescriptors.InvalidAttributeValue, function.NameToken, [SR.FormatSlang_Deriv_GroupLinearThreads(x * y * z)]);
         }
         else if (quad && (x % 2 != 0 || y % 2 != 0))
         {
-            report(SlangRuleDescriptors.InvalidAttributeValue, function.NameToken, [$"[DerivativeGroupQuad] の [numthreads] は、x と y ({x}, {y}) が 2 の倍数でなければなりません。"]);
+            report(SlangRuleDescriptors.InvalidAttributeValue, function.NameToken, [SR.FormatSlang_Deriv_GroupQuadThreads(x, y)]);
         }
     }
 
@@ -241,8 +243,8 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
         {
             (ImmutableArray<AttributeSyntax> attributes, ShaderSyntaxToken keyword, string? reason) = node switch
             {
-                WhileStatementSyntax loop => (loop.Attributes, loop.WhileKeyword, "while のループ"),
-                DoWhileStatementSyntax loop => (loop.Attributes, loop.DoKeyword, "do のループ"),
+                WhileStatementSyntax loop => (loop.Attributes, loop.WhileKeyword, SR.Slang_Deriv_LoopWhile),
+                DoWhileStatementSyntax loop => (loop.Attributes, loop.DoKeyword, SR.Slang_Deriv_LoopDo),
                 ForStatementSyntax loop => (loop.Attributes, loop.ForKeyword, DescribeFor(loop, constants)),
                 _ => (default, null!, null),
             };
@@ -266,7 +268,7 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
             }
 
             report(SlangRuleDescriptors.LoopNeedsIterationCount, keyword,
-                [$"微分する関数の中の{reason}は、繰り返しの回数を決められません。[MaxIters(n)] か [ForceUnroll] を付けるか、変数を定数と比較して定数ずつ増減する for にしてください。"]);
+                [SR.FormatSlang_Deriv_LoopNeedsCount(reason)]);
         }
     }
 
@@ -275,7 +277,7 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
     {
         if (loop.Initializer is not VariableDeclarationSyntax declaration || declaration.Variables.ToArray() is not [var variable] || variable.Initializer is not { } start || constants.Evaluate(start) is null)
         {
-            return "for の、初期化で定数を入れた変数が存在しないループ";
+            return SR.Slang_Deriv_LoopForNoConstInit;
         }
 
         string name = variable.Name;
@@ -290,7 +292,7 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
             || !((IsVariable(condition.Left) && constants.Evaluate(condition.Right) is not null)
                  || (IsVariable(condition.Right) && constants.Evaluate(condition.Left) is not null)))
         {
-            return $"for の、条件が '{name}' と定数の比較でないループ";
+            return SR.FormatSlang_Deriv_LoopForNonConstCond(name);
         }
 
         if (loop.Incrementors.Select(i => i.Node).OfType<ExpressionSyntax>().ToArray() is not [var step]
@@ -302,7 +304,7 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
                 _ => false,
             }))
         {
-            return $"for の、'{name}' を定数ずつ増減しないループ";
+            return SR.FormatSlang_Deriv_LoopForNonConstStep(name);
         }
 
         bool modified = loop.Body.DescendantNodesAndSelf().Any(n => n switch
@@ -313,6 +315,6 @@ internal sealed class SlangDerivativeAnalyzer : SemanticRuleAnalyzer
             _ => false,
         });
 
-        return modified ? $"for の、本体で '{name}' を書き換えるループ" : null;
+        return modified ? SR.FormatSlang_Deriv_LoopForModifiedInBody(name) : null;
     }
 }

@@ -121,8 +121,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                 if (!at.IsMissing && compilation.IsReportable(at) && at.GetLocation() is { } location)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ConstraintNotSatisfied, location,
-                        $"{type} はインターフェイス {requirement} に適合しないので、{generic} の型の仮引数 {parameter} にできません。"
-                        + $"{type} の継承の並びか extension {type} : {requirement} に、{requirement} を書いてください。"));
+                        SR.FormatSlang_Conformance_NotConforming(type, requirement, generic, parameter)));
                 }
             }
 
@@ -148,8 +147,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                                 && !at.IsMissing && compilation.IsReportable(at) && at.GetLocation() is { } location)
                             {
                                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ConstraintNotSatisfied, location,
-                                    $"型の仮引数 {argument} の制約から、インターフェイス {requirement} に届かないので、{generic.Name} の型の仮引数 {generic.Parameters[i]} にできません。"
-                                    + $"where {argument} : {requirement} を書いてください (where optional では不十分です)。"));
+                                    SR.FormatSlang_Conformance_TypeParamConstraintMissing(argument, requirement, generic.Name, generic.Parameters[i])));
                                 return;
                             }
                         }
@@ -166,7 +164,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                             && !at.IsMissing && compilation.IsReportable(at) && at.GetLocation() is { } existentialLocation)
                         {
                             context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ConstraintNotSatisfied, existentialLocation,
-                                $"インターフェイスの型 {argument} では、{generic.Name} の型の仮引数 {generic.Parameters[i]} を特殊化できません。具体的な型の値を渡してください。"));
+                                SR.FormatSlang_Conformance_CannotSpecializeInterfaceArg(argument, generic.Name, generic.Parameters[i])));
                         }
 
                         return;
@@ -243,7 +241,9 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                         && compilation.IsReportable(target.Identifier) && target.Identifier.GetLocation() is { } location)
                     {
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.GenericArgumentNotInferred, location,
-                            $"{generic.Name} の仮引数 {generic.Parameters[index]} に、違う{(parameter.IsArray ? "大きさ" : "型")} ({earlier} と {found}) が当たるので、決まりません。"));
+                            parameter.IsArray
+                                ? SR.FormatSlang_Conformance_ConflictSize(generic.Name, generic.Parameters[index], earlier, found)
+                                : SR.FormatSlang_Conformance_ConflictType(generic.Name, generic.Parameters[index], earlier, found)));
                         return;
                     }
 
@@ -267,7 +267,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                             && !at.IsMissing && compilation.IsReportable(at) && at.GetLocation() is { } typesLocation)
                         {
                             context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ConstraintNotSatisfied, typesLocation,
-                                $"{leftText} と {rightText} は違う型なので、{generic.Name} の制約 where {leftText} == {rightText} を満たしません。"));
+                                SR.FormatSlang_Conformance_WhereTypesNotEqual(leftText, rightText, generic.Name)));
                             return;
                         }
 
@@ -283,11 +283,11 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                     string? message = kind switch
                     {
                         "==" when argument != target && ((IsStruct(argument) && (IsStruct(target) || IsNumber(target))) || (IsNumber(argument) && (IsNumber(target) || IsStruct(target))))
-                            => $"{argument} は {target} ではないので、{generic.Name} の制約 where {parameter} == {target} を満たしません。",
+                            => SR.FormatSlang_Conformance_WhereParamEquals(argument, target, generic.Name, parameter),
                         "()" when IsStruct(argument) && IsNumber(target) && !extended.Contains(target) && blanket.Count == 0
-                            => $"構造体 {argument} は {target} に変換できないので、{generic.Name} の制約 where {target}({parameter}) を満たしません。",
+                            => SR.FormatSlang_Conformance_WhereConvertible(argument, target, generic.Name, parameter),
                         "diff" when IsStruct(argument) && model.Conforms(argument, "IDifferentiable") == false
-                            => $"構造体 {argument} は IDifferentiable に適合しないので、{generic.Name} の制約 where __hasDiffTypeInfo({parameter}) を満たしません。",
+                            => SR.FormatSlang_Conformance_WhereHasDiffTypeInfo(argument, generic.Name, parameter),
                         _ => null,
                     };
 
@@ -315,16 +315,16 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                     {
                         if (kind == ":" && Violates(actual, target))
                         {
-                            message = $"{argument}.{member} ({actual}) はインターフェイス {target} に適合しないので、{generic.Name} の制約 where {generic.Parameters[index]}.{member} : {target} を満たしません。";
+                            message = SR.FormatSlang_Conformance_AssocNotConforming(argument, member, actual, target, generic.Name, generic.Parameters[index]);
                         }
                         else if (kind == "==" && actual != target && (IsStruct(actual) || IsNumber(actual)) && (IsStruct(target) || IsNumber(target)))
                         {
-                            message = $"{argument}.{member} は {actual} なので、{generic.Name} の制約 where {generic.Parameters[index]}.{member} == {target} を満たしません。";
+                            message = SR.FormatSlang_Conformance_AssocNotEqual(argument, member, actual, generic.Name, generic.Parameters[index], target);
                         }
                     }
                     else if (kind == "==" && externs.Contains(argument) && (IsStruct(target) || IsNumber(target)))
                     {
-                        message = $"extern の構造体 {argument} の {member} は決まっていないので、{generic.Name} の制約 where {generic.Parameters[index]}.{member} == {target} を満たしません。";
+                        message = SR.FormatSlang_Conformance_AssocExternUndetermined(argument, member, generic.Name, generic.Parameters[index], target);
                     }
 
                     if (message is not null && !at.IsMissing && compilation.IsReportable(at) && at.GetLocation() is { } location)
@@ -403,7 +403,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                     if (FunctionResultHead(arguments[i]) is { } head && compilation.IsReportable(target.Identifier) && target.Identifier.GetLocation() is { } location)
                     {
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.GenericArgumentNotInferred, location,
-                            $"{generic.Name} の型の仮引数 {size} は、実引数から決まりません (実引数の関数の戻り値の型 {head} は、vector<…, {size}> になりません)。{generic.Name}<…>(…) と型引数を書くか、vector を返す関数を渡してください。"));
+                            SR.FormatSlang_Conformance_FuncReturnVectorNotInferred(generic.Name, size, head)));
                         return;
                     }
                 }
@@ -460,7 +460,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                         && compilation.IsReportable(target.Identifier) && target.Identifier.GetLocation() is { } location)
                     {
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.GenericArgumentNotInferred, location,
-                            $"{generic.Name} の型の仮引数 {generic.Parameters[i]} は、実引数から決まりません。{generic.Name}<…>(…) と型引数を書いてください。"));
+                            SR.FormatSlang_Conformance_TypeParamNotInferred(generic.Name, generic.Parameters[i])));
                         return;
                     }
                 }
@@ -508,8 +508,10 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                             && compilation.IsReportable(at) && at.GetLocation() is { } location)
                         {
                             context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.ArgumentNotConvertible, location, name, i + 1, argument, parameter.Type.Name,
-                                $"インターフェイスの型の {string.Join(" ", parameter.ModifierTokens.Select(m => m.Text))} の仮引数には、具体的な型の値を渡せません。"
-                                + $"インターフェイスの型の値を渡すか、仮引数を T {parameter.Name} と where T : {parameter.Type.Name} のジェネリックにしてください。"));
+                                SR.FormatSlang_Conformance_ConcreteForOutInterface(
+                                    string.Join(" ", parameter.ModifierTokens.Select(m => m.Text)),
+                                    parameter.Name,
+                                    parameter.Type.Name)));
                         }
                     }
                 }
@@ -605,7 +607,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                     if (known && size > limit && compilation.IsReportable(structName) && structName.GetLocation() is { } location)
                     {
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.InterfaceRequirement, location,
-                            $"{structName.Text} の大きさ ({size} バイト) が、インターフェイスの [anyValueSize({limit})] を超えています。"));
+                            SR.FormatSlang_Conformance_ExceedsAnyValueSize(structName.Text, size, limit)));
                     }
                 }
             }
@@ -701,7 +703,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                         if (used && compilation.IsReportable(self) && self.GetLocation() is { } location)
                         {
                             context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.CyclicConstant, location,
-                                $"static const の初期値が、同じ構造体 {name} の別の型引数の値をたどり続けるので、値が決まりません (終わりの条件が書けません)。"));
+                                SR.FormatSlang_Conformance_RecursiveStaticConst(name)));
                         }
                     }
                 }
@@ -851,8 +853,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                                 && compilation.IsReportable(genericToken) && genericToken.GetLocation() is { } location)
                             {
                                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ConstraintNotSatisfied, location,
-                                    $"関連型 {argument} の制約から、インターフェイス {requirement} に届かないので、{target.Name} の型の仮引数 {target.Parameters[0]} にできません。"
-                                    + $"associatedtype {argument} : {requirement} と書いてください。"));
+                                    SR.FormatSlang_Conformance_AssocConstraintMissing(argument, requirement, target.Name, target.Parameters[0])));
                                 break;
                             }
                         }
@@ -899,7 +900,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                                     && compilation.IsReportable(tokens[k]) && tokens[k].GetLocation() is { } location)
                                 {
                                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ConstraintNotSatisfied, location,
-                                        $"{type}.{member} は {actual} なので、インターフェイス {owner} の制約 __constraint {member} == This を満たしません ({member} は {type} にしてください)。"));
+                                        SR.FormatSlang_Conformance_ThisConstraintViolated(type, member, actual, owner)));
                                 }
                             }
                         }
@@ -1071,7 +1072,9 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                         {
                             context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.ArgumentNotConvertible, argumentLocation, member.Name, i + 1, argument,
                                 string.Join(" / ", generics.Select(g => g.ParameterTypes[i]).Distinct()),
-                                $"どの宣言の型の仮引数の制約 ({string.Join("・", generics.SelectMany(g => g.Constraints[g.TypeParameters.IndexOf(g.ParameterTypes[i]!)]).Distinct())}) にも、{argument} は適合しません。"));
+                                SR.FormatSlang_Conformance_NoMatchingGenericOverload(
+                                    string.Join(SR.Slang_ListSeparator, generics.SelectMany(g => g.Constraints[g.TypeParameters.IndexOf(g.ParameterTypes[i]!)]).Distinct()),
+                                    argument)));
                         }
 
                         return;
@@ -1085,7 +1088,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                     && evaluator.Evaluate(member.Target) is "ByteAddressBuffer" or "RWByteAddressBuffer"
                     && Reachable(call))
                 {
-                    message = $"インターフェイスの型 {loaded} では、Load を特殊化できません。具体的な型で読み込んでください。";
+                    message = SR.FormatSlang_Conformance_LoadInterfaceType(loaded);
                 }
                 else if (!versioned || !Reachable(call))
                 {
@@ -1095,7 +1098,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                 // b.eval<IFoo>(df) (ジェネリックのメソッドに、インターフェイスの型を型引数に書く)
                 else if (call.HasTypeArguments && shapes.ContainsKey(member.Name) && SimpleArguments(call.TypeArgumentTokens).FirstOrDefault(IsUserInterface) is { } written)
                 {
-                    message = $"インターフェイスの型 {written} では、{member.Name} の型の仮引数を特殊化できません。具体的な型を渡してください。";
+                    message = SR.FormatSlang_Conformance_MethodExplicitInterfaceArg(written, member.Name);
                 }
 
                 // b.eval(df) (ジェネリックのメソッドの型の仮引数に、存在型の値が当たる)
@@ -1108,7 +1111,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                         if (candidates.All(c => c.ParameterTypes.Count == arguments.Length && c.ParameterTypes[i] is { } p && c.TypeParameters.Contains(p))
                             && Existential(arguments[i], evaluator, 0) is ({ } kind, false))
                         {
-                            message = $"インターフェイスの型 {kind} の値では、{member.Name} の型の仮引数を特殊化できません。具体的な型の値を渡してください。";
+                            message = SR.FormatSlang_Conformance_MethodExistentialArg(kind, member.Name);
                         }
                     }
                 }
@@ -1117,7 +1120,7 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                 if (message is null && blanketMethods.Contains(member.Name) && !declaredMethods.Contains(member.Name)
                     && Existential(member.Target, evaluator, 0) is ({ } receiver, false))
                 {
-                    message = $"extension のメソッド {member.Name} は、インターフェイスの型 {receiver} の値では呼べません (型を特殊化できません)。具体的な型の値で呼んでください。";
+                    message = SR.FormatSlang_Conformance_ExtensionMethodOnExistential(member.Name, receiver);
                 }
 
                 if (message is not null && compilation.IsReportable(member.NameToken) && member.NameToken.GetLocation() is { } location)
@@ -1145,8 +1148,8 @@ internal sealed class SlangConformanceAnalyzer : SemanticRuleAnalyzer
                         && compilation.IsReportable(target.Identifier) && target.Identifier.GetLocation() is { } location)
                     {
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ConstraintNotSatisfied, location, associated
-                            ? $"実引数の値の型は存在型の関連型 (インターフェイスの型の値のメソッドが返す関連型) なので、{generic.Name} の型の仮引数 {type} を特殊化できません。"
-                            : $"実引数は、どの型か決まらないインターフェイスの型 {kind} の値なので、{generic.Name} の型の仮引数 {type} を特殊化できません。具体的な型の値を渡してください。"));
+                            ? SR.FormatSlang_Conformance_FuncExistentialAssocArg(generic.Name, type)
+                            : SR.FormatSlang_Conformance_FuncExistentialArg(kind, generic.Name, type)));
                         return;
                     }
                 }

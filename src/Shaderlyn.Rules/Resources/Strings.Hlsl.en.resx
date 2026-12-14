@@ -1,0 +1,624 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Shared HLSL rule fragments -->
+  <data name="Hlsl_CompilerListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Hlsl_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Hlsl_VariantParenSuffix" xml:space="preserve">
+    <value> (in variant {0})</value>
+  </data>
+  <data name="Hlsl_TypeOfVariable" xml:space="preserve">
+    <value>'{1}' ({0})</value>
+  </data>
+
+  <!-- Shader stage names -->
+  <data name="Hlsl_Stage_Vertex" xml:space="preserve">
+    <value>vertex shader</value>
+  </data>
+  <data name="Hlsl_Stage_Pixel" xml:space="preserve">
+    <value>pixel shader</value>
+  </data>
+  <data name="Hlsl_Stage_Compute" xml:space="preserve">
+    <value>compute shader</value>
+  </data>
+  <data name="Hlsl_Stage_Geometry" xml:space="preserve">
+    <value>geometry shader</value>
+  </data>
+  <data name="Hlsl_Stage_Hull" xml:space="preserve">
+    <value>hull shader</value>
+  </data>
+  <data name="Hlsl_Stage_Domain" xml:space="preserve">
+    <value>domain shader</value>
+  </data>
+  <data name="Hlsl_Stage_Mesh" xml:space="preserve">
+    <value>mesh shader</value>
+  </data>
+  <data name="Hlsl_Stage_Amplification" xml:space="preserve">
+    <value>amplification shader</value>
+  </data>
+  <data name="Hlsl_Stage_Other" xml:space="preserve">
+    <value>{0} shader</value>
+  </data>
+
+  <!-- AttributeAtVertexAnalyzer -->
+  <data name="Hlsl_AttrAtVertex_SlangMessage" xml:space="preserve">
+    <value>Pass an entry-point input marked with nointerpolation or pervertex directly to GetAttributeAtVertex ({0}).</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_HlslMessage" xml:space="preserve">
+    <value>Pass an entry-point input marked with nointerpolation directly to GetAttributeAtVertex ({0}; DXC rejects this at compile time).</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_LocalVariable" xml:space="preserve">
+    <value>passing local variable '{0}'</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_GlobalVariable" xml:space="preserve">
+    <value>passing global variable '{0}'</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_InputComponent" xml:space="preserve">
+    <value>passing component '{1}' of input '{0}'</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_MissingNoInterpolation" xml:space="preserve">
+    <value>input '{0}' is missing nointerpolation</value>
+  </data>
+
+  <!-- CallSignatureAnalyzer -->
+  <data name="Hlsl_Call_ArgCountSingle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Hlsl_Call_ArgCountAtLeast" xml:space="preserve">
+    <value>at least {0}</value>
+  </data>
+  <data name="Hlsl_Call_ArgCountRange" xml:space="preserve">
+    <value>{0} to {1}</value>
+  </data>
+  <data name="Hlsl_Call_ExpectedArgs" xml:space="preserve">
+    <value>expected {0} argument(s)</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionMismatch" xml:space="preserve">
+    <value>Cannot deduce template type arguments for function '{0}'. Argument {1} ({2}) does not match parameter shape {3}. Pass a value matching the parameter shape.</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionConflictReason" xml:space="preserve">
+    <value>Argument {0} ({1}) and argument {2} ({3}) deduce conflicting types for {4}.</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionFixGeneral" xml:space="preserve">
+    <value>Match the argument types or specify the type argument explicitly, such as {0}&lt;{1}&gt;(...).</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionFixFloatLiteral" xml:space="preserve">
+    <value>An unsuffixed floating-point literal like {0} is deduced as a distinct type from float. Write {0}f or specify the type argument explicitly, such as {1}&lt;{2}&gt;(...).</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionFixIntLiteral" xml:space="preserve">
+    <value>An unsuffixed integer literal like {0} is deduced as a distinct type from int. Specify the type argument explicitly, such as {1}&lt;{2}&gt;(...).</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionConflict" xml:space="preserve">
+    <value>Cannot deduce template type argument {1} for function '{0}'. {2} {3}</value>
+  </data>
+  <data name="Hlsl_Call_PassingValue" xml:space="preserve">
+    <value>passing {0}</value>
+  </data>
+  <data name="Hlsl_Call_PassingNonArray" xml:space="preserve">
+    <value>passing a non-array value</value>
+  </data>
+  <data name="Hlsl_Call_PassingUnsizedArray" xml:space="preserve">
+    <value>passing an unsized array</value>
+  </data>
+  <data name="Hlsl_Call_ArrayOfType" xml:space="preserve">
+    <value>array of {0}</value>
+  </data>
+
+  <!-- CompileTargetAnalyzer -->
+  <data name="Hlsl_Target_Dx9Intrinsic" xml:space="preserve">
+    <value>DX9 intrinsic '{0}'</value>
+  </data>
+  <data name="Hlsl_Target_EntryUniformParam" xml:space="preserve">
+    <value>Uniform parameter '{1}' of entry function '{0}'</value>
+  </data>
+  <data name="Hlsl_Target_GlobalInterfaceVar" xml:space="preserve">
+    <value>Global variable of interface type '{0}'</value>
+  </data>
+  <data name="Hlsl_Target_Dx9Type" xml:space="preserve">
+    <value>DX9 type '{0}'</value>
+  </data>
+  <data name="Hlsl_Target_Type" xml:space="preserve">
+    <value>Type '{0}'</value>
+  </data>
+
+  <!-- DeclarationSyntaxAnalyzer -->
+  <data name="Hlsl_Decl_Slang2026VectorCtorRemoved" xml:space="preserve">
+    <value>Constructing {0} with a vector argument and fewer components than required ({1} provided, {2} required) was removed in Slang 2026. Provide the missing components.</value>
+  </data>
+
+  <!-- EntryPointAnalyzer -->
+  <data name="Hlsl_Entry_UnnamedConstantBuffer" xml:space="preserve">
+    <value>(unnamed)</value>
+  </data>
+  <data name="Hlsl_Entry_WhenMissingSuffix" xml:space="preserve">
+    <value> (when {0})</value>
+  </data>
+
+  <!-- FunctionDefinitionAnalyzer -->
+  <data name="Hlsl_FuncDef_AnyVariant" xml:space="preserve">
+    <value> in any variant</value>
+  </data>
+  <data name="Hlsl_FuncDef_InVariant" xml:space="preserve">
+    <value> in variant {0}</value>
+  </data>
+
+  <!-- IncludePathAnalyzer -->
+  <data name="Hlsl_Include_OutsideBoundary" xml:space="preserve">
+    <value>Not loaded because it lies outside the allowed include boundary. To load it, add its directory to --include-path (or include-paths in the configuration file).</value>
+  </data>
+  <data name="Hlsl_Include_FixUnrealVirtualPath" xml:space="preserve">
+    <value>This references an Unreal virtual path. Specify the engine location (engine) and project/plugin folders (project / virtual-paths) under unreal: in the configuration file.</value>
+  </data>
+  <data name="Hlsl_Include_FixUnityProject" xml:space="preserve">
+    <value>To analyze as a Unity project, pass the project root with --unity-project (if already set, open the project once in Unity to generate Library/PackageCache).</value>
+  </data>
+  <data name="Hlsl_Include_FixUnityEditorHeader" xml:space="preserve">
+    <value>{0} is a built-in Unity Editor header, but Unity Editor was not found. Specify its location with --unity-editor.</value>
+  </data>
+  <data name="Hlsl_Include_FixGeneral" xml:space="preserve">
+    <value>Add the header directory to --include-path (or include-paths in the configuration file).</value>
+  </data>
+
+  <!-- MemberAccessAnalyzer -->
+  <data name="Hlsl_Member_ComponentSetPosition" xml:space="preserve">
+    <value>position</value>
+  </data>
+  <data name="Hlsl_Member_ComponentSetColor" xml:space="preserve">
+    <value>color</value>
+  </data>
+  <data name="Hlsl_Member_ComponentSetTexcoord" xml:space="preserve">
+    <value>texture coordinate</value>
+  </data>
+  <data name="Hlsl_Member_MatrixFormHint" xml:space="preserve">
+    <value> Matrix components must use either _m00 or _11 notation and cannot be mixed.</value>
+  </data>
+  <data name="Hlsl_Member_EnumeratorName" xml:space="preserve">
+    <value>Enumerator '{0}' </value>
+  </data>
+  <data name="Hlsl_Member_KindEnumerator" xml:space="preserve">
+    <value>enumerators</value>
+  </data>
+  <data name="Hlsl_Member_TargetArray" xml:space="preserve">
+    <value>array</value>
+  </data>
+  <data name="Hlsl_Member_MemberLength" xml:space="preserve">
+    <value>Member 'length' </value>
+  </data>
+  <data name="Hlsl_Member_CallLengthWithParens" xml:space="preserve">
+    <value> Call it with parentheses as length().</value>
+  </data>
+  <data name="Hlsl_Member_MemberName" xml:space="preserve">
+    <value>Member '{0}' </value>
+  </data>
+  <data name="Hlsl_Member_ArrayHasNoMembers" xml:space="preserve">
+    <value> Arrays have no components or members. Index an element with [ ] first.</value>
+  </data>
+  <data name="Hlsl_Member_OpaqueHasNoMembers" xml:space="preserve">
+    <value> Samplers and images have no members or components.</value>
+  </data>
+  <data name="Hlsl_Member_TargetStruct" xml:space="preserve">
+    <value>struct '{0}'</value>
+  </data>
+  <data name="Hlsl_Member_KindMember" xml:space="preserve">
+    <value>members</value>
+  </data>
+  <data name="Hlsl_Member_MissingAnyVariant" xml:space="preserve">
+    <value>in any variant</value>
+  </data>
+  <data name="Hlsl_Member_MissingInVariant" xml:space="preserve">
+    <value>in variant {0}</value>
+  </data>
+  <data name="Hlsl_Member_MethodName" xml:space="preserve">
+    <value>Method '{0}()' </value>
+  </data>
+  <data name="Hlsl_Member_GlslOnlyLengthMethod" xml:space="preserve">
+    <value> The only method available on GLSL variables is length().</value>
+  </data>
+  <data name="Hlsl_Member_TargetArrayVectorMatrix" xml:space="preserve">
+    <value>arrays, vectors, and matrices</value>
+  </data>
+  <data name="Hlsl_Member_LengthWithArgs" xml:space="preserve">
+    <value>'length(...)' with arguments </value>
+  </data>
+  <data name="Hlsl_Member_LengthTakesNoArgs" xml:space="preserve">
+    <value> length() does not take any arguments.</value>
+  </data>
+  <data name="Hlsl_Member_MethodLength" xml:space="preserve">
+    <value>Method 'length()' </value>
+  </data>
+  <data name="Hlsl_Member_LengthOnlyForAggregate" xml:space="preserve">
+    <value> length() can only be used on arrays, vectors, and matrices.</value>
+  </data>
+  <data name="Hlsl_Member_SwizzleAssumptionNote" xml:space="preserve">
+    <value> In variant {0}, this expression has type {1}.</value>
+  </data>
+  <data name="Hlsl_Member_ComponentName" xml:space="preserve">
+    <value>Component '{0}' </value>
+  </data>
+  <data name="Hlsl_Member_MaxSwizzleLength" xml:space="preserve">
+    <value> At most {0} components can be selected at once.</value>
+  </data>
+  <data name="Hlsl_Member_MatrixDimensions" xml:space="preserve">
+    <value> This matrix has {0} row(s) and {1} column(s).</value>
+  </data>
+  <data name="Hlsl_Member_ComponentSetJoinSeparator" xml:space="preserve">
+    <value> / </value>
+  </data>
+  <data name="Hlsl_Member_CannotMixComponentSets" xml:space="preserve">
+    <value> Cannot mix {0}.</value>
+  </data>
+  <data name="Hlsl_Member_AvailableComponents" xml:space="preserve">
+    <value> Available components: {0}.</value>
+  </data>
+  <data name="Hlsl_Member_AvailableCandidates" xml:space="preserve">
+    <value> Available {0}: {1}.</value>
+  </data>
+
+  <!-- MeshShaderSignatureAnalyzer -->
+  <data name="Hlsl_Mesh_MissingOutputTopology" xml:space="preserve">
+    <value>Mesh shader '{0}' is missing an [outputtopology("triangle")] or similar attribute</value>
+  </data>
+  <data name="Hlsl_Mesh_OutputMustBeArray" xml:space="preserve">
+    <value>'{0}' (out {1}) must be an array (for example, {0}[3])</value>
+  </data>
+  <data name="Hlsl_Mesh_OutputMissingArraySize" xml:space="preserve">
+    <value>Specify an explicit array size for '{0}' (out {1})</value>
+  </data>
+  <data name="Hlsl_Mesh_MissingVerticesOrIndices" xml:space="preserve">
+    <value>Mesh shader '{0}' requires both vertex output (out vertices / OutputVertices) and index output (out indices / OutputIndices)</value>
+  </data>
+
+  <!-- RedeclarationAnalyzer -->
+  <data name="Hlsl_Redecl_OtherFileLine" xml:space="preserve">
+    <value>{1} of {0}</value>
+  </data>
+
+  <!-- ReportedLocations -->
+  <data name="Hlsl_ReportedLocations_RequiresCompilation" xml:space="preserve">
+    <value>Conditional reports can only be collected when constructed with a semantic model.</value>
+  </data>
+
+  <!-- StageRestrictedFeatureAnalyzer -->
+  <data name="Hlsl_Stage_SlangRequireViolation" xml:space="preserve">
+    <value>Entry point '{1}' ({0}) reaches function '{3}' marked [require({2})], which can only be used in a {4}.</value>
+  </data>
+  <data name="Hlsl_Stage_DiscardOnlyPixel" xml:space="preserve">
+    <value>{0} can only be used in a pixel shader</value>
+  </data>
+  <data name="Hlsl_Stage_DerivativeNotAllowed" xml:space="preserve">
+    <value>{0} (derivative) cannot be used in a {1}</value>
+  </data>
+  <data name="Hlsl_Stage_ImplicitLodNotAllowed" xml:space="preserve">
+    <value>{0} (implicit-LOD sampling) cannot be used in a {1}</value>
+  </data>
+  <data name="Hlsl_Stage_FixTexLod" xml:space="preserve">
+    <value>Use {0}lod with an explicit LOD.</value>
+  </data>
+  <data name="Hlsl_Stage_FixSampleCmpLevelZero" xml:space="preserve">
+    <value>Use SampleCmpLevelZero.</value>
+  </data>
+  <data name="Hlsl_Stage_FixSampleLevel" xml:space="preserve">
+    <value>Use SampleLevel with an explicit LOD.</value>
+  </data>
+  <data name="Hlsl_Stage_HlslMessage" xml:space="preserve">
+    <value>{0}. Reached from {1} entry point '{2}' (rejected by {3}).</value>
+  </data>
+  <data name="Hlsl_Stage_HlslMessageWithFix" xml:space="preserve">
+    <value>{0}. Reached from {1} entry point '{2}' (rejected by {3}). {4}</value>
+  </data>
+  <data name="Hlsl_Stage_SlangLineHere" xml:space="preserve">
+    <value>line {0}</value>
+  </data>
+  <data name="Hlsl_Stage_SlangLineInFunction" xml:space="preserve">
+    <value>'{0}' line {1}</value>
+  </data>
+  <data name="Hlsl_Stage_SlangDiscardMessage" xml:space="preserve">
+    <value>Entry point '{1}' ({0}) reaches {2} ({3}), which can only be used in a fragment shader.</value>
+  </data>
+  <data name="Hlsl_Stage_SlangDerivativeMessage" xml:space="preserve">
+    <value>Entry point '{1}' ({0}) reaches derivative {2} ({3}), which cannot be used in a {0}.</value>
+  </data>
+
+  <!-- StructOperatorAnalyzer -->
+  <data name="Hlsl_StructOp_CannotOverload" xml:space="preserve">
+    <value>operator{0} cannot be overloaded.</value>
+  </data>
+  <data name="Hlsl_StructOp_MemberOnly" xml:space="preserve">
+    <value>operator{0} can only be defined inside a struct. Non-member operators are not supported.</value>
+  </data>
+  <data name="Hlsl_StructOp_NotAvailable" xml:space="preserve">
+    <value>Operator '{1}' cannot be used on struct '{0}'. {2}</value>
+  </data>
+  <data name="Hlsl_StructOp_LeftOperandMustBeStruct" xml:space="preserve">
+    <value>Operator '{1}' cannot be used on struct '{0}'. Member operators only apply when the struct is on the left-hand side (place {0} on the left).</value>
+  </data>
+  <data name="Hlsl_StructOp_ConditionalNotAllowed" xml:space="preserve">
+    <value>The conditional operator (?:) cannot select values of struct '{0}'. Only numeric values are supported; use an if statement instead.</value>
+  </data>
+  <data name="Hlsl_StructOp_GlslAllowed" xml:space="preserve">
+    <value>Only =, ==, !=, ?:, and member selection (.) are allowed on GLSL structs.</value>
+  </data>
+  <data name="Hlsl_StructOp_NotAvailableInTargets" xml:space="preserve">
+    <value>Operator '{1}' cannot be used on struct '{0}' in {2}. {3}</value>
+  </data>
+  <data name="Hlsl_StructOp_FxcIncrementIgnored" xml:space="preserve">
+    <value>'{1}' on struct '{0}' is accepted by FXC without error, but it is ignored.</value>
+  </data>
+  <data name="Hlsl_StructOp_HintNotOverloadable" xml:space="preserve">
+    <value>'{0}' cannot be overloaded; operate on each member individually.</value>
+  </data>
+  <data name="Hlsl_StructOp_HintOverloadInHlsl2021" xml:space="preserve">
+    <value>In HLSL 2021 or later, define an operator overload.</value>
+  </data>
+
+  <!-- SystemValueSemanticAnalyzer -->
+  <data name="Hlsl_SysVal_InvalidType" xml:space="preserve">
+    <value>'{0}' cannot be applied to a value of type {1}</value>
+  </data>
+  <data name="Hlsl_SysVal_InvalidTypeWithAllowed" xml:space="preserve">
+    <value>'{0}' cannot be applied to a value of type {1}. Allowed types: {2}</value>
+  </data>
+  <data name="Hlsl_SysVal_DuplicateDepth" xml:space="preserve">
+    <value>A pixel shader can declare only one depth output. '{0}' conflicts with earlier '{1}'</value>
+  </data>
+  <data name="Hlsl_SysVal_RequiresSm6" xml:space="preserve">
+    <value>'{0}' is not supported by this compiler. It requires Shader Model 6 or later</value>
+  </data>
+  <data name="Hlsl_SysVal_NotAllowedInStage" xml:space="preserve">
+    <value>'{0}' cannot be used on {1} {2}</value>
+  </data>
+  <data name="Hlsl_SysVal_PerPrimitiveHint" xml:space="preserve">
+    <value>{0}. This is a per-primitive value; place it in the out primitives struct</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_In" xml:space="preserve">
+    <value>input</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_Out" xml:space="preserve">
+    <value>output</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_InArray" xml:space="preserve">
+    <value>vertex input</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutStream" xml:space="preserve">
+    <value>stream output</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_InPatch" xml:space="preserve">
+    <value>control-point input</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutControlPoint" xml:space="preserve">
+    <value>control-point output</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutPatchConstant" xml:space="preserve">
+    <value>patch-constant output</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_InPatchConstant" xml:space="preserve">
+    <value>patch-constant input</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutVertices" xml:space="preserve">
+    <value>vertex output (out vertices)</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutPrimitives" xml:space="preserve">
+    <value>primitive output (out primitives)</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutIndices" xml:space="preserve">
+    <value>index output (out indices)</value>
+  </data>
+
+  <!-- UndeclaredIdentifierAnalyzer -->
+  <data name="Hlsl_Undecl_NotTypeInVersion" xml:space="preserve">
+    <value> as a type in this version and extensions</value>
+  </data>
+  <data name="Hlsl_Undecl_Anywhere" xml:space="preserve">
+    <value> anywhere</value>
+  </data>
+  <data name="Hlsl_Undecl_BeforeHere" xml:space="preserve">
+    <value> before this location</value>
+  </data>
+  <data name="Hlsl_Undecl_InVariant" xml:space="preserve">
+    <value> in variant {0}</value>
+  </data>
+
+  <!-- UserTypeConversionAnalyzer -->
+  <data name="Hlsl_UserConv_ReturnOfFunction" xml:space="preserve">
+    <value>return value of function '{0}'</value>
+  </data>
+  <data name="Hlsl_UserConv_FunctionArgument" xml:space="preserve">
+    <value>argument {1} of function '{0}'</value>
+  </data>
+  <data name="Hlsl_UserConv_CannotPass" xml:space="preserve">
+    <value>Cannot pass {1} to {0}</value>
+  </data>
+  <data name="Hlsl_UserConv_CannotReturn" xml:space="preserve">
+    <value>Cannot return {1} for {0}</value>
+  </data>
+  <data name="Hlsl_UserConv_CannotAssign" xml:space="preserve">
+    <value>Cannot assign {1} to {0}</value>
+  </data>
+  <data name="Hlsl_UserConv_ValueOfType" xml:space="preserve">
+    <value>a value of {0}</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumTargetRequired" xml:space="preserve">
+    <value>{0}. Write an explicit cast (({1}) x).</value>
+  </data>
+  <data name="Hlsl_UserConv_SlangEnumImplicitBase" xml:space="preserve">
+    <value>{0}. Slang enum values only convert implicitly to their underlying type ({1}). Write an explicit cast ({2}(x)).</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumClassNoImplicit" xml:space="preserve">
+    <value>{0}. enum class values do not convert implicitly to numbers. Write an explicit cast (({1}) x).</value>
+  </data>
+  <data name="Hlsl_UserConv_StructMismatch" xml:space="preserve">
+    <value> A struct only accepts values of the same or a derived struct. Write an explicit cast (({0}) x).</value>
+  </data>
+  <data name="Hlsl_UserConv_NumericToStruct" xml:space="preserve">
+    <value> Numeric values do not convert implicitly to a struct. Write an explicit cast (({0}) x) or assign each member.</value>
+  </data>
+  <data name="Hlsl_UserConv_StructToNumeric" xml:space="preserve">
+    <value> Structs do not convert implicitly to numeric types. Access a member instead.</value>
+  </data>
+  <data name="Hlsl_UserConv_BufferElementMismatch" xml:space="preserve">
+    <value> Buffers with different element structs are distinct types and do not convert implicitly. Pass a variable whose element type is {0}.</value>
+  </data>
+  <data name="Hlsl_UserConv_NoOverloadAccepts" xml:space="preserve">
+    <value> No overload accepts {0} at this position ({1})</value>
+  </data>
+  <data name="Hlsl_UserConv_NoGenericOverloadAccepts" xml:space="preserve">
+    <value> No overload accepts the arguments in this call (generic overloads do not satisfy type parameter constraints)</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumOpNotAllowed" xml:space="preserve">
+    <value>Operator '{1}' cannot be used on values of {0}.</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumClassCompareMismatch" xml:space="preserve">
+    <value>Cannot compare a value of {0} with {1}. Values can only be compared with the same enum type.</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumClassOpNotAllowed" xml:space="preserve">
+    <value>Operator '{1}' cannot be used on values of {0}. Write an explicit cast ((int) x) to use it as a number.</value>
+  </data>
+  <data name="Hlsl_UserConv_ReturningValueOfType" xml:space="preserve">
+    <value>a value of type {0} is returned</value>
+  </data>
+
+  <!-- ValueConversionAnalyzer -->
+  <data name="Hlsl_ValConv_NoReturningStatement" xml:space="preserve">
+    <value>the function has no return statement with a value</value>
+  </data>
+  <data name="Hlsl_ValConv_InitElementOf" xml:space="preserve">
+    <value>element of {0}</value>
+  </data>
+  <data name="Hlsl_ValConv_InitColumnOf" xml:space="preserve">
+    <value>columns of {0}</value>
+  </data>
+  <data name="Hlsl_ValConv_InitColumnComponentOf" xml:space="preserve">
+    <value>column components of {0}</value>
+  </data>
+  <data name="Hlsl_ValConv_InitComponentOf" xml:space="preserve">
+    <value>components of {0}</value>
+  </data>
+  <data name="Hlsl_ValConv_InitMemberOf" xml:space="preserve">
+    <value>members of {0}</value>
+  </data>
+  <data name="Hlsl_ValConv_InitNamedMemberOf" xml:space="preserve">
+    <value>member '{1}' of {0}</value>
+  </data>
+  <data name="Hlsl_ValConv_AssignTargetInVariant" xml:space="preserve">
+    <value> In variant {0}, the assignment target has type {1}.</value>
+  </data>
+  <data name="Hlsl_ValConv_AssignTarget" xml:space="preserve">
+    <value>assignment target {0}</value>
+  </data>
+  <data name="Hlsl_ValConv_AnyVariant" xml:space="preserve">
+    <value>In all variants, </value>
+  </data>
+  <data name="Hlsl_ValConv_InVariant" xml:space="preserve">
+    <value>In variant {0}, </value>
+  </data>
+  <data name="Hlsl_ValConv_ThisValue" xml:space="preserve">
+    <value>this value</value>
+  </data>
+  <data name="Hlsl_ValConv_ExprTypeInVariant" xml:space="preserve">
+    <value> In variant {0}, this expression has type {1}.</value>
+  </data>
+  <data name="Hlsl_ValConv_ReturningNoValue" xml:space="preserve">
+    <value>no value is returned</value>
+  </data>
+  <data name="Hlsl_ValConv_ReturningAValue" xml:space="preserve">
+    <value>a value is returned</value>
+  </data>
+  <data name="Hlsl_ValConv_ReturningType" xml:space="preserve">
+    <value>{0} is returned</value>
+  </data>
+  <data name="Hlsl_ValConv_ReturnTarget" xml:space="preserve">
+    <value>return type {0}</value>
+  </data>
+
+  <!-- VariableDeclarationPresenceAnalyzer -->
+  <data name="Hlsl_VarDecl_InVariantLeading" xml:space="preserve">
+    <value>In variant {0}, </value>
+  </data>
+  <data name="Hlsl_VarDecl_AnyVariantTrailing" xml:space="preserve">
+    <value> in any variant</value>
+  </data>
+
+  <!-- VectorLogicalOperatorAnalyzer -->
+  <data name="Hlsl_VecLogic_BinaryNotAllowed" xml:space="preserve">
+    <value>In HLSL 2021, '{0}' cannot be used on vectors. Use {1}() for component-wise evaluation.</value>
+  </data>
+  <data name="Hlsl_VecLogic_ConditionalNotAllowed" xml:space="preserve">
+    <value>In HLSL 2021, the condition of the conditional operator (?:) cannot be a vector. Use select() for component-wise selection.</value>
+  </data>
+  <data name="Hlsl_VecLogic_RewriteFixTitle" xml:space="preserve">
+    <value>Rewrite as {0}()</value>
+  </data>
+
+  <!-- ErrorConfigurationAnalyzer -->
+  <data name="Sem_ErrorConfig_VariantPrefix" xml:space="preserve">
+    <value>Variant {0} </value>
+  </data>
+
+  <!-- SkippedCheckAnalyzer (SemanticRuleAnalyzers) -->
+  <data name="Sem_Skipped_PropertyUniformCheck" xml:space="preserve">
+    <value>Property-to-uniform matching checks</value>
+  </data>
+  <data name="Sem_Skipped_MissingDeclInBrokenFunctions" xml:space="preserve">
+    <value>Checks based on missing declarations (such as CF0301 / CF0310) from syntax errors to the end of their enclosing functions</value>
+  </data>
+  <data name="Sem_Skipped_MissingDeclAfterFirstBreak" xml:space="preserve">
+    <value>Checks based on missing declarations (such as CF0301 / CF0310) after {1} at {0}</value>
+  </data>
+  <data name="Sem_Skipped_MissingDeclGeneral" xml:space="preserve">
+    <value>Checks based on missing declarations (such as CF0301 / CF0310)</value>
+  </data>
+  <data name="Sem_Skipped_ReasonGlslFragment" xml:space="preserve">
+    <value>Files without a stage extension (.glsl) are analyzed as include files, so names declared by the including shader cannot be resolved. Analyze the including shader (.vert / .frag, etc.) to check this file as well. For a standalone shader, use a stage extension (.vert / .frag, .vert.glsl, etc.).</value>
+  </data>
+  <data name="Sem_Skipped_MoreCount" xml:space="preserve">
+    <value> and {0} more</value>
+  </data>
+  <data name="Sem_Skipped_ReasonGeneratedIncludes" xml:space="preserve">
+    <value>The list of declarations is incomplete because the contents of engine-generated build files are unknown. Generated files: {0}{1}</value>
+  </data>
+  <data name="Sem_Skipped_ReasonUnresolvedIncludes" xml:space="preserve">
+    <value>The list of uniforms is incomplete because includes could not be resolved. Unresolved includes: {0}{1}</value>
+  </data>
+  <data name="Sem_Skipped_ReasonParseErrorBeforeBreak" xml:space="preserve">
+    <value>Could not parse the {0} in this file. Fix {1} to analyze the entire file.</value>
+  </data>
+  <data name="Sem_Skipped_ReasonParseErrorBrokenFunctions" xml:space="preserve">
+    <value>Could not parse the {0} in this file. Fix {2} at {1} to analyze the entire file.</value>
+  </data>
+  <data name="Sem_Skipped_ReasonParseErrorGeneral" xml:space="preserve">
+    <value>Could not parse the {0} in this file. Fix {2} at {1} to enable analysis.</value>
+  </data>
+  <data name="Sem_Skipped_ReasonUnknown" xml:space="preserve">
+    <value>Could not determine the cause.</value>
+  </data>
+  <data name="Sem_Skipped_ReasonIncludeParseError" xml:space="preserve">
+    <value>Could not parse the {0} in an include file. </value>
+  </data>
+  <data name="Sem_Skipped_LanguageGodot" xml:space="preserve">
+    <value>Godot shading language</value>
+  </data>
+
+  <!-- UnexploredSymbolAnalyzer -->
+  <data name="Sem_Unexplored_SymbolJoinSeparator" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="Sem_Unexplored_Simultaneously" xml:space="preserve">
+    <value> simultaneously</value>
+  </data>
+</root>

@@ -110,11 +110,11 @@ internal sealed class VariableDeclarationPresenceAnalyzer : SemanticRuleAnalyzer
     /// <param name="missing">宣言が無い構成を表す条件。</param>
     /// <returns>画面に出す文字列。</returns>
     private static string DescribeLeading(SymbolCondition missing)
-        => missing.IsAlways ? string.Empty : $"構成：{missing} のとき、";
+        => missing.IsAlways ? string.Empty : SR.FormatHlsl_VarDecl_InVariantLeading(missing);
 
     /// <summary>どの構成でも宣言が無いなら、そのことを文の後ろに添える。</summary>
     /// <param name="missing">宣言が無い構成を表す条件。</param>
     /// <returns>画面に出す文字列。</returns>
     private static string DescribeTrailing(SymbolCondition missing)
-        => missing.IsAlways ? "どの構成でも" : string.Empty;
+        => missing.IsAlways ? SR.Hlsl_VarDecl_AnyVariantTrailing : string.Empty;
 }

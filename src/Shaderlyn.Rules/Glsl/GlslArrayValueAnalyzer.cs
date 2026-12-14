@@ -89,47 +89,47 @@ internal sealed class GlslArrayValueAnalyzer : SemanticRuleAnalyzer
                 case VariableDeclaratorSyntax { Initializer: { } initializer } declarator:
                     if (specs.Count > 0 && (IsSpecSized(declarator, specs) || IsSpecSizedValue(binder, initializer, specs)))
                     {
-                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, declarator.NameToken, declarator.Name, "特殊化の定数で大きさを決めた配列は、初期値に使用できません。");
+                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, declarator.NameToken, declarator.Name, SR.GlslA_ArrayVal_SpecConstInitializer);
                     }
                     else if (IsOuterUnsized(declarator) && initializer is InitializerListExpressionSyntax { Elements.IsEmpty: true })
                     {
-                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, declarator.NameToken, declarator.Name, "空の初期化子 ({ }) では、大きさを書かない配列の大きさを決められません。");
+                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, declarator.NameToken, declarator.Name, SR.GlslA_ArrayVal_EmptyInitUnsized);
                     }
                     else if (IsOuterUnsized(declarator) && IsUnsizedValue(binder, initializer))
                     {
-                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, declarator.NameToken, declarator.Name, "大きさを書かない配列の初期値は、大きさの決まった配列でなければなりません。");
+                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, declarator.NameToken, declarator.Name, SR.GlslA_ArrayVal_UnsizedInitializer);
                     }
                     else if (initializer is InitializerListExpressionSyntax list && Dims(declarator.ArrayRankTokens) is [_, "", ..]
                              && list.ChildNodes().OfType<ExpressionSyntax>().Select(shapes.Of).ToArray() is { Length: > 1 } elements
                              && elements.All(e => e is { Dimensions.Length: > 0 })
                              && elements.Skip(1).FirstOrDefault(e => SameDimensions(e!.Dimensions, elements[0]!.Dimensions) == false) is { } different)
                     {
-                        requirement.Report(HlslRuleDescriptors.ValueNotConvertible, declarator.NameToken, $"最初の要素と同じ形の配列 ({elements[0]})", different.ToString(), string.Empty);
+                        requirement.Report(HlslRuleDescriptors.ValueNotConvertible, declarator.NameToken, SR.FormatGlslA_ArrayVal_SameShapeAsFirst(elements[0]), different.ToString(), string.Empty);
                     }
 
                     break;
 
                 case AssignmentExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.EqualsToken } assignment
                     when specs.Count > 0 && (IsSpecSizedValue(binder, assignment.Left, specs) || IsSpecSizedValue(binder, assignment.Right, specs)):
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, assignment.OperatorToken, "特殊化の定数で大きさを決めた配列は、代入できません。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, assignment.OperatorToken, SR.GlslA_ArrayVal_SpecConstAssign);
                     break;
 
                 case BinaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.EqualsEqualsToken or ShaderSyntaxKind.ExclamationEqualsToken } binary
                     when specs.Count > 0 && (IsSpecSizedValue(binder, binary.Left, specs) || IsSpecSizedValue(binder, binary.Right, specs)):
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, binary.OperatorToken, $"特殊化の定数で大きさを決めた配列は、'{binary.OperatorToken.Text}' で比較できません。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, binary.OperatorToken, SR.FormatGlslA_ArrayVal_SpecConstCompare(binary.OperatorToken.Text));
                     break;
 
                 // 大きさの決まっていない配列 (ブロックの最後のメンバー) には代入できない。
                 case AssignmentExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.EqualsToken, Left: MemberAccessExpressionSyntax target } unsizedAssignment
                     when FindBlockMember(target) is { } unsizedMember && IsOuterUnsized(unsizedMember):
-                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, unsizedAssignment.OperatorToken, $"大きさの決まっていない配列 '{unsizedMember.Name}'", "配列の値", "大きさの決まっていない配列には代入できません。");
+                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, unsizedAssignment.OperatorToken, SR.FormatGlslA_ArrayVal_UnsizedArray(unsizedMember.Name), SR.GlslA_ArrayVal_ArrayValue, SR.GlslA_ArrayVal_CannotAssignUnsized);
                     break;
 
                 // 形の違う配列どうしは比べられない。
                 case BinaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.EqualsEqualsToken or ShaderSyntaxKind.ExclamationEqualsToken } compared
                     when shapes.Of(compared.Left) is { Dimensions.Length: > 0 } left && shapes.Of(compared.Right) is { Dimensions.Length: > 0 } right
                          && (left.Element != right.Element || SameDimensions(left.Dimensions, right.Dimensions) == false):
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, compared.OperatorToken, $"演算子 '{compared.OperatorToken.Text}' は、形の違う配列 ({left} と {right}) に使用できません。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, compared.OperatorToken, SR.FormatGlslA_ArrayVal_DifferentShapeCompare(compared.OperatorToken.Text, left, right));
                     break;
 
                 // 数の型の値の作成には、構造体を渡せない (glslang の「not enough data provided for construction」)。
@@ -137,7 +137,7 @@ internal sealed class GlslArrayValueAnalyzer : SemanticRuleAnalyzer
                     when binder.TypeSystem is GlslTypeSystem types && types.TryDescribeNumeric(numeric.Name, out _)
                          && numericConstructor.ArgumentExpressions.Select(a => binder.GetTypesByConfiguration(a) is [{ Type: { } type }] ? type : null)
                              .FirstOrDefault(t => t is not null && program.Structs.Any(s => s.Name == t && s.Keyword.Text == "struct")) is { } structure:
-                    requirement.Report(GlslRuleDescriptors.NoMatchingBuiltin, numeric.Identifier, numeric.Name, $"構造体 {structure}");
+                    requirement.Report(GlslRuleDescriptors.NoMatchingBuiltin, numeric.Identifier, numeric.Name, SR.FormatGlslA_ArrayVal_StructType(structure));
                     break;
 
                 case InvocationExpressionSyntax { Target: ArrayTypeExpressionSyntax arrayType } constructor:
@@ -163,13 +163,13 @@ internal sealed class GlslArrayValueAnalyzer : SemanticRuleAnalyzer
 
         ExpressionSyntax[] elements = [.. list.ChildNodes().OfType<ExpressionSyntax>()];
         int members = inline.Fields.Sum(f => f.Variables.Count());
-        string type = inline.NameToken is { IsMissing: false } name ? name.Text : "名前が存在しない構造体";
+        string type = inline.NameToken is { IsMissing: false } name ? name.Text : SR.GlslA_ArrayVal_UnnamedStruct;
 
         if (!variable.IsArray)
         {
             if (elements.Length != members)
             {
-                requirement.Report(HlslRuleDescriptors.ValueNotConvertible, variable.NameToken, $"{type} ({members} 個のメンバー)", $"{elements.Length} 個の要素の初期化子", string.Empty);
+                requirement.Report(HlslRuleDescriptors.ValueNotConvertible, variable.NameToken, SR.FormatGlslA_ArrayVal_StructWithMembers(type, members), SR.FormatGlslA_ArrayVal_InitializerElements(elements.Length), string.Empty);
             }
 
             return;
@@ -178,7 +178,7 @@ internal sealed class GlslArrayValueAnalyzer : SemanticRuleAnalyzer
         if (elements.FirstOrDefault(e => e is InvocationExpressionSyntax { Target: IdentifierExpressionSyntax callee } && callee.Name != inline.Name
                                          && !Shaderlyn.Glsl.Parsing.GlslKeywords.IsBuiltInType(callee.Name)) is InvocationExpressionSyntax { Target: IdentifierExpressionSyntax other })
         {
-            requirement.Report(HlslRuleDescriptors.ValueNotConvertible, variable.NameToken, $"配列の要素 ({type})", $"構造体 {other.Name} の値", string.Empty);
+            requirement.Report(HlslRuleDescriptors.ValueNotConvertible, variable.NameToken, SR.FormatGlslA_ArrayVal_ArrayElement(type), SR.FormatGlslA_ArrayVal_StructValue(other.Name), string.Empty);
         }
     }
 
@@ -206,7 +206,7 @@ internal sealed class GlslArrayValueAnalyzer : SemanticRuleAnalyzer
             {
                 if (shapes.Inconvertible(actual.Element, expected.Element))
                 {
-                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, arrayType.ElementType.Identifier, $"配列の要素 ({expected})", actual.ToString(), string.Empty);
+                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, arrayType.ElementType.Identifier, SR.FormatGlslA_ArrayVal_ArrayElement(expected), actual.ToString(), string.Empty);
                     return;
                 }
 
@@ -220,7 +220,7 @@ internal sealed class GlslArrayValueAnalyzer : SemanticRuleAnalyzer
 
             // 要素の型が配列でないのに、配列を渡した (glslang の「constructing non-array constituent from array argument」)。
             // 次元の数か大きさが違う (glslang の「array constructor argument not correct type to construct array element」)。
-            requirement.Report(HlslRuleDescriptors.ValueNotConvertible, arrayType.ElementType.Identifier, $"配列の要素 ({expected})", actual.ToString(), string.Empty);
+            requirement.Report(HlslRuleDescriptors.ValueNotConvertible, arrayType.ElementType.Identifier, SR.FormatGlslA_ArrayVal_ArrayElement(expected), actual.ToString(), string.Empty);
             return;
         }
     }

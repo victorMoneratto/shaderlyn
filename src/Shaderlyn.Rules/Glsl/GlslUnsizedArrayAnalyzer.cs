@@ -107,11 +107,11 @@ internal sealed partial class GlslUnsizedArrayAnalyzer : SemanticRuleAnalyzer
 
                     if (array.NonuniformIndexable)
                     {
-                        requirement.RequireExtensions(element.OpenBracket, ["GL_EXT_nonuniform_qualifier"], "大きさの決まっていない配列を定数でない添字で参照すること");
+                        requirement.RequireExtensions(element.OpenBracket, ["GL_EXT_nonuniform_qualifier"], SR.GlslB_FeatureNonuniformUnsizedIndexing);
                     }
                     else
                     {
-                        requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, element.OpenBracket, array.Name, "定数でない添字で参照できません");
+                        requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, element.OpenBracket, array.Name, SR.GlslB_UnsizedCannotNonConstIndex);
                     }
 
                     break;
@@ -119,7 +119,7 @@ internal sealed partial class GlslUnsizedArrayAnalyzer : SemanticRuleAnalyzer
                 case InvocationExpressionSyntax { Target: MemberAccessExpressionSyntax { NameToken.Text: "length" } method } invocation
                     when !invocation.ArgumentExpressions.Any()
                          && Describe(binder, program, method.Target) is { RuntimeLength: false } array:
-                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, method.NameToken, array.Name, "length() で長さを求められません");
+                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, method.NameToken, array.Name, SR.GlslB_UnsizedCannotCallLength);
                     break;
 
                 default:
@@ -240,7 +240,7 @@ internal sealed partial class GlslUnsizedArrayAnalyzer : SemanticRuleAnalyzer
                 when !invocation.ArgumentExpressions.Any() && io.Names.Contains(target.Name):
                 if (!io.IsSizedAt(target.Identifier))
                 {
-                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, method.NameToken, target.Name, $"length() で長さを求められません。{io.Sizing} で大きさを決めてから使用してください");
+                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, method.NameToken, target.Name, SR.FormatGlslB_UnsizedIoCannotCallLength(io.Sizing));
                 }
 
                 return true;
@@ -248,7 +248,7 @@ internal sealed partial class GlslUnsizedArrayAnalyzer : SemanticRuleAnalyzer
             case ElementAccessExpressionSyntax { Target: IdentifierExpressionSyntax target } element when io.Names.Contains(target.Name):
                 if (!io.IsSizedAt(target.Identifier) && evaluator.IsCertainlyNotConstant(element.Index))
                 {
-                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, element.OpenBracket, target.Name, $"定数でない添字で参照できません。{io.Sizing} で大きさを決めてから参照してください");
+                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, element.OpenBracket, target.Name, SR.FormatGlslB_UnsizedIoCannotNonConstIndex(io.Sizing));
                 }
 
                 return true;
@@ -276,7 +276,7 @@ internal sealed partial class GlslUnsizedArrayAnalyzer : SemanticRuleAnalyzer
                     && ranks[i + 3].Kind == ShaderSyntaxKind.OpenParenToken
                     && !io.IsSizedAt(ranks[i]))
                 {
-                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, ranks[i + 2], ranks[i].Text, $"length() で長さを求められません。{io.Sizing} で大きさを決めてから使用してください");
+                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, ranks[i + 2], ranks[i].Text, SR.FormatGlslB_UnsizedIoCannotCallLength(io.Sizing));
                 }
             }
         }
@@ -297,7 +297,7 @@ internal sealed partial class GlslUnsizedArrayAnalyzer : SemanticRuleAnalyzer
         {
             (string builtIn, string storage, string sizing, Func<string, bool> sizes) = stage switch
             {
-                Shaderlyn.Glsl.GlslShaderStage.Geometry => ("gl_in", "in", "layout(triangles) in; など",
+                Shaderlyn.Glsl.GlslShaderStage.Geometry => ("gl_in", "in", SR.GlslB_UnsizedSizingGeometry,
                     (Func<string, bool>)(id => id is "points" or "lines" or "lines_adjacency" or "triangles" or "triangles_adjacency")),
                 Shaderlyn.Glsl.GlslShaderStage.TessellationControl => ("gl_out", "out", "layout(vertices = N) out;", id => id == "vertices"),
                 _ => (string.Empty, string.Empty, string.Empty, _ => false),

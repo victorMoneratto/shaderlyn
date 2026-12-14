@@ -135,13 +135,13 @@ internal sealed class SkippedCheckAnalyzer : SemanticRuleAnalyzer
     /// GLSL で最初の構文エラーより前の位置を検査しているなら (ShaderCompilation.FirstBreakOffset)、行っていないのはそれより後ろの位置である。
     /// </remarks>
     private static string DescribeSkipped(ShaderCompilation compilation)
-        => compilation.Source.Root is not null ? "プロパティと uniform の対応検査"
+        => compilation.Source.Root is not null ? SR.Sem_Skipped_PropertyUniformCheck
             : compilation.BrokenFunctionSpans is not null
-                ? "構文の誤りから、その誤りを含む関数の終わりまでの位置で、宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など)"
+                ? SR.Sem_Skipped_MissingDeclInBrokenFunctions
             : compilation.FirstBreakOffset is not null
               && compilation.ReportableHlslDiagnostics.FirstOrDefault(ShaderCompilation.BreaksAnalysis) is { } first
-                ? $"{first.Location.LineSpan.Start} の {first.Id} より後ろの位置で、宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など)"
-                : "宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など)";
+                ? SR.FormatSem_Skipped_MissingDeclAfterFirstBreak(first.Location.LineSpan.Start, first.Id)
+                : SR.Sem_Skipped_MissingDeclGeneral;
 
     /// <summary>
     /// 検査を行えなかった理由を短くまとめる。
@@ -166,17 +166,18 @@ internal sealed class SkippedCheckAnalyzer : SemanticRuleAnalyzer
         // 取り込まれる断片は、取り込む側の宣言が見えない。直すものではないので、そう伝える。
         if (compilation.IsIncludedFragment)
         {
-            return "ステージを表す拡張子でないファイル (.glsl) は、ほかのファイルに取り込まれる断片として解析するため、取り込む側で宣言した名前を特定できません。"
-                + "取り込む側のファイル (.vert / .frag など) を解析すると、断片の中も検査されます。"
-                + "単体のシェーダーの場合は、ステージの拡張子 (.vert / .frag、.vert.glsl など) にすると検査されます。";
+            return SR.Sem_Skipped_ReasonGlslFragment;
         }
 
         // ビルドのときに生成されるファイルだけが無いなら、設定の誤りではない。そう伝えないと、利用者は探索パスを探し回る。
         if (IsOnlyGeneratedIncludeMissing(compilation))
         {
-            return "ビルドのときにエンジンが生成するファイルの中身が不明なため、宣言の一覧が不完全です。"
-                + $"生成されるファイル: {string.Join(", ", compilation.UnresolvedIncludes.Take(MaxListedIncludes))}"
-                + (compilation.UnresolvedIncludes.Length > MaxListedIncludes ? $" ほか {compilation.UnresolvedIncludes.Length - MaxListedIncludes} 件" : string.Empty);
+            string more = compilation.UnresolvedIncludes.Length > MaxListedIncludes
+                ? SR.FormatSem_Skipped_MoreCount(compilation.UnresolvedIncludes.Length - MaxListedIncludes)
+                : string.Empty;
+            return SR.FormatSem_Skipped_ReasonGeneratedIncludes(
+                string.Join(", ", compilation.UnresolvedIncludes.Take(MaxListedIncludes)),
+                more);
         }
 
         if (!compilation.UnresolvedIncludes.IsEmpty)
@@ -184,9 +185,8 @@ internal sealed class SkippedCheckAnalyzer : SemanticRuleAnalyzer
             IEnumerable<string> listed = compilation.UnresolvedIncludes.Take(MaxListedIncludes);
             int remaining = compilation.UnresolvedIncludes.Length - MaxListedIncludes;
 
-            string suffix = remaining > 0 ? $" ほか {remaining} 件" : string.Empty;
-            return "include を解決できないため、uniform の一覧が不完全です。"
-                + $"解決できなかった include: {string.Join(", ", listed)}{suffix}";
+            string suffix = remaining > 0 ? SR.FormatSem_Skipped_MoreCount(remaining) : string.Empty;
+            return SR.FormatSem_Skipped_ReasonUnresolvedIncludes(string.Join(", ", listed), suffix);
         }
 
         // 検査を止めるのはエラーだけである (ShaderCompilation.BreaksAnalysis)。警告を原因として示さない。
@@ -194,21 +194,20 @@ internal sealed class SkippedCheckAnalyzer : SemanticRuleAnalyzer
         {
             // GLSL は、最初の誤りより前の位置を検査している (ShaderCompilation.FirstBreakOffset)。Slang は、誤りを含む関数の外を検査している (BrokenFunctionSpans)。
             return compilation.FirstBreakOffset is not null
-                ? $"このファイルの {LanguageOf(compilation)} を解析できませんでした。{reported.Id} を修正すると、ファイル全体が検査されるようになります。"
+                ? SR.FormatSem_Skipped_ReasonParseErrorBeforeBreak(LanguageOf(compilation), reported.Id)
                 : compilation.BrokenFunctionSpans is not null
-                    ? $"このファイルの {LanguageOf(compilation)} を解析できませんでした。{reported.Location.LineSpan.Start} の {reported.Id} を修正すると、ファイル全体が検査されるようになります。"
-                    : $"このファイルの {LanguageOf(compilation)} を解析できませんでした。"
-                      + $"{reported.Location.LineSpan.Start} の {reported.Id} を修正すると検査されるようになります。";
+                    ? SR.FormatSem_Skipped_ReasonParseErrorBrokenFunctions(LanguageOf(compilation), reported.Location.LineSpan.Start, reported.Id)
+                    : SR.FormatSem_Skipped_ReasonParseErrorGeneral(LanguageOf(compilation), reported.Location.LineSpan.Start, reported.Id);
         }
 
         // include 先のヘッダの中の問題は、それ自体は報告していない。
         // ここで示さないと、利用者は原因に辿り着く手がかりを一切持てない。
         if (compilation.HlslDiagnostics.FirstOrDefault(ShaderCompilation.BreaksAnalysis) is not { } first)
         {
-            return "原因を特定できませんでした。";
+            return SR.Sem_Skipped_ReasonUnknown;
         }
 
-        return $"include したファイルの {LanguageOf(compilation)} を解析できませんでした。"
+        return SR.FormatSem_Skipped_ReasonIncludeParseError(LanguageOf(compilation))
             + $"{Path.GetFileName(first.Location.FilePath)}({first.Location.LineSpan.Start}): "
             + $"{first.Id} {first.GetMessage()}";
     }
@@ -220,7 +219,7 @@ internal sealed class SkippedCheckAnalyzer : SemanticRuleAnalyzer
         => compilation.Environment.Name switch
         {
             Semantics.Environments.GlslEnvironment.EnvironmentName => "GLSL",
-            Semantics.Environments.GodotEnvironment.EnvironmentName => "Godot シェーダー言語",
+            Semantics.Environments.GodotEnvironment.EnvironmentName => SR.Sem_Skipped_LanguageGodot,
             Semantics.Environments.SlangEnvironment.EnvironmentName => "Slang",
             _ => "HLSL",
         };
