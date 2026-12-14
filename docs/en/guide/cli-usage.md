@@ -2,13 +2,7 @@
 
 [日本語](../../guide/cli-usage.md) | English
 
-This guide covers installing and running the `shaderlyn` command, reading its output, and using its CLI options.
-
-It covers usage that is common across all environments. For environment-specific settings such as specifying a Unity project or an Unreal Engine directory, see [Using Shaderlyn by Environment](environments.md).
-
-Configuration reference: [configuration.md](configuration.md)
-
----
+Install and run the `shaderlyn` CLI, read its output, and configure its command-line options. These options apply across all environments; for environment-specific settings such as a Unity project or an Unreal Engine directory, see [Using Shaderlyn by Environment](environments.md). For `.shaderlyn.yaml`, see [Configuration](configuration.md).
 
 ## Table of contents
 
@@ -22,8 +16,6 @@ Configuration reference: [configuration.md](configuration.md)
 8. [Applying fixes](#8-applying-fixes)
 9. [Inspecting analysis](#9-inspecting-analysis)
 10. [Option reference](#10-option-reference)
-
----
 
 ## 1. Installation
 
@@ -40,13 +32,11 @@ Download and extract the archive for your platform from the [releases page](http
 | Linux (x64)           | `shaderlyn-linux-x64.tar.gz`   |
 | Linux (arm64)         | `shaderlyn-linux-arm64.tar.gz` |
 
-Prebuilt binaries run only the built-in rules.
-
-To run your own custom rules, create a custom CLI project that references the `Shaderlyn.Cli` NuGet package. You do not need to clone this repository ([Writing Custom Rules](../custom-rules/tutorial.md#5-build-a-cli-with-your-custom-rules)).
+Prebuilt binaries run only the built-in rules. To run custom rules, create a custom CLI project that references the `Shaderlyn.Cli` NuGet package; you do not need to clone this repository ([Writing Custom Rules](../custom-rules/tutorial.md#5-build-a-cli-with-your-custom-rules)).
 
 ### Option B: Build from source
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+Building from source requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 Clone the repository:
 
@@ -81,8 +71,6 @@ To invoke the tool as `shaderlyn` from anywhere, add the folder containing the e
 shaderlyn --version
 ```
 
----
-
 ## 2. Basic usage
 
 Pass one or more files or folders to analyze:
@@ -98,11 +86,9 @@ shaderlyn Shaders
 shaderlyn Shaders Packages/com.mycompany.shaders
 ```
 
-Which files are discovered in a folder depends on the active environment: `.shader` / `.compute` for Unity, `.hlsl` for plain HLSL, `.usf` for Unreal Engine, `.vert` / `.frag` and related extensions for GLSL, and so on ([Choosing an environment](environments.md#choosing-an-environment)). Choose the environment with `environment` in `.shaderlyn.yaml` or `--environment` on the command line; if neither is specified, Unity is used by default.
+When you pass a folder, the files collected depend on the active environment: `.shader` and `.compute` for Unity, `.hlsl` for plain HLSL, `.usf` for Unreal Engine, `.vert` / `.frag` and related extensions for GLSL, and so on ([Choosing an environment](environments.md#choosing-an-environment)). Set the environment with `environment` in `.shaderlyn.yaml` or `--environment` on the command line; if you set neither, Shaderlyn defaults to Unity.
 
-Header files meant to be included (such as Unity `.hlsl` / `.cginc`, plain HLSL `.hlsli`, or Unreal `.ush`) are often incomplete fragments on their own, so they are not picked up automatically when you pass a folder. Instead, they are checked in the context of the shaders that `#include` them, and diagnostics are reported at the location in the header. If multiple shaders include the same header and produce the same diagnostic, it is deduplicated into a single report.
-
----
+Include files and shader headers (such as Unity `.hlsl` / `.cginc`, plain HLSL `.hlsli`, or Unreal `.ush`) are often incomplete on their own, so Shaderlyn skips them when scanning a folder. It analyzes them in the context of the shaders that `#include` them and reports diagnostics at the header location. Duplicate diagnostics produced through multiple shaders are collapsed into a single report.
 
 ## 3. Reading the output
 
@@ -120,7 +106,7 @@ Assets/Shaders/Lit.shader(24:18): warning SL1021: Invalid value 'Sideways' for '
 | Following message                  | Description of the problem                             |
 | Bottom 2 lines                     | Source line and underline showing the diagnostic range |
 
-Note: In `text` format, resolved absolute paths are printed (shortened above for readability). Most terminals and editors recognize this format as a clickable file location and jump straight to the line. If you need relative paths, use a format such as `--format json` together with `--base-path`.
+Note: `text` format prints resolved absolute paths (shortened above for readability). Most terminals and editors treat this format as a clickable file location and jump straight to the line. For relative paths, use a format such as `--format json` with `--base-path`.
 
 ### Severities
 
@@ -132,11 +118,7 @@ Note: In `text` format, resolved absolute paths are printed (shortened above for
 
 ### Rule details
 
-Each rule ID corresponds directly to its documentation file:
-
-`docs/en/rules/XXX.md`
-
-Run `--list-rules` to list all implemented rules.
+Each rule ID maps to `docs/en/rules/XXX.md`. Run `--list-rules` to list all implemented rules.
 
 ### Output formats
 
@@ -251,8 +233,6 @@ shaderlyn /path/to/repo/Assets --format sarif --output result.sarif \
   --base-path /path/to/repo
 ```
 
----
-
 ## 4. Exit codes
 
 | Code | Meaning                                            |
@@ -261,7 +241,7 @@ shaderlyn /path/to/repo/Assets --format sarif --output result.sarif \
 | `1`  | One or more diagnostics at or above the threshold  |
 | `2`  | Tool execution failed                              |
 
-The threshold between exit codes `0` and `1` is set with `--error-on` (default: `warning`).
+Set the threshold between exit codes `0` and `1` with `--error-on` (default: `warning`).
 
 ```bash
 # Fail only on errors (warnings are still printed, but exit code is 0)
@@ -299,11 +279,9 @@ Assets/Shaders/Lib/Inner.hlsl(1:36): error CF0310: 'undefinedTint' is not declar
 - In VS Code (via the language server), the including shader's `#include` line appears as a related location that you can jump to.
 - You can also configure this in `.shaderlyn.yaml` with [`report: include-trace`](configuration.md#report). The command-line flag takes precedence.
 
----
-
 ## 5. Analysis settings
 
-These settings apply to all environments. Environment-specific settings (such as Unity project / Unity Editor paths or Unreal Engine directories) are documented under [Using Shaderlyn by Environment](environments.md).
+These settings apply to all environments. For environment-specific settings (such as Unity project or Editor paths and Unreal Engine directories), see [Using Shaderlyn by Environment](environments.md).
 
 ### Choosing an environment
 
@@ -330,7 +308,7 @@ Shaderlyn only reads `#include` targets within the following locations:
 - Paths passed via `--include-path`
 - Locations configured by the environment (such as `--unity-project`, its `Assets`, and bundled headers under `--unity-editor` for Unity; `unreal: engine`, `project`, and `virtual-paths` for Unreal)
 
-If an `#include` points outside this allowed scope, Shaderlyn does not read the file and notes in [CF0021](../rules/CF0021.md) that the file is outside the allowed include scope. If the include is intentional, add the folder with `--include-path`.
+If an `#include` points outside these locations, Shaderlyn refuses to read the file and reports [CF0021](../rules/CF0021.md) noting that the file is outside the allowed include scope. If the include is intentional, add its folder with `--include-path`.
 
 ### Predefined macros
 
@@ -363,8 +341,6 @@ Instead of repeating options on every invocation, put them in `.shaderlyn.yaml` 
 
 See [Configuration](configuration.md) for full details.
 
----
-
 ## 6. Baseline
 
 In an existing project, you can record current diagnostics in a baseline file so that only newly introduced issues are reported.
@@ -382,26 +358,22 @@ shaderlyn Shaders --baseline .shaderlyn-baseline.json
 - If the baseline file cannot be read, the CLI exits with code `2`.
 - File paths are stored relative to the baseline file.
 
----
-
 ## 7. Cache
 
-Pass `--cache` to save results from the previous run. Unchanged files are skipped, making subsequent runs much faster.
+Pass `--cache` to reuse results from the previous run and skip unchanged files.
 
 ```bash
 shaderlyn Shaders --cache .shaderlyn-cache.json
 ```
 
 - Because the cache stores absolute paths, add it to `.gitignore`.
-- If the cache path is not writable (no permission, points to a directory, missing drive, device name like `NUL`, etc.), the reason is printed to stderr before analysis starts. Analysis continues normally and the exit code is unchanged (the cache is simply not saved).
+- If the cache path is not writable (no permission, points to a directory, missing drive, device name like `NUL`, etc.), the reason is printed to stderr before analysis starts. Analysis continues normally and the exit code is unchanged (the cache is not saved).
 
 ```
 Cannot write cache (C:/Windows/System32/cache.json): Access denied. Continuing analysis without saving cache.
 ```
 
 > Pass `--timings` to print a breakdown of time spent in parsing, expansion, and rules to stderr.
-
----
 
 ## 8. Applying fixes
 
@@ -427,7 +399,7 @@ shaderlyn Shaders --fix --fix-rule SG0102,GD0101
  float f() { return k; }
 ```
 
-The total number of applied fixes and per-rule breakdown are printed to stderr (stdout is reserved for the report or diff).
+Shaderlyn prints the applied fix count and per-rule breakdown to stderr, leaving stdout for the report or diff.
 
 ```
 Applied 3 fixes (2 files; GD0101: 1, SG0102: 2)
@@ -441,7 +413,7 @@ Applied 3 fixes (2 files; GD0101: 1, SG0102: 2)
 - A file is not modified if it changed on disk after analysis or contains bytes that cannot be decoded as UTF-8.
 - `--fix-dry-run` exits with `1` if any fixes would be applied, and `0` otherwise. You can use this in CI to catch unapplied fixes.
 - `--fix` exits according to the diagnostics remaining after fixing (respecting `--error-on`).
-- Cannot be combined with `--write-baseline`, `--inspect`, or `--env`.
+- `--fix` and `--fix-dry-run` cannot be combined with `--write-baseline`, `--inspect`, or `--env`.
 
 `--format json` and `--format sarif` include available fixes on diagnostics that have them (`fixes` in both JSON and SARIF). Line and column numbers are 1-based, and pure insertions have equal start and end positions.
 
@@ -456,8 +428,6 @@ Applied 3 fixes (2 files; GD0101: 1, SG0102: 2)
   }
 ]
 ```
-
----
 
 ## 9. Inspecting analysis
 
@@ -499,7 +469,7 @@ Shaderlyn {version} analysis environment (analysis not run)
   Graphics APIs: dx12, dx11 (from Unity project)
   Shader Compiler Backend: FXC (default)
   Default is FXC. Passes using #pragma use_dxc, DXC-requiring #pragma require,
-  or configurations like UNITY_DEVICE_SUPPORTS_NATIVE_16BIT use DXC (HLSL 2018).
+  or variants with UNITY_DEVICE_SUPPORTS_NATIVE_16BIT use DXC (HLSL 2018).
   DXC passes cannot be used on DX11.
 
 ■ #include search order
@@ -552,8 +522,6 @@ shaderlyn Assets/Shaders/Lit.shader --unity-project . --inspect inspect.html
 | Tokens                | Token stream before macro expansion                              |
 | include               | Resolved and unresolved headers                                  |
 | Diagnostics           | Diagnostics reported for the file                                |
-
----
 
 ## 10. Option reference
 
@@ -618,8 +586,6 @@ Passing `--unity-project`, `--unity-editor`, or `--profile` in any non-Unity env
 | `--baseline <path>`       | Exclude diagnostics already recorded in the baseline file                          |
 | `--write-baseline <path>` | Save current diagnostics as a baseline file                                        |
 | `--cache <path>`          | Analysis result cache file. Skips unchanged files                                  |
-
----
 
 ## Related
 

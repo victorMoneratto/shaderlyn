@@ -3,13 +3,13 @@
 [日本語](../../../guide/environments/hlsl.md) | English
 
 Use `environment: hlsl` to analyze HLSL compiled directly with DXC (for example, in a DirectX 12 engine). When a folder is specified, Shaderlyn searches for `.hlsl` files.
-Because `.hlsli` files are included fragments, they are analyzed only when explicitly specified.
+Because `.hlsli` files are include files, they are analyzed only when explicitly specified.
 
 See [CLI usage](../cli-usage.md) for usage shared across environments, and [configuration](../configuration.md#hlsl) for configuration file keys.
 
 ## Configuration file
 
-Define compilation units (which files are compiled with which entry point and target) and configuration axes (`-D` combinations) in the configuration file.
+Define compilation units (which files are compiled with which entry point and target) and variant axes (`-D` combinations) in the configuration file.
 
 ```yaml
 version: 1
@@ -36,7 +36,7 @@ units:
 - If the function named in `entry` does not exist, CF0301 is reported at the top of the file.
 - Macros defined by DXC (`__SHADER_TARGET_STAGE`, `__SHADER_TARGET_MAJOR`, `__SHADER_TARGET_MINOR`) are derived from `target`.
   `__HLSL_VERSION` and `__SHADER_STAGE_*` are defined for every unit.
-- Symbols with values are analyzed separately for each value in `#if QUALITY == 2`, `#if QUALITY >= 1`, and `#if QUALITY`, and diagnostics note the active condition (for example, when `QUALITY == 2`).
+- Multi-value symbols are analyzed separately for each value in `#if QUALITY == 2`, `#if QUALITY >= 1`, and `#if QUALITY`, and diagnostics note the active condition (for example, when `QUALITY == 2`).
 - Shaderlyn knows Shader Model 6.x built-in functions (mesh shaders, wave intrinsics, `Barrier`, and so on) and descriptor heaps (`ResourceDescriptorHeap`).
   `select`, `and`, and `or` are DXC built-in functions (available in all HLSL versions in DXC 1.8; only in HLSL 2021 in DXC 1.6).
 
@@ -46,7 +46,7 @@ Templates and samples are in [samples/environments/hlsl](../../../../samples/env
 
 Which syntax and types are allowed depends on the compiler (FXC or DXC) and the DXC language version (`-HV`).
 Shaderlyn keeps a table per combination and reports unsupported syntax with rules such as [HL0003](../../rules/HL0003.md).
-The table below was verified locally with FXC (Windows SDK 10.0.26100) and DXC 1.6 / 1.8.
+These results were verified locally with FXC (Windows SDK 10.0.26100) and DXC 1.6 / 1.8.
 
 | | FXC | DXC 2016 | 2017 | 2018 | 2021 |
 | --- | --- | --- | --- | --- | --- |
@@ -66,5 +66,5 @@ To see which compiler Unity uses per pass, see [Unity: Shader compilers](unity.m
 
 ## Custom engines
 
-Engines without custom syntax (those that simply compile with DXC using different `-D` flags) can use this environment directly.
+Engines without custom syntax (those that compile with DXC using different `-D` flags) can use this environment directly.
 For engines with custom syntax, such as declaring variants with engine-specific `#pragma` directives, see [Environments: Custom engines](../environments.md#custom-engines).

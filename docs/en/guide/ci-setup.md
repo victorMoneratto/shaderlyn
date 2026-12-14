@@ -2,12 +2,12 @@
 
 [日本語](../../guide/ci-setup.md) | English
 
-This guide explains how to analyze a private Unity project repository with GitHub Actions. It uses GitHub-hosted runners as the default approach and also covers using a self-hosted runner.
+Analyze a private Unity project repository with GitHub Actions on GitHub-hosted runners (the default setup) or on a self-hosted runner.
 
-**Use both approaches only in private repositories.**
+**Use both setups only in private repositories.**
 
-- With a GitHub-hosted runner, `--unity-generate` exports Unity package headers and license notices into your repository. Because those files and license notices are committed to the repository, restrict this approach to private repositories.
-- With a self-hosted runner, pull request code executes on the runner machine. For security reasons, restrict self-hosted runners to private repositories and only pull requests from trusted contributors.
+- On a GitHub-hosted runner, `--unity-generate` exports Unity package headers and license notices that you commit to the repository.
+- On a self-hosted runner, pull request code runs on the runner machine, so limit it to private repositories and pull requests from trusted contributors.
 
 ## Table of contents
 
@@ -31,8 +31,6 @@ This guide explains how to analyze a private Unity project repository with GitHu
     - [5-3. Verify cache usage](#5-3-verify-cache-usage)
     - [Notes on caching](#notes-on-caching)
   - [Related](#related)
-
----
 
 ## 1. Running on a GitHub-hosted runner
 
@@ -98,7 +96,7 @@ jobs:
 
 Release your custom-rules CLI from a private repository and download it on the GitHub-hosted runner. The example below runs `my-shaderlyn-win-x64.zip` (built in Section 2) on `windows-latest`.
 
-Because the CLI lives in a separate private repository from the Unity project, you need a personal access token (PAT) rather than `GITHUB_TOKEN`. On GitHub, open `Profile > Settings > Developer settings > Personal access tokens > Fine-grained tokens`, set the resource owner to the account owning the CLI repository, select only that private repository, and grant `Contents: Read-only`. In the Unity project's private repository, open `Settings > Secrets and variables > Actions > Secrets > New repository secret` and save the token as `SHADERLYN_TOKEN`. GitHub-hosted runners include `gh` ([Using GitHub CLI in workflows](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-github-cli)); pass the token via `GH_TOKEN` when downloading from the private release.
+Because the CLI lives in a separate private repository from the Unity project, `GITHUB_TOKEN` cannot download its releases; use a personal access token (PAT) instead. On GitHub, open `Profile > Settings > Developer settings > Personal access tokens > Fine-grained tokens`, set the resource owner to the account owning the CLI repository, select only that private repository, and grant `Contents: Read-only`. In the Unity project's private repository, open `Settings > Secrets and variables > Actions > Secrets > New repository secret` and save the token as `SHADERLYN_TOKEN`. GitHub-hosted runners include `gh` ([Using GitHub CLI in workflows](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-github-cli)); pass the token via `GH_TOKEN` when downloading from the private release.
 
 The following `.github/workflows/shaders.yml` downloads the CLI, analyzes shaders, and caches results:
 
@@ -155,8 +153,6 @@ jobs:
 ```
 
 Set `SHADERLYN_REPOSITORY` to `owner/repository` for your CLI repo and `SHADERLYN_VERSION` to the release tag. To run on another OS, attach a build for that OS to the release and match the runner and archive name accordingly.
-
----
 
 ## 2. Releasing a custom-rules CLI
 
@@ -223,8 +219,6 @@ git tag v1.0.0-r1
 git push origin v1.0.0-r1
 ```
 
----
-
 ## 3. Setting up a self-hosted runner
 
 Choose this approach if you want to use your Unity project's `Library/PackageCache` directly on the runner machine. Because PR code runs on that machine, use this only in private repositories for PRs from trusted contributors.
@@ -260,8 +254,6 @@ If runner registration fails, select **Remove runner** on `Settings -> Actions -
 Install GitHub CLI following the [GitHub CLI installation guide](https://github.com/cli/cli?ref_product=cli&ref_type=engagement&ref_style=text#installation).
 
 After installing, restart the runner service: open `services.msc` and restart `GitHub Actions Runner (...)`.
-
----
 
 ## 4. Configuring the self-hosted runner workflow
 
@@ -347,11 +339,9 @@ With `--format github`, diagnostics appear as inline annotations on the correspo
 
 ![Diagnostics displayed as inline annotations on a PR diff](../../images/format-github.png)
 
----
-
 ## 5. Using the cache on a self-hosted runner
 
-This section stores the analysis cache directly on the self-hosted runner machine. Passing `--cache` reuses previous analysis results so shaders unchanged by a PR are skipped, speeding up subsequent runs.
+On a self-hosted runner, you can store the analysis cache directly on the runner machine. Passing `--cache` reuses previous analysis results so shaders unchanged by a PR are skipped, speeding up subsequent runs.
 
 The cache is keyed by file contents, including all included headers (such as headers under `Library/PackageCache`). Even if a PR modifies only a header, every shader that includes it is re-analyzed. Files with identical contents reuse cached results across different branches and PRs. For details on how caching works, see [CLI Usage: 7. Cache](cli-usage.md#7-cache).
 
@@ -411,15 +401,13 @@ If nearly all files show as reused, the cache is working. You can remove `--timi
 
 ### Notes on caching
 
-- **Invalidation is automatic.** Updating `SHADERLYN_VERSION` or editing `.shaderlyn.yaml` triggers a full re-analysis. Updating Unity or packages under `Library/PackageCache` automatically re-analyzes shaders that include changed headers.
-- **Cache read/write errors do not fail the job.** If the cache file is corrupted or unwritable, Shaderlyn logs a warning to stderr and analyzes everything from scratch. Because every run will take full time in that state, check logs for cache load/save errors.
-- **If results look stale, delete the cache file.** The next run will re-analyze all files and rebuild it.
-- **Caches are machine-specific.** Because absolute paths are recorded, copying a cache file to another machine will not work.
-
----
+- Invalidation is automatic. Updating `SHADERLYN_VERSION` or editing `.shaderlyn.yaml` triggers a full re-analysis, and updating Unity or packages under `Library/PackageCache` re-analyzes shaders that include changed headers.
+- Cache read/write errors do not fail the job. If the cache file is corrupted or unwritable, Shaderlyn logs a warning to stderr and analyzes everything from scratch. Check the logs for cache errors if runs stay slow.
+- If results look stale, delete the cache file; the next run re-analyzes all files and rebuilds it.
+- Caches are machine-specific because they store absolute paths. Copying a cache file to another machine will not work.
 
 ## Related
 
-- [Writing Custom Rules](../custom-rules/tutorial.md) - building a CLI with custom rules
-- [CLI Usage](cli-usage.md) - invocation, output formats, and options
-- [TOOL0004](../rules/TOOL0004.md) - unresolved `#include` error
+- [Writing Custom Rules](../custom-rules/tutorial.md): building a CLI with custom rules
+- [CLI Usage](cli-usage.md): invocation, output formats, and options
+- [TOOL0004](../rules/TOOL0004.md): unresolved `#include` error

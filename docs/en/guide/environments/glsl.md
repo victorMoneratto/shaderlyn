@@ -4,7 +4,7 @@
 
 GLSL files (`.vert`, `.frag`, `.comp`, `.geom`, `.tesc`, `.tese`, `.task`, ray tracing extensions such as `.rgen`, and `.glsl`) are analyzed as GLSL even without a configuration file, and even when located under a configuration file for another environment. The VS Code extension behaves the same way.
 
-**Files are checked with common C-family rules (prefix `CF`) and GLSL-specific rules (prefix `GL`; [rule list](../../rules/README.md)).** HLSL-specific rules (prefix `HL`) are not reported.
+Files are checked with common C-family rules (prefix `CF`) and GLSL-specific rules (prefix `GL`; [rule list](../../rules/README.md)). HLSL-specific rules (prefix `HL`) are not reported.
 The `GL` rules report the same errors as glslang 16.6.0 (features unavailable in the active `#version` or extensions, invalid `layout` qualifiers, and so on) on the same line as glslang.
 
 - All syntax accepted by glslang 16.6.0 is parsed, including extensions (cooperative matrices `coopmat<...>`, long vectors `vector<T, N>`, `GL_EXT_spirv_intrinsics`, and so on).
@@ -15,10 +15,10 @@ The `GL` rules report the same errors as glslang 16.6.0 (features unavailable in
   Using `gl_FragCoord` in a vertex shader reports an undeclared name ([CF0310](../../rules/CF0310.md)).
 - Whether the target is Vulkan or OpenGL is configured with [`glsl: target`](../configuration.md#glsl). If omitted, both Vulkan and OpenGL built-ins are accepted.
 - The entry point for a stage file is `main`. If it is missing, [CF0301](../../rules/CF0301.md) is reported.
-- When an included fragment (`.glsl`) is analyzed on its own, names declared by the including file cannot be known, so checks based on missing declarations are skipped (reported with [CF0101](../../rules/CF0101.md)). Analyzing the including stage file checks the fragment as well.
-  Any file without a stage extension is treated as a fragment, so if a standalone shader uses `.glsl`, give it a stage extension such as `shadow.vert.glsl` so it is checked in full.
+- When an include file (`.glsl`) is analyzed on its own, names declared by the including file cannot be known, so checks based on missing declarations are skipped (reported with [CF0101](../../rules/CF0101.md)). Analyzing the including stage file checks the include file as well.
+  Any file without a stage extension is treated as an include file, so if a standalone shader uses `.glsl`, give it a stage extension such as `shadow.vert.glsl` so it is checked in full.
 
-Verified to report zero errors and zero warnings across public GLSL shader collections (Vulkan's SaschaWillems and Vulkan-Samples, and ARM OpenGL ES SDK for GLSL ES; about 790 files).
+Tested against public GLSL shader collections (Vulkan's SaschaWillems and Vulkan-Samples, and ARM OpenGL ES SDK for GLSL ES; about 790 files), Shaderlyn reports zero errors and zero warnings.
 
 Hover, go to definition, completion, and signature help in the VS Code extension also use GLSL types and built-ins (hover and signature help for built-in functions list overloads from the glslang tables).
 

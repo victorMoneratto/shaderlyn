@@ -1,8 +1,8 @@
-# Reference Compilers (Oracles)
+# Reference compilers (oracles)
 
 [日本語](README.md) | English
 
-Validates shaders using each language's official compiler and compares the results against Shaderlyn.
+These scripts validate shaders using each language's official compiler and compare the results against Shaderlyn.
 Compilers and test corpora are not committed to the repository. Obtain them locally and pass compiler paths via environment variables as needed.
 
 ## Usage
@@ -48,8 +48,8 @@ SHADERLYN_GLSLANG=<path-to-glslang> node tools/oracles/compare-glsl.mjs .work/co
 SHADERLYN_GLSLANG=<path-to-glslang> node tools/oracles/compare-glsl.mjs .work/corpus/LearnOpenGL/src --stage-map=vs:vert,fs:frag,gs:geom
 ```
 
-- **False positive:** Shaderlyn reports an error on a file that glslang compiles cleanly.
-- **False negative:** Shaderlyn has no error on a line where glslang reports an error. For compiler errors without a line number, any error reported by Shaderlyn on that file counts as a match.
+- False positive: Shaderlyn reports an error on a file that glslang compiles cleanly.
+- False negative: Shaderlyn has no error on a line where glslang reports an error. For compiler errors without a line number, any error reported by Shaderlyn on that file counts as a match.
 
 Pass `--details` to print each mismatch individually, or `--json=<path>` to write per-file results as JSON.
 Within glslang's `Test` suite, cases that do not represent single-file compilation (`-E` preprocessor output, multi-file linked outputs, and HLSL-mode runs) are excluded.
@@ -66,7 +66,7 @@ node tools/oracles/compare.mjs .work/v0.3.4/oracle/godot/*.json --details
 
 | Language | Recording method |
 | --- | --- |
-| `godot` | Launches Godot headlessly, loads shader source into a `Shader`, and collects compiler errors (`SHADER ERROR`). Because Godot stops at the first error, at most one error is recorded per file. Rather than opening the original project, only shaders and included fragments under `project.godot` are copied into a scratch project for analysis (`res://` includes continue to resolve) |
+| `godot` | Launches Godot headlessly, loads shader source into a `Shader`, and collects compiler errors (`SHADER ERROR`). Because Godot stops at the first error, at most one error is recorded per file. Instead of opening the original project, it copies only shaders and include files under `project.godot` into a scratch project for analysis (`res://` includes still resolve) |
 
 Because Godot does not ship an error test suite, minimal cases per diagnostic site are generated with `godot-errors/make.mjs`:
 
@@ -78,7 +78,7 @@ SHADERLYN_GODOT=<path-to-Godot> node tools/oracles/record.mjs godot .work/v0.3.4
 With this recording method, two cases differ from the Godot editor:
 
 - Files with a missing or invalid `shader_type` do not produce an error (Godot does not pass them to the compiler).
-- Preprocessor errors are reported as "`#` is an unknown character" rather than the preprocessor diagnostic itself (Godot discards preprocessor failures and re-parses the original source). The line number is still the directive's line, so line-by-line comparison works.
+- Preprocessor errors are reported as "`#` is an unknown character" instead of the preprocessor diagnostic itself (Godot discards preprocessor failures and re-parses the original source). The line number is still the directive's line, so line-by-line comparison works.
 
 `compare.mjs` counts errors and warnings on files the compiler accepts as **false positives**, compiler error lines with no Shaderlyn error as **false negatives**, and errors reported on lines before the compiler's first error as **early errors** (suspected false positives).
 
@@ -104,15 +104,15 @@ Tool versions are recorded for reproducibility. Update this table whenever a com
 
 ## Corpus results (2026-11-25)
 
-Comparison results running the Release CLI against corpora fetched with `tools/corpus/fetch.mjs`.
+Results from running the Release CLI against corpora fetched with `tools/corpus/fetch.mjs`.
 False positives, false negatives, and early errors are counted as defined above. For GLSL, false negatives are counted by line; for the others, by file error line.
 
 | Language | Compiler | Corpus | Files | Compiler errors | False positives | False negatives | Early errors |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GLSL | glslang 16.6.0 | glslang Test (`baseResults`) | 1,056 | 301 files | 0 | 25 lines (11 files) | — |
-| GLSL | glslang 16.6.0 | SaschaWillems/Vulkan, Vulkan-Samples (`--vulkan`) | 523 | 0 | 0 | 0 | — |
-| GLSL | glslang 16.6.0 | ogl-samples | 749 | 101 files | 0 | 0 | — |
-| GLSL | glslang 16.6.0 | opengl-es-sdk-for-android, LearnOpenGL | 393 | 0 | 0 | 0 | — |
+| GLSL | glslang 16.6.0 | glslang Test (`baseResults`) | 1,056 | 301 files | 0 | 25 lines (11 files) | N/A |
+| GLSL | glslang 16.6.0 | SaschaWillems/Vulkan, Vulkan-Samples (`--vulkan`) | 523 | 0 | 0 | 0 | N/A |
+| GLSL | glslang 16.6.0 | ogl-samples | 749 | 101 files | 0 | 0 | N/A |
+| GLSL | glslang 16.6.0 | opengl-es-sdk-for-android, LearnOpenGL | 393 | 0 | 0 | 0 | N/A |
 | WGSL | naga 30.0.1 | Error tests, naga, wgpu, webgpu-samples, Bevy | 565 | 248 | 0 | 0 | 14 |
 | Godot | Godot 4.7.2 | Error cases, godot-demo-projects, godot-shaders | 618 | 414 | 0 | 0 | 0 |
 | Slang | slangc 2026.19 | slang `tests` (`--use-args`) | 4,453 | 965 | 4 | 699 | 59 |

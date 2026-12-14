@@ -4,7 +4,7 @@
 
 ## Supported versions
 
-Fixes target the latest release. The CLI, VS Code extension, and NuGet packages (`Shaderlyn.*`) are released under the same version, and security fixes are shipped under the same version as well.
+Fixes target the latest release. The CLI, VS Code extension, and NuGet packages (`Shaderlyn.*`) share one version number, and security fixes ship across all of them under the same version.
 If you are using an older version, please verify whether the issue reproduces on the latest release.
 
 ## Reporting a vulnerability

@@ -2,7 +2,7 @@
 
 [日本語](../../guide/troubleshooting.md) | English
 
-Use this page to diagnose common symptoms when running Shaderlyn. Sections are organized by CLI diagnostics, execution and output, configuration files, CI, the VS Code extension, and custom rules.
+Common symptoms and fixes when running Shaderlyn from the CLI, in CI, in VS Code, or with custom rules.
 
 ## Table of contents
 
@@ -12,8 +12,6 @@ Use this page to diagnose common symptoms when running Shaderlyn. Sections are o
 - [CI](#ci)
 - [VS Code extension](#vs-code-extension)
 - [Custom rules](#custom-rules)
-
----
 
 ## Diagnostics
 
@@ -54,7 +52,7 @@ Header diagnostics include an include trace showing which shader, Pass, and `#in
 
 ### UN0102 fires on an `#include` inside a header even though Unity compiles it
 
-The relative path inside the header was written relative to the including shader rather than relative to the header itself. Unity falls back to searching relative to the shader when lookup relative to the header fails, so it compiles for that shader, but breaks if included from a shader in another folder. Update the path to be relative to the header as suggested in the message ([UN0102](../rules/UN0102.md)).
+The `#include` path inside the header was written relative to the including shader instead of the header itself. Unity falls back to searching relative to the shader when lookup relative to the header fails, so it compiles for that shader, but breaks if included from a shader in another folder. Update the path to be relative to the header as suggested in the message ([UN0102](../rules/UN0102.md)).
 
 ### Only Unity bundled headers like `UnityCG.cginc` fail with CF0021
 
@@ -81,9 +79,7 @@ shaderlyn Assets/Shaders --unity-project . --max-symbol-variants 16
 
 Analysis time grows proportionally to the number of expanded symbols.
 
-If a declared symbol is never actually used, `CF0202` points to that `#pragma`. Removing unused symbol declarations reduces the number of variants that need expansion. See [Conditional Compilation](conditional-compilation.md) for details.
-
----
+If a declared symbol is never used, `CF0202` points to that `#pragma`. Removing unused symbol declarations reduces the number of variants that need expansion. See [Conditional Compilation](conditional-compilation.md) for details.
 
 ## Execution and output
 
@@ -101,8 +97,6 @@ If paths inside the SARIF file remain absolute, GitHub cannot map them to files 
 - Pass `--timings` to print time spent in parsing, expansion, and rules to stderr.
 - Narrow the target path to `Assets` (or your shader folder). Passing the Unity project root also scans package shaders ([CLI Usage: Section 2](cli-usage.md#2-basic-usage)).
 
----
-
 ## Configuration file
 
 ### Settings in `.shaderlyn.yaml` are not taking effect
@@ -110,8 +104,6 @@ If paths inside the SARIF file remain absolute, GitHub cannot map them to files 
 Check whether a `TOOL0003` warning is being emitted; misspelled keys are reported there ([Configuration: Configuration error reporting](configuration.md#configuration-error-reporting)).
 
 Run with `--env` to confirm whether your `.shaderlyn.yaml` was discovered. You can also specify it explicitly with `--config <path>`.
-
----
 
 ## CI
 
@@ -122,8 +114,6 @@ The runner does not have `Library/PackageCache`, so package headers cannot be re
 ### Cache is not being used
 
 Check stderr for cache read/write warnings. When a cache cannot be written, the message explains why (missing permissions, path points to a directory, etc.). Make sure the cache file is stored outside the workspace folder, because `actions/checkout` deletes untracked files inside the workspace on every run ([CI Setup: Section 5](ci-setup.md#5-using-the-cache-on-a-self-hosted-runner)).
-
----
 
 ## VS Code extension
 
@@ -148,8 +138,6 @@ For building the server, see [Writing Custom Rules: Run custom rules in editors]
 | Built-in rules disappeared too | `.. BuiltInAnalyzers.All` is missing from your analyzer list |
 | Fails in CI, but does not appear while editing | The CLI and language server are given different analyzer lists. Pass the same list to both |
 
----
-
 ## Custom rules
 
 ### Custom rule reports no diagnostics
@@ -170,8 +158,6 @@ The number of format placeholders in the diagnostic message does not match the n
 ### TOOL0001 appears
 
 A rule threw an unhandled exception. Overall analysis continues, but that rule is aborted for the current file. The exception details are included in the diagnostic message. Common causes include accessing `IsMissing` tokens or `null` child nodes without checking first.
-
----
 
 ## Related
 

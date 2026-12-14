@@ -28,7 +28,7 @@ When a folder is specified, Shaderlyn searches for `.shader` and `.compute` file
 shaderlyn Assets/Shaders --unity-project .
 ```
 
-Because `.hlsl` and `.cginc` files can be fragments that are not valid on their own, they are not analyzed directly when passing a folder.
+Because `.hlsl` and `.cginc` files are shader headers that may not be valid on their own, they are not analyzed directly when passing a folder.
 Instead, they are checked in the context of each shader that includes them, and diagnostics are reported at the location inside the header.
 Even if multiple shaders include the same header, duplicate diagnostics are deduplicated into one.
 Headers from Unity and external packages (under `Library/PackageCache` or bundled with the Unity Editor) are not reported because you cannot edit them.
@@ -56,7 +56,7 @@ shaderlyn Assets --unity-project .
 ```
 
 If omitted, Shaderlyn searches only installed Unity Editors on the machine and does not guess the project root.
-As a result, `Assets/...` and `Packages/...` includes, as well as `../...` includes pointing above the target folder, cannot be resolved.
+As a result, `Assets/...`, `Packages/...`, and `../...` includes pointing above the target folder cannot be resolved.
 These are reported via [CF0021](../../rules/CF0021.md) with the reason and any Unity project detected in a parent directory.
 `--env` also displays the detected project and unresolved entries.
 
@@ -126,7 +126,7 @@ unity:
 - When `Library/PackageCache` and the matching Unity Editor are available, Shaderlyn reads them as usual. When they are not available, it falls back to the generated files.
 - Diagnostics are not reported for the generated files (copies of Unity files).
 - `--env` shows which source is being used under "Unity Editor".
-- **Regenerate whenever you update the Unity version or packages.** If `ProjectVersion.txt`, `packages-lock.json`, or packages in `Library/PackageCache` change after generation,
+- Regenerate whenever you update the Unity version or packages. If `ProjectVersion.txt`, `packages-lock.json`, or packages in `Library/PackageCache` change after generation,
   Shaderlyn prints a notice to stderr when analysis starts (or shows a notification in the VS Code extension) without stopping analysis.
   This check requires the project path (`--unity-project` or `unity: project`) for comparison. Without it, the generated files are still loaded, but staleness is not checked.
   ```text
@@ -185,9 +185,9 @@ Unity's DXC accepts `sampler2D` and `tex2D`. Shaderlyn's selection rules vary by
 | `require` values requiring DXC (12 total) | DXC (unusable on DX11) | Same | Same | Same |
 | `require inlineraytracing` | Unknown value (FXC) | Not compiled | DXC | DXC |
 | `never_use_dxc` with a DXC-requiring `require` | FXC | FXC | FXC | DXC |
-| Configuration with `UNITY_DEVICE_SUPPORTS_NATIVE_16BIT` | DXC | DXC | DXC | DXC |
-| Configuration with `UNITY_DEVICE_SUPPORTS_INLINE_RAY_TRACING` | FXC | DXC | DXC | DXC |
-| Configuration with `UNITY_DEVICE_SUPPORTS_WAVE_*` | DXC for compute shaders only | Same | Same | Same |
+| Variant with `UNITY_DEVICE_SUPPORTS_NATIVE_16BIT` | DXC | DXC | DXC | DXC |
+| Variant with `UNITY_DEVICE_SUPPORTS_INLINE_RAY_TRACING` | FXC | DXC | DXC | DXC |
+| Variant with `UNITY_DEVICE_SUPPORTS_WAVE_*` | DXC for compute shaders only | Same | Same | Same |
 | Shader Compiler Backend set to DXC | - | - | - | DXC for that API (`never_use_dxc` takes precedence) |
 
 - Unity version, target graphics APIs, and Shader Compiler Backend are read from the `--unity-project` directory and can be overridden in the configuration file
@@ -201,7 +201,7 @@ Unity's DXC accepts `sampler2D` and `tex2D`. Shaderlyn's selection rules vary by
 ShaderLab rules (`SL`), Unity rules (`UN`), and URP rules (`URP`) are reported only in the Unity environment ([rule list](../../rules/README.md)).
 Undeclared symbol checks ([CF0201](../../rules/CF0201.md)) flag uppercase names starting with an underscore (such as `_NORMALMAP`).
 
-Configuration axes are read from `#pragma multi_compile`, `shader_feature`, and `dynamic_branch`, and entry points from `#pragma vertex`, `fragment`, `kernel`, and similar directives.
+Variant axes are read from `#pragma multi_compile`, `shader_feature`, and `dynamic_branch`, and entry points from `#pragma vertex`, `fragment`, `kernel`, and similar directives.
 `symbols:` and `units:` in the configuration file are not used.
 
 ## Configuration file example

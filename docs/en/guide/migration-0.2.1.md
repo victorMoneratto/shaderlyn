@@ -2,7 +2,7 @@
 
 [日本語](../../guide/migration-0.2.1.md) | English
 
-This page summarizes what needs to be updated when upgrading from 0.2.0 to 0.2.1.
+When upgrading from 0.2.0 to 0.2.1, review the changes below.
 For the full list of changes, see the [CHANGELOG](../../../CHANGELOG.en.md).
 
 > In 0.3.1, rules shared across C-family languages were renumbered from `HL` to `CF`. The `HL` IDs on this page are from before that change.
@@ -79,21 +79,21 @@ These rules were added in 0.2.1 and may be reported on existing shaders:
 | [HL0303](../rules/HL0303.md) | Warning | Entry-point function is declared inside a `cbuffer` (when compiled by FXC) |
 | [HL0304](../rules/HL0304.md) | Error | Entry-point function is declared inside a `cbuffer` (when compiled by DXC) |
 | [UN0002](../rules/UN0002.md) | Warning | Duplicate BOM at the start of a `.shader` file (previously an `SL0001` error in 0.2.0) |
-| [UN0102](../rules/UN0102.md) | Warning | `#include` inside a header was resolved relative to the shader rather than the header (previously an `HL0321` error in 0.2.0) |
+| [UN0102](../rules/UN0102.md) | Warning | `#include` inside a header was resolved relative to the shader instead of the header (previously an `HL0321` error in 0.2.0) |
 | [UE0001](../rules/UE0001.md) / [UE0002](../rules/UE0002.md) | Info | Unreal Engine: declaration checks skipped because generated files are missing (previously `SL0002` in 0.2.0) |
 
 ## Changed diagnostics
 
 Several behaviors were updated to match Unity more accurately, so reported diagnostics may differ from 0.2.0:
 
-- **Shared include blocks (`HLSLINCLUDE` / `CGINCLUDE`)**: All blocks of the same kind in a file are concatenated in file order and prepended to every matching code block (including blocks written after a `Pass` or in another `SubShader`). `CGINCLUDE` is not injected into `HLSLPROGRAM`, and `HLSLINCLUDE` is not injected into `CGPROGRAM`.
+- Shared include blocks (`HLSLINCLUDE` / `CGINCLUDE`) of the same kind in a file are now concatenated in file order and prepended to every matching code block (including blocks written after a `Pass` or in another `SubShader`). `CGINCLUDE` is not injected into `HLSLPROGRAM`, and `HLSLINCLUDE` is not injected into `CGPROGRAM`.
   False-positive undeclared identifier errors (`HL0310`) from 0.2.0 may disappear, while genuine errors from mixing `CGINCLUDE` with `HLSLPROGRAM` may now be caught
-- **Multiple Passes including the same header**: When one `Pass` declared a keyword and another did not, and both included the same header, 0.2.0 could report false `HL0310` / `HL0360` diagnostics. These are no longer reported
-- **`#include` inside headers**: If a header cannot be found relative to the including header, Shaderlyn now falls back to resolving it relative to the `.shader` file (with a `UN0102` warning). Some `HL0321` errors from 0.2.0 may disappear
-- **Leading non-breaking space (`U+00A0`) in `.shader` files**: Unity treats this as a syntax error, so Shaderlyn now reports `SL0001` (0.2.0 missed it)
-- **Unity 6.3.26f1 and later Editors**: Built-in headers (such as `UnityCG.cginc`) are now loaded from `Editor/Data/Resources/CGIncludes`.
+- When one `Pass` declares a keyword and another does not, and both include the same header, 0.2.0 could report false `HL0310` / `HL0360` diagnostics. These are no longer reported
+- If an `#include` inside a header cannot be found relative to the including header, Shaderlyn now falls back to resolving it relative to the `.shader` file (with a `UN0102` warning). Some `HL0321` errors from 0.2.0 may disappear
+- A leading non-breaking space (`U+00A0`) in a `.shader` file is treated as a syntax error by Unity, so Shaderlyn now reports `SL0001` (0.2.0 missed it)
+- On Unity 6.3.26f1 and later Editors, built-in headers (such as `UnityCG.cginc`) are now loaded from `Editor/Data/Resources/CGIncludes`.
   `CGPROGRAM` shaders that previously failed with `TOOL0004` in 0.2.0 are now analyzed, which may surface additional diagnostics
-- **Diagnostics inside included headers**: An include-origin trace line is now appended below the message. Scripts that parse text output should account for the extra line (use `--include-trace none` to omit it)
+- Diagnostics inside included headers now append an include-origin trace line below the message. Scripts that parse text output should account for the extra line (use `--include-trace none` to omit it)
 
 ## Cache
 

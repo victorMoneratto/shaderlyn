@@ -20,10 +20,10 @@ See [CLI usage](../cli-usage.md) for usage shared across environments, and [conf
 
 When `unreal: engine` or `unreal: project` is omitted in the configuration file, Shaderlyn detects them from the analyzed file. Explicit settings always take precedence.
 
-1. **When the file is inside the engine:** For files under an `Engine` folder (`Engine/Shaders/...` or engine plugins `Engine/Plugins/.../Shaders/...`), that `Engine` folder is used as the engine.
+1. If the file is inside an `Engine` folder (`Engine/Shaders/...` or engine plugins `Engine/Plugins/.../Shaders/...`), Shaderlyn uses that `Engine` folder as the engine.
    Only a folder containing both `Engine/Build/Build.version` and `Engine/Shaders/Public/Platform.ush` is recognized as an engine. No project is searched in this case.
-2. **When a `.uproject` exists in a parent folder:** That folder becomes the project, and the engine is resolved from `EngineAssociation` in the `.uproject`:
-   - Empty: the enclosing engine tree (a project inside an engine source tree)
+2. If a `.uproject` exists in a parent folder, that folder becomes the project, and the engine is resolved from `EngineAssociation` in the `.uproject`:
+   - Empty: the enclosing engine source tree (a project located inside an engine checkout)
    - A version such as `5.5`: the engine installed on the machine (from Epic Games Launcher records and the registry on Windows, or `Install.ini` on Linux and macOS)
    - `{GUID}`: an engine built from source and registered (from the registry on Windows, or `Install.ini` on Linux and macOS)
 
@@ -55,8 +55,8 @@ units:
     target: ps_6_6
 ```
 
-- **Permutations are not read from C++ by default.** List them under `symbols:` to match `SHADER_PERMUTATION_BOOL` / `SHADER_PERMUTATION_INT`.
-  Setting `unreal: permutations: true` uses the permutations extracted from C++ by `--unreal-generate` as configuration axes ([below](#generating-files-from-c)).
+- Permutations are not read from C++ by default. List them under `symbols:` to match `SHADER_PERMUTATION_BOOL` / `SHADER_PERMUTATION_INT`.
+  Setting `unreal: permutations: true` uses the permutations extracted from C++ by `--unreal-generate` as variant axes ([below](#generating-files-from-c)).
 - Compiler and language version support follows the same table as plain HLSL ([Plain HLSL: Compiler and language versions](hlsl.md#compiler-and-language-versions)).
 
 Templates and samples are in [samples/environments/unreal](../../../../samples/environments/unreal/).
@@ -80,8 +80,8 @@ You can generate replacement files for uniform buffers, `Material.ush`, and `Ver
 - Material shaders get `IS_MATERIAL_SHADER=1`, matching the engine.
 - Compiler macros assume PC Direct3D 12: `COMPILER_HLSL=1`, `COMPILER_DXC=1`, and `SM6_PROFILE=1`.
   Override them with `defines` when targeting another platform.
-- **Language version is determined per shader from engine settings.** The engine decides via `EnablesHLSL2021ByDefault` in `Engine/Config/<platform>/DataDrivenPlatformInfo.ini`,
-  and Shaderlyn reads the same setting (defaulting to PC `PCD3D_SM6`). On UE 5.5 for PC, it is `1`, yielding:
+- The language version is determined per shader from engine settings. The engine decides via `EnablesHLSL2021ByDefault` in `Engine/Config/<platform>/DataDrivenPlatformInfo.ini`,
+  and Shaderlyn reads the same setting (defaulting to PC `PCD3D_SM6`). On UE 5.5 for PC, it is `1`, which selects:
 
   | Shader | Language version |
   | --- | --- |
@@ -131,27 +131,27 @@ unreal:
 | `ShaderlynVertexFactoryDefines.ush` | Defines macros from each vertex factory's `ModifyCompilationEnvironment` based on `SHADERLYN_VERTEX_FACTORY` |
 | `ShaderlynGenerationStamp.tsv` | Hashes of loaded ini files plus C++ file paths, timestamps, and sizes; used to detect changes after generation |
 
-- **Project settings (console variables) are loaded.** The engine defines global macros from project settings (`GlobalBeginCompileShader`) and shader classes check them to decide whether to compile (`Substrate::IsSubstrateEnabled()`, etc.).
+- Project settings (console variables) are loaded. The engine defines global macros from project settings (`GlobalBeginCompileShader`) and shader classes check them to decide whether to compile (`Substrate::IsSubstrateEnabled()`, etc.).
   Default values from `TAutoConsoleVariable` declarations in C++ are overridden by engine and project ini files (`[/Script/Engine.RendererSettings]` in `DefaultEngine.ini`, etc.).
   Regenerate after changing project settings.
 - Platform query functions (`IsMobilePlatform`, `FDataDrivenShaderPlatformInfo::GetSupportsPrimitiveShaders`, etc.) are evaluated as PC Direct3D 12 (SM6).
   Files registered only by classes where no permutation compiles are skipped and reported with UE0003.
-- **Declarations in material shaders are checked too.** The engine builds `Material.ush` per material by filling placeholders (`%{num_material_texcoords}`, etc.) in `MaterialTemplate.ush`.
+- Declarations in material shaders are checked too. The engine builds `Material.ush` per material by filling placeholders (`%{num_material_texcoords}`, etc.) in `MaterialTemplate.ush`.
   Shaderlyn generates a material-independent substitute: numeric placeholders become `0`, value-returning functions return `0`, `FPixelMaterialInputs` members are filled from the C++ material attribute list, and the rest are left empty.
   Code emitted by material graph nodes (such as Custom nodes) is unknown, so errors involving them cannot be detected.
   The generated `Material.ush` itself is not checked as user code.
-- **Vertex factories are chosen per shader class.** Mesh material shaders (derived from `FMeshMaterialShader`) are compiled per vertex factory. Shaderlyn evaluates `ShouldCompilePermutation` for each vertex factory and analyzes only those that compile
+- Vertex factories are chosen per shader class. Mesh material shaders (derived from `FMeshMaterialShader`) are compiled per vertex factory. Shaderlyn evaluates `ShouldCompilePermutation` for each vertex factory and analyzes only those that compile
   (for example, `HairStrandsMaterialVS.usf` is analyzed only with the hair vertex factory). Macros from the vertex factory's `ModifyCompilationEnvironment`
-  (`PARTICLE_SPRITE_FACTORY`, etc.) are defined before any file is parsed, matching the engine command line. When `unreal: permutations: true`, vertex factories become a configuration axis (`SHADERLYN_VERTEX_FACTORY`);
+  (`PARTICLE_SPRITE_FACTORY`, etc.) are defined before any file is parsed, matching the engine command line. When `unreal: permutations: true`, vertex factories become a variant axis (`SHADERLYN_VERTEX_FACTORY`);
   otherwise one vertex factory is picked (`FLocalVertexFactory` if it compiles, or the first compiling factory).
-- **Material blend mode defaults to opaque** (`MATERIALBLENDING_SOLID=1`), matching the default material.
+- Material blend mode defaults to opaque (`MATERIALBLENDING_SOLID=1`), matching the default material.
   The engine defines one `MATERIALBLENDING_*` per material; branches enabled only for translucent or other blend modes are not analyzed.
 - Without generated files, material shaders continue to skip declaration checks (UE0002; set `UE0002: none` under `rules:` if you do not need this notice).
 - Material "Used with" flags (such as Used with Geometry Cache) cannot be determined from C++, so `unreal: permutations: true` selects vertex factories assuming any flag may be set.
   In the UE 5.5 engine, this reports CF0313 in `VolumetricFogVoxelization.usf`: a real mismatch in engine code when a volume material has Geometry Cache, Beam/Trail, or APEX Cloth flags enabled.
 - Declaration types are mapped from C++ types using the engine's rules (`FVector4f` -> `float4`, etc.). Unrecognized types fall back to `float4` and are listed in `--unreal-generate` output.
 - Regenerate whenever engine or project C++ or ini files change. Generated files do not need to be tracked in version control.
-  **If regeneration is needed, Shaderlyn notifies you when analysis starts** (stderr in the CLI, notification in the VS Code extension).
+  If regeneration is needed, Shaderlyn notifies you when analysis starts (stderr in the CLI, notification in the VS Code extension).
   Ini files are checked by content hash; C++ files are checked by timestamp and size. Scanning the C++ file list adds about 2 seconds to analysis time on the UE 5.5 engine.
   ```text
   前回の --unreal-generate から変更が検出されました。

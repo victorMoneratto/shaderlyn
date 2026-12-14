@@ -20,8 +20,8 @@ dotnet build
 dotnet test
 ```
 
-- **All warnings are treated as errors** (`TreatWarningsAsErrors`). Public members without XML documentation comments (`///`) will fail the build.
-- **Binaries are distributed with Native AOT.** Code that relies on reflection is rejected at build time (`IsAotCompatible`).
+- All warnings are treated as errors (`TreatWarningsAsErrors`). Public members without XML documentation comments (`///`) will fail the build.
+- Binaries are distributed with Native AOT. Code that relies on reflection is rejected at build time (`IsAotCompatible`).
 - To run the VS Code extension, run `npm install` in `editors/vscode`, then select **Launch VS Code Extension** from VS Code's Run and Debug view.
 - Both the Visual Studio extension and Rider plugin bundle the language server. Publish the language server first.
   (On Windows, add the Visual Studio Installer folder to `PATH`, as Native AOT linking uses `vswhere.exe`.)
@@ -120,10 +120,10 @@ When adding a built-in rule, tests will fail until all of the following are in p
 
 Additional guidelines:
 
-- **When information needed for a check is incomplete, do not report an error; skip the check and report why via a diagnostic.** For example, when an `#include` cannot be resolved, do not report identifiers from it as "undeclared"; instead report that dependent files could not be loaded so the check was skipped.
-- **Do not guess rules.** Whenever possible, verify behavior against the actual compiler (Unity).
+- When information needed for a check is incomplete, do not report an error; skip the check and report why via a diagnostic. For example, when an `#include` cannot be resolved, do not report identifiers from it as "undeclared"; instead report that dependent files could not be loaded so the check was skipped.
+- Do not guess rules. Whenever possible, verify behavior against the actual compiler (Unity).
 - Record user-visible behavior changes under **Unreleased** in [CHANGELOG.md](CHANGELOG.en.md).
-- **Start new types and members as `internal`.** Libraries under `src/` are distributed via NuGet, so anything `public` becomes a contract with custom rule authors.
+- Start new types and members as `internal`. Libraries under `src/` are distributed via NuGet, so anything `public` becomes a contract with custom rule authors.
   Only make types `public` if they are needed to write custom rules. The public API is recorded in `tests/Shaderlyn.Tests/PublicApi.txt`, and `PublicApiTests` fails if it changes. For intentional API changes, run that test with `SHADERLYN_UPDATE_PUBLIC_API=1` and include the updated diff in your PR.
 
 ## Changing the design
@@ -161,7 +161,7 @@ The top of each GitHub Release body is populated from the corresponding version 
 If the file does not exist or lacks the `---` separator between English and Japanese, the release workflow stops before publishing to NuGet.
 
 - Write the English section first, followed by a `---` line and the matching Japanese section.
-- Include a one-line summary and 3 to 7 bullet points for notable changes, bolding the key highlights.
+- Include a one-line summary and 3 to 7 bullet points for notable changes, with the main points in bold.
 - If there are breaking changes, add a bullet linking to the migration guide.
 - End with a link to that version's heading in `CHANGELOG.md`. On the English side, note `(in Japanese)` if linking to a Japanese-only page.
 - In Japanese, use nominal endings (e.g., `〜に対応`, `〜を追加`, `〜が使用可能`).
@@ -177,7 +177,7 @@ NuGet publishing uses Trusted Publishing with no stored API keys. Before the fir
 
 Policies created for private repositories may start in a temporary 7-day state; publishing once during that window makes the policy permanent.
 If it expires, you can extend it on nuget.org.
-Packages published to nuget.org cannot be deleted (only unlisted), so ensure CI passes before pushing a tag.
+Packages published to nuget.org cannot be deleted (only unlisted), so make sure CI passes before pushing a tag.
 
 VS Code Marketplace and Visual Studio Marketplace also use Trusted Publishing (no Azure DevOps PAT).
 Before the first release, open publisher `OmojiP` in the [Marketplace Publisher Management portal](https://marketplace.visualstudio.com/manage/publishers) and create a policy under **Trusted Publishing**: Repository Owner `OmojiP`, Repository `shaderlyn`, Workflow `release.yml`, Environment empty.

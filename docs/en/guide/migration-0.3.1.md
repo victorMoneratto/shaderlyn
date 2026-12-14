@@ -2,7 +2,7 @@
 
 [日本語](../../guide/migration-0.3.1.md) | English
 
-This page summarizes what needs to be updated when upgrading from 0.3.0 to 0.3.1.
+When upgrading from 0.3.0 to 0.3.1, review the changes below.
 For the full list of changes, see the [CHANGELOG](../../../CHANGELOG.en.md).
 
 ## Contents
@@ -16,7 +16,7 @@ For the full list of changes, see the [CHANGELOG](../../../CHANGELOG.en.md).
 
 ## Do you need to make changes?
 
-If any of the "0.3.0 ID" values in the table below appear in the following places, you must update them. **0.3.0 IDs are no longer accepted.**
+If any of the "0.3.0 ID" values in the table below appear in the following places, you must update them; 0.3.0 IDs are no longer accepted.
 
 - Suppression comments (such as `// shaderlyn-disable-next-line HL0310`)
 - `rules:` in your configuration file
@@ -47,17 +47,17 @@ HLSL-specific rules (`HL0003`, `HL0210`, `HL0211`, `HL0303`, `HL0304`, `HL0345`,
 | HL0005 | [CF0101](../rules/CF0101.md) | Some checks were skipped |
 | HL0006 | [CF0102](../rules/CF0102.md) | Unexplored symbol paths remain |
 | HL0007 | [CF0103](../rules/CF0103.md) | Condition could not be resolved at a location |
-| HL0009 | [CF0104](../rules/CF0104.md) | Configuration reaches `#error` |
+| HL0009 | [CF0104](../rules/CF0104.md) | Variant reaches `#error` |
 | HL0330 | [CF0201](../rules/CF0201.md) | Undeclared symbol used in a condition |
 | HL0331 | [CF0202](../rules/CF0202.md) | Declared symbol is unused |
-| HL0332 | [CF0203](../rules/CF0203.md) | Condition is never true in any configuration |
+| HL0332 | [CF0203](../rules/CF0203.md) | Condition is never true in any variant |
 | HL0301 | [CF0301](../rules/CF0301.md) | Entry point not found |
 | HL0310 | [CF0310](../rules/CF0310.md) | Undeclared identifier |
-| HL0311 | [CF0311](../rules/CF0311.md) | Called function is not defined in this configuration |
+| HL0311 | [CF0311](../rules/CF0311.md) | Called function is not defined in this variant |
 | HL0312 | [CF0312](../rules/CF0312.md) | Nonexistent member |
-| HL0313 | [CF0313](../rules/CF0313.md) | Struct member does not exist in this configuration |
+| HL0313 | [CF0313](../rules/CF0313.md) | Struct member does not exist in this variant |
 | HL0314 | [CF0314](../rules/CF0314.md) | Duplicate symbol declaration |
-| HL0315 | [CF0315](../rules/CF0315.md) | Referenced variable is not declared in this configuration |
+| HL0315 | [CF0315](../rules/CF0315.md) | Referenced variable is not declared in this variant |
 | HL0340 | [CF0401](../rules/CF0401.md) | Argument cannot be converted to parameter type |
 | HL0341 | [CF0402](../rules/CF0402.md) | Wrong number of arguments |
 | HL0342 | [CF0403](../rules/CF0403.md) | Cannot write back to `out` parameter |
@@ -67,7 +67,7 @@ HLSL-specific rules (`HL0003`, `HL0210`, `HL0211`, `HL0303`, `HL0304`, `HL0345`,
 | HL0350 | [CF0410](../rules/CF0410.md) | Type mismatch in assignment or initialization |
 | HL0351 | [CF0411](../rules/CF0411.md) | Return value does not match return type |
 | HL0352 | [CF0412](../rules/CF0412.md) | Wrong number of initializer elements |
-| HL0353 | [CF0413](../rules/CF0413.md) | Components are truncated in some configurations |
+| HL0353 | [CF0413](../rules/CF0413.md) | Components are truncated in some variants |
 | HL0360 | [CF0501](../rules/CF0501.md) | Not all code paths return a value |
 | HL0370 | [CF0510](../rules/CF0510.md) | Array index out of bounds |
 | HL0371 | [CF0511](../rules/CF0511.md) | Integer literal does not fit in 32 bits |
@@ -91,7 +91,7 @@ It applies the replacements in the table above to configuration files (`.yaml` /
 
 ### Changes not handled by the script
 
-- **Regex severity overrides** (such as `/HL03.*/: error`). Update these manually because the set of matching IDs changed.
+- Regex severity overrides (such as `/HL03.*/: error`) must be updated manually because the set of matching IDs changed.
   The script reports the location of any regex key containing `HL`.
   Use `/CF.*/` for C-family rules and `/HL.*/` for HLSL-specific rules
-- **Rule IDs inside CI configs or scripts** (such as scripts filtering output by ID). Because the script selects files by extension, it does not modify other file formats
+- Rule IDs inside CI configs or scripts (such as scripts filtering output by ID) are not modified because the script selects files by extension

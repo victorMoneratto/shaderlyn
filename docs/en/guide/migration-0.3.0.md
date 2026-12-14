@@ -2,7 +2,7 @@
 
 [日本語](../../guide/migration-0.3.0.md) | English
 
-This page summarizes what needs to be updated when upgrading from 0.2.1 to 0.3.0.
+When upgrading from 0.2.1 to 0.3.0, review the changes below.
 For the full list of changes, see the [CHANGELOG](../../../CHANGELOG.en.md).
 
 ## Contents
@@ -31,7 +31,7 @@ Rules that use syntax tree nodes (such as `InvocationExpressionSyntax`) will nee
 ## Migration steps
 
 You can apply the symbol and namespace renames automatically with [tools/migrate/0.3.0.mjs](../../../tools/migrate/0.3.0.mjs) (runs on Node.js on any OS).
-It covers every rename listed in the tables on this page.
+It covers every rename listed below.
 
 1. Commit your custom rules project first (the script modifies files in place)
 2. Update your NuGet package references to 0.3.0
@@ -47,12 +47,11 @@ When run on the 0.2.1 cookbook sample (`samples/Shaderlyn.Cookbook`), only a sin
 
 ### Changes not handled by the script
 
-- **HLSL compiler and version settings on `PreprocessorOptions`** (`Dialects`, `LanguageVersion`, `CompileTargets`, `DialectName`, `Features`).
-  Because `HlslEnvironmentOptions` has properties with the same names (which did not change), they cannot be distinguished by name alone.
+- HLSL compiler and version settings on `PreprocessorOptions` (`Dialects`, `LanguageVersion`, `CompileTargets`, `DialectName`, `Features`) cannot be distinguished by name alone because `HlslEnvironmentOptions` has properties with the same names (which did not change).
   Update them as shown in [HLSL compiler and version settings](#hlsl-compiler-and-version-settings)
-- **`using` for `tree.Hlsl()`.** The script replaces `program.Tree.CompileTargets` with `program.Tree.Hlsl().CompileTargets`,
-  but `Hlsl()` requires `using Shaderlyn.Hlsl.Parsing;`. Add it if you see an error stating that `ShaderSyntaxTree` does not contain a definition for `Hlsl`
-- **Unused `using` directives.** The script adds `using Shaderlyn.CFamily.Syntax;` while keeping `using Shaderlyn.Hlsl.Syntax;`.
+- The script replaces `program.Tree.CompileTargets` with `program.Tree.Hlsl().CompileTargets`,
+  which requires `using Shaderlyn.Hlsl.Parsing;`. Add that directive if you see an error stating that `ShaderSyntaxTree` does not contain a definition for `Hlsl`
+- The script adds `using Shaderlyn.CFamily.Syntax;` while keeping `using Shaderlyn.Hlsl.Syntax;`.
   In files that do not reference HLSL-only nodes (`ConstantBufferDeclarationSyntax` or `NamespaceDeclarationSyntax`), you may remove `using Shaderlyn.Hlsl.Syntax;`
 
 ## Rule base class
@@ -84,7 +83,7 @@ public sealed class NoHalfAnalyzer : ShaderRuleAnalyzer
 
 ## Shared C-family types
 
-The lexer, preprocessor, and most of the syntax tree (expressions, statements, functions, structs, and variables) are shared across C-family languages such as GLSL, not just HLSL, so they were moved into a new `Shaderlyn.CFamily` package.
+The lexer, preprocessor, and most of the syntax tree (expressions, statements, functions, structs, and variables) are shared across C-family languages including HLSL and GLSL, so they were moved into a new `Shaderlyn.CFamily` package.
 Because `Shaderlyn.Hlsl` references `Shaderlyn.CFamily`, you do not need to add an extra package reference.
 
 ### Type names
@@ -161,7 +160,7 @@ When modifying compiler or HLSL version settings in a custom environment (`IHlsl
 
 ## Environments
 
-This section applies to authors of custom environments (custom engines). It does not affect custom rule authors.
+Only authors of custom environments (custom engines) need these updates; custom rule authors are unaffected.
 
 The environment interface was split into the language-agnostic `IShaderEnvironment` and the HLSL-specific `IHlslEnvironment`.
 `IHlslEnvironment` extends `IShaderEnvironment` with HLSL parsing support and can be implemented just as before.

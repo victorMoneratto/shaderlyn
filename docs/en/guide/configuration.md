@@ -2,9 +2,7 @@
 
 [日本語](../../guide/configuration.md) | English
 
-This guide explains how to configure project-wide analysis settings (rule severities, include search paths, predefined macros, and more) in `.shaderlyn.yaml`.
-
-Settings configured outside `.shaderlyn.yaml` are covered at the end of this page.
+Configure project-wide analysis settings such as rule severities, include search paths, and predefined macros in `.shaderlyn.yaml`. Source-level suppression comments and CLI baselines are configured outside `.shaderlyn.yaml` (see [Settings outside the configuration file](#settings-outside-the-configuration-file)).
 
 # Configuration file `.shaderlyn.yaml`
 
@@ -50,7 +48,7 @@ rules:
 | `glsl`          | GLSL settings ([below](#glsl))                                                                                                                                                                              |
 | `godot`         | Godot settings ([below](#godot))                                                                                                                                                                            |
 | `slang`         | Slang settings ([below](#slang))                                                                                                                                                                            |
-| `symbols`       | Configuration axes (variant symbols) used in plain HLSL and similar environments ([below](#symbols))                                                                                                        |
+| `symbols`       | Variant axes (keyword symbols) used in plain HLSL and similar environments ([below](#symbols))                                                                                                              |
 | `units`         | Compilation units used in plain HLSL and similar environments ([below](#units))                                                                                                                             |
 | `include-paths` | Additional `#include` search paths, resolved relative to the configuration file. These paths and the folder containing `.shaderlyn.yaml` are added to the allowed `#include` scope ([Allowed `#include` scope](cli-usage.md#allowed-include-scope)) |
 | `defines`       | Predefined macros in `NAME` or `NAME=VALUE` form. A bare `NAME` without a value defines `1` in HLSL and an empty macro in GLSL and Slang (matching `-D` in DXC, glslang, and slangc)                        |
@@ -77,7 +75,7 @@ Unity uses FXC by default and switches a Pass (or compute shader kernel) to DXC 
 
 - `#pragma use_dxc` (if specific APIs are listed, only for those APIs)
 - `#pragma require` directives that require DXC (12 features including `int64`, `native16bit`, and wave intrinsics; `inlineraytracing` starting in Unity 6.4)
-- Configurations where `multi_compile` symbols `UNITY_DEVICE_SUPPORTS_NATIVE_16BIT` or `UNITY_DEVICE_SUPPORTS_INLINE_RAY_TRACING` are enabled (and `UNITY_DEVICE_SUPPORTS_WAVE_*` in compute shaders)
+- Variants where `multi_compile` symbols `UNITY_DEVICE_SUPPORTS_NATIVE_16BIT` or `UNITY_DEVICE_SUPPORTS_INLINE_RAY_TRACING` are enabled (and `UNITY_DEVICE_SUPPORTS_WAVE_*` in compute shaders)
 - APIs configured with the DXC Shader Compiler Backend in Unity 6.6+
 
 The rules depend on the Unity version (for example, `use_dxc dx12` takes effect starting in 6.6, whereas in 6.5 and earlier `use_dxc` also compiles DX11 with DXC). When the version is unknown, Shaderlyn reports results across all applicable versions. The resolved compiler settings are shown under "Shader compiler" in `--env`.
@@ -104,7 +102,7 @@ Allowed syntax is determined by the compiler and HLSL version ([HL0003 environme
 
 The plain HLSL environment defines standard DXC predefined macros (`__HLSL_VERSION`, `__SHADER_TARGET_STAGE`, `__SHADER_TARGET_MAJOR`, `__SHADER_TARGET_MINOR`, stage constants such as `__SHADER_STAGE_PIXEL`, and `__hlsl_dx_compiler`). Target-dependent macros are derived from `target` in `units:`. If the same macro name is listed in `defines`, the value in `defines` takes precedence.
 
-When given a folder, Shaderlyn searches for `.hlsl` files. Because `.hlsli` files are included fragments, they are analyzed only when specified explicitly.
+When given a folder, Shaderlyn searches for `.hlsl` files. Because `.hlsli` files are include files, they are analyzed only when specified explicitly.
 
 ## glsl
 
@@ -122,7 +120,7 @@ If `compiler` is omitted, Shaderlyn behaves like `glslc`. Currently, the only di
 
 If `target` is omitted, the compilation target is treated as unknown, so syntax valid in only one of Vulkan or OpenGL is not flagged as an error.
 
-If `spirv` is omitted, it is inferred from the Vulkan version in `target`: `vulkan1.0` -> `1.0`, `vulkan1.1` -> `1.3`, `vulkan1.2` -> `1.5`, and `vulkan1.3` / `vulkan1.4` -> `1.6` (matching glslang). Combining `target: opengl` with `spirv` selects OpenGL-targeted SPIR-V (glslang `-G`).
+If `spirv` is omitted, Shaderlyn infers it from the Vulkan version in `target`: `vulkan1.0` uses `1.0`, `vulkan1.1` uses `1.3`, `vulkan1.2` uses `1.5`, and `vulkan1.3` / `vulkan1.4` use `1.6` (matching glslang). Combining `target: opengl` with `spirv` selects OpenGL-targeted SPIR-V (glslang `-G`).
 
 `auto-map-locations` and `auto-map-bindings` default to `false`. When set to `true`, omitting `location` or `binding` respectively when targeting SPIR-V does not trigger [GL0104](../rules/GL0104.md).
 
@@ -149,7 +147,7 @@ Settings used for Godot shaders (`.gdshader` / `.gdshaderinc`).
 | `project`  | Godot project folder (the folder containing `project.godot`), resolved relative to the configuration file                         |
 | `renderer` | Renderer: `forward_plus` / `mobile` / `gl_compatibility` (matches `rendering/renderer/rendering_method` in Godot project settings) |
 
-If `project` is omitted, Shaderlyn walks up parent folders from the analyzed file and uses the first folder containing `project.godot`. That folder serves as the root for `res://`, so `#include "res://shaders/common.gdshaderinc"` is resolved from there. Files inside the project can also be included via relative paths with `../`.
+If `project` is omitted, Shaderlyn walks up parent folders from the analyzed file and uses the first folder containing `project.godot`. That folder is the root for `res://`, so `#include "res://shaders/common.gdshaderinc"` resolves from there. Files inside the project can also be included via relative paths with `../`.
 
 If `renderer` is omitted, Shaderlyn reads `rendering/renderer/rendering_method` from `project.godot`, falling back to Godot's default (`forward_plus`). The renderer affects:
 
@@ -185,7 +183,7 @@ slang:
   generic-entry-points: true   # Entry point type args provided via slangc -specialize or Slang API
 ```
 
-When selecting entry points via slangc `-entry` and `-stage` rather than `[shader("...")]` attributes, declare `entry` and `stage` in [units](#units). For entry points with a known stage, Shaderlyn checks system-value semantics ([CF0302](../rules/CF0302.md)) and stage-restricted features ([SG0365](../rules/SG0365.md)).
+If you select entry points with slangc `-entry` and `-stage` instead of `[shader("...")]` attributes, declare `entry` and `stage` in [units](#units). For entry points with a known stage, Shaderlyn checks system-value semantics ([CF0302](../rules/CF0302.md)) and stage-restricted features ([SG0365](../rules/SG0365.md)).
 
 ```yaml
 units:
@@ -204,7 +202,7 @@ Settings used with `environment: unreal`. Compilation units and permutation axes
 | `project`       | Project folder. Maps `/Project` to its `Shaders` subfolder. Auto-detected from a `.uproject` in parent folders if omitted                                                              |
 | `generated`     | Folder generated from C++ via `--unreal-generate`. Mapped to `/Engine/Generated` ([Generating files from C++](environments/unreal.md#generating-files-from-c))                         |
 | `virtual-paths` | Additional virtual path mappings (for example, `/Plugin/MyPlugin: Plugins/MyPlugin/Shaders`)                                                                                           |
-| `permutations`  | When `true`, uses permutation sets generated under `generated` as configuration axes (default: `false`)                                                                                |
+| `permutations`  | When `true`, uses permutation sets generated under `generated` as variant axes (default: `false`)                                                                                      |
 
 ```yaml
 environment: unreal
@@ -226,22 +224,22 @@ units:
 - Build-time engine-generated files (`/Engine/Generated/...`) cannot be resolved without `generated`. Shaderlyn does not flag those `#include` directives as errors, but because their contents (such as uniform buffer declarations) are unknown, checks that rely on missing declarations (`CF0301`, `CF0310`, etc.) are skipped and reported via `UE0001` / `UE0002`. When only uniform buffer declarations are missing, function call argument checks (`CF0401`, `CF0402`) still run ([When generated files do not exist](environments/unreal.md#when-generated-files-do-not-exist)).
 - Shader compiler macros default to PC Direct3D 12: `COMPILER_HLSL=1`, `COMPILER_DXC=1`, `SM6_PROFILE=1`. Override them in `defines` if your project targets a different platform.
 - Permutations are not read from C++ by default; declare them in `symbols:` to match your `SHADER_PERMUTATION_BOOL` / `SHADER_PERMUTATION_INT` definitions.
-- Setting `permutations: true` uses permutations extracted from C++ by `--unreal-generate` as configuration axes. During generation, Shaderlyn analyzes `ShouldCompilePermutation`, `RemapPermutation`, and `ModifyCompilationEnvironment` for each value combination and drops combinations that are not compiled. Definitions (`SetDefine`) and flags (`CFLAG_AllowRealTypes`, etc.) that vary across combinations become axes, recording mutually exclusive value combinations. Platform query functions are evaluated as PC Direct3D 12 (SM6); if an expression cannot be analyzed, that combination is kept. Shader classes sharing an entry point and stage but producing different definitions are treated as separate compilation units.
+- Setting `permutations: true` uses permutations extracted from C++ by `--unreal-generate` as variant axes. During generation, Shaderlyn analyzes `ShouldCompilePermutation`, `RemapPermutation`, and `ModifyCompilationEnvironment` for each value combination and drops combinations that are not compiled. Definitions (`SetDefine`) and flags (`CFLAG_AllowRealTypes`, etc.) that vary across combinations become axes, recording mutually exclusive value combinations. Platform query functions are evaluated as PC Direct3D 12 (SM6); if an expression cannot be analyzed, that combination is kept. Shader classes sharing an entry point and stage but producing different definitions are treated as separate compilation units.
 
 ## symbols
 
-Declares configuration axes (variant symbols). This is the equivalent of Unity's `#pragma multi_compile`: Shaderlyn analyzes code across each symbol configuration. Unused in the Unity environment (which reads `#pragma` directives instead).
+Declares variant axes (keyword symbols). This is the equivalent of Unity's `#pragma multi_compile`: Shaderlyn analyzes code across each shader variant. Unused in the Unity environment (which reads `#pragma` directives instead).
 
 ```yaml
 symbols:
   - name: QUALITY
-    values: [0, 1, 2]          # Valued symbol; the first value is the default
+    values: [0, 1, 2]          # Multi-value symbol; the first value is the default
   - name: USE_FOG              # Omitting values means defined vs. undefined
   - one-of: [MODE_A, MODE_B]   # Mutually exclusive; exactly one is always enabled
   - at-most-one: [FX_A, FX_B]  # Mutually exclusive; zero or one may be enabled
 ```
 
-For valued symbols, `#if QUALITY == 2`, `#if QUALITY >= 1`, and `#if QUALITY` are evaluated distinctly per value, and diagnostics note the active value (such as `when QUALITY == 2`).
+For multi-value symbols, `#if QUALITY == 2`, `#if QUALITY >= 1`, and `#if QUALITY` are evaluated distinctly per value, and diagnostics note the active value (such as `when QUALITY == 2`).
 
 ## units
 
@@ -253,7 +251,7 @@ units:
     entry: MainPS              # Reports CF0301 if no function with this name exists
     target: ps_6_6             # Same format as DXC -T
     defines: [USE_FOO=1]       # Macros defined only for this unit
-    symbols: [QUALITY]         # Configuration axes used by this unit (all if omitted)
+    symbols: [QUALITY]         # Variant axes used by this unit (all if omitted)
 ```
 
 For Slang files, only `entry` and `stage` (matching slangc `-stage`: `vertex`, `fragment`, `compute`, `geometry`, `hull`, `domain`, `mesh`, `amplification`, etc.) are read. The whole file remains a single compilation unit with all matching entry points attached. Ray tracing stages are not yet used by stage checks.
@@ -291,13 +289,9 @@ rules:
 
 ### options
 
-`options` holds per-rule settings such as custom thresholds.
-
-For how to read options in a custom rule, see [Custom Rules Cookbook: Reading thresholds from options](../custom-rules/cookbook.md#reading-thresholds-from-options-in-the-configuration-file).
+`options` holds per-rule settings such as custom thresholds. Check each rule's documentation for the option names it reads. To read options in a custom rule, see [Custom Rules Cookbook: Reading thresholds from options](../custom-rules/cookbook.md#reading-thresholds-from-options-in-the-configuration-file).
 
 > Currently, no built-in rules use `options`.
-
-Which option names a rule reads is documented in that rule's documentation.
 
 ## report
 
@@ -383,12 +377,10 @@ Suppression comments work identically in ShaderLab, embedded HLSL, and `#include
 
 ## Baseline
 
-When adopting Shaderlyn in an existing project, you can freeze existing diagnostics so only newly introduced issues are reported. Baselines are configured via command-line flags rather than `.shaderlyn.yaml`. See [CLI Usage: 6. Baseline](cli-usage.md#6-baseline).
-
----
+When adopting Shaderlyn in an existing project, you can freeze existing diagnostics so only newly introduced issues are reported. Configure baselines with command-line flags; they are not supported in `.shaderlyn.yaml`. See [CLI Usage: 6. Baseline](cli-usage.md#6-baseline).
 
 ## Related
 
-- [CLI Usage](cli-usage.md) - command-line options
-- [Rules](../rules/README.md) - rule IDs for configuring severities
+- [CLI Usage](cli-usage.md): command-line options
+- [Rules](../rules/README.md): rule IDs for configuring severities
 - [Troubleshooting: Configuration file](troubleshooting.md#configuration-file)

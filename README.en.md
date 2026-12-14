@@ -13,7 +13,7 @@ It analyzes conditional compilation (`#if` branches and keyword combinations), a
 | --- | --- | --- |
 | [Unity](docs/en/guide/environments/unity.md) | ShaderLab and HLSL (`.shader`, `.compute`) | Checks property-to-HLSL mappings and keyword combinations such as `multi_compile` |
 | [Plain HLSL](docs/en/guide/environments/hlsl.md) | HLSL compiled directly with DXC (DirectX 12 engines, etc., `.hlsl`) | Checks declarations, types, and function calls |
-| [Unreal Engine](docs/en/guide/environments/unreal.md) | `.usf`, `.ush` | Resolves virtual paths (`/Engine/...`, etc.) and models permutations as configurations |
+| [Unreal Engine](docs/en/guide/environments/unreal.md) | `.usf`, `.ush` | Resolves virtual paths (`/Engine/...`, etc.) and models permutations as shader variants |
 | [GLSL](docs/en/guide/environments/glsl.md) | `.vert`, `.frag`, `.comp`, etc. | Reports the same errors as glslang |
 | [Godot](docs/en/guide/environments/godot.md) | `.gdshader`, `.gdshaderinc` | Reports the same errors as Godot 4 |
 | [Slang](docs/en/guide/environments/slang.md) | `.slang` | Reports the same errors as slangc |
@@ -22,7 +22,7 @@ It analyzes conditional compilation (`#if` branches and keyword combinations), a
 You can also analyze shaders for custom engines by adding your own environment ([Environments](docs/en/guide/environments.md)).
 Shaderlyn runs from the CLI, VS Code extension, Visual Studio extension, Rider plugin, and GitHub Actions, and supports custom analysis rules.
 
-## Key features
+## Features
 
 ### 1. Analyzes shader files and reports diagnostics at info / warning / error levels
 
@@ -68,11 +68,11 @@ It also reports potential typos in tag values, unused symbols, and more.
 See [Rules](docs/en/rules/README.md) for the complete list of diagnostics.
 
 For Unity, Shaderlyn determines per pass and per graphics API whether FXC or DXC (HLSL 2018) compiles the shader, matching the Unity version.
-It reports shaders that cannot run on DX11 due to `#pragma use_dxc` / `#pragma require` (`UN0203`), and syntax unsupported by the compiler for that configuration (such as using `int64_t` with FXC, `HL0003`).
+It reports shaders that cannot run on DX11 due to `#pragma use_dxc` / `#pragma require` (`UN0203`), and syntax unsupported by the selected compiler (such as using `int64_t` with FXC, `HL0003`).
 See [Unity environment: Shader compilers](docs/en/guide/environments/unity.md#shader-compilers) for the selection table.
 Beyond Unity, you can select an environment in the configuration file to analyze HLSL compiled directly with DXC, Unreal Engine, or custom engine shaders.
 
-### 2. Variability-aware analysis across `#if` branches
+### 2. Variant-aware analysis across `#if` branches
 
 The following code works when `_A && _C` is enabled, but `a` does not exist when `_B` is enabled, and `b` does not exist when `_A` is enabled.
 
@@ -98,7 +98,7 @@ float ReturnFloat()
 }
 ```
 
-Shaderlyn tracks declarations and variables with presence conditions and reports errors that only occur in specific configurations.
+Shaderlyn tracks the `#if` and keyword conditions under which each declaration and variable is active, and reports errors that occur only in specific variants.
 
 ```
 D:\...\Shader.shader(68:17): error CF0310: 'a' is not declared when !_A && _C.
@@ -116,13 +116,13 @@ D:\...\Shader.shader(73:24): error CF0310: 'a' is not declared when !_A.
 Analyzed 1 file: 3 errors, 0 warnings, 0 info
 ```
 
-For branches that cannot be handled directly by variability-aware analysis, Shaderlyn separately expands configurations with symbols enabled up to a limit (default 8).
+For branches that cannot be handled directly by variant-aware analysis, Shaderlyn separately expands variants with symbols enabled up to a limit (default 8).
 
 How it works: [Conditional compilation](docs/en/guide/conditional-compilation.md)
 
 ### 3. Add custom rules in a Roslyn-like style
 
-You can add custom analysis rules tailored to your project's conventions.
+You can write custom analysis rules for your project's conventions.
 
 - Writing custom rules: [docs/en/custom-rules/tutorial.md](docs/en/custom-rules/tutorial.md)
 - Custom rule cookbook: [docs/en/custom-rules/cookbook.md](docs/en/custom-rules/cookbook.md)
@@ -166,8 +166,6 @@ Example using a GitHub Actions self-hosted runner on pull requests: [docs/en/gui
 
 ![Diagnostics displayed as annotations on a PR diff](./docs/images/format-github.png)
 
----
-
 ## Installation and usage
 
 ### 1. CLI
@@ -198,15 +196,11 @@ shaderlyn /.../UnityProject/Assets --unity-project /.../UnityProject
 | `-o, --output <path>` | Output file path for diagnostic results |
 | `--list-rules` | Lists all implemented rules |
 
----
-
 ### 2. GitHub Actions
 
 See [CI setup](docs/en/guide/ci-setup.md) for setup instructions.
 
 ![Diagnostics displayed as annotations on a PR diff](docs/images/format-github.png)
-
----
 
 ### 3. VS Code extension
 
@@ -223,12 +217,12 @@ Installation and options: [editors/vscode/README.md](editors/vscode/README.md#in
 | Navigation & completion | Go to definition (`F12`), find references (`Shift+F12`), rename (`F2`), completion, signature help |
 | Quick fixes | Typo fixes, inserting suppression comments |
 | Standalone HLSL | Analyzes `.hlsl` / `.cginc` / `.hlslinc` / `.compute` files; select `#ifdef` symbols from the top-right button to check inside conditional branches |
-| Inactive regions | Dims `#if` / `#ifdef` blocks that are false in every configuration (branches enabled by a symbol variant are not dimmed) |
+| Inactive regions | Dims `#if` / `#ifdef` blocks that are false in every variant (branches enabled by a symbol variant are not dimmed) |
 
 ### 4. Visual Studio extension
 
 Supports Visual Studio 2022 (17.14 and later) and Visual Studio 2026. Search for **Shaderlyn** in **Manage Extensions** and install it ([Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=OmojiP.shaderlyn-visualstudio)).
-Provides diagnostics, quick fixes, hover, completion, and go to definition just like the VS Code extension (inactive region dimming and symbol selection are VS Code only).
+It provides diagnostics, quick fixes, hover, completion, and go to definition just like the VS Code extension (inactive region dimming and symbol selection are VS Code only).
 If HLSL Tools is installed, Shaderlyn works alongside HLSL Tools for `.hlsl` and related files.
 
 Installation and settings: [editors/visualstudio/README.md](editors/visualstudio/README.md)
@@ -236,13 +230,11 @@ Installation and settings: [editors/visualstudio/README.md](editors/visualstudio
 ### 5. Rider plugin
 
 Supports Rider 2026.3 and later. Open **Settings** > **Plugins** > **Marketplace**, search for **Shaderlyn**, and install it (JetBrains Marketplace).
-Provides diagnostics and quick fixes, while Rider's built-in shader support handles hover and completion.
+It provides diagnostics and quick fixes, while Rider's built-in shader support handles hover and completion.
 
 Installation and settings: [editors/rider/README.md](editors/rider/README.md)
 
----
-
-## Operational features
+## Team and CI workflows
 
 ### Detect only newly introduced errors
 
@@ -277,13 +269,9 @@ ImmutableArray<DiagnosticAnalyzer> analyzers =
 return (int)await Shaderlyn.Cli.Program.RunAsync(args, analyzers, Console.Out, Console.Error);
 ```
 
----
-
 ## Built-in static analysis rules
 
 See [docs/en/rules/](docs/en/rules/) for the full list and per-rule explanations.
-
----
 
 ## Documentation
 
@@ -294,11 +282,9 @@ See [docs/en/README.md](docs/en/README.md) (or the bilingual hub at [docs/README
 | Using the tool | [CLI usage](docs/en/guide/cli-usage.md) / [Configuration](docs/en/guide/configuration.md) / [Environments](docs/en/guide/environments.md) / [Migrating to 0.2](docs/en/guide/migration-0.2.md) / [Migrating to 0.2.1](docs/en/guide/migration-0.2.1.md) / [Migrating to 0.3.0](docs/en/guide/migration-0.3.0.md) / [Migrating to 0.3.1](docs/en/guide/migration-0.3.1.md) |
 | Using in CI or editors | [CI setup](docs/en/guide/ci-setup.md) / [VS Code extension](editors/vscode/README.md) / [Visual Studio extension](editors/visualstudio/README.md) / [Rider plugin](editors/rider/README.md) |
 | Troubleshooting | [Troubleshooting](docs/en/guide/troubleshooting.md) |
-| Writing custom rules | [Tutorial](docs/en/custom-rules/tutorial.md) → [Guide](docs/en/custom-rules/guide.md) / [Cookbook](docs/en/custom-rules/cookbook.md) / [API reference](docs/en/custom-rules/api-reference.md) |
+| Writing custom rules | [Tutorial](docs/en/custom-rules/tutorial.md), then [Guide](docs/en/custom-rules/guide.md) / [Cookbook](docs/en/custom-rules/cookbook.md) / [API reference](docs/en/custom-rules/api-reference.md) |
 | Contributing | [Contributing](CONTRIBUTING.en.md) |
 | Reporting vulnerabilities | [Security](SECURITY.en.md) |
-
----
 
 ## License
 

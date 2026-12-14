@@ -2,15 +2,12 @@
 
 [日本語](../../custom-rules/cookbook.md) | English
 
-Use this page to find an example close to the rule you want to write. You can use the examples as is or copy and adapt them.
-For the step-by-step workflow of creating a rule, see [Writing Custom Rules](tutorial.md).
+Copy these examples as is or adapt them to your own rules.
+For the step-by-step workflow of creating a rule project, see [Writing Custom Rules](tutorial.md).
 
-* **Reference implementations**: `samples/Shaderlyn.Cookbook/` (one class per file; both the project and namespace are `Shaderlyn.Cookbook`).
-  Every example uses only the public API, so you can drop any file straight into a project referencing `Shaderlyn.Semantics`.
-  Diagnostic descriptors are collected in `CookbookRules.cs`.
-* **Reference tests**: `CookbookTests.cs`
-* **Code on this page**: `using` directives and diagnostic descriptor definitions (`Rule`, etc.) are omitted for readability.
-  Define descriptors as shown in [Writing Custom Rules: Define the rule](tutorial.md#3-1-define-the-rule).
+The reference implementations live in `samples/Shaderlyn.Cookbook/` (one class per file; both the project and namespace are `Shaderlyn.Cookbook`), with tests in `CookbookTests.cs`. Every example uses only the public API, so you can drop any file straight into a project referencing `Shaderlyn.Semantics`. Diagnostic descriptors are collected in `CookbookRules.cs`.
+
+The snippets below omit `using` directives and diagnostic descriptor definitions (`Rule`, etc.) for readability. Define descriptors as shown in [Writing Custom Rules: Define the rule](tutorial.md#3-1-define-the-rule).
 
 ## Table of contents
 
@@ -22,8 +19,6 @@ For the step-by-step workflow of creating a rule, see [Writing Custom Rules](tut
 - [Languages and environments beyond Unity](#languages-and-environments-beyond-unity)
 - [Other examples](#other-examples)
 - [Common guidelines for analyzer implementations](#common-guidelines-for-analyzer-implementations)
-
----
 
 ## Loading configuration dynamically from external files
 
@@ -45,11 +40,11 @@ ImmutableArray<DiagnosticAnalyzer> analyzers =
 return (int)await Program.RunAsync(args, analyzers, Console.Out, Console.Error);
 ```
 
-> **Note**: Analyzer instances run in parallel across files, so **holding mutable state is prohibited**. Storing read-only / immutable data passed via the constructor is safe.
+> Analyzer instances run in parallel across files, so do not store mutable state on the analyzer. Storing read-only or immutable data passed via the constructor is safe.
 
 ### Reading thresholds from `options` in the configuration file
 
-Numeric thresholds can be read from `.shaderlyn.yaml` instead of being passed through a constructor.
+You can read numeric thresholds from `.shaderlyn.yaml` instead of passing them through a constructor.
 Each rule chooses its own option names; writing options in the config file has no effect unless your rule explicitly reads them (none of the built-in rules read custom options).
 
 The full implementation is in `samples/Shaderlyn.Cookbook/Budget/ParameterCountLimitAnalyzer.cs`.
@@ -99,16 +94,14 @@ rules:
     options: { maxParameters: 4 }
 ```
 
-- **Values are passed as strings.** Use `GetIntOption` for integers, or `TryGetOption` to read and parse other types yourself.
-- **Fall back to the default on invalid values.** Invalid config syntax is reported by the config loader as `TOOL0003`.
-- **Best suited for thresholds.** Growing lists such as banned names are cleaner and better typed when passed via the constructor.
-- **Document the option names in the rule's description.** That is the only way users discover which option keys a rule supports.
-
----
+- Option values arrive as strings. Use `GetIntOption` for integers, or `TryGetOption` to read and parse other types yourself.
+- Fall back to the default on invalid values. Invalid config syntax is reported by the config loader as `TOOL0003`.
+- Reserve options for scalar thresholds. Growing lists such as banned names are cleaner and better typed when passed via the constructor.
+- Document the option names in the rule's description so users can discover which option keys a rule supports.
 
 ## Which code should be reported
 
-The example above uses `IsReportable(token)` to limit diagnostics to **code the user can actually fix**.
+The example above uses `IsReportable(token)` to limit diagnostics to code the user can fix.
 Reporting problems in Unity or external package headers is unhelpful because users cannot edit those files.
 Code in headers written and included by the user (such as shared `.hlsl` files) is visited in the context of the including shader, and diagnostics point into that header.
 
@@ -127,9 +120,7 @@ Built-in rules use `IsReportable`. `IsWrittenHere` is intended for editor featur
 HELPER_DECL
 ```
 
-**Macro bodies from Unity or external package headers are excluded by both methods.** Tokens passed as macro arguments were written at the call site, so diagnostics on those tokens are reported at the call site.
-
----
+Both methods exclude macro bodies from Unity or external package headers. Tokens passed as macro arguments were written at the call site, so diagnostics on those tokens are reported at the call site.
 
 ## HLSL and syntax analysis rules
 
@@ -194,7 +185,7 @@ internal sealed class BannedFunctionAnalyzer(params string[] banned) : ShaderRul
 
 ### 3. Prohibiting `if` branches
 
-Example that reports every `if` statement in HLSL:
+Reports every `if` statement in HLSL:
 
 ```csharp
 internal sealed class NoBranchAnalyzer : ShaderRuleAnalyzer
@@ -209,7 +200,7 @@ internal sealed class NoBranchAnalyzer : ShaderRuleAnalyzer
 
 ### 4. Limiting chained `else if` branches
 
-In the syntax tree, `else if` is represented as an `IfStatementSyntax` nested under its parent's `ElseStatement`. Evaluate only the head of the chain to avoid duplicate diagnostics.
+In the syntax tree, `else if` is an `IfStatementSyntax` nested under its parent's `ElseStatement`. Evaluate only the head of the chain to avoid duplicate diagnostics.
 
 ```csharp
 internal sealed class TooManyBranchesAnalyzer(int maxElseCount) : ShaderRuleAnalyzer
@@ -242,10 +233,10 @@ internal sealed class TooManyBranchesAnalyzer(int maxElseCount) : ShaderRuleAnal
 
 ### 5. Restricting functions by conditional compilation symbol
 
-Checks rules such as "forbid calling a specific function in configurations where a given symbol is defined."
+Checks rules such as "forbid calling a specific function in variants where a given symbol is defined."
 
 ```csharp
-// Rule format: "{0}Function '{1}' cannot be used." ({0} receives the configuration prefix)
+// Rule format: "{0}Function '{1}' cannot be used." ({0} receives the variant condition prefix)
 internal sealed class BannedUnderSymbolAnalyzer(string keyword, string function) : ShaderRuleAnalyzer
 {
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [Rule];
@@ -260,7 +251,7 @@ internal sealed class BannedUnderSymbolAnalyzer(string keyword, string function)
                     c.ReportWhen(SymbolCondition.Always, Rule, name.Span, function);
                 }
             },
-            // Only visit calls that can exist in this configuration. ReportWhen also intersects this condition.
+            // Only visit calls that can exist in this variant. ReportWhen also intersects this condition.
             new NodeActionOptions { When = $"defined({keyword})" });
 }
 ```
@@ -269,11 +260,9 @@ internal sealed class BannedUnderSymbolAnalyzer(string keyword, string function)
 When _LOW_QUALITY is defined, Function 'ExpensiveCall' cannot be used.
 ```
 
-- Calls outside `#ifdef _LOW_QUALITY` are still reported because they execute in that configuration. Calls inside `#ifndef _LOW_QUALITY` are never passed to the callback.
-- `ReportWhen` and `NodeActionOptions` handle intersecting conditions (node condition, tree configuration, filtering out impossible or `#error` configurations, and merging across passes and configurations). See [API Reference: `ReportWhen`](api-reference.md#reportwhen).
+- Calls outside `#ifdef _LOW_QUALITY` are still reported because they execute in that variant. Calls inside `#ifndef _LOW_QUALITY` are never passed to the callback.
+- `ReportWhen` and `NodeActionOptions` handle intersecting conditions (node condition, tree variant, filtering out impossible or `#error` variants, and merging across passes and variants). See [API Reference: `ReportWhen`](api-reference.md#reportwhen).
 - Conditions can be written either with `#if` string syntax (such as `"defined(_A) && QUALITY >= 2"`) or with `SymbolCondition`.
-
----
 
 ## Type evaluation and overload resolution
 
@@ -321,7 +310,7 @@ internal sealed class ArgumentTypeAnalyzer(string function, int parameter, strin
 
 #### Checking resolved overloads (`ResolveCall`)
 
-Match against the resolved declaration's parameter types rather than the raw argument types so HLSL implicit conversions are handled accurately.
+Match against the resolved declaration's parameter types instead of the raw argument types so HLSL implicit conversions are handled accurately.
 
 ```csharp
 internal sealed class BannedOverloadAnalyzer(string function, params string?[] parameterTypes)
@@ -365,8 +354,6 @@ internal sealed class BannedOverloadAnalyzer(string function, params string?[] p
     }
 }
 ```
-
----
 
 ## ShaderLab syntax analysis rules
 
@@ -428,22 +415,19 @@ internal sealed class RequiredTagAnalyzer(string tag, params string[] allowedVal
 }
 ```
 
----
-
 ## Custom engine environments
 
 If your engine does not match Unity, Unreal, or plain HLSL (DXC), you can implement a custom environment.
 Lexing, preprocessing, type checking, and built-in rules all work out of the box; you only supply your engine's conventions.
 
-* **Reference implementation**: `samples/Shaderlyn.Cookbook/Environment/MyEngineEnvironment.cs`
-* **Reference tests**: `HostEnvironmentTests.cs`
+The reference implementation is in `samples/Shaderlyn.Cookbook/Environment/MyEngineEnvironment.cs`, with tests in `HostEnvironmentTests.cs`.
 
-### 8. Declaring configurations and entry points with custom `#pragma` directives
+### 8. Declaring shader variants and entry points with custom `#pragma` directives
 
 Suppose a fictional engine "MyEngine" uses the following directives:
 
 ```hlsl
-#pragma variant QUALITY 0 1 2     // Valued variant axis; the first value is the default
+#pragma variant QUALITY 0 1 2     // Multi-value variant axis; the first value is the default
 #pragma variant USE_FOG           // Boolean variant axis (defined or undefined)
 #pragma entry MainPS ps_6_6       // Entry point and compilation target
 ```
@@ -580,7 +564,7 @@ public sealed class MyEngineEnvironment : IHlslEnvironment
 }
 ```
 
-Valued symbols (`VariantSpace.ForValues`) distinguish each value in `#if QUALITY == 2`, `#if QUALITY >= 1`, and `#if QUALITY`, attaching conditions like `QUALITY == 2` to diagnostics.
+Multi-value symbols (`VariantSpace.ForValues`) distinguish each value in `#if QUALITY == 2`, `#if QUALITY >= 1`, and `#if QUALITY`, attaching conditions like `QUALITY == 2` to diagnostics.
 
 ### 9. Registering a custom environment in your CLI and language server
 
@@ -633,7 +617,7 @@ However, type names, built-in functions, and declaration conventions differ by l
 
 ### 10. Applying a language-agnostic rule to all languages
 
-Rules that inspect purely structural syntax—such as function parameter counts—can target `ShaderLanguages.All` (see `ParameterCountLimitAnalyzer` and `FunctionLengthLimitAnalyzer` in `samples`; below is a condensed version of the former).
+Rules that inspect purely structural syntax, such as function parameter counts, can target `ShaderLanguages.All`. See `ParameterCountLimitAnalyzer` and `FunctionLengthLimitAnalyzer` in `samples`; the snippet below is a condensed version of `ParameterCountLimitAnalyzer`.
 
 ```csharp
 public sealed class AnyLanguageParameterCountAnalyzer(int defaultMaxParameters = 8) : ShaderRuleAnalyzer
@@ -881,7 +865,7 @@ public sealed class LanguageRuleTests
 
 ## Other examples
 
-Additional examples not shown in full on this page also have implementations and tests in `samples/Shaderlyn.Cookbook/`. Like the examples above, they are configured simply through their constructor arguments:
+More examples have implementations and tests in `samples/Shaderlyn.Cookbook/`. Like the examples above, they are configured through their constructor arguments:
 
 | Class | What it checks |
 | --- | --- |
@@ -907,22 +891,18 @@ Additional examples not shown in full on this page also have implementations and
 | `ConstantBufferSizeLimitAnalyzer` | Maximum constant buffer size |
 | `ParameterCountLimitAnalyzer` | Maximum function parameters (limit read from `options` in `.shaderlyn.yaml`) |
 
----
-
 ## Common guidelines for analyzer implementations
 
 | Situation / condition | Recommended behavior | Reason |
 | --- | --- | --- |
-| **Type cannot be evaluated** (`Evaluate` returns `null`) | **Skip (ignore)** | Prevents false positives from reporting indeterminate states as errors. |
-| **Unknown symbol condition** (`IsUnknown`) | **Skip (ignore)** | Avoids making judgments when compilation conditions cannot be tracked. |
-| **Unexpanded macros present** | **Skip (ignore)** | No concrete value exists at syntax evaluation time. |
-| **Missing model** (`GetModel` returns `null`) | **Skip (ignore)** | The section is out of scope or could not be analyzed. |
-| **Unity / external package headers** | **Exclude from reporting** | Users cannot edit external libraries. User-written included headers are included via `IsReportable`. |
-| **Uncertain struct size estimate** | **Do not report total size** | Avoids reporting an incomplete estimate as an accurate size. |
-| **Diagnostic highlight (`Span`)** | **Narrow to the smallest relevant token** | Prevents multiline squiggles and pinpoints what to fix. |
-| **Reporting absence ("X is missing")** | **Collect with `RegisterAnalysisStartAction` and evaluate at end** | A single node cannot prove absence across the whole file. |
-
----
+| Type cannot be evaluated (`Evaluate` returns `null`) | Skip (ignore) | Prevents false positives from reporting indeterminate states as errors. |
+| Unknown symbol condition (`IsUnknown`) | Skip (ignore) | Avoids guessing when compilation conditions cannot be tracked. |
+| Unexpanded macros present | Skip (ignore) | No concrete value exists at syntax evaluation time. |
+| Missing model (`GetModel` returns `null`) | Skip (ignore) | The section is out of scope or could not be analyzed. |
+| Unity / external package headers | Exclude from reporting | Users cannot edit external libraries. User-written included headers are included via `IsReportable`. |
+| Uncertain struct size estimate | Do not report total size | Avoids reporting an incomplete estimate as an accurate size. |
+| Diagnostic span (`Span`) | Narrow to the smallest relevant token | Prevents multiline squiggles and pinpoints what to fix. |
+| Reporting absence ("X is missing") | Collect with `RegisterAnalysisStartAction` and evaluate at end | A single node cannot prove absence across the whole file. |
 
 ## Related
 

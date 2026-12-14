@@ -2,7 +2,7 @@
 
 [日本語](../../guide/migration-0.2.md) | English
 
-This page summarizes what needs to be updated when upgrading from 0.1.x to 0.2.0.
+When upgrading from 0.1.x to 0.2.0, review the changes below.
 For the full list of changes, see the [CHANGELOG](../../../CHANGELOG.en.md).
 
 > In 0.3.1, rules shared across C-family languages were renumbered from `HL` to `CF`. The `HL` IDs on this page are from before that change.
@@ -22,8 +22,8 @@ For the full list of changes, see the [CHANGELOG](../../../CHANGELOG.en.md).
 
 ## Do you need to make changes?
 
-**Diagnostics reported in 0.1.1 keep the same IDs and locations.** Existing baselines continue to work as-is (matching uses the content of the reported line, not the message text).
-**Most diagnostic messages were revised** ([see below](#diagnostic-messages)). If you match the output `message` string directly, you will need to update those checks.
+Diagnostics reported in 0.1.1 keep the same IDs and locations. Existing baselines continue to work as-is (matching uses the content of the reported line, not the message text).
+Most diagnostic messages were revised ([see below](#diagnostic-messages)). If you match the output `message` string directly, you will need to update those checks.
 
 Because Shaderlyn now determines which compiler (FXC or DXC) compiles each pass, some new diagnostics are reported and some previous false positives are no longer reported ([see below](#new-diagnostics)).
 On Unity's built-in shaders, the diagnostic IDs and locations are identical to 0.1.1 (529 diagnostics; only the message wording changed).
@@ -57,7 +57,7 @@ Diagnostics no longer reported (0.1 false positives): `class` / `interface` decl
 Diagnostics with changed counts: syntax errors (`HL0001`) are now reported only once per location. In 0.1, parser recovery could emit multiple errors at the same location.
 An undefined function-like macro (`DECLARE_TEX(_Main);`) now produces a single diagnostic explaining that cause.
 
-**The default target graphics APIs are DX11 and DX12.** If your project targets only DX12 and you see DX11-specific diagnostics, pass the project path with `--unity-project` (which reads the Windows APIs from `ProjectSettings.asset`) or specify them in your configuration file:
+The default target graphics APIs are DX11 and DX12. If your project targets only DX12 and you see DX11-specific diagnostics, pass the project path with `--unity-project` (which reads the Windows APIs from `ProjectSettings.asset`) or specify them in your configuration file:
 
 ```yaml
 unity:
@@ -69,12 +69,12 @@ unity:
 
 In 0.2, the wording of most diagnostic messages was revised. IDs, locations, and severities did not change. The main changes are:
 
-- Configuration conditions are prefixed with a configuration label (for example, `'x' is not declared in configuration: _FOG && _SHADOWS.`)
+- Variant conditions are prefixed with a variant label (for example, `'x' is not declared in variant: _FOG && _SHADOWS.`)
 - Sentence endings were standardized and fix guidance was made shorter and more specific
 - Examples (0.1.1 -> 0.2):
   - `HL0331`: `Symbol '_EMISSION' is declared, but does not appear in any condition.` -> `Symbol '_EMISSION' is not used in any preprocessor condition.`
   - `HL0312`: `float2 has no 'z'. Only x, y are available.` -> `Component z does not exist on float2. Available components are x, y.`
-  - `HL0006`: `Configuration with ... enabled was not checked. Branches split by this symbol were not read.` -> `Configuration with ... enabled was not analyzed.`
+  - `HL0006`: `Variant with ... enabled was not checked. Branches split by this symbol were not read.` -> `Variant with ... enabled was not analyzed.`
   - `HL0321` / `TOOL0004`: Now include the reason resolution failed (missing project path, outside the allowed search roots, and so on) along with how to fix it
   - `UN0201`: Directives from 0.1's `UN0201` that stop working on DX11 were split into [UN0203](../rules/UN0203.md), and combinations whose outcome depends on the Unity version were split into [UN0204](../rules/UN0204.md)
 
@@ -115,12 +115,12 @@ The extension and language server are upgraded together (bundled in the Marketpl
 If you use a custom language server via `shaderlyn.serverPath`, rebuild your language server against 0.2 as well.
 
 Even if the extension and server versions differ, Unity shaders continue to work as before.
-With a 0.1 extension and a 0.2 server, features added for non-Unity environments (opening `.usf` / `.ush` / `.hlsli` files, and displaying valued symbols as `QUALITY = 2`) will not work.
+With a 0.1 extension and a 0.2 server, features added for non-Unity environments (opening `.usf` / `.ush` / `.hlsli` files, and displaying multi-value symbols as `QUALITY = 2`) will not work.
 
 ## Custom rules
 
 Unity-specific types and APIs were moved into a separate `Shaderlyn.Unity` package.
-**If your custom rules inspect Unity-specific information, add a reference to `Shaderlyn.Unity`.** (Projects referencing `Shaderlyn.Cli` already get it transitively.)
+If your custom rules inspect Unity-specific information, add a reference to `Shaderlyn.Unity` (projects referencing `Shaderlyn.Cli` already get it transitively).
 
 ```xml
 <PackageReference Include="Shaderlyn.Semantics" Version="0.2.0" />
@@ -188,7 +188,7 @@ ShaderCompilation compilation = ShaderCompilation.Create(text, tree, new Semanti
 ShaderCompilation compilation = UnityCompilation.Create(text, tree, new SemanticsOptions(), new UnityOptions { Profile = profile });
 ```
 
-**Make sure your rule does nothing when Unity data is absent.** In 0.2, the same rules run in non-Unity environments as well.
+Your rule should do nothing when Unity data is absent. In 0.2, the same rules run in non-Unity environments as well.
 Throwing an exception when `GetUnity()` or `GetUnityBlock()` returns `null` will halt analysis on files in those environments.
 
 Rules that inspect only HLSL code (expressions and declarations via `HlslRuleAnalyzer`) continue to work without changes across all environments.

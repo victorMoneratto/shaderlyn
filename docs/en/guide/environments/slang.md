@@ -4,7 +4,7 @@
 
 Slang files (`.slang`) are analyzed as Slang even without a configuration file, and even when located under a configuration file for another environment. The VS Code extension behaves the same way.
 
-**Files are checked with common C-family rules (prefix `CF`) verified for Slang and Slang-specific rules (prefix `SG`; [rule list](../../rules/README.md#slang)).**
+Files are checked with common C-family rules (prefix `CF`) verified for Slang and Slang-specific rules (prefix `SG`; [rule list](../../rules/README.md#slang)).
 The `SG` rules report the same errors as slangc 2026.19 on the same line as slangc.
 
 - Syntax builds on HLSL with Slang additions: `import` / `module`, `func`, `let`, `var`, generics (`<T : IFoo>`, `where`), `interface`, `extension`, `typealias`, `associatedtype`, `property`, `__init`, `__subscript`, pointers (`T*`), `is` / `as`, lambda expressions, `try` / `catch` / `throw` / `defer`, and GLSL-style qualifiers (`layout(...)`).
@@ -22,7 +22,7 @@ The `SG` rules report the same errors as slangc 2026.19 on the same line as slan
 - Implicit narrowing conversions (`float3 t = v;` where `v` is `float4`, or matrix to vector) are errors in slangc unlike HLSL, so they report [CF0410](../../rules/CF0410.md), [CF0401](../../rules/CF0401.md), and [CF0411](../../rules/CF0411.md).
 - Duplicate functions ([CF0314](../../rules/CF0314.md)) and functions without a body ([CF0311](../../rules/CF0311.md)) are not checked until generic constraints and linkage specifications are analyzed.
 
-Verified against Slang's test suite (both error and passing tests under `tests/`), Slang examples, SaschaWillems Vulkan examples, and Falcor's Slang shaders: Shaderlyn reports the same errors on the same lines as slangc, and reports no errors on files that slangc accepts.
+Tested against Slang's test suite (both error and passing tests under `tests/`), Slang examples, SaschaWillems Vulkan examples, and Falcor's Slang shaders, Shaderlyn reports the same errors on the same lines as slangc and reports no errors on files that slangc accepts.
 
 ### What is not detected yet
 
@@ -38,7 +38,7 @@ Among errors reported by slangc, the following are not yet reported:
 
 Out of Slang's error tests (965 files, 2,011 error lines rejected by slangc), Shaderlyn currently reports 1,194 lines on the exact same line as slangc (1,206 lines when comparing with recorded slangc arguments converted to a configuration file via `tools/oracles/compare.mjs --use-args`).
 
-Hover, go to definition, completion, and signature help in the VS Code extension also include functions and structs from `import`ed modules as well as standard library types (such as `CoopVec`).
+Hover, go to definition, completion, and signature help in the VS Code extension also include functions and structs from `import`ed modules and standard library types (such as `CoopVec`).
 
 ## Configuration file example
 
@@ -52,6 +52,6 @@ symbols:
 ```
 
 Set the compilation target with [`slang: target`](../configuration.md#slang) (rules differ for CPU and CUDA, such as allowing resources inside buffers).
-Declare configuration axes under `symbols:` just as in GLSL.
+Declare variant axes under `symbols:` just as in GLSL.
 If you select entry points with slangc's `-entry` and `-stage` instead of `[shader("...")]`, list `entry` and `stage` in `units:` ([units](../configuration.md#units)).
 Templates and samples are in [samples/environments/slang](../../../../samples/environments/slang/).

@@ -2,9 +2,9 @@
 
 [日本語](../../guide/environments.md) | English
 
-Shaderlyn analyzes shaders for Unity, plain HLSL compiled directly with DXC (such as DirectX 12 engines), Unreal Engine, GLSL, Godot, Slang, WGSL, and custom engines. The target engine and language mode is called an **environment**, selected via `environment` in `.shaderlyn.yaml`. This page summarizes environment configuration and differences. Analysis rules and output methods (CLI, VS Code extension, GitHub Actions) are shared across all environments.
+Shaderlyn analyzes shaders for Unity, plain HLSL compiled directly with DXC (such as DirectX 12 engines), Unreal Engine, GLSL, Godot, Slang, WGSL, and custom engines. Select the target engine and language mode (the **environment**) with `environment` in `.shaderlyn.yaml`. Analysis rules, output formats, and integrations (CLI, VS Code extension, GitHub Actions) are shared across all environments.
 
-Per-environment configuration templates and sample shaders to try out are available in [samples/environments](../../../samples/environments/). Copy a template and adjust it for your project to get started quickly.
+Configuration templates and sample shaders for each environment are in [samples/environments](../../../samples/environments/).
 
 ## Table of contents
 
@@ -36,11 +36,9 @@ When no environment is set (neither `environment` nor `--environment`), Shaderly
 | GLSL, Godot, Slang, and WGSL extensions (`.vert` / `.gdshader` / `.slang` / `.wgsl`, etc.) | That language's environment | Still analyzed in that language's environment if the configured environment does not collect that extension |
 | `.usf` / `.ush` | Unreal Engine | Analyzed in the configured environment (`.usf` is HLSL, so any HLSL environment can analyze it) |
 
-When passing a folder, `.ush` files (included headers) are not analyzed standalone. Because `.mesh` collides with Unity mesh assets, `.mesh` is not auto-detected as GLSL; set `environment: glsl` explicitly to analyze GLSL mesh shaders.
+Include files (`.hlsli`, `.ush`, `.cginc`, etc.) are skipped when scanning a folder and are analyzed standalone only when passed explicitly.
 
-Included fragments (`.hlsli` / `.ush` / `.cginc`, etc.) are analyzed standalone only when passed explicitly.
-
-Non-HLSL languages (GLSL, Godot, Slang, WGSL) are analyzed in their respective environments regardless of `environment`. For example, a `.wgsl` file inside a Unity project is still analyzed as WGSL. The sole exception is `.mesh` (GLSL mesh shaders), which is analyzed only when `environment: glsl` is specified because it overlaps with Unity's mesh asset extension.
+Non-HLSL languages (GLSL, Godot, Slang, WGSL) are analyzed in their respective environments regardless of `environment` (for example, a `.wgsl` file inside a Unity project is still analyzed as WGSL). The only exception is `.mesh`, which overlaps with Unity mesh assets: `.mesh` files are not auto-detected as GLSL and are analyzed as GLSL mesh shaders only when `environment: glsl` is set explicitly.
 
 ```sh
 shaderlyn Shaders --env      # Show which environment and files will be analyzed (without running analysis)
@@ -51,7 +49,7 @@ shaderlyn Shaders --env      # Show which environment and files will be analyzed
 | Guide | Contents |
 | --- | --- |
 | [Unity](environments/unity.md) | Specifying the project and Unity Editor, analyzing without `Library` (`--unity-generate`), render pipelines, and FXC vs. DXC selection |
-| [Plain HLSL (DXC)](environments/hlsl.md) | Compilation units (`units:`) and configuration axes (`symbols:`), and syntax allowed by compiler and HLSL version |
+| [Plain HLSL (DXC)](environments/hlsl.md) | Compilation units (`units:`), variant axes (`symbols:`), and syntax allowed by compiler and HLSL version |
 | [Unreal Engine](environments/unreal.md) | Engine and project virtual paths, files generated from C++ (`--unreal-generate`), and analysis assumptions |
 | [GLSL](environments/glsl.md) | glslang-equivalent checks, `glsl: target` (Vulkan / OpenGL), and stage / `#version` resolution |
 | [Godot](environments/godot.md) | Godot 4.7.2-equivalent checks, `project.godot` and `res://`, and renderer resolution |
@@ -62,15 +60,15 @@ shaderlyn Shaders --env      # Show which environment and files will be analyzed
 
 | | Unity | Plain HLSL / Unreal |
 | --- | --- | --- |
-| Configuration axes | `#pragma multi_compile` / `shader_feature` / `dynamic_branch` | `symbols:` in `.shaderlyn.yaml` |
+| Variant axes | `#pragma multi_compile` / `shader_feature` / `dynamic_branch` | `symbols:` in `.shaderlyn.yaml` |
 | Entry points | `#pragma vertex` / `fragment` / `kernel`, etc. | `entry` in `units:` in `.shaderlyn.yaml` |
 | Compiler and language version | Determined per Pass and API. Defaults to FXC; switches to DXC 2018 on `#pragma use_dxc`, etc. ([Unity](environments/unity.md#shader-compilers)) | `hlsl: compiler` and `hlsl: version` (Plain HLSL defaults to DXC 2021; Unreal determines per shader to match engine settings) |
 | Undeclared symbols (`CF0201`) | Reports uppercase names starting with an underscore (`_NORMALMAP`) | Not reported (since symbols such as `_DEBUG` are commonly used in conditions) |
 | Unity-only rules | `SL` / `UN` / `URP` | Not reported |
 | Unity-only CLI options | `--profile` / `--unity-project` / `--unity-editor` | Error if specified |
-| VS Code configuration selector | Symbols declared via `#pragma` | Symbols from `symbols:`; valued symbols select a value such as `QUALITY = 2` |
+| VS Code variant selector | Symbols declared via `#pragma` | Symbols from `symbols:`; multi-value symbols select a value such as `QUALITY = 2` |
 
-In GLSL, allowed syntax is determined by `#version` and extensions, configuration axes come from `symbols:`, and the entry point is `main` ([GLSL](environments/glsl.md)).
+In GLSL, allowed syntax is determined by `#version` and extensions, variant axes come from `symbols:`, and the entry point is `main` ([GLSL](environments/glsl.md)).
 
 ## Custom engines
 

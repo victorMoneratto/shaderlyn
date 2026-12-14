@@ -56,8 +56,6 @@ Node types (such as `PassSyntax`) are listed in the [ShaderLab node types](#shad
 | [`SymbolCondition`](#symbolcondition-shaderlyncoresyntax) | Semantic model |
 | [`TextSpan`](#location-and-textspan) | Diagnostics |
 
----
-
 ## Analyzers
 
 ### `DiagnosticAnalyzer` (`Shaderlyn.Core.Analysis`)
@@ -86,16 +84,14 @@ This base class handles the following automatically:
 - Reports nothing when no semantic model is available.
 - Walks only user-written code: the shader file itself and headers written and included by the user (such as shared `.hlsl` files).
   It does not walk inside headers from Unity or external packages ([Which nodes are reportable](#which-nodes-are-reportable)).
-- **Walks both the default-configuration tree and variant trees where symbols are enabled.**
+- Walks both the base variant tree and variant trees where symbols are enabled.
   Each node is passed with the context of the tree it belongs to (`c.Program`).
-  Code whose syntax is identical across configurations but whose types differ (for example, macros switched with `#ifdef`) can be checked with each configuration's types.
-- Code at the same location is visited once per `Pass` and configuration (code in `HLSLINCLUDE` appears in each `Pass` tree).
-  **Reports with the same rule, span, and arguments are deduplicated to one.** Reports with different messages are all kept.
+  Code whose syntax is identical across variants but whose types differ (for example, macros switched with `#ifdef`) can be checked with each variant's types.
+- Code at the same location is visited once per `Pass` and variant (code in `HLSLINCLUDE` appears in each `Pass` tree).
+  Reports with the same rule, span, and arguments are deduplicated to one; reports with different messages are all kept.
   If you count or aggregate across visits, deduplicate them yourself.
 
-You can check the condition under which a node exists via `c.Condition` (already intersected with the configuration analyzed for that tree).
-
----
+You can check the condition under which a node exists via `c.Condition` (already intersected with the variant analyzed for that tree).
 
 ## Registering actions
 
@@ -130,7 +126,7 @@ Specify an [HLSL node type](#hlsl-node-types) for `TNode`.
 | Property | Description |
 | --- | --- |
 | `ReachableFromEntryPoints` | Only invoke for nodes inside functions reachable by call chains from an entry point. Nodes outside functions are still invoked as usual. If the tree has no identifiable entry points, all functions are visited |
-| `When` | Only invoke for nodes that can exist in the given configuration. `ReportWhen` inside the callback is also intersected with this condition |
+| `When` | Only invoke for nodes that can exist in the given variant. `ReportWhen` inside the callback is also intersected with this condition |
 
 `When` accepts either a `SymbolCondition` or a string using `#if` syntax.
 
@@ -145,9 +141,9 @@ context.RegisterNodeAction<InvocationExpressionSyntax>(Check, new NodeActionOpti
 When = SymbolCondition.Symbol("SHADER_API_MOBILE").And(SymbolCondition.Symbol("_A", isDefined: false)),
 ```
 
-- Supported string syntax: `defined(X)` / `defined X` / `X`, integer comparisons on valued symbols (`==`, `!=`, `<`, `<=`, `>`, `>=`), `!`, `&&`, `||`, and parentheses.
-- Valued symbols (such as `QUALITY`) are interpreted against the unit's declared values (`QUALITY >= 2` expands to `QUALITY == 2 || QUALITY == 3`). A bare `X` means `X != 0`.
-- Syntax errors throw `FormatException` at registration time. Comparing a non-valued symbol to an integer throws `FormatException` during analysis (TOOL0001).
+- Supported string syntax: `defined(X)` / `defined X` / `X`, integer comparisons on multi-value symbols (`==`, `!=`, `<`, `<=`, `>`, `>=`), `!`, `&&`, `||`, and parentheses.
+- Multi-value symbols (such as `QUALITY`) are interpreted against the unit's declared values (`QUALITY >= 2` expands to `QUALITY == 2 || QUALITY == 3`). A bare `X` means `X != 0`.
+- Syntax errors throw `FormatException` at registration time. Comparing a boolean symbol (without declared integer values) to an integer throws `FormatException` during analysis (TOOL0001).
 
 ### `AnalysisStartContext`
 
@@ -158,8 +154,6 @@ Scoped to a single file. Variables created here live only for the duration of an
 | `Unit` / `Options` / `CancellationToken` | The file being analyzed and current options |
 | `RegisterNodeAction<TNode>(...)` | A node action active only for this file |
 | `RegisterAnalysisEndAction(Action<AnalysisEndContext>)` | Called after traversal finishes. Report diagnostics from collected data here |
-
----
 
 ## Context passed to actions
 
@@ -181,13 +175,13 @@ The exact type depends on the action (`NodeAnalysisContext<TNode>`, `SyntaxTreeA
 | Member | Description |
 | --- | --- |
 | `Compilation` | Semantic model of the shader ([`ShaderCompilation`](#shadercompilation-shaderlynsemantics)). Never `null` |
-| `Program` | The code block this node belongs to ([`AnalyzedProgram`](#analyzedprogram)): either the default-configuration tree or a variant tree. Use `Compilation.GetExpressionTypeBinder(Program)` to resolve types |
+| `Program` | The code block this node belongs to ([`AnalyzedProgram`](#analyzedprogram)): either the base variant tree or a symbol variant tree. Use `Compilation.GetExpressionTypeBinder(Program)` to resolve types |
 | `Condition` | The condition under which this node exists (`SymbolCondition`). Equivalent to `Compilation.GetEffectiveCondition(Node, Program)`. Do not report based on it when `IsUnknown` is true |
-| `ReportWhen(when, descriptor, args...)` / `ReportWhen(when, descriptor, span, args...)` | Reports a diagnostic conditioned on a configuration. `{0}` in the message receives the configuration prefix (empty if true in all configurations), and `args` fill `{1}` onward. See below |
+| `ReportWhen(when, descriptor, args...)` / `ReportWhen(when, descriptor, span, args...)` | Reports a diagnostic conditioned on a shader variant. `{0}` in the message receives the variant condition prefix (empty if true in all variants), and `args` fill `{1}` onward. See below |
 
 #### `ReportWhen`
 
-Reports a configuration-conditional diagnostic by combining conditions in the proper order.
+Reports a variant-conditional diagnostic by combining conditions in the proper order.
 
 ```csharp
 // Message format: "{0}Function '{1}' cannot be used."
@@ -195,21 +189,19 @@ c.ReportWhen(SymbolCondition.Symbol(keyword), Rule, c.Node.Target.Span, function
 // -> "When _A is defined, Function 'tex2Dlod' cannot be used."
 ```
 
-1. Reported condition = node condition &times; tree configuration (`GetTreeConfiguration`) &times; `when` &times; `NodeActionOptions.When`.
-2. Impossible configurations and configurations that reach `#error` are excluded (`IsPossibleIn`). If nothing remains, nothing is reported.
+1. Reported condition = node condition &times; tree variant (`GetTreeConfiguration`) &times; `when` &times; `NodeActionOptions.When`.
+2. Impossible variants and variants that reach `#error` are excluded (`IsPossibleIn`). If nothing remains, nothing is reported.
 3. If the condition cannot be tracked (`IsUnknown`), nothing is reported.
-4. Reports with the same location and arguments are merged by taking the union of their conditions across passes and configurations, then emitted at the end of analysis.
+4. Reports with the same location and arguments are merged by taking the union of their conditions across passes and variants, then emitted at the end of analysis.
 5. The final condition is simplified for readability (`Simplify`).
 
 If you call `ReportDiagnostic` per tree instead, only the first tree's report survives deduplication at that location, dropping the conditions from other trees.
-Always use `ReportWhen` when including the configuration in the diagnostic message.
+Always use `ReportWhen` when including the variant condition in the diagnostic message.
 
 Analyzers that do not inherit from `ShaderRuleAnalyzer` can do the same thing with `ConditionalReports` (`Shaderlyn.Semantics.Analysis`).
 Collect entries with `Add(program, node, when, descriptor, location, args...)` and materialize diagnostics with `Build()`.
 When message arguments depend on the combined condition, use `Add(program, node, when, descriptor, location, key, condition => [...])` (`key` holds the non-condition arguments used to group matching reports).
-For reports inside a merged-branch tree that talk about configurations outside that tree's configuration (such as "type differs in this configuration"), pass `withTreeConfiguration: false` to omit intersecting with the tree configuration.
-
----
+For reports inside a merged-branch tree that talk about variants outside that tree's own variant (such as "type differs in this variant"), pass `withTreeConfiguration: false` to omit intersecting with the tree variant.
 
 ## Diagnostics
 
@@ -261,7 +253,7 @@ You can also construct diagnostics with `Diagnostic.Create(descriptor, location,
 
 ### `DiagnosticFix` and `TextReplacement`
 
-Represents a single fix for a diagnostic. Editors present these as code actions (quick fixes).
+A single fix for a diagnostic. Editors present these as code actions (quick fixes).
 
 | Member | Description |
 | --- | --- |
@@ -285,8 +277,6 @@ Read line and column positions from `Location.LineSpan`.
 
 `TextSpan.Contains(position)` excludes the end position; `TextSpan.IntersectsWith(position)` includes it.
 Use `IntersectsWith` when the position immediately after a word should still count as being on that word (for example, editor cursor positions).
-
----
 
 ## Syntax trees
 
@@ -470,8 +460,8 @@ if (parameter.TryGetArrayLength(out int length)) { ... }  // ParameterSyntax
 
 #### `ShaderTypeSystem`: Type system
 
-Namespace: `Shaderlyn.Semantics.Symbols`. Represents the type system (types and built-in functions) of the analyzed language, available via `compilation.TypeSystem`.
-**For language-agnostic rules, query type names, conversions, and built-ins through this API.** Both HLSL `float3` and GLSL `vec3` normalize to the same representation (a 3-component `float` vector).
+Namespace: `Shaderlyn.Semantics.Symbols`. The type system (types and built-in functions) of the analyzed language, available via `compilation.TypeSystem`.
+For language-agnostic rules, query type names, conversions, and built-ins through this API. Both HLSL `float3` and GLSL `vec3` normalize to the same representation (a 3-component `float` vector).
 
 | Member | Description |
 | --- | --- |
@@ -489,7 +479,7 @@ compilation.TypeSystem.TryDescribeNumeric(type.Name, out ShaderNumericShape shap
 ```
 
 `HlslTypeClassifier`, `HlslConversion`, and `HlslIntrinsics` below expose the HLSL tables directly.
-Use them in rules that inspect HLSL-specific rules (such as constant buffer packing).
+Use them in analyzers that inspect HLSL-specific rules (such as constant buffer packing).
 
 #### `HlslTypeClassifier`: Classifying HLSL type names
 
@@ -519,13 +509,11 @@ Namespace: `Shaderlyn.Semantics.Symbols`.
 | `IsTextureSamplingFunction(name)` | Whether the name is a texture sampling function or method |
 | `GetTextureMethodReturnType(name)` | Return type of texture methods such as `Sample` |
 
----
-
 ## Semantic model
 
 ### `AnalysisTarget`
 
-Namespace: `Shaderlyn.Core.Analysis`. Represents a single file being analyzed.
+Namespace: `Shaderlyn.Core.Analysis`. A single file being analyzed.
 
 | Member | Description |
 | --- | --- |
@@ -541,32 +529,32 @@ The semantic model for a single shader, obtained via `GetModel<ShaderCompilation
 | Member | Description |
 | --- | --- |
 | `Programs` | Analysis results per code block |
-| `SymbolVariants` | Analysis results for configurations with individual symbols enabled |
+| `SymbolVariants` | Analysis results for variants with individual symbols enabled |
 | `TryGetUniform(name, out _)` | Looks up a uniform by name |
 | `HasCompleteDependencies` | Whether all `#include` directives were resolved |
 | `MayLackOverloadsOf(name)` | Whether unresolved includes might declare overloads of `name` |
-| `AppearsOutsideAnalyzedCode(name)` | Whether `name` appears in a region not analyzed in any configuration or inside a macro body (across the whole shader) |
-| `AppearsOutsideAnalyzedCode(name, program)` | Same check scoped to a single code block (Pass or kernel). **Use this overload for per-Pass checks** so skipping analysis in another Pass does not suppress checks in this Pass |
-| `UnanalyzedIdentifiers` | Names appearing in regions that were not analyzed in any configuration |
+| `AppearsOutsideAnalyzedCode(name)` | Whether `name` appears in a region not analyzed in any variant or inside a macro body (across the whole shader) |
+| `AppearsOutsideAnalyzedCode(name, program)` | Same check scoped to a single code block (Pass or kernel). Use this overload for per-Pass checks so skipping analysis in another Pass does not suppress checks in this Pass |
+| `UnanalyzedIdentifiers` | Names appearing in regions that were not analyzed in any variant |
 | `AllDeclaredNames` | Names of all variables, parameters, functions, structs, and constant buffers declared across all trees (including included headers) |
 | `LocalOnlyDeclaredNames` | Subset of names declared only as local variables or parameters. Because visibility depends on scope, verify with `ResolveName` |
 | `HeaderDeclaredNames` | Subset of names declared in included headers. Declarations written in the current file differ per Pass, so group those by `AnalyzedProgram.BlockKey` |
-| `EnumerateRuleNodes()` | **Use this to walk nodes for inspection.** Yields user-written nodes across both the default tree and variant trees paired with their owning `AnalyzedProgram` |
+| `EnumerateRuleNodes()` | Use this to walk nodes for inspection. Yields user-written nodes across both the base variant tree and symbol variant trees paired with their owning `AnalyzedProgram` |
 | `EnumerateRuleDeclarations()` | Same, yielding top-level declarations paired with their owning `AnalyzedProgram` |
-| `GetEffectiveCondition(node, program)` | Condition under which `node` exists, intersected with the configuration analyzed for `program` |
-| `TryEnumerateConfigurations(nodes, program, out configurations)` | Valid combinations of symbols referenced in the nodes' conditions and which nodes exist in each. **Counting and summing rules must count per configuration with this method** ([Count per configuration in counting rules](#count-per-configuration-in-counting-rules)) |
-| `GetTreeConfiguration(program)` | The portion of the configuration represented by `program` that is not captured by per-node presence conditions (for the default tree, that none of the variant symbols are enabled). **Rules that intersect conditions across multiple trees must multiply node conditions by this**, or they will draw conclusions about combinations no tree analyzed |
+| `GetEffectiveCondition(node, program)` | Condition under which `node` exists, intersected with the variant analyzed for `program` |
+| `TryEnumerateConfigurations(nodes, program, out configurations)` | Valid keyword combinations referenced in the nodes' conditions and which nodes exist in each. Counting and summing rules must count per variant with this method ([Count per variant in counting rules](#count-per-variant-in-counting-rules)) |
+| `GetTreeConfiguration(program)` | The portion of the variant represented by `program` that is not captured by per-node presence conditions (for the base variant tree, that none of the variant symbols are enabled). Rules that intersect conditions across multiple trees must intersect node conditions with this, or they will draw conclusions about combinations no tree analyzed |
 | `GetHeaderDeclaredNames(block)` | Names declared in headers included by that code block (Pass or kernel), excluding headers included only by other Passes |
-| `EnumerateOwnNodes(program)` | Yields nodes for presenting a single unified tree, attaching variant-only nodes under the default tree. Do not use for rule checks |
+| `EnumerateOwnNodes(program)` | Yields nodes for presenting a single unified tree, attaching variant-only nodes under the base variant tree. Do not use for rule checks |
 | `Language` | Analyzed language (`ShaderLanguages`). Use when a multi-language rule branches on language |
-| `IsReportable(node)` | **Whether it is valid to report on this node (use this)** |
+| `IsReportable(node)` | Whether it is valid to report on this node (use this for reportability checks) |
 | `IsReportable(token)` | Whether it is valid to report on this token. Use when reporting on part of a node |
 | `IsUserFile(path)` | Whether `path` is a user file (this file or a header written and included by the user) |
 | `IsWrittenHere(node)` | Whether `node` is written directly in this file. Intended for editor operations, not for diagnostic reportability |
 | `IsFromOwnMacro(node)` | Whether `node` originated from the body of a macro defined in a user file |
 | `CodeTokens` | Pre-macro-expansion tokens of this file |
 | `UserIncludeCodeTokens` | Pre-macro-expansion tokens of user-written included headers (locations point into those headers) |
-| `GetConditionMap()` | Map of which symbol configurations each node exists in |
+| `GetConditionMap()` | Map of which shader variants each node exists in |
 | `ResolveCall(invocation, program)` | Resolves which function declaration a call invokes |
 | `GetFunctionDeclarations(name)` | All function declarations with the given name |
 | `HasFunctionDeclarations` | Whether at least one function declaration exists |
@@ -574,7 +562,7 @@ The semantic model for a single shader, obtained via `GetModel<ShaderCompilation
 | `Environment` | The environment (`IShaderEnvironment`) that created this model ([Environments](#environments)) |
 | `Source` | Environment-specific parsed source info (for Unity, the ShaderLab syntax tree) |
 
-Unity-specific data (`Properties`, the ShaderLab tree, render pipeline profile, standalone flag) is retrieved via `compilation.GetUnity()` (`UnityShaderModel` in `Shaderlyn.Unity`). It returns `null` for models created in non-Unity environments.
+Retrieve Unity-specific data (`Properties`, the ShaderLab tree, render pipeline profile, standalone flag) via `compilation.GetUnity()` (`UnityShaderModel` in `Shaderlyn.Unity`), which returns `null` for models created in non-Unity environments.
 
 | `UnityShaderModel` member | Description |
 | --- | --- |
@@ -586,7 +574,7 @@ Unity-specific data (`Properties`, the ShaderLab tree, render pipeline profile, 
 
 #### Which nodes are reportable
 
-**Always check `IsReportable(node)` before reporting a diagnostic.** Reporting issues inside Unity or external package headers, or inside code generated by their macros, produces diagnostics the user cannot fix.
+Always check `IsReportable(node)` before reporting a diagnostic. Reporting issues inside Unity or external package headers, or inside code generated by their macros, produces diagnostics the user cannot fix.
 
 ```csharp
 if (!context.Compilation.IsReportable(node))
@@ -601,18 +589,18 @@ In the CLI and language server, everything except Unity and external package hea
 | Allowed | Diagnostic location |
 | --- | --- |
 | Code written directly in a user file | That code's location (points into the header if it is in a header) |
-| Code originating from the body of a macro defined in a user file (`IsFromOwnMacro`) | **The macro body's location** |
+| Code originating from the body of a macro defined in a user file (`IsFromOwnMacro`) | The macro body's location |
 
 The first category also includes:
 
-- **Code written in macro arguments.** In `SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv)` or `HEADER_ID(uv.z)`, `uv` and `uv.z` were written by the user at the call site, so diagnostics point to the argument span (`ShaderSyntaxToken.MacroArgumentSpan`).
-- **Nodes whose leading token comes from a header macro.** In `fixed4 frag(v2f i) : SV_Target { ... }`, `fixed4` expands from a macro in `HLSLSupport.cginc`, while `frag` and the rest are written by the user.
+- Code written in macro arguments. In `SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv)` or `HEADER_ID(uv.z)`, `uv` and `uv.z` were written by the user at the call site, so diagnostics point to the argument span (`ShaderSyntaxToken.MacroArgumentSpan`).
+- Nodes whose leading token comes from a header macro. In `fixed4 frag(v2f i) : SV_Target { ... }`, `fixed4` expands from a macro in `HLSLSupport.cginc`, while `frag` and the rest are written by the user.
 
 Parts generated by a header macro's body are excluded, even when they wrap user arguments.
 Examples include the parentheses generated by `#define HEADER_ID(x) (x)` and the `.instanceID` generated by `UNITY_SETUP_INSTANCE_ID(v)` in `v.instanceID`.
 If your rule reports on only part of a node (such as a member name token), check `IsReportable(token)` on that part as well.
 
-**Code in user headers is visited in the context of the shader that includes it.**
+Code in user headers is visited in the context of the shader that includes it.
 `ShaderRuleAnalyzer`'s `ReportDiagnostic(descriptor, span, ...)` attaches the span to the node's own source file, so header nodes automatically point into the header.
 In a rule inheriting directly from `DiagnosticAnalyzer`, passing only a `TextSpan` attaches it to the file currently being analyzed.
 When reporting on a header node from a `DiagnosticAnalyzer`, pass the full location via `Diagnostic.Create(descriptor, node.GetLocation(), ...)`.
@@ -631,8 +619,8 @@ Tokens passed as macro arguments are not marked as coming from the macro body be
 
 #### Walking nodes for analysis
 
-**Use `EnumerateRuleNodes()` when walking nodes for inspection.**
-It traverses both the default-configuration tree and variant trees in their respective contexts, just like built-in rules:
+Use `EnumerateRuleNodes()` when walking nodes for inspection.
+It traverses both the base variant tree and symbol variant trees in their respective contexts, just like built-in rules:
 
 ```csharp
 HashSet<(string FilePath, int Start)> reported = [];
@@ -644,35 +632,35 @@ foreach ((ShaderSyntaxNode node, AnalyzedProgram program) in compilation.Enumera
         continue;
     }
 
-    // Resolve types from the node's owning tree so configuration-dependent types are accurate.
+    // Resolve types from the node's owning tree so variant-dependent types are accurate.
     ExpressionTypeBinder binder = compilation.GetExpressionTypeBinder(program);
 
-    // Effective condition already includes the configuration analyzed for this tree.
+    // Effective condition already includes the variant analyzed for this tree.
     SymbolCondition present = compilation.GetEffectiveCondition(invocation, program);
 
-    // The same location appears once per Pass and configuration, so deduplicate by file and position.
+    // The same location appears once per Pass and variant, so deduplicate by file and position.
     // Because user headers are walked too, position alone could collide across files.
     ...
 }
 ```
 
 Among merged branches, code requiring a symbol that is not enabled in the current tree is only visited in the variant tree where that symbol is enabled (when such a variant tree exists).
-Because declarations in the default tree are expanded with the default configuration's macros, a variable `CTYPE color` switched by `#if !defined(ENABLE_ALPHA)` has type `float3` in the default tree, while `color.w` inside `#ifdef ENABLE_ALPHA` is checked as `float4` in the tree where `ENABLE_ALPHA` is enabled.
+Because declarations in the base variant tree are expanded with the default variant's macros, a variable `CTYPE color` switched by `#if !defined(ENABLE_ALPHA)` has type `float3` in the base variant tree, while `color.w` inside `#ifdef ENABLE_ALPHA` is checked as `float4` in the tree where `ENABLE_ALPHA` is enabled.
 
-`EnumerateOwnNodes(program)` yields variant-only nodes as children of the default tree.
-Because that would evaluate types in a configuration the node does not belong to, do not use it for rule checks.
+`EnumerateOwnNodes(program)` yields variant-only nodes as children of the base variant tree.
+Because that would evaluate types in a variant the node does not belong to, do not use it for rule checks.
 
-**An unconditional node inside a variant tree does not mean "in every configuration."**
-It only means unconditional within the configuration where that variant's symbol is enabled.
+An unconditional node inside a variant tree does not mean "in every variant."
+It only means unconditional within the variant where that symbol is enabled.
 With mutually exclusive symbols like `#pragma multi_compile_fragment _ _A _B`, an `#ifndef _B` block appears unconditionally inside the `_A` tree.
 `GetEffectiveCondition` accounts for this by intersecting with the tree's `AnalyzedCondition`.
 
-#### Count per configuration in counting rules
+#### Count per variant in counting rules
 
 A tree with merged branches contains nodes that never coexist at compile time.
-If `#ifdef _A` and `#else` each contain one texture sample, the tree holds two sample nodes, even though every configuration performs only one.
-**Rules that count or sum nodes (call budgets, statement counts, size limits) must never count raw tree nodes directly.**
-Use `TryEnumerateConfigurations` to filter nodes per valid configuration and compare the maximum against your limit:
+If `#ifdef _A` and `#else` each contain one texture sample, the tree holds two sample nodes, even though every variant performs only one.
+Rules that count or sum nodes (call budgets, statement counts, size limits) must never count raw tree nodes directly.
+Use `TryEnumerateConfigurations` to filter nodes per valid variant and compare the maximum against your limit:
 
 ```csharp
 List<StatementSyntax> statements = [.. body.DescendantNodesAndSelf().OfType<StatementSyntax>()];
@@ -689,18 +677,18 @@ int count = configurations.Max(configuration => statements.Count(configuration.C
 Impossible combinations (such as enabling two symbols from the same `#pragma` line simultaneously) are automatically excluded.
 `SampleBudgetAnalyzer`, `FunctionLengthLimitAnalyzer`, and `ConstantBufferSizeLimitAnalyzer` in the cookbook follow this pattern.
 
-#### Notes on drawing per-configuration conclusions
+#### Notes on drawing per-variant conclusions
 
-Rules that **report specific configurations** (such as "declaration is missing in configuration X" or "does not return in configuration X") must follow two precautions:
+Rules that report specific variants (such as "declaration is missing in variant X" or "does not return in variant X") must follow two precautions:
 
-- **Node presence conditions are relative to the default tree.** Inside a variant tree with symbols enabled (including multi-symbol variants), a node actually present in that tree may carry a condition that does not match. Perform per-configuration analysis on the default tree, and treat each variant tree as a single configuration (built-in rules CF0310, CF0401-0342, and CF0501 follow this pattern).
-- **Intersect with the tree's configuration (`GetTreeConfiguration(program)`).** The default tree's `AnalyzedCondition` is `Always`, even though it actually represents the configuration where all variant symbols are disabled. Without intersecting, you may report conclusions for combinations that no tree analyzed.
+- Node presence conditions are relative to the base variant tree. Inside a variant tree with symbols enabled (including multi-symbol variants), a node present in that tree may carry a condition that does not match. Perform per-variant analysis on the base variant tree, and treat each symbol variant tree as a single variant (built-in rules CF0310, CF0401-0342, and CF0501 follow this pattern).
+- Intersect with the tree's variant (`GetTreeConfiguration(program)`). The base variant tree's `AnalyzedCondition` is `Always`, even though it represents the default variant where all variant symbols are disabled. Without intersecting, you may report conclusions for combinations that no tree analyzed.
 
 | `AnalyzedProgram` member | Description |
 | --- | --- |
 | `EnabledSymbols` | Symbols enabled in this tree |
-| `AnalyzedCondition` | Those enabled symbols as a `SymbolCondition` (`Always` for the default configuration) |
-| `BlockKey` | Key identifying independently compiled code blocks (Passes, compute shader kernels). The default configuration and its variants share the same key. Group by this key when collecting and matching declarations |
+| `AnalyzedCondition` | Those enabled symbols as a `SymbolCondition` (`Always` for the default variant) |
+| `BlockKey` | Key identifying independently compiled code blocks (Passes, compute shader kernels). The base variant and its symbol variants share the same key. Group by this key when collecting and matching declarations |
 
 Evaluate expression types through the binder returned by `GetExpressionTypeBinder(program)`.
 Constructing `ExpressionTypeBinder` directly with `new` re-collects declarations and struct fields every time.
@@ -736,10 +724,10 @@ if (c.Node is IdentifierExpressionSyntax identifier)
 | --- | --- |
 | `Local` | Local variable or parameter inside a function |
 | `Global` | Variable outside functions (uniform, `static` / `groupshared`, constant buffer member) |
-| `NotFound` | No declaration found (including names only declared in another configuration) |
+| `NotFound` | No declaration found (including names only declared in another variant) |
 | `Undecidable` | Cannot be determined. Do not report based on this |
 
-`Candidates` holds the matching declarations (`DeclaredName`); there may be multiple if different configurations resolve to different declarations.
+`Candidates` holds the matching declarations (`DeclaredName`); there may be multiple if different variants resolve to different declarations.
 Each `DeclaredName` exposes `Declarator`, `Type`, and the `Condition` under which it is visible at that point.
 Resolution returns `Undecidable` when:
 
@@ -777,7 +765,7 @@ if (resolution.IsResolved)
 | --- | --- |
 | `Resolved` | A single declaration matched |
 | `Intrinsic` | Built-in intrinsic function (no user declaration) |
-| `NotDeclared` | No declaration with that name exists in this configuration |
+| `NotDeclared` | No declaration with that name exists in this variant |
 | `ArgumentCountMismatch` | No declaration accepts this number of arguments |
 | `NoMatch` | Argument count matches, but no declaration accepts these argument types |
 | `Ambiguous` | Multiple declarations match with no clear winner |
@@ -805,36 +793,36 @@ foreach (CalledFunction callee in c.Compilation.EnumerateCallees(c.Node, c.Progr
 
 - Each function is yielded only once, at the shallowest depth where it is first reached.
 - If an overloaded call does not resolve uniquely, all candidates are traversed. Intrinsics and calls with no declaration are skipped.
-- `When` is not intersected with the tree configuration. Use `ReportWhen` when reporting diagnostics.
+- `When` is not intersected with the tree variant. Use `ReportWhen` when reporting diagnostics.
 
 ### `TryGetIdentifierUndeclaredCondition`
 
-Checks whether there is a configuration in which the global variable referenced by an identifier is undeclared, and returns that configuration if so. Uses the same logic as built-in rule CF0315.
+Checks whether there is a variant in which the global variable referenced by an identifier is undeclared, and returns that variant condition if so. Uses the same logic as built-in rule CF0315.
 
 ```csharp
 if (c.Compilation.TryGetIdentifierUndeclaredCondition(c.Node, c.Program, out SymbolCondition undeclared))
 {
-    // undeclared ... configuration where the identifier is used without a declaration (Always if never declared)
+    // undeclared ... variant condition where the identifier is used without a declaration (Always if never declared)
 }
 ```
 
 - Applies only to global variables (including constant buffer members). Returns `false` for local variables, parameters, and names never declared as globals in any tree (which fall under CF0310).
-- Compares the usage condition (location condition &times; tree configuration) against the declaration condition (union of same-named declarations in that tree), excluding impossible configurations and configurations reaching `#error`.
-- Returns `false` when conditions cannot be tracked, when the name appears in code unanalyzed in every configuration, or when dependencies are incomplete.
+- Compares the usage condition (location condition &times; tree variant) against the declaration condition (union of same-named declarations in that tree), excluding impossible variants and variants reaching `#error`.
+- Returns `false` when conditions cannot be tracked, when the name appears in code unanalyzed in every variant, or when dependencies are incomplete.
 
 ### `GetTypesByConfiguration`
 
-A method on `ExpressionTypeBinder` (`Compilation.GetExpressionTypeBinder(Program)`) that evaluates an expression's type per configuration.
+A method on `ExpressionTypeBinder` (`Compilation.GetExpressionTypeBinder(Program)`) that evaluates an expression's type per variant.
 
 ```csharp
 foreach (ConditionalType type in binder.GetTypesByConfiguration(expression))
 {
-    // type.When ... configuration, type.Type ... type in that configuration
+    // type.When ... variant condition, type.Type ... type in that variant
 }
 // For color in `#ifdef _A float3 color; #else float4 color; #endif`: (_A, float3) and (!_A, float4)
 ```
 
-`Evaluate` returns `null` (unknown) when a name's type splits across configurations. Configurations with unknown types are omitted from the results. `When` is not intersected with the tree configuration.
+`Evaluate` returns `null` (unknown) when a name's type differs across variants. Variants with unknown types are omitted from the results. `When` is not intersected with the tree variant.
 
 ### `CallCompatibility` (`Shaderlyn.Semantics.Programs`)
 
@@ -847,26 +835,26 @@ Helpers to check call-to-declaration compatibility manually.
 | `IsWriteback(parameter)` | Whether a parameter is `out` or `inout` |
 | `IsWritebackModifier(modifier)` | Whether a modifier token is `out` or `inout` |
 | `IsAssignable(expression)` | Whether an expression can receive a writeback (`false` for literals, arithmetic results, and so on) |
-| `IsPresentWith(conditions, declaration, call)` | Whether `declaration` can coexist with `call` in some configuration (returns `true` if conditions are unknown) |
+| `IsPresentWith(conditions, declaration, call)` | Whether `declaration` can coexist with `call` in some variant (returns `true` if conditions are unknown) |
 
 ### `ConditionMap` (`Shaderlyn.Semantics.Conditional`)
 
-Returned by `GetConditionMap()`. Indexes which symbol configurations each syntax node exists in.
+Returned by `GetConditionMap()`. Indexes which shader variants each syntax node exists in.
 Members written inside `#ifdef _NORMALMAP` are not stripped from the tree; they appear in the tree annotated as "exists only when `_NORMALMAP` is defined."
 
 | Member | Description |
 | --- | --- |
-| `IsAlwaysPresent(node)` | Whether the node exists in every configuration (equivalent to `GetCondition(node).IsAlways`) |
+| `IsAlwaysPresent(node)` | Whether the node exists in every variant (equivalent to `GetCondition(node).IsAlways`) |
 | `GetCondition(node)` | Condition under which the node exists (`SymbolCondition`). Nested conditions are intersected |
-| `IsPossible(condition)` | Whether any valid configuration satisfies `condition`, accounting for mutual exclusion on the same `#pragma` line and non-`_` `multi_compile` lines where one symbol is always enabled |
+| `IsPossible(condition)` | Whether any valid variant satisfies `condition`, accounting for mutual exclusion on the same `#pragma` line and non-`_` `multi_compile` lines where one symbol is always enabled |
 | `EnumerateConditional()` | Enumerates all nodes with non-trivial conditions |
 | `UnmergedLocations` | Locations whose conditions could not be tracked (reported as `CF0103`) |
 | `IsComplete` | Whether all conditions were tracked without any unmerged locations |
 
-**When an error occurs only in specific configurations, include the configuration in the diagnostic.** Built-in rules follow this convention.
-Every symbol configuration represents code that will eventually be compiled, so an error occurring in even one configuration is a real bug that would otherwise surface only when that symbol is enabled.
+When an error occurs only in specific variants, include the variant condition in the diagnostic. Built-in rules follow this convention.
+Every shader variant represents code that will eventually be compiled, so an error occurring in even one variant is a real bug that would otherwise surface only when that symbol is enabled.
 
-Express the check with condition algebra. For example, "is there a configuration where a called function has no definition?" (CF0311) checks whether `callCondition && !definedCondition` is satisfiable:
+Express the check with condition algebra. For example, "is there a variant where a called function has no definition?" (CF0311) checks whether `callCondition && !definedCondition` is satisfiable:
 
 ```csharp
 SymbolCondition call = conditions.GetCondition(invocation);
@@ -881,12 +869,12 @@ SymbolCondition missing = call.And(defined.Negate());
 
 if (conditions.IsPossible(missing))
 {
-    // Include the configuration in the message. ToString() returns strings like "!_NORMALMAP"
-    context.ReportDiagnostic(Diagnostic.Create(descriptor, location, name, missing.IsAlways ? "in all configurations" : $"when {missing}"));
+    // Include the variant condition in the message. ToString() returns strings like "!_NORMALMAP"
+    context.ReportDiagnostic(Diagnostic.Create(descriptor, location, name, missing.IsAlways ? "in all variants" : $"when {missing}"));
 }
 ```
 
-When you only want nodes present in every configuration (for example, when proving absence without counting conditional declarations), use `IsAlwaysPresent`.
+When you only want nodes present in every variant (for example, when proving absence without counting conditional declarations), use `IsAlwaysPresent`.
 
 ### `SymbolCondition` (`Shaderlyn.Core.Syntax`)
 
@@ -903,8 +891,8 @@ A boolean combination of symbol states.
 To check whether two conditions can hold simultaneously, use `ConditionMap.IsPossible(a.And(b))`.
 Checking `a.And(b).IsNever` is not enough: condition algebra alone does not know that `_X` and `_Y` in `#pragma multi_compile _ _X _Y` are mutually exclusive, so it treats `_X && _Y` as satisfiable.
 
-**Never report on `Unknown`.**
-Treating an untracked condition as `Always` or `Never` produces diagnostics for configurations that cannot actually occur.
+Never report on `Unknown`.
+Treating an untracked condition as `Always` or `Never` produces diagnostics for variants that cannot occur.
 See [Cookbook: Restricting functions by conditional compilation symbol](cookbook.md#5-restricting-functions-by-conditional-compilation-symbol) for an example.
 
 ### `AnalyzedProgram`
@@ -916,9 +904,9 @@ Analysis result for a single code block.
 | `Tree` | HLSL syntax tree of the block |
 | `Uniforms` / `Structs` / `FunctionNames` / `FunctionSignatures` | Declarations visible in the block |
 | `KernelName` | Name distinguishing units built from the same span (`.compute` kernel name) |
-| `EnabledSymbols` | Symbols enabled in this configuration (empty for the default configuration) |
+| `EnabledSymbols` | Symbols enabled in this variant (empty for the default variant) |
 | `Variants` | Variant space read by the environment from this tree (`VariantSpace`) |
-| `EntryPoints` | Entry points read by the environment (default-configuration tree only) |
+| `EntryPoints` | Entry points read by the environment (base variant tree only) |
 | `Unit` | The analyzed compilation unit (`ShaderCompilationUnit`) |
 
 In Unity environments, retrieve the enclosing `Pass` and ShaderLab block via `program.GetUnityBlock()` (`UnityProgramBlock`) using `Pass`, `PassName`, and `Block`.
@@ -947,7 +935,7 @@ Ranges with `IsHoisted == true` represent the same statement emitted once per ma
 CTYPE d = 1.0;   // Produces two ranges: float3 d = 1.0; (_A) and float4 d = 1.0; (!_A)
 ```
 
-**Hoisted ranges cannot be distinguished by source location.**
+Hoisted ranges cannot be distinguished by source location.
 Because every duplicate shares the same source span (the location of `CTYPE d = 1.0;`), converting to `Location` or `TextSpan` causes the `_A` and `!_A` copies to overlap.
 Each duplicate has distinct token instances, so compare by token identity if you need to tell them apart.
 
@@ -964,8 +952,6 @@ If you only need the presence condition of a syntax node, use `ConditionMap.GetC
 | `WithExtension<T>(x)` / `GetExtension<T>()` | Passes arbitrary strongly typed configuration data |
 
 Severity overrides are applied uniformly by the driver; rules do not need to read severity settings manually.
-
----
 
 ## Environments
 
@@ -996,14 +982,14 @@ To treat an entire file as a single compilation unit, use `HlslEnvironment.Whole
 
 ### `VariantSpace` / `VariantValues` (`Shaderlyn.Core.Syntax`)
 
-Represents the variant configuration space, containing declarations (`VariantDeclaration`) and mutually exclusive groups (`VariantGroup`).
-Create valued symbols with `VariantSpace.ForValues("QUALITY", [0, 1, 2])`.
+The variant space, containing declarations (`VariantDeclaration`) and mutually exclusive groups (`VariantGroup`).
+Create multi-value symbols with `VariantSpace.ForValues("QUALITY", [0, 1, 2])`.
 This builds a group where exactly one value condition (such as `QUALITY == 2`) is active at a time, formatted as `QUALITY == 2`.
 
 ### `HostEnvironment` (`Shaderlyn.Cli`)
 
 Registers a custom environment in your custom CLI (`Program.RunAsync`) and language server (`ShaderLanguageServer`).
-Provides the environment name, display name, file extensions to scan when given a folder, and a factory function.
+Provides the environment name, display name, file extensions to scan when given a directory, and a factory function.
 
 ## Testing
 
@@ -1021,11 +1007,9 @@ Provides the environment name, display name, file extensions to scan when given 
 
 Returned diagnostics already have suppression comments applied, matching what users see.
 
----
-
 ## Related
 
-- [Writing Custom Rules](tutorial.md) — Step-by-step workflow and principles
-- [Rule Cookbook](cookbook.md) — Copy-and-adapt working examples
-- [Conditional Compilation](../guide/conditional-compilation.md) — How presence conditions are constructed
+- [Writing Custom Rules](tutorial.md): step-by-step workflow and principles
+- [Rule Cookbook](cookbook.md): copy-and-adapt working examples
+- [Conditional Compilation](../guide/conditional-compilation.md): how presence conditions are constructed
 - [Configuration](../guide/configuration.md)

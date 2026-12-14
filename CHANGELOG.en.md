@@ -33,19 +33,19 @@ Entries describe user-visible changes. Implementation changes are included only 
   The Visual Studio extension and Rider plugin also launch the native arm64 language server on Windows arm64 (previously they ran the x64 language server under emulation, which did not work on Windows 10 arm64)
 - Unreal Engine: when `unreal: engine` / `unreal: project` are not set in the configuration file, the engine and project are located from the analyzed file.
   If the file is inside an engine (`Engine/Shaders/...` or an engine plugin `Engine/Plugins/.../Shaders/...`), that engine is used; if a `.uproject` exists in a parent folder, that project and
-  the engine indicated by `EngineAssociation` (an engine tree containing the project, an installed engine, or a registered source-built engine) are used.
+  the engine indicated by `EngineAssociation` (an engine source tree containing the project, an installed engine, or a registered source-built engine) are used.
   The CLI searches upward without stopping for `.uproject`, while editors stop at the workspace root. If multiple `.uproject` files exist in the same folder, none is selected.
   `--env` shows how the paths were resolved ([Unreal Engine](docs/en/guide/environments/unreal.md#engine-and-project-locations))
 
 ### Changed
 
 - Language server: on save, if included files have not changed, their loaded contents and preprocessor expansion results are reused instead of discarded.
-  Previously all headers were re-read on every save (for URP `Lit.shader`, time to diagnostics after save dropped from 5–7 s to 1.5 s).
+  Previously all headers were re-read on every save (for URP `Lit.shader`, time to diagnostics after save dropped from 5-7 s to 1.5 s).
   When an included file is saved, modified outside the editor, or has unresolved includes, it is re-read as before
 - Language server: diagnostics, inactive regions, hover, go to definition, completion, signature help, references, and rename now share the same semantic model
   (previously built separately). Model construction runs separately from message reception so edit notifications are still received during builds and as-you-type diagnostics are not delayed.
-  For URP `Lit.shader`, time from open to diagnostics, inactive regions, and hover dropped from 10–12 s to 5.5 s,
-  saving with no changes dropped from 5–7 s to 0.1 s, and hover during continuous typing dropped from 5.3 s to 1.8 s.
+  For URP `Lit.shader`, time from open to diagnostics, inactive regions, and hover dropped from 10-12 s to 5.5 s,
+  saving with no changes dropped from 5-7 s to 0.1 s, and hover during continuous typing dropped from 5.3 s to 1.8 s.
   Response order may differ from request order. Requests for document versions superseded by a newer edit before model construction starts return an empty result
 - CF0401: passing a buffer with a different element struct (`StructuredBuffer<B>` or `ConstantBuffer<B>`) to a parameter such as `StructuredBuffer<A>` is now reported as an error
   (slangc E30019, DXC "no matching function"). Applies to HLSL 2021 and Slang; not checked in HLSL 2018 because FXC accepts it
@@ -62,7 +62,7 @@ Entries describe user-visible changes. Implementation changes are included only 
 - CF0303 false positive: uppercase `[OutputTopology("triangle")]` was not recognized and was reported as a missing mesh shader attribute (DXC and slangc treat attribute names case-insensitively)
 - CF0314 (Slang) false positive: a module `extern` declaration (`public extern static const int n;`) was reported as conflicting with the importer's `export` definition
 - CF0314 (Slang) false positive: methods preceded by an unresolved macro (`SETTER_DECL void set(...)`) were reported as duplicate fields named `void` (Falcor)
-- SG0102 (Slang): ray tracing entry point parameter directions — `in` parameters on `miss` / `callable` (E39018) and `out` / `inout` parameters on `intersection` (E39017)
+- SG0102 (Slang): `in` parameters on `miss` / `callable` ray tracing entry points (E39018) and `out` / `inout` parameters on `intersection` entry points (E39017)
 - Slang: user-defined attributes (`[__AttributeUsage(...)] struct MyStructAttribute`) applied to a declaration not matching `_AttributeTargets` are reported as SG0102 (slangc E31002),
   and mismatched argument counts or string/number argument mismatches as SG0304 (E31001, E39999, E30019)
 - SG0301 (Slang): `?:` with a vector or matrix condition inside a differentiable function (slangc E30055; use `select`)
@@ -89,10 +89,9 @@ Entries describe user-visible changes. Implementation changes are included only 
 - SG0360 (Slang): calls to non-differentiable (or forward-only differentiable) functions whose results flow into the return value of a differentiable function (slangc E41022).
   Calls with only literal arguments, marked `no_diff`, or whose result is used only in comparisons are not reported
 - SG0365 (Slang): functions with a single-stage `[require(fragment)]` (or similar) reached from an entry point of a different stage (slangc E36107)
-- SG0402 (Slang): `public` methods inside `extension` bodies are now checked — `public` methods inside an `extension` without explicit visibility (slangc E30601), and
-  `public` methods using a non-public type (E30604)
+- SG0402 (Slang): checks `public` methods inside `extension` bodies when the `extension` has no explicit visibility (slangc E30601) or when the method uses a non-public type (E30604)
 - GL0001: `subroutine` is now reported as an error, matching glslang (glslang 16.6.0 does not implement subroutines: "feature not yet implemented")
-- GLSL: report additional cases found by comparing ogl-samples against glslang — `require` for extensions unsupported by glslang 16.6.0 (GL0003),
+- GLSL: added checks found by comparing ogl-samples against glslang. Now reports `require` for extensions unsupported by glslang 16.6.0 (GL0003),
   redeclaring `gl_SampleMask` without `layout(override_coverage)` or `gl_Layer` without `viewport_relative`, NV variables such as `gl_ViewportMask` placed inside an unnamed `gl_PerVertex` (GL0406),
   struct vertex shader inputs (GL0403), and named `gl_PerVertex` redeclarations before 1.50 (GL0001)
 - SG0361 (Slang): types conforming to `IDifferentiable` via an `extension` without writing `dzero` / `dadd` that have a field using a type parameter that is not differentiable at the type's definition (slangc E30125)
@@ -122,7 +121,7 @@ Entries describe user-visible changes. Implementation changes are included only 
   SG0346 (add `new` to class instantiation), HL0349 (rewrite HLSL 2021 vector `&&`, `||`, `?:` to `and()`, `or()`, `select()`),
   GL0001 (insert `#extension ... : enable` when a single required extension is determined),
   and URP0001 (move a uniform declaration outside the material constant buffer into the buffer, when there is one buffer and moving does not change semantics).
-  SL1003 (property vs. HLSL type mismatch) offers a fix to match the HLSL type's component count to the property
+  SL1003 (property vs. HLSL type mismatch) has a fix to match the HLSL type's component count to the property
   (not marked as the preferred fix because expressions using the variable may also be affected)
 - Rule CF0302: reports system-value semantics (`SV_Depth`, etc.) attached in a direction disallowed for the stage
   (e.g., `SV_Depth` on a vertex shader output, `out` `SV_DispatchThreadID` in a compute shader, `out vertices` `SV_PrimitiveID` in a mesh shader).
@@ -156,10 +155,10 @@ Entries describe user-visible changes. Implementation changes are included only 
   If `unreal: engine` is not set, `/Engine/...` includes cannot be resolved and fail with TOOL0004.
   When specifying files directly or opening them in an editor, they are analyzed with the Unreal Engine environment instead of Unity.
   When an environment is explicitly set, that environment is used as before ([choosing an environment](docs/en/guide/environments.md#choosing-an-environment))
-- Custom rules: `ShaderRuleVerifier` now analyzes `.mesh` with the Unity environment rather than GLSL,
+- Custom rules: `ShaderRuleVerifier` now analyzes `.mesh` with the Unity environment instead of GLSL,
   matching the CLI behavior when passing a file directly without a configuration file (`.mesh` is also a Unity mesh asset extension).
   Use `WithEnvironment("glsl")` to verify as GLSL
-- Reduced memory allocated during analysis (4–23% across 9 corpora; diagnostics unchanged).
+- Reduced memory allocated during analysis (4% to 23% across 9 corpora; diagnostics unchanged).
   Reused lexer scratch buffers, avoided substring allocations when scanning raw string terminators and comparing numeric suffixes,
   fixed quadratic allocation growth when building deeply nested scopes and lexing files with many raw strings,
   and eliminated redundant lexing of shared headers during parallel file analysis
@@ -191,7 +190,7 @@ Entries describe user-visible changes. Implementation changes are included only 
   Editors that do not advertise Markdown (such as Visual Studio 2022) receive plain text instead of raw Markdown containing `` ` `` and `**`
 - Language server: stopped advertising an unimplemented `diagnosticProvider` (pull diagnostics).
   Diagnostics are sent via `textDocument/publishDiagnostics` notifications; advertising pull diagnostics caused editors that request them (such as Visual Studio) to receive `null` and show no diagnostics
-- Language server: advertise `textDocumentSync` as an explicit object declaring open, close, and save notifications rather than a numeric constant.
+- Language server: now advertises `textDocumentSync` as an explicit object declaring open, close, and save notifications instead of a numeric constant.
   With only a numeric value, Visual Studio did not send open/close notifications and showed no diagnostics
 - VS Code extension: updated bundled `brace-expansion` to 2.1.8 to address CPU exhaustion vulnerabilities in 2.1.4
   (GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7, GHSA-6j4f-fj2g-mc7p). The extension only passed internally authored patterns to the package, so no impact is expected
@@ -309,7 +308,7 @@ Added support for Godot shading language, Slang, and WGSL. Diagnostics rejected 
   - SG0402: visibility errors (`private` at file scope, `public` members inside non-`public` structs, `public` declarations exposing non-`public` types)
   - SG0403: arrays of non-arrayable types. SG0404: types that cannot wrap resources (`StructuredBuffer` / `Optional` of resources). SG0405: invalid texture element types. SG0406: reference types disallowed in fields
   - SG0407: types disallowed in declarations (`void` variables, bit-field types and widths, non-integer enum underlying types, non-scalar specialization constants, structs containing themselves by value, thread ID parameters not having 1 to 3 integer components)
-- Slang: expanded C-family common rules — second body for functions with the same signature, duplicate enumerators, and uses of duplicate parameters/enumerators (CF0314); `throws` types, generic constraint type names,
+- Slang: expanded C-family common rules. Added checks for a second body on functions with the same signature, duplicate enumerators, and uses of duplicate parameters/enumerators (CF0314); `throws` types, generic constraint type names,
   function names in differentiation attributes, and `a` in `if (let a = x)` visible only in the `then` branch (CF0310); struct arguments accepted by no overload (CF0401, checking generic constraints on generic overloads and methods, plus concrete values passed to interface-typed `out` / `inout` parameters);
   generic types with different type arguments (including struct fields), textures of different dimensions, numbers assigned to nested types, pointer types/access/address spaces, converting generic type values to concrete types,
   and mixing `SamplerDescriptorHeap` and `ResourceDescriptorHeap` (CF0410); negative and constant-expression subscripts (CF0510). Numeric suffixes accept only the forms accepted by slangc (CF0001)
@@ -349,9 +348,9 @@ Added support for Godot shading language, Slang, and WGSL. Diagnostics rejected 
   and `SourceText.InvalidUtf8Offsets` (offsets of bytes invalid as UTF-8)
 - Godot: reports empty structs and non-declaration expressions in `for` initializers (CF0001)
 - Godot: reports local variables shadowing top-level `const` / `uniform` / `varying` and duplicate struct member names (CF0314; Godot disallows shadowing)
-- Godot: reports syntax errors on the same line as Godot — unclosed `[` and `(` on the `;` or brace line, missing `;` on `shader_type` on the name line, unclosed constructs at EOF on the EOF line, and missing `while` in `do { } (true);` (CF0001)
+- Godot: reports syntax errors on the same line as Godot (CF0001), specifically unclosed `[` and `(` on the `;` or brace line, missing `;` on `shader_type` on the name line, unclosed constructs at EOF on the EOF line, and missing `while` in `do { } (true);`
 - Godot: reports function forward declarations, unsized local arrays with missing or non-`{ ... }` initializers (CF0001), and element type mismatches in array `{ ... }` initializers (CF0410)
-- Godot: restricts built-in variables to valid scopes (CF0310) — stage-specific built-ins inside stage functions, universal built-ins (`TIME`, etc.) and constants inside user functions,
+- Godot: restricts built-in variables to valid scopes (CF0310), allowing stage-specific built-ins inside stage functions, universal built-ins (`TIME`, etc.) and constants inside user functions,
   and constants (`PI`, etc.) at file scope. Also reports calls to functions defined later in the file (Godot has no forward declarations).
   Recognizes built-in functions valid only inside specific stage functions (`texture_sdf` in `canvas_item`, `emit_subparticle` in `particles`, etc.)
 - Added `PreprocessorOptions.ReportsUnterminatedComment` / `ShaderLexer.ReportsUnterminatedComment` to control whether unterminated block comments are reported as errors (default: true)
@@ -374,7 +373,7 @@ Added support for Godot shading language, Slang, and WGSL. Diagnostics rejected 
 - `}` or `;` where an expression is required (`return x + }`) now stops with a syntax error instead of skipping `}` and swallowing subsequent declarations into the function body
 - `x.;` (member access with no member name after `.`) is now reported as a syntax error (CF0001) across Slang, HLSL, and GLSL (previously unreported)
 - Slang: reports `throw` without `;`, syntax errors and invalid accessor keywords inside `property` / `__subscript`, non-identifiers in generic parameter lists (`<1>`), and `struct` in constraint position as syntax errors (CF0001)
-- Slang: reports `unsigned int x;` as a syntax error (CF0001), treating `unsigned` / `signed` as identifiers rather than qualifiers, matching slangc (previously skipped)
+- Slang: reports `unsigned int x;` as a syntax error (CF0001), treating `unsigned` / `signed` as identifiers instead of qualifiers, matching slangc (previously skipped)
 - Slang: parses lambda body expressions such as `() => Array<int, 2>()` as expressions (previously split the body at the `,` inside type arguments, causing CF0001)
 - Slang: recognizes file-scope generic value parameters (`__generic_value_param N : int;`) as declarations (previously treated as a qualifier, causing CF0001)
 - Slang: parses additional constructs from the language specification and user guide (previously CF0001):
@@ -467,7 +466,7 @@ Across glslang's test shaders, Shaderlyn reports zero errors on files accepted b
   - GL0405: redeclaring built-in functions in ES (same signature, and in ES 3.00+ same-named functions or global variables)
   - GL0406: invalid redeclarations of built-in variables and blocks (changed type, storage, or qualifiers; redeclaration after use; mismatched `gl_FragCoord` layout or `gl_FragDepth` depth layout;
     changed array size; second redeclaration, extra members, changed member types/arrayness, or use of omitted members of `gl_PerVertex`, matching glslang)
-- In addition to the above, GL rules also report:
+- GL rules also report:
   - GL0104 (missing required layout): loose uniforms without `location` when targeting OpenGL SPIR-V, missing `layout(vertices = ...) out;` in tessellation control shaders, missing input primitive in tessellation evaluation shaders,
     missing input/output primitive or `max_vertices` in geometry shaders (glslang link errors reported on `main`), and using `gl_WorkGroupSize` in compute shaders before declaring `layout(local_size_x = ...) in;`
   - GL0001 also checks statement attributes (`[[unroll]]`, etc., requiring `GL_EXT_control_flow_attributes`). GL0304 reports non-positive `[[dependency_length(...)]]`
@@ -525,8 +524,8 @@ Across glslang's test shaders, Shaderlyn reports zero errors on files accepted b
   - GL0306 also validates sampler constructor (`sampler2D(t, s)`) arguments: the first must be a non-array texture matching the dimension and value type, the second `sampler` or `samplerShadow`.
     The single-argument form requires `GL_ARB_bindless_texture` (GL0001)
 - Added `glsl: auto-map-locations` / `glsl: auto-map-bindings` in the configuration file. Setting them to `true` (matching glslang `--auto-map-locations` / `--auto-map-bindings`) suppresses GL0104
-- Added the `glsl:` configuration section: `target` specifies the compilation target (glslang `--target-env`: `vulkan`, `vulkan1.0`–`vulkan1.4`, `opengl`),
-  and `spirv` specifies the SPIR-V version (`1.0`–`1.6`). When targeting Vulkan, defines `VULKAN=100` (matching glslang `-V`) and uses Vulkan built-in functions and variables
+- Added the `glsl:` configuration section: `target` specifies the compilation target (glslang `--target-env`: `vulkan`, `vulkan1.0` to `vulkan1.4`, `opengl`),
+  and `spirv` specifies the SPIR-V version (`1.0` to `1.6`). When targeting Vulkan, defines `VULKAN=100` (matching glslang `-V`) and uses Vulkan built-in functions and variables
 - GLSL: now parses all syntax accepted by glslang 16.6.0 including extensions (previously reported as CF0001):
   - `^^`, 16-bit integer suffixes `s` / `us` (known issue in 0.3.1), 8-bit float suffixes (`1.0fe2m1`, etc.)
   - Parameterized types (`coopmat<...>`, `vector<float, 5>`, `coopvecNV<...>`, tensors), `GL_EXT_spirv_intrinsics` (`spirv_instruction(...)`, `spirv_type(...)`, etc.),
@@ -596,7 +595,7 @@ Across glslang's test shaders, Shaderlyn reports zero errors on files accepted b
 - CF0002 (invalid preprocessor directive) now validates `#line`: accepts at most one file name string or GLSL source-string number expression after the line number,
   expanding macros first (`#line L1 + L2`), and reports trailing tokens (`#line 10 5 extra`) or unevaluable expressions (such as division by zero). Line remapping remains unchanged
 - GLSL: typeless declarations (`layout(binding = 0, offset = 4) uniform atomic_uint;`, `flat out int;`) are now parsed as typeless declarations instead of syntax errors (CF0001), matching glslang.
-  GLSL statement attributes (`[[unroll]]`) are now retained in the syntax tree rather than skipped
+  GLSL statement attributes (`[[unroll]]`) are now retained in the syntax tree instead of being skipped
 - GLSL: `__FILE__` now expands to source-string number `0` instead of the file name string, matching glslang
 - GLSL: `#if` / `#elif` expressions are evaluated as 32-bit `int` matching glslang (`-2147483648 / -1` is `0`); unevaluable expressions (such as unclosed parentheses) report an error and take the true branch.
   Leading `##` on a line is reported as CF0002 (matching glslang, whereas in C it is a `##` operator)
@@ -641,10 +640,10 @@ Full glslang-parity GLSL checks were moved to 0.3.3.
 - Object-like macros (`#define NAME value ## 1`) did not paste tokens with `##`; now pastes according to C rules
 - When the right-hand argument of `##` started with digits (`1D`, etc.), only the digits were pasted (`image ## 1D` became `image1 D`).
   Now pastes the entire contiguous sequence of letters and digits as a single token according to C rules
-- Unity: keyword-qualified `#pragma target` (such as `#pragma target 4.5 DOTS_INSTANCING_ON` in URP's `DOTS.hlsl`) could analyze that keyword configuration under the default `#pragma target` shader model,
+- Unity: keyword-qualified `#pragma target` (such as `#pragma target 4.5 DOTS_INSTANCING_ON` in URP's `DOTS.hlsl`) could analyze that shader variant under the default `#pragma target` shader model,
   causing 23 false UN0103 errors across Unity 6.6 URP shaders (Lit, SimpleLit, ComplexLit, BakedLit, Unlit, Particles, etc.) by falsely reaching `#error` (requiring Shader Model 4.5+) in `UnityInstancing.hlsl`.
   When both branches of such a keyword were merged into one tree, `#if SHADER_TARGET < 45` inside the branch was evaluated with the default value.
-  Such keywords are no longer merged; the enabled configuration is expanded with its target shader model
+  Such keywords are no longer merged; the enabled variant is expanded with its target shader model
 - `--help` still used the heading "Unity ShaderLab / HLSL static analysis tool" and listed only Unity file extensions for directory traversal;
   updated to match all supported targets (Unity, plain HLSL, Unreal Engine, GLSL, etc.)
 
@@ -666,13 +665,13 @@ A mapping table and migration script are provided in [Migrating from 0.3.0 to 0.
   - Parses interface blocks (`uniform UBO { ... } ubo;` and unnamed instances), `layout(buffer_reference)` blocks, and type-side array dimensions (`float[3] a`)
   - Reads `#version` and defines glslang's predefined macros (`__VERSION__`, `GL_ES`, `GL_core_profile`, etc.).
     Previously undefined, preventing one side of `#if __VERSION__ >= 300` branches from being analyzed
-  - Uses `symbols:` in the configuration file as configuration axes (same syntax as HLSL) and parses both branches of `#ifdef`
-  - When analyzing included fragments (`.glsl`) standalone, declarations from the including file are unknown, so undeclared-symbol checks are skipped and reported with CF0101 (info)
+  - Uses `symbols:` in the configuration file as variant axes (same syntax as HLSL) and parses both branches of `#ifdef`
+  - When analyzing include files (`.glsl`) standalone, declarations from the including file are unknown, so undeclared-symbol checks are skipped and reported with CF0101 (info)
   - Verified zero errors and warnings across ~790 shaders from Vulkan (SaschaWillems, Vulkan-Samples) and GLSL ES (ARM OpenGL ES SDK)
 - VS Code extension hover, go to definition, completion, and signature help now work in GLSL files (as previewed in 0.3.0).
   Uses GLSL types and built-ins; built-in hover and signature help sort glslang overloads starting with those matching the written argument types.
   Completion lists built-in functions and variables valid for the file's stage and version (`gl_FragCoord`, etc.) without HLSL types/functions, and suggests `#version` / `#extension` after `#`
-- `--inspect` now supports GLSL files (shows per-configuration expansion and syntax trees)
+- `--inspect` now supports GLSL files (shows per-variant expansion and syntax trees)
 - Added variables declared together with struct definitions (`struct Light { ... } light;`, GLSL `uniform UBO { ... } ubo;`) to completion candidates
 - Writing an unknown rule ID under `rules:` in the configuration file now reports TOOL0003 (warning) on that line
 - Custom rules: added `StructDeclarationSyntax.Modifiers` (modifiers preceding the keyword, used to represent named-instance GLSL interface blocks as struct declarations)
@@ -690,9 +689,9 @@ A mapping table and migration script are provided in [Migrating from 0.3.0 to 0.
 
 - CF0311 (missing function definition) was reported for calls inside functions unreachable from entry points.
   Compilers drop unused functions, so neither DXC nor FXC rejects them (both report only calls reachable from entry points).
-  This resolved the 2 false positives in UE 5.5 `Substrate/SubstrateSubsurface.ush` (known issue in 0.3.0). Handled the same way across value-based permutation configurations.
+  This resolved the 2 false positives in UE 5.5 `Substrate/SubstrateSubsurface.ush` (known issue in 0.3.0). Handled the same way across multi-value permutation variants.
   Still reported in units with unknown entry points
-- Call checks (CF0401, CF0402, CF0403, CF0405) reported only the condition from the first matching tree (Pass or value configuration).
+- Call checks (CF0401, CF0402, CF0403, CF0405) reported only the condition from the first matching tree (Pass or value variant).
   When argument types varied by value, only one failing value was listed. Now unions conditions across trees into a single diagnostic,
   while still reporting separately when the mismatch kind differs
 - `--inspect` crashed on declarations written in macro arguments inside an included file using a macro defined in the including file
@@ -700,7 +699,7 @@ A mapping table and migration script are provided in [Migrating from 0.3.0 to 0.
   included by many engine material shaders). Diagnostics on such tokens now point to the macro call site
 - Unreal Engine: `--unreal-generate` missed several global macros defined in `GlobalBeginCompileShader`
   (`SHADING_PATH_DEFERRED`, `FORWARD_SHADING_FORCES_SKYLIGHT_CUBEMAPS_BLENDING`, `USES_BASE_PASS_VELOCITY`, etc.),
-  and set `COMPILER_DXC` to `0` (it is `1` on PC Direct3D 12), causing 5 files including `BasePassPixelShader.usf` to discard configurations reaching `#error` (CF0104). Fixed by:
+  and set `COMPILER_DXC` to `0` (it is `1` on PC Direct3D 12), causing 5 files including `BasePassPixelShader.usf` to discard variants reaching `#error` (CF0104). Fixed by:
   - Reading engine C++ `enum EShadingPath` and `namespace ERHIFeatureLevel { enum Type ... }` to compare against `GetShadingPath` and `GetMaxSupportedFeatureLevel`
   - Reading platform query functions in files without shader registrations (`RenderUtils.cpp`), and reading per-platform ini values (`FShaderPlatformCachedIniValue`) as console variables
 - Unreal Engine: `--unreal-generate` ignored `return` statements inside branches with indeterminate conditions in `ShouldCompilePermutation`,
@@ -721,7 +720,7 @@ A mapping table and migration script are provided in [Migrating from 0.3.0 to 0.
 
 Added Unreal Engine shader analysis using shader registrations, permutations, and project settings extracted from engine and project C++.
 `--unreal-generate` now also generates stubs for `Material.ush` and `VertexFactory.ush`, enabling declaration checks on material shaders.
-Added HL0009 / UN0103 to report configurations reaching `#error`, plus configuration-aware APIs for custom rules.
+Added HL0009 / UN0103 to report variants reaching `#error`, plus variant-aware APIs for custom rules.
 Added GLSL syntax error checking (declaration and type checks follow in 0.3.1).
 
 **Includes breaking changes** (see "Changed" below). Custom rules and custom environments must update syntax tree and environment type names and namespaces.
@@ -729,8 +728,8 @@ Users running Shaderlyn solely as a tool need no changes. See [Migrating from 0.
 
 ### Added
 
-- Added HL0009 (info) reporting configurations reaching `#error`, and UN0103 (error) when a Unity keyword configuration reaches `#error`.
-  Because Unity compiles every declared keyword configuration, a configuration reaching `#error` breaks the shader (in Unity 6.6, `multi_compile` makes the entire shader render pink).
+- Added HL0009 (info) reporting variants reaching `#error`, and UN0103 (error) when a Unity shader variant reaches `#error`.
+  Because Unity compiles every declared shader variant, a variant reaching `#error` breaks the shader (in Unity 6.6, `multi_compile` makes the entire shader render pink).
   Added `ShaderCompilation.ErrorConfigurations` / `GetErrorConfigurationCondition`, `ErrorConfiguration`,
   `PreprocessResult.ConditionalErrorDirectives`, and `IShaderEnvironment.PrepareVariant` to the public API
 - Under `rules:` in the configuration file, wrapping a key in `/` specifies a regular expression matching full rule IDs (`/SL.*/: error`).
@@ -743,42 +742,42 @@ Users running Shaderlyn solely as a tool need no changes. See [Migrating from 0.
   Declaration, type, and call checks plus VS Code hover, go to definition, and completion are planned for 0.3.1
   ([GLSL](docs/en/guide/environments/glsl.md))
 - Added `godot`, `slang`, and `wgsl` environments (work in progress): collects files by extension without reporting diagnostics yet
-- Added configuration-aware APIs for custom rules ([API Reference](docs/en/custom-rules/api-reference.md)):
-  - `ShaderNodeAnalysisContext.ReportWhen`: reports diagnostics conditioned on configurations, intersecting the node condition with the tree configuration, excluding impossible configurations and `#error` configurations,
-    and merging diagnostics at the same location across Passes and configurations by unioning conditions. `{0}` in the message receives the configuration prefix.
+- Added variant-aware APIs for custom rules ([API Reference](docs/en/custom-rules/api-reference.md)):
+  - `ShaderNodeAnalysisContext.ReportWhen`: reports diagnostics conditioned on variants, intersecting the node condition with the tree variant, excluding impossible variants and `#error` variants,
+    and merging diagnostics at the same location across Passes and variants by unioning conditions. `{0}` in the message receives the variant condition prefix.
     Also added `ConditionalReports` for analyzers not subclassing `ShaderRuleAnalyzer`
   - `NodeActionOptions` on `RegisterNodeAction`: invoke only inside functions reachable from entry points (`ReachableFromEntryPoints`),
-    or only on nodes possible under a given configuration (`When`, accepting a `SymbolCondition` or `#if`-style string such as `"defined(_A) && QUALITY >= 2"`)
-  - `ShaderCompilation.EnumerateCallees`: traverses called functions with call depth and reaching configuration
-  - `ShaderCompilation.TryGetIdentifierUndeclaredCondition`: determines configurations where a referenced global variable is undeclared (matching HL0315)
-  - `ExpressionTypeBinder.GetTypesByConfiguration`: computes expression types per configuration
+    or only on nodes possible under a given variant (`When`, accepting a `SymbolCondition` or `#if`-style string such as `"defined(_A) && QUALITY >= 2"`)
+  - `ShaderCompilation.EnumerateCallees`: traverses called functions with call depth and reaching variant condition
+  - `ShaderCompilation.TryGetIdentifierUndeclaredCondition`: determines variants where a referenced global variable is undeclared (matching HL0315)
+  - `ExpressionTypeBinder.GetTypesByConfiguration`: computes expression types per variant
   - `ShaderCompilation.IsRepeatedDeclaration` and `EnumerateRuleDeclarations(bool)` / `EnumerateRuleNodes(bool)` that optionally include repeated declarations (see "Changed" below)
-  - Rewrote the cookbook recipe "Restricting functions based on conditional compilation symbols" using these APIs so calls outside `#ifdef` are also reported when executed under that configuration
+  - Rewrote the cookbook recipe "Restricting functions based on conditional compilation symbols" using these APIs so calls outside `#ifdef` are also reported when executed under that variant
 - Added an AI coding agent skill (`skills/shaderlyn-custom-rule/SKILL.md`) for authoring custom rules,
-  guiding agents to check built-in rules first and use the syntax tree and semantic model rather than string searching source text
+  guiding agents to check built-in rules first and use the syntax tree and semantic model instead of searching source text as strings
 - Unreal Engine: `--unreal-generate` extracts the following from engine and project C++ and writes them to files.
   `.usf` files not listed under `units:` are analyzed per registered entry point and stage
   ([Unreal Engine environment](docs/en/guide/environments/unreal.md#generating-files-from-c)):
-  - **Shader registrations** (`IMPLEMENT_GLOBAL_SHADER`, etc.): expands custom wrapper macros (`IMPLEMENT_SHADOW_PROJECTION_PIXEL_SHADER(...)`, etc.) and
+  - Shader registrations (`IMPLEMENT_GLOBAL_SHADER`, etc.): expands custom wrapper macros (`IMPLEMENT_SHADOW_PROJECTION_PIXEL_SHADER(...)`, etc.) and
     resolves `typedef` / `using` class aliases to the underlying template specialization
     (reducing unreadable registrations in UE 5.5 engine from 253 to 96). Reports names and counts of unreadable registration macros
-  - **Macros defined by shader classes** (`SetDefine` / `SetDefineIfUnset` in `ModifyCompilationEnvironment`): defines stage macros (`PIXELSHADER=1`, etc.),
+  - Macros defined by shader classes (`SetDefine` / `SetDefineIfUnset` in `ModifyCompilationEnvironment`): defines stage macros (`PIXELSHADER=1`, etc.),
     single-valued class macros (such as Lumen's `LUMEN_HARDWARE_INLINE_RAYTRACING`),
     and shader platform macros (PC Direct3D 12 `SM6_PROFILE`, etc., including those derived from `DataDrivenPlatformInfo.ini`) on each compilation unit.
     Also reads integer `#define`s from headers shared between C++ and shaders (`Engine/Shaders/Shared`, such as `NANITE_RASTER_BIN_INIT`)
-  - **Permutations:** enabled as configuration axes via `unreal: permutations: true` (default: `false`). Evaluates
+  - Permutations: enabled as variant axes via `unreal: permutations: true` (default: `false`). Evaluates
     `ShouldCompilePermutation`, `RemapPermutation`, and `ModifyCompilationEnvironment` per value combination, filtering out uncompiled combinations and
     exporting varying defines, flags (`CFLAG_AllowRealTypes`, etc.), and mutual exclusions.
-    Enables 16-bit types in configurations with `CFLAG_AllowRealTypes`
-  - **Project settings (console variables):** C++ defaults (`TAutoConsoleVariable`) overridden by engine and project ini files (`DefaultEngine.ini`, etc.).
+    Enables 16-bit types in variants with `CFLAG_AllowRealTypes`
+  - Project settings (console variables): C++ defaults (`TAutoConsoleVariable`) overridden by engine and project ini files (`DefaultEngine.ini`, etc.).
     Evaluates `GlobalBeginCompileShader` to compute global engine defines (`SUBSTRATE_ENABLED`, `USE_HAIR_TRIANGLE_STRIP`, etc.) and adds them to compilation units.
-    Previously missing these macros caused `#ifndef SUBSTRATE_ENABLED` in `Substrate.ush` to define `SUBSTRATE_ENABLED=1` and analyze configurations reaching `#error`
-  - **Material stubs `Material.ush` and `VertexFactory.ush`:** enables declaration checks on material shaders (previously skipped with UE0002).
+    Previously missing these macros caused `#ifndef SUBSTRATE_ENABLED` in `Substrate.ush` to define `SUBSTRATE_ENABLED=1` and analyze variants reaching `#error`
+  - Material stubs `Material.ush` and `VertexFactory.ush`: enables declaration checks on material shaders (previously skipped with UE0002).
     `Material.ush` fills slots in `MaterialTemplate.ush` without per-material data.
     `VertexFactory.ush` is generated from C++ vertex factory registrations (`IMPLEMENT_VERTEX_FACTORY_TYPE`, etc.) and selects factories via `SHADERLYN_VERTEX_FACTORY`.
     Evaluates each shader class's `ShouldCompilePermutation` per vertex factory to include only compiled factories.
     Vertex factory `ModifyCompilationEnvironment` defines (`PARTICLE_SPRITE_FACTORY`, etc.) are applied before any file, matching the engine command line (included via `ShaderlynVertexFactoryDefines.ush` at the start of the unit).
-    With `unreal: permutations: true`, vertex factories become a configuration axis; otherwise one factory is chosen per class, splitting classes with different chosen factories into separate units
+    With `unreal: permutations: true`, vertex factories become a variant axis; otherwise one factory is chosen per class, splitting classes with different chosen factories into separate units
   - C++ evaluation details: platform query functions (`IsMobilePlatform`, `FDataDrivenShaderPlatformInfo::GetSupportsPrimitiveShaders`,
     `FSceneInterface::GetShadingPath`, etc.) evaluate for PC Direct3D 12 (SM6); simple RHI header getters
     (`RHISupportsRenderTargetWriteMask`, etc.) evaluate their body expression; `Substrate::IsSubstrateEnabled()` and `bool`-returning class methods (`IsSupported`) are evaluated;
@@ -820,48 +819,48 @@ Users running Shaderlyn solely as a tool need no changes. See [Migrating from 0.
   If you configured HL0002 severity for macro redefinitions, configure HL0008 instead
 - Preprocessing and parsing warnings (HL0004, HL0008) no longer halt undeclared-symbol checks for the block (no longer triggers HL0005);
   only errors that compromise analysis reliability halt those checks
-- Built-in rules that emit conditional diagnostics (HL0311, HL0313, HL0350, HL0353, HL0360, etc.) now merge across trees (Passes and configurations) by unioning conditions into one diagnostic,
-  instead of reporting only the first tree's configuration
+- Built-in rules that emit conditional diagnostics (HL0311, HL0313, HL0350, HL0353, HL0360, etc.) now merge across trees (Passes and variants) by unioning conditions into one diagnostic,
+  instead of reporting only the first tree's variant
 - When analyzing a file across multiple compilation units (Passes, kernels, configured `units:`, Unreal registrations),
   declarations expanded from the same location with the same token sequence in an identical context (target, compiler/HLSL version, compile target, active symbols) are checked only in the first unit; variant tree declarations identical to the default tree are checked only in the default tree.
   Declarations whose referenced symbols or macros differ are still checked separately; diagnostics are unchanged.
   On UE 5.5 engine (526 files), per-registration analysis dropped from 386 s to 266 s, and with permutations enabled from 553 s to 334 s
 - Lowered default severity of URP0002 (textures and samplers inside constant buffers) from warning to info,
-  because compilers hoist them out of the constant buffer without affecting behavior or SRP Batcher compatibility (verified across APIs in Unity 2022.3–6.6 URP).
+  because compilers hoist them out of the constant buffer without affecting behavior or SRP Batcher compatibility (verified across APIs in Unity 2022.3 to 6.6 URP).
   Still reported as an error when targeting Metal with DXC in Unity 2022.3, where it fails compilation
-- In DXC HLSL 2021, `ResolveCall` now resolves `select`, `and`, and `or` as built-in functions rather than undeclared functions.
+- In DXC HLSL 2021, `ResolveCall` now resolves `select`, `and`, and `or` as built-in functions instead of undeclared functions.
   Availability is determined from the compiler and HLSL version (`IsKnownFunction` now takes the syntax tree); pre-2021 HLSL and FXC still treat them as undeclared
 
 ### Fixed
 
-- Fixed false positives with value-based symbols (configured `values:`, Unreal permutations):
+- Fixed false positives with multi-value symbols (configured `values:`, Unreal permutations):
   - Recognizes comparisons against named value macros (`#if QUALITY == QUALITY_LOW`) and reversed operand order (`#if SIZE_UINT1 == ELEMENT_SIZE`) as value conditions,
     fixing false redefinition diagnostics (HL0002) across `#elif` chains
-  - Per-value trees now record default values assumed for other value symbols in the tree configuration (`ShaderCompilation.GetTreeConfiguration`) and use it in duplicate declaration (HL0314), missing declaration (HL0315), and argument type (HL0340, etc.) checks
+  - Per-value trees now record default values assumed for other value symbols in the tree variant (`ShaderCompilation.GetTreeConfiguration`) and use it in duplicate declaration (HL0314), missing declaration (HL0315), and argument type (HL0340, etc.) checks
   - Per-value trees now apply `#define`s from the active value branch instead of reporting them as undeclared (HL0310)
-  - Fixed units with differing value domains (e.g., 1–4 vs. 1–3) falsely treating out-of-range values as possible and reporting missing `#else` declarations (HL0310),
+  - Fixed units with differing value domains (e.g., 1 to 4 vs. 1 to 3) falsely treating out-of-range values as possible and reporting missing `#else` declarations (HL0310),
     or treating mutually exclusive values (`QUALITY == 1` and `QUALITY == 2`) declared in different units as simultaneously true and reporting `#error` (HL0009)
   - When any value condition in an `#if` / `#elif` chain cannot be enumerated, still builds trees for the symbol's remaining values so other branches are not missed
   - When a function body was split by value-based `#if` (`void MainCS(...)` followed by `#if X == 0 { ... } #endif #if X == 1 { ... } #endif`),
     both bodies were merged, causing HL0001. Branches starting with `{` are now merged only when preceding code ends with `;`, `{`, or `}` inside a function
   - Declarations split by another value axis inside an `#if` inactive under default values were reported as duplicates (HL0314),
-    and assigning to such uniforms checked truncation (HL0353) against the first declaration's type; uniforms with multiple types in one tree now resolve types per configuration
+    and assigning to such uniforms checked truncation (HL0353) against the first declaration's type; uniforms with multiple types in one tree now resolve types per variant
   - Functions duplicated per macro condition (`void F(inout float2 L[2][RADIX])` with conditional `RADIX`) kept only one overload candidate,
-    causing false array length mismatch diagnostics (HL0344) in other configurations (Unreal `GPUFastFourierTransform.usf`)
-- Configurations reaching `#error` are excluded from missing-declaration checks (HL0315, etc.) since they cannot compile
-  (unless every configuration reaches `#error`, which typically indicates mismatched analysis macros).
+    causing false array length mismatch diagnostics (HL0344) in other variants (Unreal `GPUFastFourierTransform.usf`)
+- Variants reaching `#error` are excluded from missing-declaration checks (HL0315, etc.) since they cannot compile
+  (unless every variant reaches `#error`, which typically indicates mismatched analysis macros).
   Fixed false missing-declaration errors in `#if defined(_A) #error #else ... #endif` and false missing-return-path diagnostics (HL0360) in functions ending with `#else #error`
-- HL0311 / HL0313 now intersect tree configurations and exclude `#error` configurations;
-  HL0360 now attaches the configuration condition when reporting missing return paths found in per-configuration trees instead of reporting them unconditionally
+- HL0311 / HL0313 now intersect tree variants and exclude `#error` variants;
+  HL0360 now attaches the variant condition when reporting missing return paths found in per-variant trees instead of reporting them unconditionally
 - HL0313: an unconditional struct member from one tree was overwritten by a conditional member from a later tree
   (falsely reporting `FVertexFactoryInput.Position` in UE 5.5 `LocalVertexFactory.ush` as missing in one vertex factory)
 - Including a header without `#if` inside a conditional block caused code after the include to lose the condition,
   falsely reporting struct members from the header as missing outside the condition (HL0313)
 - Reused header expansion declarations were sometimes treated as distinct declarations between default and variant trees, causing false conditional missing-member errors (HL0313)
-- In single-configuration analysis (VS Code "Select configuration"), shaders using required-one groups (`multi_compile MODE_A MODE_B`) failed to report undeclared names (HL0310, etc.) because the fixed symbol was treated as inactive in the tree configuration
-- Declarations starting with a macro whose initializer varied by configuration (e.g., Unity CGPROGRAM `fixed4 col = UNITY_ACCESS_INSTANCED_PROP(Props, _Color);`) emitted HL0007 and falsely reported missing variable declaration under `INSTANCING_ON` (HL0315)
-- Duplication of statements containing conditional macros was always checked under FXC dialect, causing statements using DXC HLSL 2021 syntax (such as bit-fields) to fall back to per-configuration expansion (HL0007)
-- Identifiers that are global variables in one configuration and parameters in another were reported as undeclared (HL0310) where used as parameters
+- In single-variant analysis (VS Code variant selector), shaders using required-one groups (`multi_compile MODE_A MODE_B`) failed to report undeclared names (HL0310, etc.) because the fixed symbol was treated as inactive in the tree variant
+- Declarations starting with a macro whose initializer varied by variant (e.g., Unity CGPROGRAM `fixed4 col = UNITY_ACCESS_INSTANCED_PROP(Props, _Color);`) emitted HL0007 and falsely reported missing variable declaration under `INSTANCING_ON` (HL0315)
+- Duplication of statements containing conditional macros was always checked under FXC dialect, causing statements using DXC HLSL 2021 syntax (such as bit-fields) to fall back to per-variant expansion (HL0007)
+- Identifiers that are global variables in one variant and parameters in another were reported as undeclared (HL0310) where used as parameters
 - Default-value `#ifndef X` / `#define X` patterns in headers were reported as redefinitions (HL0002) when the file defined `X` conditionally
 - Definitions across branches of unevaluable `#if` chains (`#if CONFIG_DOF_ALPHA` / `#elif DIM_RGB`) were reported as redefinitions (HL0002)
 - Fixed parser issues:
@@ -875,10 +874,10 @@ Users running Shaderlyn solely as a tool need no changes. See [Migrating from 0.
   - `__LINE__` and `__FILE__` were not expanded and were reported as undeclared (HL0310)
 - DXR 1.1 `RayQuery` status constants (`COMMITTED_TRIANGLE_HIT`, etc.) were reported as undeclared (HL0310)
 - Unity: in 2023.2+, `#pragma` directives (`multi_compile`, `vertex`, etc.) from `#include`d files were honored, whereas
-  Unity only uses `#pragma` from files included via `#include_with_pragmas` chains (`#include` pragmas produce "unknown pragma ignored", verified in 2022.3 and 2023.2–6.6).
+  Unity only uses `#pragma` from files included via `#include_with_pragmas` chains (`#include` pragmas produce "unknown pragma ignored", verified in 2022.3 and 2023.2 to 6.6).
   Unity 2022.3 and unknown Unity versions continue to accept `#pragma` from any included file.
   Added `PragmaIncludeDirectives` to preprocessor options and stored ignored pragmas in `PreprocessResult.IgnoredPragmas`
-- Unity: keyword-qualified `#pragma target 4.5 DOTS_INSTANCING_ON` now sets `SHADER_TARGET` for that keyword's configuration,
+- Unity: keyword-qualified `#pragma target 4.5 DOTS_INSTANCING_ON` now sets `SHADER_TARGET` for that keyword's variant,
   fixing URP `DOTS_INSTANCING_ON` being read with `SHADER_TARGET` 3.5 and reaching `#error` in `UnityInstancing.hlsl`
 - Unreal Engine: including every uniform buffer caused collisions with shader-declared names (flattened uniform buffer resources),
   triggering duplicate declaration errors (HL0314, e.g., `HairStrandsVF_CullingIndexBuffer` in `HairStrandsTangent.usf`).
@@ -929,7 +928,7 @@ See [Migrating from 0.2.0 to 0.2.1](docs/en/guide/migration-0.2.1.md).
   ([Generating files from C++](docs/en/guide/environments/unreal.md#generating-files-from-c))
 - Unreal Engine: reads `/Engine/Generated/ShaderAutogen/AutogenShaderHeaders.ush` written by the editor under `Intermediate/ShaderAutogen/<Platform>`
 - Treats `sizeof` as a built-in operator (no longer flagged as HL0310)
-- Added Unreal Engine–specific rules [UE0001](docs/en/rules/UE0001.md) (declaration checks skipped because engine-generated files are missing; points to `--unreal-generate`) and
+- Added Unreal Engine-specific rules [UE0001](docs/en/rules/UE0001.md) (declaration checks skipped because engine-generated files are missing; points to `--unreal-generate`) and
   [UE0002](docs/en/rules/UE0002.md) (skipped because per-material `Material.ush` / `VertexFactory.ush` contents are unknown;
   can be silenced via `UE0002: none` under `rules:` if not needed)
 - [HL0303](docs/en/rules/HL0303.md) (warning) / [HL0304](docs/en/rules/HL0304.md) (error): entry point function declared inside a `cbuffer`
@@ -963,7 +962,7 @@ See [Migrating from 0.2.0 to 0.2.1](docs/en/guide/migration-0.2.1.md).
   while falsely including `CGINCLUDE` in `HLSLPROGRAM` (which Unity does not)
 - Unity: when other headers resolved but Unity built-in headers (`UnityCG.cginc`, etc.) did not, HL0321 gave no fix guidance;
   now suggests `--unity-editor` when the Editor cannot be found
-- Unity 6.3.26f1+ (including 6.4, 6.5, 6.6) stores built-in headers (`UnityCG.cginc`, etc.) in `Data/Resources/CGIncludes` rather than `Data/CGIncludes`,
+- Unity 6.3.26f1+ (including 6.4, 6.5, 6.6) stores built-in headers (`UnityCG.cginc`, etc.) in `Data/Resources/CGIncludes` instead of `Data/CGIncludes`,
   which caused CGPROGRAM shaders to fail with TOOL0004 and prevented Editor detection
 - Leading non-breaking space (U+00A0) in `.shader` files was treated as whitespace; Unity rejects it as a syntax error, so it is now reported as SL0001
 - Entry point functions inside `cbuffer` were falsely reported as missing (HL0301)
@@ -991,7 +990,7 @@ Unity shader analysis results are unchanged from 0.1.1 (verified by diffing all 
 - Select the analysis environment via `environment` in the configuration file or `--environment` on the CLI:
   `unity` (default), `hlsl`, or `unreal` ([Using Shaderlyn outside Unity](docs/en/guide/environments.md))
 - Plain HLSL environment (`environment: hlsl`): define compilation units under `units:` (`files`, `entry`, `target`, `defines`, `symbols`) and
-  configuration axes under `symbols:` (`name`, `values`, `one-of`, `at-most-one`).
+  variant axes under `symbols:` (`name`, `values`, `one-of`, `at-most-one`).
   Derives DXC target macros (`__SHADER_TARGET_STAGE`, etc.) from `target`. Language version is configured with `hlsl: version` (default: 2021)
 - Unreal Engine environment (`environment: unreal`, `Shaderlyn.Unreal` package) for `.usf` / `.ush` files.
   Resolves virtual paths (`/Engine/...`, `/Project/...`, `/Plugin/...`) via `unreal:` (`engine`, `project`, `virtual-paths`).
@@ -999,16 +998,16 @@ Unity shader analysis results are unchanged from 0.1.1 (verified by diffing all 
   Because uniform buffer headers (`GeneratedUniformBuffers.ush`, `UniformBuffers/...`) declare no functions and
   `GeneratedInstancedStereo.ush` declares only 3 known functions, call argument checks (HL0340 / HL0341) still run when only those are missing
   (`IHlslEnvironment.GetFunctionsDeclaredIn`, `ShaderCompilation.MayLackOverloadsOf`)
-- Value-based symbols (`QUALITY ∈ {0, 1, 2}`): evaluates `#if QUALITY == 2`, `#if QUALITY >= 1`, `#if QUALITY` per value,
+- Multi-value symbols (`QUALITY ∈ {0, 1, 2}`): evaluates `#if QUALITY == 2`, `#if QUALITY >= 1`, `#if QUALITY` per value,
   attaching conditions such as `QUALITY == 2` to diagnostics (shortened to `QUALITY != 0` when all values except one match)
 - HLSL 2021 syntax (`template`, `enum class`, operator overloading, member functions, bit-fields) is accepted in the plain HLSL environment
-- Shader Model 6.1–6.9 built-in functions (mesh shaders, `WaveMatch`, `WaveMultiPrefix*`, `QuadAny`, `QuadAll`, `Barrier`, etc.),
+- Shader Model 6.1 to 6.9 built-in functions (mesh shaders, `WaveMatch`, `WaveMultiPrefix*`, `QuadAny`, `QuadAll`, `Barrier`, etc.),
   descriptor heaps (`ResourceDescriptorHeap`, `SamplerDescriptorHeap`), `RayQuery`, `FeedbackTexture2D`, `RasterizerOrdered*` types,
   and mesh shader parameter modifiers (`vertices`, `indices`, `primitives`, `payload`). `select` / `and` / `or` treated as built-ins under HLSL 2021
 - Extension points for custom engine environments (`IHlslEnvironment`, `HostEnvironment`, overloads on `Program.RunAsync` and `ShaderLanguageServer`).
   Example provided in the cookbook ([Custom engine environment](docs/en/custom-rules/cookbook.md#custom-engine-environments))
 - VS Code extension: signature help now includes HLSL 2021 `template` functions (`template<T, U> T Mix(T a, U b, float t)`)
-- VS Code extension: opens `.hlsli`, `.usf`, and `.ush` files; configuration picker supports choosing values for value-based symbols (`QUALITY = 2`)
+- VS Code extension: opens `.hlsli`, `.usf`, and `.ush` files; variant selector supports choosing values for multi-value symbols (`QUALITY = 2`)
 - `--env` displays the active environment and its settings (axes and compilation units for plain HLSL, virtual path mappings for Unreal)
 - Configuration option `hlsl: compiler` (`dxc` / `fxc`), and `hlsl: version` now accepts `2016` and `2017`
 - SL1056: reports UTF-16 files in Unity (Unity cannot read UTF-16 even with BOM, verified in 2022.3 / 6.3 / 6.6),
@@ -1017,7 +1016,7 @@ Unity shader analysis results are unchanged from 0.1.1 (verified by diffing all 
 - `--min-severity` CLI flag and `report: min-severity` config option (configurable per output format `text`, `json`, `sarif`, `github`). Exit code still follows `--error-on` across all diagnostics before filtering
 - Unity environment determines per Pass and per graphics API whether FXC or DXC (HLSL 2018) compiles the shader
   (`#pragma use_dxc`, `never_use_dxc`, DXC-requiring `require`, `UNITY_DEVICE_SUPPORTS_*` keywords, and Unity 6.6 Shader Compiler Backend),
-  following version-specific rules measured on Unity 2022.3–6.6. Passes compiled with DXC no longer report HL0003 for `enum`, etc.
+  following version-specific rules measured on Unity 2022.3 to 6.6. Passes compiled with DXC no longer report HL0003 for `enum`, etc.
 - HL0003 reports syntax and types unsupported by any API targeted by a Pass, naming the API and compiler
   (e.g., `enum is not supported on dx11 (FXC)`): `int64_t` / `float32_t` / `float16_t` on FXC,
   16-bit types on DXC without `-enable-16bit-types` (accounting for keywords such as `UNITY_DEVICE_SUPPORTS_NATIVE_16BIT`),
@@ -1076,7 +1075,7 @@ Unity shader analysis results are unchanged from 0.1.1 (verified by diffing all 
 - Unreal Engine environment now defines `COMPILER_SUPPORTS_HLSL2021=1` when `hlsl: version: 2021` and always defines `HAS_INVERTED_Z_BUFFER=1` (matching the engine).
   `--env` now labels predefined macros as "Defined macros" and shows the actual active values
 - SL1011 message now clarifies Queue offset syntax (`'Geometry+1'`, `[queue name] [offset]`)
-- Revised diagnostic messages and rule titles for consistency in Japanese wording and formatting (standardized configuration prefix, HL0003 environment label, and EOF missing-token wording). Rule IDs and locations are unchanged, so existing baselines remain valid
+- Revised diagnostic messages and rule titles for consistency in Japanese wording and formatting (standardized variant condition prefix, HL0003 environment label, and EOF missing-token wording). Rule IDs and locations are unchanged, so existing baselines remain valid
 - **Breaking:** Moved Unity-specific types to the `Shaderlyn.Unity` package (`Shaderlyn.Unity` namespace):
   `PropertySymbol`, `ShaderPropertyKind`, `PropertyTypeCompatibility`, `ShaderSymbols`, `ComputeKernels`, `ProgramBlockExtractor`,
   `UnityPackageIncludeResolver`, `UnityShaderStubs`, and render pipeline profiles (`Shaderlyn.Unity.Profiles`).
@@ -1097,7 +1096,7 @@ Unity shader analysis results are unchanged from 0.1.1 (verified by diffing all 
 - Language server: searches upward from the opened file for the nearest configuration file (matching the CLI; previously only checked the workspace root).
   Edits to configuration files take effect on the next analysis without reloading the window
 - Unity environment now parses `.hlsli`, `.usf`, and `.ush` as HLSL when passed by filename (previously parsed as ShaderLab, causing SL0001)
-- Language server: added `declared` and (for value-based symbols) `variable` / `value` to each entry in `shaderlyn/conditionSymbols` while preserving `declaredByPragma`
+- Language server: added `declared` and (for multi-value symbols) `variable` / `value` to each entry in `shaderlyn/conditionSymbols` while preserving `declaredByPragma`
 - HL0301 message replaced hardcoded `#pragma {0}` with `{0}`, keeping Unity wording unchanged while displaying `entry specified in configuration` for plain HLSL
 - HL0003 title updated to "Syntax not supported in this environment"; message adapts to the environment (Unity shaders vs. HLSL 2018 in plain HLSL / Unreal)
 - SL0002 message subject now adapts to environments without a whole-file tree
@@ -1123,8 +1122,8 @@ Unity shader analysis results are unchanged from 0.1.1 (verified by diffing all 
 - Re-including the same header with different macros to generate differently named functions (e.g., Unreal `DoubleFloat.ush`) reported functions from the second include onward as HL0310
 - `_Static_assert(expr, "msg")` / `static_assert(...)`, binary literals (`0b1010`), global-scope qualifiers (`::Func(...)`), and static members on generic types (`TVec<float, 2>::Const(1.0)`) were reported as HL0001 despite being valid in DXC (added `GenericNameExpressionSyntax`)
 - Operations between an unknown-type left operand and a struct were falsely reported as HL0346 (the left struct could define an operator)
-- Statements using two or more conditional macros previously duplicated only one and fell back to per-configuration expansion for the other (causing SL0004 when token kinds differed); now duplicates combinations up to 8 variants
-- Conditional macro regions that also contained code were expanded per configuration instead of merged; now merged when there is no `#undef` or nested `#if`, duplicating statements at use sites
+- Statements using two or more conditional macros previously duplicated only one and fell back to per-variant expansion for the other (causing SL0004 when token kinds differed); now duplicates combinations up to 8 variants
+- Conditional macro regions that also contained code were expanded per variant instead of merged; now merged when there is no `#undef` or nested `#if`, duplicating statements at use sites
 - Errors inside `#ifdef _A` branches of user-authored included headers were missed because skipped-branch names were recorded by name only; user headers now track positions and report conditional diagnostics accurately
 - Unhandled conditional regions inside user-authored headers did not emit SL0004 (Unity and package headers remain silenced)
 - Conditional macros defined in user headers, redefined after `#undef`, or split by nested `#if` were not duplicated at use sites (causing SL0004); `#undef` now narrows prior definition conditions
@@ -1133,7 +1132,7 @@ Unity shader analysis results are unchanged from 0.1.1 (verified by diffing all 
 - Nameless `#define` / `#undef` / `#ifdef` HL0002 diagnostics pointed to `<unknown>` instead of the file
 - `.compute` files without `#pragma kernel` asked for `#pragma vertex / #pragma fragment` in HL0302 instead of `#pragma kernel`
 - `sampler_state` in `sampler2D s = sampler_state { ... };` was reported as undeclared (HL0310)
-- Always-enabled device keywords without `_` (such as `multi_compile UNITY_DEVICE_SUPPORTS_WAVE_32`) were treated as having a disabled FXC configuration, causing false HL0003
+- Always-enabled device keywords without `_` (such as `multi_compile UNITY_DEVICE_SUPPORTS_WAVE_32`) were treated as having a disabled FXC variant, causing false HL0003
 - Compiler-switching keywords like `UNITY_DEVICE_SUPPORTS_NATIVE_16BIT` were flagged as unused (HL0331) when not referenced in `#if` conditions
 - Running without `--unity-project` reported HL0321 on `../Lib/Lib.hlsl`, `Assets/...`, and `Packages/...` without explanation; now suggests `--unity-project` with the detected project path when applicable, notes out-of-scope paths, and includes the config file's folder in the readable root
 - Passing a bare filename without a directory (`shaderlyn Main.shader`) failed to resolve sibling headers
@@ -1144,7 +1143,7 @@ Unity shader analysis results are unchanged from 0.1.1 (verified by diffing all 
 - When compiling strictly as HLSL 2021, using a `for`-init variable outside the loop is now reported as HL0310 (previously allowed as in FXC)
 - `GatherRed` and related methods on `Texture2D<float3>` returned the element type (`float3`) instead of a 4-component vector (`float4`), causing false HL0350
 - Variables sharing the same name as a struct (`ConstantBuffer<Constants> Constants`) were reported as duplicate declarations (HL0314) despite being accepted by DXC
-- VS Code extension configuration picker: a symbol belonging to two groups (`#pragma` lines, `at-most-one` in config) merged the two groups into one, preventing selecting non-conflicting symbols (`A` and `C` across `[A, B]` and `[B, C]`) or allowing conflicting symbols depending on group order
+- VS Code extension variant selector: a symbol belonging to two groups (`#pragma` lines, `at-most-one` in config) merged the two groups into one, preventing selecting non-conflicting symbols (`A` and `C` across `[A, B]` and `[B, C]`) or allowing conflicting symbols depending on group order
 - Providing a list or mapping for a scalar configuration key (`environment`, `profile`, `version`, rule `severity`, etc.) was silently ignored; now reported as TOOL0003
 - HLSL 2021 struct inheritance (`struct D : B`) reported base members (`d.x`) as missing (HL0312) and ignored base fields in brace initializers (`D d = { ... }`, HL0352). Added `StructDeclarationSyntax.BaseType` / `BaseTypeName`
 - `class` / `interface` were reported as HL0003 in HLSL 2018 (including Unity); both FXC and all versions of DXC accept them
@@ -1161,24 +1160,24 @@ If your CI uses `--error-on`, check locally before upgrading.
 
 ### Added
 
-- [HL0332](docs/en/rules/CF0203.md): reports conditions that are unsatisfiable in every configuration (such as `#if _DETAIL == 2`)
-- Added a "Symbol Handling" tab to `--inspect`, showing per symbol whether branches were merged or expanded per configuration and which `#if` caused it
+- [HL0332](docs/en/rules/CF0203.md): reports conditions that are unsatisfiable in every variant (such as `#if _DETAIL == 2`)
+- Added a "Symbol Handling" tab to `--inspect`, showing per symbol whether branches were merged or expanded per variant and which `#if` caused it
 
 ### Changed
 
 - Statements split by mid-statement `#if` and statements using conditional macros are now duplicated per branch/definition,
-  reducing per-configuration expansion and catching errors that occur only when separate `#if`s are active together (such as [HL0312](docs/en/rules/CF0312.md) under `_A && _B`)
+  reducing per-variant expansion and catching errors that occur only when separate `#if`s are active together (such as [HL0312](docs/en/rules/CF0312.md) under `_A && _B`)
 - Simplified conditions displayed in diagnostics and hover using declaration constraints
   (under `#pragma multi_compile _A _B`, `!_B` is shown as `_A` and `!_A && _B` as `_B`)
-- [HL0352](docs/en/rules/CF0412.md): counts elements and members per configuration,
-  reporting mismatches caused by conditional elements/members on only one side and attaching the failing configuration to the message
-- VS Code extension: filters completion candidates by cursor context —
-  directives after `#`, pragmas after `#pragma`, symbols and macros in `#if` / `#ifdef`,
-  and suppresses HLSL candidates inside comments, strings, and ShaderLab sections
+- [HL0352](docs/en/rules/CF0412.md): counts elements and members per variant,
+  reporting mismatches caused by conditional elements/members on only one side and attaching the failing variant to the message
+- VS Code extension: filters completion candidates by cursor context, showing
+  directives after `#`, pragmas after `#pragma`, and symbols and macros in `#if` / `#ifdef`,
+  while suppressing HLSL candidates inside comments, strings, and ShaderLab sections
 
 ### Fixed
 
-- Declarations using conditional macros (`#ifdef _A` / `#define CTYPE float3` / `#else` / `#define CTYPE float4`) showed only one configuration's type on hover
+- Declarations using conditional macros (`#ifdef _A` / `#define CTYPE float3` / `#else` / `#define CTYPE float4`) showed only one variant's type on hover
 
 ## [0.1.0] - 2026-10-02
 
@@ -1197,7 +1196,7 @@ Initial public release.
 - Suppression comments, baselines (`--baseline` / `--write-baseline`), and cross-run caching (`--cache`)
 - Inspection and diagnostic tools: `--inspect` (HTML analysis viewer), `--env` (environment summary), and `--timings` (per-phase timing breakdown)
 - VS Code extension bundling the language server, published on VS Code Marketplace (with `.vsix` attached to releases),
-  providing diagnostics, hover, completion, go to definition, and keyword configuration selection ([VS Code extension](editors/vscode/README.md))
+  providing diagnostics, hover, completion, go to definition, and shader variant selection ([VS Code extension](editors/vscode/README.md))
 - NuGet packages for writing custom rules in C# (`Shaderlyn.Semantics`, `Shaderlyn.Testing`, `Shaderlyn.Cli`, `Shaderlyn.LanguageServer`) and
   copy-pasteable rule examples ([Custom rules tutorial](docs/en/custom-rules/tutorial.md))
 - Single-file Native AOT binaries for 5 platforms

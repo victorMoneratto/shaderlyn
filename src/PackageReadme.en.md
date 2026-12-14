@@ -3,7 +3,7 @@
 Custom rule library for [Shaderlyn](https://github.com/OmojiP/shaderlyn), a static analyzer for Unity, plain HLSL (DXC), Unreal Engine, GLSL, Godot, Slang, and WGSL shaders.
 
 Write project-specific conventions as C# rules and build a CLI or language server that runs them alongside the built-in rules.
-If you only want to run Shaderlyn as an analysis tool, you do not need these NuGet packages—download the prebuilt executables from the [releases page](https://github.com/OmojiP/shaderlyn/releases).
+If you only want to run Shaderlyn as an analysis tool, you do not need these NuGet packages. Download the prebuilt executables from the [releases page](https://github.com/OmojiP/shaderlyn/releases) instead.
 
 | Package | Purpose |
 | --- | --- |

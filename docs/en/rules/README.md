@@ -2,7 +2,7 @@
 
 [日本語](../../rules/README.md) | English
 
-This is the list of built-in rules. Open an ID to see what the rule reports, how to fix it, and when it does not report.
+Open a rule ID to see what it reports, how to fix it, and when it does not report.
 Severities can be changed or disabled in the configuration file ([Configuration: `rules`](../guide/configuration.md#rules)).
 
 The ID prefix indicates the rule category and the environments where it is reported.
@@ -76,7 +76,7 @@ Preprocessor and includes:
 | ------------------------- | ------------------------ | ---- |
 | [UN0101](UN0101.md) | `#pragma once` has no effect in Unity | Warning |
 | [UN0102](UN0102.md) | Header `#include` resolved relative to the shader | Warning |
-| [UN0103](UN0103.md) | Keyword configuration reaches `#error` | Error |
+| [UN0103](UN0103.md) | Keyword combination reaches `#error` | Error |
 
 Compiler selection:
 
@@ -136,7 +136,7 @@ Skipped checks and analysis status notices:
 | [CF0101](CF0101.md) | Some checks were skipped               | Info |
 | [CF0102](CF0102.md) | Some symbol paths were not checked   | Info |
 | [CF0103](CF0103.md) | Some conditions could not be tracked       | Info |
-| [CF0104](CF0104.md) | A configuration reaches `#error`        | Info |
+| [CF0104](CF0104.md) | A variant reaches `#error`              | Info |
 
 Shader symbols:
 
@@ -144,7 +144,7 @@ Shader symbols:
 | ------------------------- | -------------------------------- | ---- |
 | [CF0201](CF0201.md) | Undeclared symbol is used | Warning |
 | [CF0202](CF0202.md) | Declared symbol is unused         | Info |
-| [CF0203](CF0203.md) | Condition is never true in any configuration     | Info |
+| [CF0203](CF0203.md) | Condition is never true in any variant           | Info |
 
 Entry points and missing names:
 
@@ -154,11 +154,11 @@ Entry points and missing names:
 | [CF0302](CF0302.md) | System-value semantic cannot be used in this stage | Error |
 | [CF0303](CF0303.md) | Mesh shader entry point is missing required declarations | Error |
 | [CF0310](CF0310.md) | Undeclared identifier               | Error |
-| [CF0311](CF0311.md) | Called function is not defined in that configuration | Error |
+| [CF0311](CF0311.md) | Called function is not defined in that variant       | Error |
 | [CF0312](CF0312.md) | Member does not exist                   | Error |
-| [CF0313](CF0313.md) | Struct member does not exist in that configuration   | Error |
+| [CF0313](CF0313.md) | Struct member does not exist in that variant         | Error |
 | [CF0314](CF0314.md) | Duplicate symbol declaration                   | Error |
-| [CF0315](CF0315.md) | Referenced variable is not declared in that configuration | Error |
+| [CF0315](CF0315.md) | Referenced variable is not declared in that variant       | Error |
 | [CF0316](CF0316.md) | Parameter without a default value follows one with a default value | Error |
 
 Calls and value types:
@@ -174,7 +174,7 @@ Calls and value types:
 | [CF0410](CF0410.md) | Type mismatch in assignment or initialization     | Error |
 | [CF0411](CF0411.md) | `return` value does not match return type  | Error |
 | [CF0412](CF0412.md) | Wrong number of elements in initializer       | Error |
-| [CF0413](CF0413.md) | Components are truncated in some configurations | Warning   |
+| [CF0413](CF0413.md) | Components are truncated in some variants       | Warning   |
 
 Control flow and values:
 
