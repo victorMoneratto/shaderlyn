@@ -10,7 +10,7 @@ For GLSL, Godot, Slang and WGSL, it reports the same errors as each language's c
 | --- | --- | --- |
 | Unity ShaderLab and HLSL | `.shader` `.hlsl` `.cginc` `.hlslinc` `.compute` | Not needed (open the Unity project root) |
 | Unreal Engine | `.usf` `.ush` | Not needed (the engine and project are found from the opened file) |
-| HLSL compiled directly with DXC | `.hlsl` `.hlsli` | Select the environment in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/environments.md)) |
+| HLSL compiled directly with DXC | `.hlsl` `.hlsli` | Select the environment in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/environments.md)) |
 | GLSL | `.vert` `.frag` `.comp` `.geom` `.tesc` `.tese` `.task` `.rgen` `.rint` `.rahit` `.rchit` `.rmiss` `.rcall` `.glsl` | Not needed |
 | Godot | `.gdshader` `.gdshaderinc` | Not needed (the renderer is read from `project.godot`) |
 | Slang | `.slang` | Not needed (`import`ed modules and the standard library are used) |
@@ -160,11 +160,11 @@ VS Code refuses a vsix for a different platform.
 
 * For a Unity project, open the project root (the folder that contains `Assets` and `ProjectSettings`) in VS Code. Package references are resolved automatically
 * Unreal Engine `.usf` and `.ush` files are analyzed as Unreal Engine without any configuration. The engine and project locations are found from the opened file (a file inside the engine, or a `.uproject` in the workspace). If they are not found, set `unreal: engine` / `unreal: project` in `.shaderlyn.yaml`
-* For other environments (plain HLSL and so on), set `environment` in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/environments.md)). Templates to try are in [samples/environments](https://github.com/OmojiP/shaderlyn/tree/main/samples/environments)
+* For other environments (plain HLSL and so on), set `environment` in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/environments.md)). Templates to try are in [samples/environments](https://github.com/OmojiP/shaderlyn/tree/main/samples/environments)
 
 ## Settings
 
-Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used, and changes take effect from the next analysis.
+Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used, and changes take effect from the next analysis.
 
 Extension settings (`settings.json`):
 
@@ -179,7 +179,7 @@ Extension settings (`settings.json`):
 
 The bundled language server runs only the built-in rules. To see diagnostics from your own rules in the editor, build a language server that includes them and point `shaderlyn.serverPath` to it.
 
-How to build the server (project, `Program.cs`, publish) is described in [writing custom rules, 5-1](https://github.com/OmojiP/shaderlyn/blob/main/docs/custom-rules/tutorial.md#5-1-エディタでも働かせる). This section describes how to use the built server from VS Code.
+How to build the server (project, `Program.cs`, publish) is described in [writing custom rules, 5-1](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/custom-rules/tutorial.md#5-1-run-custom-rules-in-editors). This section describes how to use the built server from VS Code.
 
 ### 1. Point VS Code to the server
 
@@ -208,8 +208,8 @@ After reloading, open and save a `.shader` and check that your rules report diag
 
 ### Troubleshooting
 
-Causes and fixes for each symptom are in [troubleshooting, VS Code extension](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/troubleshooting.md#vs-code-拡張).
-If a rule itself reports nothing, see [custom rules](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/troubleshooting.md#自作ルール) on the same page.
+Causes and fixes for each symptom are in [troubleshooting, VS Code extension](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/troubleshooting.md#vs-code-extension).
+If a rule itself reports nothing, see [custom rules](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/troubleshooting.md#custom-rules) on the same page.
 
 ## Other shader extensions
 

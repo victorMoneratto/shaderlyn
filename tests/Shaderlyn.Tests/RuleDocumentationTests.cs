@@ -22,6 +22,9 @@ public sealed class RuleDocumentationTests
     private static string DocumentationDirectory
         => Path.Combine(AppContext.BaseDirectory, "docs", "rules");
 
+    private static string EnglishDocumentationDirectory
+        => Path.Combine(AppContext.BaseDirectory, "docs", "en", "rules");
+
     /// <summary>ルールの一覧を載せているドキュメント。</summary>
     /// <remarks>
     /// ここに挙げたドキュメントは、実装されているルールと過不足なく一致していなければならない。
@@ -30,6 +33,7 @@ public sealed class RuleDocumentationTests
     public static TheoryData<string> RuleListDocuments =>
     [
         Path.Combine(AppContext.BaseDirectory, "docs", "rules", "README.md"),
+        Path.Combine(AppContext.BaseDirectory, "docs", "en", "rules", "README.md"),
     ];
 
     /// <summary>重要度をドキュメントの表記へ直す。</summary>
@@ -66,6 +70,15 @@ public sealed class RuleDocumentationTests
         Assert.True(
             missing.Count == 0,
             $"次のルールに docs/rules/<ID>.md がありません: {string.Join(", ", missing)}");
+
+        List<string> missingEn = [.. AllDescriptors()
+            .Where(d => !File.Exists(Path.Combine(EnglishDocumentationDirectory, $"{d.Id}.md")))
+            .Select(d => d.Id)
+            .Order(StringComparer.Ordinal)];
+
+        Assert.True(
+            missingEn.Count == 0,
+            $"次のルールに docs/en/rules/<ID>.md がありません: {string.Join(", ", missingEn)}");
     }
 
     [Fact]
@@ -207,5 +220,16 @@ public sealed class RuleDocumentationTests
         Assert.True(
             orphaned.Count == 0,
             $"次のドキュメントに対応するルールが実装されていません: {string.Join(", ", orphaned)}");
+
+        List<string> orphanedEn = [.. Directory
+            .EnumerateFiles(EnglishDocumentationDirectory, "*.md")
+            .Select(Path.GetFileNameWithoutExtension)
+            .Where(id => id is not null && id != "README" && !implemented.Contains(id))
+            .Select(id => id!)
+            .Order(StringComparer.Ordinal)];
+
+        Assert.True(
+            orphanedEn.Count == 0,
+            $"次の英語版ドキュメントに対応するルールが実装されていません: {string.Join(", ", orphanedEn)}");
     }
 }

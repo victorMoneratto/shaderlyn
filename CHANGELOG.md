@@ -1,5 +1,7 @@
 # 変更履歴
 
+日本語 | [English](CHANGELOG.en.md)
+
 形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従い、
 バージョンの付け方は [セマンティックバージョニング](https://semver.org/lang/ja/) に従う。
 CLI、VS Code 拡張、NuGet パッケージは、同じタグで同じバージョンをリリースする。
