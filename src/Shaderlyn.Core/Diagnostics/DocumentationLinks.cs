@@ -1,3 +1,5 @@
+using Shaderlyn.Core.Localization;
+
 namespace Shaderlyn.Core.Diagnostics;
 
 /// <summary>
@@ -15,18 +17,36 @@ namespace Shaderlyn.Core.Diagnostics;
 /// </remarks>
 internal static class DocumentationLinks
 {
-    /// <summary>ルールドキュメントが置かれている場所の基底 URL。</summary>
-    private const string BaseUrl =
+    /// <summary>日本語のルールドキュメントが置かれている場所の基底 URL。</summary>
+    private const string JapaneseBaseUrl =
         "https://github.com/OmojiP/shaderlyn/blob/main/docs/rules/";
 
+    /// <summary>英語のルールドキュメントが置かれている場所の基底 URL。</summary>
+    private const string EnglishBaseUrl =
+        "https://github.com/OmojiP/shaderlyn/blob/main/docs/en/rules/";
+
     /// <summary>
-    /// 指定したルール ID に対応するドキュメントの URL を返す。
+    /// 現在の表示言語に対応する、指定したルール ID のドキュメント URL を返す。
     /// </summary>
     /// <param name="ruleId">ルール ID。</param>
     /// <returns>ドキュメントの URL。</returns>
     public static string For(string ruleId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(ruleId);
-        return $"{BaseUrl}{ruleId}.md";
+        string baseUrl = ShaderlynLocalization.CurrentLanguage == ShaderlynLanguage.English
+            ? EnglishBaseUrl
+            : JapaneseBaseUrl;
+        return $"{baseUrl}{ruleId}.md";
+    }
+
+    /// <summary>
+    /// 現在の表示言語に応じてドキュメント URL を返すプロバイダを生成する。
+    /// </summary>
+    /// <param name="ruleId">ルール ID。</param>
+    /// <returns>URL を返すデリゲート。</returns>
+    public static Func<string> ForLocalized(string ruleId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(ruleId);
+        return () => For(ruleId);
     }
 }

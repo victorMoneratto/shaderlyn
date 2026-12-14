@@ -47,4 +47,17 @@
     <InternalsVisibleTo Include="Shaderlyn.Tests" />
   </ItemGroup>
 
+  <!--
+    Resources\Strings*.resx はサテライトアセンブリにせず、Source Generator で Native AOT 対応の
+    静的クラス SR へ展開する。InvariantGlobalization=true でも単一バイナリのまま言語を切り替えられる。
+  -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Shaderlyn.Localization.Generator'">
+    <EmbeddedResource Remove="Resources\Strings*.resx" />
+    <AdditionalFiles Include="Resources\Strings*.resx" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Shaderlyn.Localization.Generator\Shaderlyn.Localization.Generator.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
+  </ItemGroup>
+
 </Project>
