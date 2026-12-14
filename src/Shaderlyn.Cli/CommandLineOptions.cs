@@ -2,6 +2,7 @@ using System.Collections.Frozen;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using Shaderlyn.Core.Diagnostics;
+using Shaderlyn.Core.Localization;
 using Shaderlyn.Unity.Profiles;
 
 namespace Shaderlyn.Cli;
@@ -50,6 +51,9 @@ internal sealed class CommandLineOptions
     private CommandLineOptions()
     {
     }
+
+    /// <summary>表示言語 (<c>--lang</c>)。指定が無い場合は <see langword="null"/>。</summary>
+    public ShaderlynLanguage? Language { get; private set; }
 
     /// <summary>適用するレンダーパイプラインプロファイルの名前。指定が無い場合は <see langword="null"/>。</summary>
     /// <remarks>指定が無い場合は設定ファイルの値を使い、それも無ければ既定値を使う。</remarks>
@@ -299,6 +303,7 @@ internal sealed class CommandLineOptions
         new Dictionary<string, Func<CommandLineOptions, string, string?>>(StringComparer.Ordinal)
         {
             ["--format"] = ReadFormat,
+            ["--lang"] = ReadLanguage,
             ["--error-on"] = ReadErrorOn,
             ["--min-severity"] = ReadMinSeverity,
             ["--include-trace"] = ReadIncludeTrace,
@@ -456,6 +461,39 @@ internal sealed class CommandLineOptions
             : null;
 
         return conflicting is null ? null : $"{option} は {conflicting} と同時に指定できません。";
+    }
+
+    /// <summary>引数から <c>--lang</c> の値だけを先に拾う。解析エラーや <c>--help</c> を正しい言語で出すために使う。</summary>
+    /// <param name="args">コマンドライン引数。</param>
+    /// <returns>有効な <c>--lang</c> が見つかればその言語。無ければ <see langword="null"/>。</returns>
+    internal static ShaderlynLanguage? TryPeekLanguage(string[] args)
+    {
+        for (int i = 0; i < args.Length - 1; i++)
+        {
+            if (args[i] == "--lang" && ShaderlynLocalization.TryParseLanguage(args[i + 1], out ShaderlynLanguage language))
+            {
+                return language;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary><c>--lang</c> の値を読む。</summary>
+    /// <param name="parsed">反映する先。</param>
+    /// <param name="value">指定された値。</param>
+    /// <returns>エラーメッセージ。受け取れた場合は <see langword="null"/>。</returns>
+    private static string? ReadLanguage(CommandLineOptions parsed, string value)
+    {
+        if (!ShaderlynLocalization.TryParseLanguage(value, out ShaderlynLanguage language))
+        {
+            return ShaderlynLocalization.CurrentLanguage == ShaderlynLanguage.English
+                ? $"Invalid value '{value}' for --lang. Specify ja or en."
+                : $"--lang の値 '{value}' は不正です。ja, en のいずれかを指定してください。";
+        }
+
+        parsed.Language = language;
+        return null;
     }
 
     /// <summary><c>--format</c> の値を読む。</summary>

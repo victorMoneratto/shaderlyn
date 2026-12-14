@@ -11,6 +11,7 @@
     <Project Path="src/Shaderlyn.Hlsl/Shaderlyn.Hlsl.csproj" />
     <Project Path="src/Shaderlyn.LanguageServer/Shaderlyn.LanguageServer.csproj" />
     <Project Path="src/Shaderlyn.LanguageServer.App/Shaderlyn.LanguageServer.App.csproj" />
+    <Project Path="src/Shaderlyn.Localization.Generator/Shaderlyn.Localization.Generator.csproj" />
     <Project Path="src/Shaderlyn.Rules/Shaderlyn.Rules.csproj" />
     <Project Path="src/Shaderlyn.Semantics/Shaderlyn.Semantics.csproj" />
     <Project Path="src/Shaderlyn.Configuration/Shaderlyn.Configuration.csproj" />

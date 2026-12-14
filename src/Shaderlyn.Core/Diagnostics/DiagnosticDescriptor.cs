@@ -19,6 +19,15 @@ namespace Shaderlyn.Core.Diagnostics;
 /// </remarks>
 public sealed partial record DiagnosticDescriptor
 {
+    private readonly string _title = string.Empty;
+    private readonly string _messageFormat = string.Empty;
+    private readonly string? _description;
+    private readonly string? _helpLinkUri;
+    private readonly Func<string>? _titleProvider;
+    private readonly Func<string>? _messageFormatProvider;
+    private readonly Func<string>? _descriptionProvider;
+    private readonly Func<string>? _helpLinkUriProvider;
+
     /// <summary>ルール定義を生成する。</summary>
     /// <param name="id">ルール ID。英大文字の接頭辞と 4 桁の数字から成る (例: <c>SL1003</c>)。</param>
     /// <param name="title">ルールの表題。一覧表示に使う短い説明。</param>
@@ -41,42 +50,72 @@ public sealed partial record DiagnosticDescriptor
         string? description = null,
         string? helpLinkUri = null)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        ValidateCommon(id, category, defaultSeverity);
         ArgumentException.ThrowIfNullOrWhiteSpace(title);
         ArgumentException.ThrowIfNullOrWhiteSpace(messageFormat);
+
+        Id = id;
+        _title = title;
+        _messageFormat = messageFormat;
+        Category = category;
+        DefaultSeverity = defaultSeverity;
+        _description = description;
+        _helpLinkUri = helpLinkUri;
+    }
+
+    /// <summary>
+    /// 言語に応じて動的に文言を解決するルール定義を生成する。
+    /// </summary>
+    internal DiagnosticDescriptor(
+        string id,
+        Func<string> title,
+        Func<string> messageFormat,
+        string category,
+        DiagnosticSeverity defaultSeverity,
+        Func<string>? description = null,
+        Func<string>? helpLinkUri = null)
+    {
+        ValidateCommon(id, category, defaultSeverity);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(messageFormat);
+
+        Id = id;
+        _titleProvider = title;
+        _messageFormatProvider = messageFormat;
+        Category = category;
+        DefaultSeverity = defaultSeverity;
+        _descriptionProvider = description;
+        _helpLinkUriProvider = helpLinkUri;
+    }
+
+    private static void ValidateCommon(string id, string category, DiagnosticSeverity defaultSeverity)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ArgumentException.ThrowIfNullOrWhiteSpace(category);
 
         if (!IdPattern().IsMatch(id))
         {
             throw new ArgumentException(
-                $"ルール ID '{id}' の書式が不正です。英大文字の接頭辞と 4 桁の数字である必要があります (例: SL1003)。",
+                SR.FormatInvalidRuleIdFormat(id),
                 nameof(id));
         }
 
         if (defaultSeverity == DiagnosticSeverity.None)
         {
             throw new ArgumentException(
-                $"ルール {id} の既定の重要度に None は指定できません。無効化は設定ファイルで行ってください。",
+                SR.FormatDefaultSeverityCannotBeNone(id),
                 nameof(defaultSeverity));
         }
-
-        Id = id;
-        Title = title;
-        MessageFormat = messageFormat;
-        Category = category;
-        DefaultSeverity = defaultSeverity;
-        Description = description;
-        HelpLinkUri = helpLinkUri;
     }
 
     /// <summary>ルール ID (例: <c>SL1003</c>)。</summary>
     public string Id { get; }
 
     /// <summary>ルールの表題。</summary>
-    public string Title { get; }
+    public string Title => _titleProvider is not null ? _titleProvider() : _title;
 
     /// <summary>診断メッセージの書式。</summary>
-    public string MessageFormat { get; }
+    public string MessageFormat => _messageFormatProvider is not null ? _messageFormatProvider() : _messageFormat;
 
     /// <summary>ルールの分類。</summary>
     public string Category { get; }
@@ -85,10 +124,36 @@ public sealed partial record DiagnosticDescriptor
     public DiagnosticSeverity DefaultSeverity { get; }
 
     /// <summary>ルールの詳細説明。</summary>
-    public string? Description { get; }
+    public string? Description => _descriptionProvider is not null ? _descriptionProvider() : _description;
 
     /// <summary>詳細ドキュメントへの URL。</summary>
-    public string? HelpLinkUri { get; }
+    public string? HelpLinkUri => _helpLinkUriProvider is not null ? _helpLinkUriProvider() : _helpLinkUri;
+
+    /// <inheritdoc/>
+    public bool Equals(DiagnosticDescriptor? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        if (other is null)
+        {
+            return false;
+        }
+
+        return string.Equals(Id, other.Id, StringComparison.Ordinal)
+            && string.Equals(Title, other.Title, StringComparison.Ordinal)
+            && string.Equals(MessageFormat, other.MessageFormat, StringComparison.Ordinal)
+            && string.Equals(Category, other.Category, StringComparison.Ordinal)
+            && DefaultSeverity == other.DefaultSeverity
+            && string.Equals(Description, other.Description, StringComparison.Ordinal)
+            && string.Equals(HelpLinkUri, other.HelpLinkUri, StringComparison.Ordinal);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+        => HashCode.Combine(Id, Title, MessageFormat, Category, DefaultSeverity, Description, HelpLinkUri);
 
     /// <summary>ルール ID の接頭辞 (英字部分)。</summary>
     /// <remarks>

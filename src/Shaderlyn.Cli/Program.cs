@@ -11,6 +11,7 @@ using Shaderlyn.Cli.Reporting;
 using Shaderlyn.Configuration;
 using Shaderlyn.Core.Analysis;
 using Shaderlyn.Core.Diagnostics;
+using Shaderlyn.Core.Localization;
 using Shaderlyn.Core.Text;
 using Shaderlyn.Semantics;
 using Shaderlyn.ShaderLab;
@@ -66,6 +67,12 @@ public static class Program
         AnalysisEnvironments.Validate(environments);
         ArgumentNullException.ThrowIfNull(output);
         ArgumentNullException.ThrowIfNull(errorOutput);
+
+        ShaderlynLanguage? requestedLanguage = CommandLineOptions.TryPeekLanguage(args)
+            ?? ShaderlynLocalization.FromEnvironment();
+        using IDisposable? languageScope = requestedLanguage is { } lang
+            ? ShaderlynLocalization.Use(lang)
+            : null;
 
         if (!CommandLineOptions.TryParse(args, out CommandLineOptions? options, out string? parseError))
         {

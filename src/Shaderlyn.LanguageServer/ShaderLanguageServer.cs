@@ -5,6 +5,7 @@ using Shaderlyn.Cli;
 using Shaderlyn.Cli.Inspection;
 using Shaderlyn.Core.Analysis;
 using Shaderlyn.Core.Diagnostics;
+using Shaderlyn.Core.Localization;
 using Shaderlyn.Core.Text;
 using Shaderlyn.LanguageServer.Protocol;
 using Shaderlyn.Semantics;
@@ -120,31 +121,48 @@ public sealed partial class ShaderLanguageServer
     /// <returns>終了コード。</returns>
     public async Task<int> RunAsync(CancellationToken cancellationToken)
     {
-        while (!cancellationToken.IsCancellationRequested)
+        IDisposable? languageScope = ShaderlynLocalization.FromEnvironment() is { } envLanguage
+            ? ShaderlynLocalization.Use(envLanguage)
+            : null;
+
+        try
         {
-            using JsonDocument? message = await _connection.ReadAsync(cancellationToken).ConfigureAwait(false);
-
-            if (message is null)
+            while (!cancellationToken.IsCancellationRequested)
             {
-                break;
+                using JsonDocument? message = await _connection.ReadAsync(cancellationToken).ConfigureAwait(false);
+
+                if (message is null)
+                {
+                    break;
+                }
+
+                if (!message.RootElement.TryGetProperty("method", out JsonElement method))
+                {
+                    continue;
+                }
+
+                string name = method.GetString() ?? string.Empty;
+
+                if (name == "exit")
+                {
+                    return _shutdownRequested ? 0 : 1;
+                }
+
+                if (name == "initialize" && ReadLocaleOption(message.RootElement) is { } localeLanguage)
+                {
+                    languageScope?.Dispose();
+                    languageScope = ShaderlynLocalization.Use(localeLanguage);
+                }
+
+                await HandleAsync(name, message.RootElement, cancellationToken).ConfigureAwait(false);
             }
 
-            if (!message.RootElement.TryGetProperty("method", out JsonElement method))
-            {
-                continue;
-            }
-
-            string name = method.GetString() ?? string.Empty;
-
-            if (name == "exit")
-            {
-                return _shutdownRequested ? 0 : 1;
-            }
-
-            await HandleAsync(name, message.RootElement, cancellationToken).ConfigureAwait(false);
+            return 0;
         }
-
-        return 0;
+        finally
+        {
+            languageScope?.Dispose();
+        }
     }
 
     /// <summary>要求を 1 件処理する。</summary>
@@ -1453,6 +1471,33 @@ public sealed partial class ShaderLanguageServer
     /// <summary>エディタが効いていない範囲を求めているかを、初期化の要求から読む。</summary>
     /// <param name="message">initialize の要求。</param>
     /// <returns>求めていれば <see langword="true"/>。</returns>
+    private static ShaderlynLanguage? ReadLocaleOption(JsonElement message)
+    {
+        if (!message.TryGetProperty("params", out JsonElement parameters)
+            || parameters.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+
+        if (parameters.TryGetProperty("initializationOptions", out JsonElement options)
+            && options.ValueKind == JsonValueKind.Object
+            && options.TryGetProperty("locale", out JsonElement initLocale)
+            && initLocale.ValueKind == JsonValueKind.String
+            && ShaderlynLocalization.TryParseLanguage(initLocale.GetString(), out ShaderlynLanguage initLanguage))
+        {
+            return initLanguage;
+        }
+
+        if (parameters.TryGetProperty("locale", out JsonElement paramsLocale)
+            && paramsLocale.ValueKind == JsonValueKind.String
+            && ShaderlynLocalization.TryParseLanguage(paramsLocale.GetString(), out ShaderlynLanguage paramsLanguage))
+        {
+            return paramsLanguage;
+        }
+
+        return null;
+    }
+
     private static bool ReadInactiveRegionsOption(JsonElement message)
         => message.TryGetProperty("params", out JsonElement parameters)
            && parameters.TryGetProperty("initializationOptions", out JsonElement options)
