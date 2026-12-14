@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Directive_ErrorReached" xml:space="preserve">
+    <value>#error reached.</value>
+  </data>
+  <data name="Directive_MissingCondition" xml:space="preserve">
+    <value>#{0} has no condition.</value>
+  </data>
+  <data name="Directive_MissingPragmaArgument" xml:space="preserve">
+    <value>#pragma requires an argument.</value>
+  </data>
+  <data name="Directive_UnknownPragma" xml:space="preserve">
+    <value>Godot does not recognize #pragma {0} (only #pragma {1} is supported).</value>
+  </data>
+  <data name="Directive_MacroParameterCommaRequired" xml:space="preserve">
+    <value>Macro parameters must be separated by commas.</value>
+  </data>
+  <data name="Directive_MacroLeadingTokenPaste" xml:space="preserve">
+    <value>'##' cannot appear at the start of a macro body.</value>
+  </data>
+  <data name="Directive_MacroTrailingTokenPaste" xml:space="preserve">
+    <value>'##' cannot appear at the end of a macro body.</value>
+  </data>
+  <data name="Grammar_ExpectedCloseBracket" xml:space="preserve">
+    <value>Expected ']'.</value>
+  </data>
+  <data name="Grammar_ExpectedCloseParen" xml:space="preserve">
+    <value>Expected ')'.</value>
+  </data>
+  <data name="Grammar_DoRequiresWhile" xml:space="preserve">
+    <value>Expected 'while' after 'do' statement.</value>
+  </data>
+  <data name="Grammar_StructRequiresName" xml:space="preserve">
+    <value>Struct declaration requires a name.</value>
+  </data>
+  <data name="Grammar_ForRequiresVariableDeclaration" xml:space="preserve">
+    <value>The initializer of a 'for' statement must be a variable declaration.</value>
+  </data>
+  <data name="Grammar_StructRequiresMember" xml:space="preserve">
+    <value>Struct must declare at least one member.</value>
+  </data>
+  <data name="Grammar_SwitchMustStartWithLabel" xml:space="preserve">
+    <value>A 'switch' body must start with 'case' or 'default'.</value>
+  </data>
+  <data name="Grammar_CannotCallNonFunctionName" xml:space="preserve">
+    <value>Cannot call a non-function expression.</value>
+  </data>
+  <data name="Grammar_DotRequiresMemberName" xml:space="preserve">
+    <value>Expected a member name after '.'.</value>
+  </data>
+  <data name="Grammar_TypeNameRequiresOpenParen" xml:space="preserve">
+    <value>Expected '(' after type name '{0}'.</value>
+  </data>
+  <data name="Grammar_DuplicateShaderType" xml:space="preserve">
+    <value>'shader_type' can only be declared once.</value>
+  </data>
+  <data name="Grammar_ShaderTypeRequiresSemicolon" xml:space="preserve">
+    <value>Expected ';' after 'shader_type {0}'.</value>
+  </data>
+  <data name="Grammar_ModeRequiresName" xml:space="preserve">
+    <value>Expected a mode name after '{0}'.</value>
+  </data>
+  <data name="Grammar_GroupUniformsNotOpen" xml:space="preserve">
+    <value>No uniform group is open to close with 'group_uniforms;'.</value>
+  </data>
+  <data name="Grammar_GroupUniformsInvalidSyntax" xml:space="preserve">
+    <value>Expected a group name (such as 'a' or 'a.b') followed by ';' after 'group_uniforms'.</value>
+  </data>
+  <data name="Grammar_ScopeQualifierRequiresUniform" xml:space="preserve">
+    <value>Expected 'uniform' after '{0}'.</value>
+  </data>
+  <data name="Grammar_UniformCannotHaveInterpolation" xml:space="preserve">
+    <value>Interpolation qualifiers cannot be applied to 'uniform'.</value>
+  </data>
+  <data name="Grammar_InterpolationMustFollowVarying" xml:space="preserve">
+    <value>Interpolation qualifier must follow 'varying' (varying {0} ...).</value>
+  </data>
+  <data name="Grammar_GlobalMustBeConstUniformOrVarying" xml:space="preserve">
+    <value>Only 'const', 'uniform', and 'varying' declarations are allowed at global scope.</value>
+  </data>
+  <data name="Grammar_ConstSamplerNotAllowed" xml:space="preserve">
+    <value>Cannot declare a 'const' sampler.</value>
+  </data>
+  <data name="Grammar_ConstRequiresInitializer" xml:space="preserve">
+    <value>Constant '{0}' requires an initializer.</value>
+  </data>
+  <data name="Grammar_FunctionRequiresBody" xml:space="preserve">
+    <value>Function '{0}' requires a body {{ ... }} (forward declarations are not allowed in Godot).</value>
+  </data>
+  <data name="Grammar_FunctionReturnConstNotAllowed" xml:space="preserve">
+    <value>Function return types cannot be qualified with 'const'.</value>
+  </data>
+  <data name="Grammar_FunctionCannotReturnSampler" xml:space="preserve">
+    <value>Functions cannot return a sampler type.</value>
+  </data>
+  <data name="Grammar_ConstParameterCannotHaveDirection" xml:space="preserve">
+    <value>'const' parameter cannot also be '{0}'.</value>
+  </data>
+  <data name="Grammar_SamplerParameterCannotBeOutOrInout" xml:space="preserve">
+    <value>Sampler parameters cannot be qualified with 'out' or 'inout'.</value>
+  </data>
+  <data name="Grammar_VoidParameterNotAllowed" xml:space="preserve">
+    <value>Parameter type cannot be 'void'.</value>
+  </data>
+  <data name="Grammar_ParameterRequiresName" xml:space="preserve">
+    <value>Parameter declaration requires a name.</value>
+  </data>
+  <data name="Grammar_LocalSamplerNotAllowed" xml:space="preserve">
+    <value>Sampler variables cannot be declared inside a function.</value>
+  </data>
+  <data name="Grammar_PrecisionOnBoolNotAllowed" xml:space="preserve">
+    <value>Precision qualifiers cannot be applied to 'bool' types.</value>
+  </data>
+  <data name="Grammar_PrecisionOnStructNotAllowed" xml:space="preserve">
+    <value>Precision qualifiers cannot be applied to struct types.</value>
+  </data>
+  <data name="Grammar_UnsizedArrayRequiresInitializer" xml:space="preserve">
+    <value>Unsized array '{0}' requires an initializer {{ ... }}.</value>
+  </data>
+  <data name="Grammar_UnsizedArrayMustUseBraceInitializer" xml:space="preserve">
+    <value>Unsized array '{0}' must be initialized with {{ ... }}.</value>
+  </data>
+  <data name="Grammar_ArrayRequiresListOrConstructorInitializer" xml:space="preserve">
+    <value>Array '{0}' must be initialized with {{ ... }} or an array constructor.</value>
+  </data>
+  <data name="Grammar_MultiDimensionalArrayNotAllowed" xml:space="preserve">
+    <value>Godot arrays must be one-dimensional (arrays of arrays are not supported).</value>
+  </data>
+  <data name="Grammar_StringLiteralOnlyInHintOrInclude" xml:space="preserve">
+    <value>String literals are only allowed in hint arguments and '#include' directives in Godot.</value>
+  </data>
+  <data name="Grammar_HintArgumentsCommaRequired" xml:space="preserve">
+    <value>Arguments to '{0}' must be separated by commas.</value>
+  </data>
+  <data name="Parser_UnavailableSubject" xml:space="preserve">
+    <value>Godot shading language</value>
+  </data>
+</root>

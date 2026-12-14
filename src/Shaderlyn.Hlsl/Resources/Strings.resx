@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CompileTargetWhenEnabledSubject" xml:space="preserve">
+    <value>{0} が有効な構成の {1}</value>
+  </data>
+  <data name="CompileTargetUnlessEnabledSubject" xml:space="preserve">
+    <value>{0} が無効な構成の {1}</value>
+  </data>
+  <data name="CompileTargetWhenEnabledNote" xml:space="preserve">
+    <value>{0} が有効な構成</value>
+  </data>
+  <data name="CompileTargetUnlessEnabledNote" xml:space="preserve">
+    <value>{0} が無効な構成</value>
+  </data>
+  <data name="CompileTargetUnusableNote" xml:space="preserve">
+    <value>この API では使用できない</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="DialectSeparator" xml:space="preserve">
+    <value>・</value>
+  </data>
+</root>

@@ -117,7 +117,7 @@ internal sealed class GodotBuiltins
     private static GodotBuiltins Load()
     {
         using Stream stream = typeof(GodotBuiltins).Assembly.GetManifestResourceStream(ResourceName)
-            ?? throw new InvalidOperationException($"埋め込んだ表 {ResourceName} がありません。");
+            ?? throw new InvalidOperationException(SR.FormatMissingEmbeddedTable(ResourceName));
         using StreamReader reader = new(stream);
 
         Dictionary<string, ImmutableArray<GodotBuiltinVariable>.Builder> variables = new(StringComparer.Ordinal);

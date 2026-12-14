@@ -47,9 +47,9 @@ public static class UnityVersions
     public static string Describe(UnityVersionBand band) => band switch
     {
         UnityVersionBand.Unity2022_3 => "Unity 2022.3",
-        UnityVersionBand.Unity2023_2To6_3 => "Unity 2023.2〜6.3",
-        UnityVersionBand.Unity6_4To6_5 => "Unity 6.4〜6.5",
-        _ => "Unity 6.6 以降",
+        UnityVersionBand.Unity2023_2To6_3 => SR.FormatUnityVersionRange("2023.2", "6.3"),
+        UnityVersionBand.Unity6_4To6_5 => SR.FormatUnityVersionRange("6.4", "6.5"),
+        _ => SR.FormatUnityVersionOrLater("6.6"),
     };
 
     /// <summary>

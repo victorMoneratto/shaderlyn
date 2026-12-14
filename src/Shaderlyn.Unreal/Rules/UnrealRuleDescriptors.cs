@@ -17,43 +17,30 @@ internal static class UnrealRuleDescriptors
     /// <summary>C++ から作れる生成ファイルが無いので、宣言の検査を行っていない。</summary>
     public static DiagnosticDescriptor GeneratedFilesMissing { get; } = new(
         id: "UE0001",
-        title: "エンジンが生成するファイルが存在しないため、一部の検査を行っていません",
-        messageFormat: "宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など) を行っていません。"
-            + "ビルドのときにエンジンが生成するファイル ({0}) の中身が不明なため、宣言の一覧が不完全です。"
-            + "--unreal-generate で C++ から作り、設定ファイルの unreal: generated に書くと検査できます。",
+        title: () => SR.UE0001_Title,
+        messageFormat: () => SR.UE0001_MessageFormat,
         category: UsageCategory,
         defaultSeverity: DiagnosticSeverity.Info,
-        description: "エンジンは、C++ に書いた uniform buffer の構造体から、シェーダーをコンパイルする直前に "
-            + "/Engine/Generated/ の宣言をメモリ上で作ります。ディスクには無いので、そのままでは宣言の一覧が揃わず、"
-            + "「宣言が存在しない」ことを根拠にする検査 (CF0301 / CF0310 など) を見送ります。"
-            + "--unreal-generate で同じ宣言をエンジンとプロジェクトの C++ から作り、unreal: generated に書くと検査できます。",
-        helpLinkUri: DocumentationLinks.For("UE0001"));
+        description: () => SR.UE0001_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("UE0001"));
 
     /// <summary>マテリアルのシェーダーが取り込む生成ファイルが無いので、宣言の検査を行っていない。</summary>
     public static DiagnosticDescriptor MaterialGeneratedFilesUnknown { get; } = new(
         id: "UE0002",
-        title: "マテリアルのシェーダーが取り込む生成ファイルが存在しないため、一部の検査を行っていません",
-        messageFormat: "宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など) を行っていません。"
-            + "マテリアルのシェーダーが取り込む生成ファイル ({0}) が存在しないため、宣言の一覧が不完全です。",
+        title: () => SR.UE0002_Title,
+        messageFormat: () => SR.UE0002_MessageFormat,
         category: UsageCategory,
         defaultSeverity: DiagnosticSeverity.Info,
-        description: "Material.ush と VertexFactory.ush は、エンジンがマテリアルと頂点ファクトリごとに作ります。"
-            + "ディスクには無いので、これらを取り込むシェーダー (マテリアルのシェーダー) では、"
-            + "「宣言が存在しない」ことを根拠にする検査 (CF0301 / CF0310 など) を見送ります。"
-            + "--unreal-generate で代わりを作り、unreal: generated に書くと検査できます。",
-        helpLinkUri: DocumentationLinks.For("UE0002"));
+        description: () => SR.UE0002_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("UE0002"));
 
     /// <summary>登録したシェーダーがどれも、解析するプラットフォームではコンパイルされないので、解析していない。</summary>
     public static DiagnosticDescriptor NotCompiledOnPlatform { get; } = new(
         id: "UE0003",
-        title: "このプラットフォームではコンパイルされないシェーダーのため、解析していません",
-        messageFormat: "このファイルを解析していません。登録した C++ のクラス ({0}) は、どのパーミュテーションも "
-            + "ShouldCompilePermutation が PC の Direct3D 12 (SM6) では除きます。",
+        title: () => SR.UE0003_Title,
+        messageFormat: () => SR.UE0003_MessageFormat,
         category: UsageCategory,
         defaultSeverity: DiagnosticSeverity.Info,
-        description: "--unreal-generate は、C++ の ShouldCompilePermutation を PC の Direct3D 12 (SM6) として解析します。"
-            + "ファイルを登録したクラスがどれも、どのパーミュテーションでもコンパイルされないと分かったファイル "
-            + "(モバイルだけ、コンソールだけのシェーダーなど) は、エンジンも PC ではコンパイルしません。"
-            + "既定の構成で解析すると、実在しない構成の誤りを報告することになるので、解析しません。",
-        helpLinkUri: DocumentationLinks.For("UE0003"));
+        description: () => SR.UE0003_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("UE0003"));
 }

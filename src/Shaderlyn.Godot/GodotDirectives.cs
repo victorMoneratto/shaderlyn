@@ -41,7 +41,7 @@ internal static class GodotDirectives
         // どの構成でも到達する #error は、Godot ではコンパイルの誤りである。
         foreach (Location location in preprocessed.ReachedErrorDirectives.Where(l => string.Equals(l.FilePath, text.FilePath, StringComparison.Ordinal)))
         {
-            diagnostics.Add(Diagnostic.Create(ShaderDescriptors.PreprocessorError, location, "#error に到達しました。"));
+            diagnostics.Add(Diagnostic.Create(ShaderDescriptors.PreprocessorError, location, SR.Directive_ErrorReached));
         }
 
         foreach (ImmutableArray<ShaderSyntaxToken> line in DirectiveLines(text))
@@ -76,15 +76,15 @@ internal static class GodotDirectives
                 break;
 
             case "if" or "elif" when rest.IsEmpty:
-                Report(directive, $"#{directive.Text} に条件がありません。");
+                Report(directive, SR.FormatDirective_MissingCondition(directive.Text));
                 break;
 
             case "pragma" when rest.IsEmpty:
-                Report(directive, "#pragma の後ろに指定がありません。");
+                Report(directive, SR.Directive_MissingPragmaArgument);
                 break;
 
             case "pragma" when rest[0].Text != KnownPragma || rest.Length > 1:
-                Report(rest[0], $"Godot は #pragma {rest[0].Text} を知りません (使用できるのは #pragma {KnownPragma} だけです)。");
+                Report(rest[0], SR.FormatDirective_UnknownPragma(rest[0].Text, KnownPragma));
                 break;
         }
     }
@@ -105,7 +105,7 @@ internal static class GodotDirectives
                 // 名前が 2 つ続く (#define F(a b))。名前でも , でもないものは、共通のプリプロセッサが報告する。
                 if (rest[i].Kind == ShaderSyntaxKind.IdentifierToken && rest[i - 1].Kind == ShaderSyntaxKind.IdentifierToken)
                 {
-                    report(rest[i], "マクロの仮引数の間にはカンマが必要です。");
+                    report(rest[i], SR.Directive_MacroParameterCommaRequired);
                     return;
                 }
             }
@@ -117,11 +117,11 @@ internal static class GodotDirectives
         {
             if (rest[bodyStart].Kind == ShaderSyntaxKind.HashHashToken)
             {
-                report(rest[bodyStart], "マクロの本体の先頭に ## は書けません。");
+                report(rest[bodyStart], SR.Directive_MacroLeadingTokenPaste);
             }
             else if (rest[^1].Kind == ShaderSyntaxKind.HashHashToken)
             {
-                report(rest[^1], "マクロの本体の末尾に ## は書けません。");
+                report(rest[^1], SR.Directive_MacroTrailingTokenPaste);
             }
         }
     }

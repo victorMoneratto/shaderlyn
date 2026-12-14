@@ -975,7 +975,7 @@ internal sealed partial class ShaderPreprocessor
     private void ExpandTokensAsUnit(ImmutableArray<ShaderSyntaxToken> unit)
     {
         int depth = _sources.Count;
-        PushExpansionSource(unit, "<巻き上げ>");
+        PushExpansionSource(unit, SR.HoistedExpansionSourceName);
 
         while (_sources.Count > depth)
         {

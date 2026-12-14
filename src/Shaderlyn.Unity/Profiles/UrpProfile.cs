@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Shaderlyn.Core.Localization;
 using Shaderlyn.Semantics;
 
 namespace Shaderlyn.Unity.Profiles;
@@ -51,6 +52,28 @@ internal sealed class UrpProfile : IRenderPipelineProfile
     /// <inheritdoc/>
     public string? MaterialConstantBufferName => "UnityPerMaterial";
 
+    private static readonly ImmutableDictionary<string, string> BaseObsoleteApis =
+        ImmutableDictionary<string, string>.Empty
+            .WithComparers(StringComparer.Ordinal)
+            .Add("UnityObjectToClipPos", "TransformObjectToHClip")
+            .Add("UnityObjectToWorldNormal", "TransformObjectToWorldNormal")
+            .Add("UnityObjectToWorldDir", "TransformObjectToWorldDir")
+            .Add("UnityWorldToObjectDir", "TransformWorldToObjectDir")
+            .Add("UnityWorldSpaceViewDir", "GetWorldSpaceViewDir")
+            .Add("WorldSpaceViewDir", "GetWorldSpaceViewDir")
+            .Add("UnityWorldSpaceLightDir", "GetMainLight")
+            .Add("ShadeVertexLights", "GetMainLight / GetAdditionalLight")
+            .Add("tex2D", "SAMPLE_TEXTURE2D")
+            .Add("tex2Dlod", "SAMPLE_TEXTURE2D_LOD")
+            .Add("tex2Dbias", "SAMPLE_TEXTURE2D_BIAS")
+            .Add("tex2Dgrad", "SAMPLE_TEXTURE2D_GRAD")
+            .Add("tex3D", "SAMPLE_TEXTURE3D")
+            .Add("texCUBE", "SAMPLE_TEXTURECUBE")
+            .Add("texCUBElod", "SAMPLE_TEXTURECUBE_LOD");
+
+    private static ImmutableDictionary<string, string>? _obsoleteApisJapanese;
+    private static ImmutableDictionary<string, string>? _obsoleteApisEnglish;
+
     /// <inheritdoc/>
     /// <remarks>
     /// <para>
@@ -63,25 +86,10 @@ internal sealed class UrpProfile : IRenderPipelineProfile
     /// SRP Batcher と相性が悪く公式に非推奨とされている。
     /// </para>
     /// </remarks>
-    public ImmutableDictionary<string, string> ObsoleteApis { get; } =
-        ImmutableDictionary<string, string>.Empty
-            .WithComparers(StringComparer.Ordinal)
-            .Add("UnityObjectToClipPos", "TransformObjectToHClip")
-            .Add("UnityObjectToWorldNormal", "TransformObjectToWorldNormal")
-            .Add("UnityObjectToWorldDir", "TransformObjectToWorldDir")
-            .Add("UnityWorldToObjectDir", "TransformWorldToObjectDir")
-            .Add("UnityWorldSpaceViewDir", "GetWorldSpaceViewDir")
-            .Add("WorldSpaceViewDir", "GetWorldSpaceViewDir")
-            .Add("UnityWorldSpaceLightDir", "GetMainLight")
-            .Add("ShadeVertexLights", "GetMainLight / GetAdditionalLight")
-            .Add("UNITY_MATRIX_MVP", "UNITY_MATRIX_VP と UNITY_MATRIX_M の組み合わせ")
-            .Add("tex2D", "SAMPLE_TEXTURE2D")
-            .Add("tex2Dlod", "SAMPLE_TEXTURE2D_LOD")
-            .Add("tex2Dbias", "SAMPLE_TEXTURE2D_BIAS")
-            .Add("tex2Dgrad", "SAMPLE_TEXTURE2D_GRAD")
-            .Add("tex3D", "SAMPLE_TEXTURE3D")
-            .Add("texCUBE", "SAMPLE_TEXTURECUBE")
-            .Add("texCUBElod", "SAMPLE_TEXTURECUBE_LOD");
+    public ImmutableDictionary<string, string> ObsoleteApis =>
+        ShaderlynLocalization.CurrentLanguage == ShaderlynLanguage.English
+            ? _obsoleteApisEnglish ??= BaseObsoleteApis.Add("UNITY_MATRIX_MVP", SR.UrpObsoleteMatrixMvpReplacement)
+            : _obsoleteApisJapanese ??= BaseObsoleteApis.Add("UNITY_MATRIX_MVP", SR.UrpObsoleteMatrixMvpReplacement);
 
     /// <inheritdoc/>
     /// <remarks>

@@ -85,7 +85,7 @@ internal static class GlslSyntaxTree
                 && equals.GetLocation() is { } location)
             {
                 diagnostics.Add(Diagnostic.Create(
-                    CFamily.ShaderDescriptors.RecoverableSyntaxError, location, "GLSL では、仮引数に既定値を書けません。"));
+                    CFamily.ShaderDescriptors.RecoverableSyntaxError, location, SR.ParameterDefaultValueNotAllowed));
             }
         }
     }
@@ -158,7 +158,7 @@ internal static class GlslSyntaxTree
                 && token.GetLocation() is { } location)
             {
                 diagnostics.Add(Diagnostic.Create(
-                    CFamily.ShaderDescriptors.ReservedWord, location, $"'{token.Text}' はこのバージョンの GLSL の予約語なので使用できません。"));
+                    CFamily.ShaderDescriptors.ReservedWord, location, SR.FormatReservedWordNotAllowed(token.Text)));
             }
         }
     }

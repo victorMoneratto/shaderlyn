@@ -114,7 +114,7 @@ public static partial class UnrealVertexFactories
 
         int fallback = Math.Max(0, factories.IndexOf(factories.FirstOrDefault(f => f.Name == DefaultName)!));
         StringBuilder own = new();
-        own.Append("// Shaderlyn が C++ の頂点ファクトリの登録から作った。").Append(Macro).Append(" の値の頂点ファクトリが定義するマクロを定義する。\n");
+        own.Append(SR.FormatVertexFactoryDefinesHeaderComment(Macro)).Append('\n');
         own.Append("#ifndef ").Append(Macro).Append('\n');
         own.Append("#ifdef ").Append(DefaultMacro).Append('\n');
         own.Append(CultureInfo.InvariantCulture, $"#define {Macro} {DefaultMacro}\n");
@@ -136,7 +136,7 @@ public static partial class UnrealVertexFactories
         own.Append("#endif\n");
 
         StringBuilder include = new();
-        include.Append("// Shaderlyn が C++ の頂点ファクトリの登録から作った。").Append(Macro).Append(" の値の頂点ファクトリを取り込む。\n");
+        include.Append(SR.FormatVertexFactoryIncludeHeaderComment(Macro)).Append('\n');
         include.Append("#include \"/Engine/Generated/").Append(DefinesFileName).Append("\"\n");
 
         for (int i = 0; i < factories.Length; i++)

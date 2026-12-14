@@ -58,7 +58,7 @@ internal sealed class SlangTypeSystem : ShaderTypeSystem
         HashSet<string> modules = new(StringComparer.Ordinal) { "glsl", "hlsl", "core", "diff", "gfx", "slang" };
 
         using Stream stream = typeof(SlangTypeSystem).Assembly.GetManifestResourceStream(ResourceName)
-                              ?? throw new InvalidOperationException($"埋め込みのリソース {ResourceName} がありません。");
+                              ?? throw new InvalidOperationException(SR.FormatMissingEmbeddedResource(ResourceName));
         using StreamReader reader = new(stream);
 
         while (reader.ReadLine() is { } line)

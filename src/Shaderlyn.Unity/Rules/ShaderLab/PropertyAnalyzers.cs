@@ -135,7 +135,7 @@ internal sealed class PropertyAttributeAnalyzer : DiagnosticAnalyzer
             attribute.NameToken.Span,
             attribute.Name,
             argumentCount,
-            "列挙型名 1 つか、名前と値の組を偶数個指定する必要があります (例: Enum(Off, 0, On, 1))");
+            SR.PropertyAttributeEnumExpected);
     }
 
     /// <summary>
@@ -184,8 +184,8 @@ internal sealed class PropertyAttributeAnalyzer : DiagnosticAnalyzer
     /// <returns>説明文。</returns>
     private static string DescribeExpectedCount((int Min, int Max) expected)
         => expected.Min == expected.Max
-            ? $"{expected.Min} 個の引数が必要です"
-            : $"{expected.Min} 個から {expected.Max} 個の引数が必要です";
+            ? SR.FormatPropertyAttributeExactArgsExpected(expected.Min)
+            : SR.FormatPropertyAttributeRangeArgsExpected(expected.Min, expected.Max);
 }
 
 /// <summary>
@@ -240,12 +240,12 @@ internal sealed class ShaderNameAnalyzer : DiagnosticAnalyzer
     {
         if (name.Length == 0)
         {
-            return "シェーダー名が空です。";
+            return SR.ShaderNameEmpty;
         }
 
         if (name.Trim() != name)
         {
-            return "先頭または末尾に空白があります。";
+            return SR.ShaderNameLeadingOrTrailingWhitespace;
         }
 
         string[] segments = name.Split('/');
@@ -254,12 +254,12 @@ internal sealed class ShaderNameAnalyzer : DiagnosticAnalyzer
         {
             if (segment.Length == 0)
             {
-                return "空の階層があります。";
+                return SR.ShaderNameEmptySegment;
             }
 
             if (segment.Trim() != segment)
             {
-                return $"階層 '{segment}' の先頭または末尾に空白があります。";
+                return SR.FormatShaderNameSegmentLeadingOrTrailingWhitespace(segment);
             }
         }
 

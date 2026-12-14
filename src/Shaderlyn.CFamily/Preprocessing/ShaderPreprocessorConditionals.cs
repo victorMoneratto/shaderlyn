@@ -1059,7 +1059,7 @@ internal sealed partial class ShaderPreprocessor
         if (line.IsEmpty || line[0].Kind != ShaderSyntaxKind.IdentifierToken)
         {
             Report(ShaderDescriptors.PreprocessorError, GetDirectiveLocation(line, directiveToken),
-                "#ifdef / #ifndef にはマクロ名が必要です。");
+                SR.PreprocessorIfdefMissingMacroName);
             return false;
         }
 
@@ -1108,10 +1108,10 @@ internal sealed partial class ShaderPreprocessor
         string? expression = expectDefined ? TryJoinAsDefinedExpression(line) : null;
 
         string guidance = expression is not null
-            ? $"複数シンボル条件を書く場合は次のように書いてください：'#if {expression}'"
+            ? SR.FormatPreprocessorMultipleSymbolConditionGuidance(expression)
             : expectDefined
-                ? "複数シンボル条件を書く場合は次のように書いてください：'#if defined(A) || defined(B)'"
-                : "複数シンボル条件を書く場合は次のように書いてください：'#if !defined(A) && !defined(B)'";
+                ? SR.FormatPreprocessorMultipleSymbolConditionGuidance("defined(A) || defined(B)")
+                : SR.FormatPreprocessorMultipleSymbolConditionGuidance("!defined(A) && !defined(B)");
 
         Diagnostic diagnostic = Diagnostic.Create(
             ShaderDescriptors.ExtraTokensAfterConditionName, location, directiveToken.Text, ignored, guidance);
@@ -1212,7 +1212,7 @@ internal sealed partial class ShaderPreprocessor
             if (index >= tokens.Length || tokens[index].Kind != ShaderSyntaxKind.IdentifierToken)
             {
                 Report(ShaderDescriptors.PreprocessorError, token.GetLocation(),
-                    "defined の後にはマクロ名が必要です。");
+                    SR.PreprocessorDefinedMissingMacroName);
                 result.Add(CreateNumericToken(token, 0));
                 i = tokens.Length;
                 continue;
@@ -1232,7 +1232,7 @@ internal sealed partial class ShaderPreprocessor
                 else
                 {
                     Report(ShaderDescriptors.PreprocessorError, token.GetLocation(),
-                        "defined の括弧が閉じられていません。");
+                        SR.PreprocessorDefinedUnclosedParen);
                 }
             }
 

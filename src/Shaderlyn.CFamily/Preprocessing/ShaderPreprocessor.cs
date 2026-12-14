@@ -480,7 +480,7 @@ internal sealed partial class ShaderPreprocessor
 
                 if (!IsSkipping)
                 {
-                    Report(ShaderDescriptors.PreprocessorError, token.GetLocation(), "不明なプリプロセッサ指令です: '##'");
+                    Report(ShaderDescriptors.PreprocessorError, token.GetLocation(), SR.FormatPreprocessorUnknownDirective("#"));
                 }
 
                 SkipDirectiveLine();
@@ -491,7 +491,7 @@ internal sealed partial class ShaderPreprocessor
             // GLSL は行の途中の # を誤りにする (glslang の「preprocessor directive cannot be preceded by another token」)。
             if (_options.GlslRules && !IsSkipping && token.Kind == ShaderSyntaxKind.HashToken && !token.IsAtLineStart && CurrentSource.IsFile)
             {
-                Report(ShaderDescriptors.PreprocessorError, token.GetLocation(), "行の途中に # を書けません (プリプロセッサ指令の前には字句を書けません)。");
+                Report(ShaderDescriptors.PreprocessorError, token.GetLocation(), SR.PreprocessorHashNotAtLineStart);
             }
 
             if (IsSkipping)
@@ -637,7 +637,7 @@ internal sealed partial class ShaderPreprocessor
     /// <returns>作成したトークン。</returns>
     private ShaderSyntaxToken CreateSyntheticToken(ShaderSyntaxKind kind, string text, ShaderSyntaxToken? location = null)
     {
-        SourceText source = location?.Source ?? SourceText.From(string.Empty, "<合成>");
+        SourceText source = location?.Source ?? SourceText.From(string.Empty, SR.SyntheticSourceName);
         TextSpan span = location?.Span ?? new TextSpan(0, 0);
         return new ShaderSyntaxToken(kind, source, span, text, isMissing: true);
     }

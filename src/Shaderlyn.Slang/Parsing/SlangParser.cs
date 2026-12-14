@@ -434,12 +434,12 @@ internal sealed class SlangParser : ShaderParser
                     }
                     else
                     {
-                        problem = (Position, "ジェネリックの仮引数の名前");
+                        problem = (Position, SR.Parser_ExpectedGenericParameterName);
                     }
                 }
                 else if (Peek(-1).Kind == ShaderSyntaxKind.ColonToken && Current.Text is "struct" or "class" or "enum")
                 {
-                    problem = (Position, "制約のインターフェイス");
+                    problem = (Position, SR.Parser_ExpectedConstraintInterface);
                 }
             }
 
@@ -770,7 +770,7 @@ internal sealed class SlangParser : ShaderParser
             if (!(combined.All(c => c is 'u' or 'U' or 'l' or 'L' or 'z' or 'Z') && ShaderLiteral.GetKind(literal) != ShaderLiteralKind.Floating
                   && IsNumericSuffixAccepted(combined, floating: false)))
             {
-                ReportError($"数値リテラルの接尾辞 '{combined}' は Slang では使用できません。");
+                ReportError(SR.FormatParser_UnsupportedNumericSuffix(combined));
             }
 
             Advance();
@@ -787,7 +787,7 @@ internal sealed class SlangParser : ShaderParser
 
             if (infinitySuffix.Length > 0 && !IsNumericSuffixAccepted(infinitySuffix, floating: true))
             {
-                ReportError($"数値リテラルの接尾辞 '{infinitySuffix}' は Slang では使用できません。");
+                ReportError(SR.FormatParser_UnsupportedNumericSuffix(infinitySuffix));
             }
 
             return new LiteralExpressionSyntax(Advance());
@@ -811,7 +811,7 @@ internal sealed class SlangParser : ShaderParser
 
             if (!IsNumericSuffixAccepted(suffix, floating))
             {
-                ReportError($"数値リテラルの接尾辞 '{suffix}' は Slang では使用できません。");
+                ReportError(SR.FormatParser_UnsupportedNumericSuffix(suffix));
                 return new LiteralExpressionSyntax(Advance());
             }
         }
@@ -920,7 +920,7 @@ internal sealed class SlangParser : ShaderParser
 
         if (Current.Kind != ShaderSyntaxKind.IdentifierToken)
         {
-            return RecoverDeclaration(DescribeExpected("関数の名前"));
+            return RecoverDeclaration(DescribeExpected(SR.Parser_ExpectedFunctionName));
         }
 
         ShaderSyntaxToken name = Advance();
@@ -1250,7 +1250,7 @@ internal sealed class SlangParser : ShaderParser
         {
             int end = Position;
             Position = found;
-            ReportError("property の名前に演算子 (operator…) は使用できません。演算子は関数として宣言してください。");
+            ReportError(SR.Parser_PropertyOperatorNameNotAllowed);
             Position = end;
         }
 
@@ -1312,7 +1312,7 @@ internal sealed class SlangParser : ShaderParser
             }
 
             // accessor でないもの (書きかけの se など)。報告して、閉じ括弧まで読み飛ばす。
-            ReportError(DescribeExpected("accessor (get・set・ref・modify)"));
+            ReportError(DescribeExpected(SR.Parser_ExpectedAccessor));
             int depth = 1;
 
             while (!AtEnd)

@@ -98,7 +98,7 @@ internal sealed partial class ShaderPreprocessor
         if (!macro.AcceptsArgumentCount(arguments.Value.Length))
         {
             Report(ShaderDescriptors.PreprocessorError, nameToken.GetLocation(),
-                $"マクロ '{macro.Name}' の引数の個数が一致しません (期待 {macro.Parameters.Length} 個、実際 {arguments.Value.Length} 個)。");
+                SR.FormatPreprocessorMacroArgumentCountMismatch(macro.Name, macro.Parameters.Length, arguments.Value.Length));
             return true;
         }
 
@@ -107,7 +107,7 @@ internal sealed partial class ShaderPreprocessor
         if (_options.GlslRules && FindUnterminatedCall(arguments.Value) is { } unterminated)
         {
             Report(ShaderDescriptors.PreprocessorError, nameToken.GetLocation(),
-                $"マクロ '{macro.Name}' の実引数を展開したマクロ '{unterminated}' の呼び出しの括弧が、実引数の中で閉じられていません。");
+                SR.FormatPreprocessorUnterminatedMacroCallInArgument(macro.Name, unterminated));
             return true;
         }
 
@@ -218,7 +218,7 @@ internal sealed partial class ShaderPreprocessor
             if (token is null)
             {
                 Report(ShaderDescriptors.PreprocessorError, nameToken.GetLocation(),
-                    $"マクロ '{nameToken.Text}' の引数の括弧が閉じられていません。");
+                    SR.FormatPreprocessorUnclosedMacroCallParen(nameToken.Text));
                 return null;
             }
 
@@ -503,14 +503,14 @@ internal sealed partial class ShaderPreprocessor
         result.AddRange(left.Take(left.Length - 1));
 
         string fused = left[^1].Text + string.Concat(right.Take(fuse).Select(t => t.Text));
-        SourceText fusedText = SourceText.From(fused, "<トークン連結>");
+        SourceText fusedText = SourceText.From(fused, SR.TokenPasteSourceName);
         ShaderLexer lexer = new(fusedText);
         ImmutableArray<ShaderSyntaxToken> fusedTokens = lexer.Lex(out _);
 
         // GLSL (glslang) は、名前と演算子の記号にしか ## を使えず、演算子は 1 つの演算子にならなければならない。長さは 1024 文字まで。
         if (_options.GlslRules && PasteError(left[^1], fused, fusedTokens.Count(t => t.Kind != ShaderSyntaxKind.EndOfFileToken)) is { } error)
         {
-            Report(ShaderDescriptors.PreprocessorError, callSite.GetLocation(), $"## の連結: {error}");
+            Report(ShaderDescriptors.PreprocessorError, callSite.GetLocation(), SR.FormatPreprocessorTokenPasteError(error));
         }
 
         foreach (ShaderSyntaxToken token in fusedTokens)
@@ -531,15 +531,15 @@ internal sealed partial class ShaderPreprocessor
     {
         if (left.Kind == ShaderSyntaxKind.IdentifierToken)
         {
-            return fused.Length > 1024 ? "連結した字句が長すぎます (1024 文字まで)。" : null;
+            return fused.Length > 1024 ? SR.PreprocessorTokenPasteTooLong : null;
         }
 
         if (left.Text is not ("=" or "!" or "-" or "~" or "+" or "*" or "/" or "%" or "<" or ">" or "|" or "^" or "&" or ">>" or "<<" or "&&" or "||" or "^^"))
         {
-            return $"'{left.Text}' には ## を使用できません。名前か演算子の記号にだけ使用できます。";
+            return SR.FormatPreprocessorTokenPasteInvalidLeft(left.Text);
         }
 
-        return fusedCount == 1 ? null : $"連結した '{fused}' は 1 つの演算子になりません。";
+        return fusedCount == 1 ? null : SR.FormatPreprocessorTokenPasteNotSingleOperator(fused);
     }
 
     /// <summary>トークン列を文字列リテラルの中身へ変換する。</summary>
@@ -627,7 +627,7 @@ internal sealed partial class ShaderPreprocessor
                 // GLSL (glslang) は、マクロの展開で出てきた defined を条件式の誤りにする (値は求める)。
                 if (_options.GlslRules && _expandingCondition && result.Count > 0 && result[^1].Kind == ShaderSyntaxKind.IdentifierToken && result[^1].TextIs("defined"))
                 {
-                    Report(ShaderDescriptors.PreprocessorError, token.GetLocation(), $"マクロ '{macro.Name}' の展開で出てきた defined は、条件式に使用できません。");
+                    Report(ShaderDescriptors.PreprocessorError, token.GetLocation(), SR.FormatPreprocessorDefinedFromMacroExpansion(macro.Name));
                 }
 
                 i = CopyOperandOfExpandedDefined(tokens, i, result);
@@ -639,7 +639,7 @@ internal sealed partial class ShaderPreprocessor
                 // GLSL (glslang) は、条件式の実引数の無い関数形式マクロを求められない式にする。
                 if (_options.GlslRules && _expandingCondition && depth == 0)
                 {
-                    Report(ShaderDescriptors.PreprocessorError, token.GetLocation(), $"条件式の関数形式マクロ '{macro.Name}' に実引数の括弧がありません。");
+                    Report(ShaderDescriptors.PreprocessorError, token.GetLocation(), SR.FormatPreprocessorFunctionLikeMacroWithoutArgsInCondition(macro.Name));
                 }
 
                 result.Add(token);

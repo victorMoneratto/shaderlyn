@@ -60,13 +60,15 @@ internal sealed class Native16BitConstantBufferAnalyzer : SemanticRuleAnalyzer
 
             string names = string.Join(", ", declaration.Variables.Select(v => v.Name));
             string type = declaration.Type.NameToken.Text;
+            string joinedSubjects = string.Join(SR.ListSeparator, subjects);
+            string message = buffer.Name.Length > 0
+                ? SR.FormatNative16BitConstantBufferNamed(buffer.Name, names, type, joinedSubjects, ThirtyTwoBit(type))
+                : SR.FormatNative16BitConstantBufferUnnamed(names, type, joinedSubjects, ThirtyTwoBit(type));
 
             context.ReportDiagnostic(Diagnostic.Create(
                 UnityRuleDescriptors.HalfInNative16BitConstantBuffer,
                 declaration.Type.NameToken.GetLocation(),
-                $"定数バッファ{(buffer.Name.Length > 0 ? $" '{buffer.Name}'" : string.Empty)} の {names} は {type} ですが、"
-                + $"{string.Join("・", subjects)} では 16 ビットの型になり、Unity が書き込んだ値を正しく読み取れません。"
-                + $"{ThirtyTwoBit(type)} で宣言し、使用するところで変換してください。"));
+                message));
         }
     }
 

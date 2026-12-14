@@ -169,7 +169,7 @@ internal sealed partial class UnrealUniformBufferSelection
         return _contents.GetOrAdd(key, _ =>
         {
             StringBuilder builder = new();
-            builder.Append("// Shaderlyn が作った。この単位が名前で参照する uniform buffer だけを取り込む (エンジンと同じ)。\n");
+            builder.Append(SR.UniformBufferSelectionHeaderComment).Append('\n');
 
             foreach (string name in names)
             {

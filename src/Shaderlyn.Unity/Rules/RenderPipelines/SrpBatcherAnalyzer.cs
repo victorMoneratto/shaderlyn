@@ -219,7 +219,7 @@ internal sealed class SrpBatcherAnalyzer : SemanticRuleAnalyzer
                             DiagnosticSeverity.Error,
                             member.Name,
                             bufferName,
-                            "Unity 2022.3 の DXC は、Metal 向けのコンパイルでエラーになります。")
+                            SR.SrpBatcherTextureDxcMetalError)
                         : Diagnostic.Create(
                             RenderPipelineRuleDescriptors.TextureInConstantBuffer,
                             location,

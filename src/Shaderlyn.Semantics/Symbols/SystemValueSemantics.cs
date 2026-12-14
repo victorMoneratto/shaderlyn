@@ -131,7 +131,7 @@ internal static class SystemValueSemantics
         Dictionary<(SystemValueCompiler, HlslShaderStage, SystemValueShape, string), Cell> cells = [];
 
         using Stream stream = typeof(SystemValueSemantics).Assembly.GetManifestResourceStream(TypesResourceName)
-                              ?? throw new InvalidOperationException($"埋め込みのリソース {TypesResourceName} がありません。");
+                              ?? throw new InvalidOperationException(SR.FormatMissingEmbeddedResource(TypesResourceName));
         using StreamReader reader = new(stream);
 
         while (reader.ReadLine() is { } line)
@@ -145,7 +145,7 @@ internal static class SystemValueSemantics
 
             if (columns.Length != 6)
             {
-                throw new InvalidOperationException($"{TypesResourceName} の行の列の数が 6 ではありません: {line}");
+                throw new InvalidOperationException(SR.FormatInvalidResourceColumnCount(TypesResourceName, 6, line));
             }
 
             cells[(ParseCompiler(columns[0]), ParseStage(columns[1]), ParseShape(columns[2]), columns[3])] = new Cell(Split(columns[4]), Split(columns[5]));
@@ -162,7 +162,7 @@ internal static class SystemValueSemantics
         Dictionary<(SystemValueCompiler, HlslShaderStage, SystemValueShape), Cell> cells = [];
 
         using Stream stream = typeof(SystemValueSemantics).Assembly.GetManifestResourceStream(ResourceName)
-                              ?? throw new InvalidOperationException($"埋め込みのリソース {ResourceName} がありません。");
+                              ?? throw new InvalidOperationException(SR.FormatMissingEmbeddedResource(ResourceName));
         using StreamReader reader = new(stream);
 
         while (reader.ReadLine() is { } line)
@@ -176,7 +176,7 @@ internal static class SystemValueSemantics
 
             if (columns.Length != 5)
             {
-                throw new InvalidOperationException($"{ResourceName} の行の列の数が 5 ではありません: {line}");
+                throw new InvalidOperationException(SR.FormatInvalidResourceColumnCount(ResourceName, 5, line));
             }
 
             cells[(ParseCompiler(columns[0]), ParseStage(columns[1]), ParseShape(columns[2]))] = new Cell(Split(columns[3]), Split(columns[4]));
@@ -192,7 +192,7 @@ internal static class SystemValueSemantics
         "fxc" => SystemValueCompiler.Fxc,
         "dxc" => SystemValueCompiler.Dxc,
         "slang" => SystemValueCompiler.Slang,
-        _ => throw new InvalidOperationException($"{ResourceName} のコンパイラ '{text}' が不明です。"),
+        _ => throw new InvalidOperationException(SR.FormatUnknownSystemValueCompiler(ResourceName, text)),
     };
 
     private static HlslShaderStage ParseStage(string text) => text switch
@@ -205,7 +205,7 @@ internal static class SystemValueSemantics
         "hull" => HlslShaderStage.Hull,
         "domain" => HlslShaderStage.Domain,
         "mesh" => HlslShaderStage.Mesh,
-        _ => throw new InvalidOperationException($"{ResourceName} のステージ '{text}' が不明です。"),
+        _ => throw new InvalidOperationException(SR.FormatUnknownSystemValueStage(ResourceName, text)),
     };
 
     private static SystemValueShape ParseShape(string text) => text switch
@@ -220,7 +220,7 @@ internal static class SystemValueSemantics
         "in-patch-constant" => SystemValueShape.InPatchConstant,
         "out-vertices" => SystemValueShape.OutVertices,
         "out-primitives" => SystemValueShape.OutPrimitives,
-        _ => throw new InvalidOperationException($"{ResourceName} の受け渡しの形 '{text}' が不明です。"),
+        _ => throw new InvalidOperationException(SR.FormatUnknownSystemValueShape(ResourceName, text)),
     };
 
     private sealed record Cell(FrozenSet<string> Allowed, FrozenSet<string> Rejected);

@@ -34,7 +34,7 @@ internal sealed partial class ShaderPreprocessor
         if (line.IsEmpty || line[0].Kind != ShaderSyntaxKind.IdentifierToken)
         {
             Report(ShaderDescriptors.PreprocessorError, GetDirectiveLocation(line, directiveToken),
-                "#define にはマクロ名が必要です。");
+                SR.PreprocessorDefineMissingMacroName);
             return;
         }
 
@@ -57,8 +57,7 @@ internal sealed partial class ShaderPreprocessor
             && !IsReportedConditionally(nameToken.Text))
         {
             Report(ShaderDescriptors.MacroRedefinition, nameToken.GetLocation(),
-                $"マクロ '{nameToken.Text}' を中身を変えて再定義しています。"
-                + "#undef してから定義してください。");
+                SR.FormatPreprocessorMacroRedefined(nameToken.Text));
         }
 
         RecordConditionalDefinition(nameToken, line);
@@ -136,7 +135,7 @@ internal sealed partial class ShaderPreprocessor
                     if (report && parameters.Contains(line[index].Text, StringComparer.Ordinal))
                     {
                         Report(ShaderDescriptors.PreprocessorError, line[index].GetLocation(),
-                            $"マクロ '{nameToken.Text}' の仮引数 '{line[index].Text}' が重複しています。");
+                            SR.FormatPreprocessorDuplicateMacroParameter(nameToken.Text, line[index].Text));
                     }
 
                     parameters.Add(line[index].Text);
@@ -147,7 +146,7 @@ internal sealed partial class ShaderPreprocessor
                 if (report)
                 {
                     Report(ShaderDescriptors.PreprocessorError, line[index].GetLocation(),
-                        $"マクロの仮引数として解釈できません: '{line[index].Text}'");
+                        SR.FormatPreprocessorInvalidMacroParameter(line[index].Text));
                 }
 
                 index++;
@@ -160,7 +159,7 @@ internal sealed partial class ShaderPreprocessor
             else if (report)
             {
                 Report(ShaderDescriptors.PreprocessorError, nameToken.GetLocation(),
-                    "マクロの仮引数の括弧が閉じられていません。");
+                    SR.PreprocessorUnclosedMacroParameterList);
             }
         }
 
@@ -434,9 +433,9 @@ internal sealed partial class ShaderPreprocessor
             SymbolCondition both = _options.SymbolConstraints.Apply(previous.Condition.And(condition));
 
             Report(ShaderDescriptors.MacroRedefinition, nameToken.GetLocation(),
-                $"マクロ '{nameToken.Text}' を中身を変えて再定義しています"
-                + (both.IsAlways ? string.Empty : $" ({both} のとき)")
-                + "。#undef してから定義してください。");
+                both.IsAlways
+                    ? SR.FormatPreprocessorMacroRedefined(nameToken.Text)
+                    : SR.FormatPreprocessorMacroRedefinedWhen(nameToken.Text, both));
             break;
         }
 
@@ -959,7 +958,7 @@ internal sealed partial class ShaderPreprocessor
         if (line.IsEmpty || line[0].Kind != ShaderSyntaxKind.IdentifierToken)
         {
             Report(ShaderDescriptors.PreprocessorError, GetDirectiveLocation(line, directiveToken),
-                "#undef にはマクロ名が必要です。");
+                SR.PreprocessorUndefMissingMacroName);
             return;
         }
 
@@ -979,7 +978,7 @@ internal sealed partial class ShaderPreprocessor
     {
         foreach ((string name, string value) in _options.PredefinedMacros)
         {
-            SourceText text = SourceText.From($"#define {name} {value}", "<定義済みマクロ>");
+            SourceText text = SourceText.From($"#define {name} {value}", SR.PredefinedMacroSourceName);
             ShaderLexer lexer = new(text);
             ImmutableArray<ShaderSyntaxToken> tokens = lexer.Lex(out _);
 

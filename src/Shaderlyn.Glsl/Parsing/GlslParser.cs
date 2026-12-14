@@ -399,7 +399,7 @@ internal sealed class GlslParser : ShaderParser
             };
         }
 
-        name ??= Expect(ShaderSyntaxKind.IdentifierToken, "ブロックの変数の名前");
+        name ??= Expect(ShaderSyntaxKind.IdentifierToken, SR.ExpectationBlockVariableName);
         ShaderSyntaxToken semicolon = Expect(ShaderSyntaxKind.SemicolonToken, "';'");
 
         if (declaresType)

@@ -73,7 +73,7 @@ public sealed class UnityShaderModel
 
     /// <summary>このモデルを持つセマンティックモデル。</summary>
     private ShaderCompilation Compilation
-        => _compilation ?? throw new InvalidOperationException("セマンティックモデルに結び付けられていません。");
+        => _compilation ?? throw new InvalidOperationException(SR.UnityShaderModelNotAttached);
 
     /// <summary>
     /// 名前が ShaderLab 側から参照されているかどうかを判定する。

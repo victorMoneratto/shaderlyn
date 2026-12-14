@@ -1,3 +1,4 @@
+using Shaderlyn.Core.Localization;
 using Shaderlyn.Core.Text;
 
 namespace Shaderlyn.Unity;
@@ -31,11 +32,16 @@ namespace Shaderlyn.Unity;
 /// </remarks>
 internal static class UnityShaderStubs
 {
+    private static SourceText? _preludeJapanese;
+    private static SourceText? _preludeEnglish;
+
     /// <summary>先頭に差し込むコードとして使うソーステキスト。</summary>
     /// <remarks>
     /// パスは実在しない識別子である。このパスでファイルを開こうとしてはならない。
     /// </remarks>
-    public static SourceText Prelude { get; } = SourceText.From(PreludeText, "<shaderlyn 既定マクロ>");
+    public static SourceText Prelude => ShaderlynLocalization.CurrentLanguage == ShaderlynLanguage.English
+        ? _preludeEnglish ??= SourceText.From(PreludeText, SR.DefaultMacrosSourceName)
+        : _preludeJapanese ??= SourceText.From(PreludeText, SR.DefaultMacrosSourceName);
 
     /// <summary>
     /// 先頭に差し込むコードの内容。

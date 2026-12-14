@@ -441,7 +441,7 @@ public static partial class UnrealShaderRegistrations
     internal static string Write(string outputDirectory, IEnumerable<UnrealShaderRegistration> registrations)
     {
         StringBuilder text = new();
-        text.Append("# Shaderlyn が C++ のシェーダーの登録から作った。仮想パス\tエントリポイント\tステージ\tクラス\tマクロ\tC++ のファイル\n");
+        text.Append(SR.ShaderRegistrationsHeader).Append('\n');
 
         foreach (UnrealShaderRegistration r in registrations
                      .Distinct()

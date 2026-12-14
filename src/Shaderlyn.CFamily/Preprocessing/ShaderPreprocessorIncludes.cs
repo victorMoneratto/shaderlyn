@@ -35,7 +35,7 @@ internal sealed partial class ShaderPreprocessor
         if (path is null)
         {
             Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(),
-                "#include のパスを解釈できません。");
+                SR.PreprocessorInvalidIncludePath);
             return;
         }
 
@@ -97,7 +97,7 @@ internal sealed partial class ShaderPreprocessor
         if (includeDepth >= _options.MaxIncludeDepth)
         {
             Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(),
-                $"include の入れ子が深すぎます (上限 {_options.MaxIncludeDepth} 段)。");
+                SR.FormatPreprocessorIncludeNestingTooDeep(_options.MaxIncludeDepth));
             return;
         }
 

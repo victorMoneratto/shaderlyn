@@ -65,7 +65,7 @@ public static partial class UnrealMaterialGenerator
         Directory.CreateDirectory(uniformBuffers);
         File.WriteAllText(
             Path.Combine(uniformBuffers, UniformBufferName + ".ush"),
-            "// Shaderlyn が作った。マテリアルの uniform buffer の代わり。中身はマテリアルごとに変わるので、何も宣言しない。\n");
+            SR.MaterialUniformBufferHeaderComment + "\n");
 
         return path;
     }
@@ -77,7 +77,7 @@ public static partial class UnrealMaterialGenerator
     internal static string Fill(string template, string pixelMaterialInputs)
     {
         StringBuilder builder = new();
-        builder.Append("// Shaderlyn が MaterialTemplate.ush の穴を既定値で埋めて作った。実際のマテリアルの中身ではない。\n");
+        builder.Append(SR.MaterialTemplateHeaderComment).Append('\n');
 
         string filled = LineDirective().Replace(template, string.Empty);
         filled = Hole().Replace(filled, match => match.Groups["name"].Value switch

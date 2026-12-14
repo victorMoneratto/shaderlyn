@@ -182,7 +182,7 @@ internal static class ConditionalMerge
 
         if (enabledSymbols.IsDefaultOrEmpty)
         {
-            throw new ArgumentException("有効にしたシンボルが必要です。", nameof(enabledSymbols));
+            throw new ArgumentException(SR.ConditionalMergeEnabledSymbolsRequired, nameof(enabledSymbols));
         }
 
         // 2 つ以上を同時に有効にした構成では、その論理積が条件になる。
@@ -246,7 +246,7 @@ internal static class ConditionalMerge
         /// <summary>どのシンボルのものか言えなかった違いを覚える。</summary>
         /// <param name="node">その違いのノード。</param>
         public void AddUnattributed(ShaderSyntaxNode node)
-            => Unattributed.Add(node.GetLocation() ?? Location.Create(SourceText.From(string.Empty, "<不明>"), default));
+            => Unattributed.Add(node.GetLocation() ?? Location.Create(SourceText.From(string.Empty, SR.UnknownSourceName), default));
 
         /// <summary>違いごとにシンボルを決めているかどうか。</summary>
         public bool AttributesEachDifference => attribute is not null;

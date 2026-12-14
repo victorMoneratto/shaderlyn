@@ -69,10 +69,10 @@ public sealed record HlslCompileTarget(string Platform, HlslDialect Dialect)
 
             if (!WhenAnySymbol.IsDefaultOrEmpty)
             {
-                return $"{string.Join(" / ", WhenAnySymbol)} が有効な構成の {name}";
+                return SR.FormatCompileTargetWhenEnabledSubject(string.Join(" / ", WhenAnySymbol), name);
             }
 
-            return UnlessAnySymbol.IsDefaultOrEmpty ? name : $"{string.Join(" / ", UnlessAnySymbol)} が無効な構成の {name}";
+            return UnlessAnySymbol.IsDefaultOrEmpty ? name : SR.FormatCompileTargetUnlessEnabledSubject(string.Join(" / ", UnlessAnySymbol), name);
         }
     }
 
@@ -95,17 +95,17 @@ public sealed record HlslCompileTarget(string Platform, HlslDialect Dialect)
 
         if (!WhenAnySymbol.IsDefaultOrEmpty)
         {
-            notes.Add(string.Join(" / ", WhenAnySymbol) + " が有効な構成");
+            notes.Add(SR.FormatCompileTargetWhenEnabledNote(string.Join(" / ", WhenAnySymbol)));
         }
 
         if (!UnlessAnySymbol.IsDefaultOrEmpty)
         {
-            notes.Add(string.Join(" / ", UnlessAnySymbol) + " が無効な構成");
+            notes.Add(SR.FormatCompileTargetUnlessEnabledNote(string.Join(" / ", UnlessAnySymbol)));
         }
 
         if (!IsUsable)
         {
-            notes.Add("この API では使用できない");
+            notes.Add(SR.CompileTargetUnusableNote);
         }
 
         if (Reason is not null)
@@ -115,6 +115,6 @@ public sealed record HlslCompileTarget(string Platform, HlslDialect Dialect)
 
         return notes.Count == 0
             ? $"{Platform}: {Dialect.DisplayName}"
-            : $"{Platform}: {Dialect.DisplayName} ({string.Join("、", notes)})";
+            : $"{Platform}: {Dialect.DisplayName} ({string.Join(SR.ListSeparator, notes)})";
     }
 }

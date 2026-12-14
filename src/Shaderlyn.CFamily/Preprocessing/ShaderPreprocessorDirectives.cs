@@ -79,7 +79,7 @@ internal sealed partial class ShaderPreprocessor
         // 環境が受け付けない指令 (Unity の #line など)。
         if (_options.UnsupportedDirectives.Contains(directive))
         {
-            Report(ShaderDescriptors.UnsupportedDeclaration, directiveToken.GetLocation(), $"#{directive} 指令", _options.DescribeUnavailable());
+            Report(ShaderDescriptors.UnsupportedDeclaration, directiveToken.GetLocation(), SR.FormatUnsupportedDirective(directive), _options.DescribeUnavailable());
             SkipDirectiveLine();
             return;
         }
@@ -162,7 +162,7 @@ internal sealed partial class ShaderPreprocessor
                 Report(
                     ShaderDescriptors.PreprocessorError,
                     directiveToken.GetLocation(),
-                    $"不明なプリプロセッサ指令です: '#{directiveToken.Text}'");
+                    SR.FormatPreprocessorUnknownDirective(directiveToken.Text));
                 SkipDirectiveLine();
                 break;
         }
@@ -390,7 +390,7 @@ internal sealed partial class ShaderPreprocessor
         if (_options.GlslRules && _conditionals.Count >= 65 && _nestingExceeded is null)
         {
             _nestingExceeded = directive;
-            Report(ShaderDescriptors.PreprocessorError, directive.GetLocation(), "#if の入れ子が深すぎます (65 段まで)。");
+            Report(ShaderDescriptors.PreprocessorError, directive.GetLocation(), SR.PreprocessorIfNestingTooDeep);
         }
 
         _conditionals.Add(new ConditionalState(directive)
@@ -429,7 +429,7 @@ internal sealed partial class ShaderPreprocessor
         if (_conditionals.Count == 0)
         {
             Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(),
-                "対応する #if がない #elif です。");
+                SR.PreprocessorElifWithoutIf);
             SkipDirectiveLine();
             return;
         }
@@ -440,7 +440,7 @@ internal sealed partial class ShaderPreprocessor
         if (state.SeenElse)
         {
             Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(),
-                "#else より後に #elif は書けません。");
+                SR.PreprocessorElifAfterElse);
         }
 
         // 既にいずれかの分岐が採用されている場合、条件式を評価する必要はないが、
@@ -1410,7 +1410,7 @@ internal sealed partial class ShaderPreprocessor
         if (_conditionals.Count == 0)
         {
             Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(),
-                "対応する #if がない #else です。");
+                SR.PreprocessorElseWithoutIf);
             SkipDirectiveLine();
             return;
         }
@@ -1421,7 +1421,7 @@ internal sealed partial class ShaderPreprocessor
         if (state.SeenElse)
         {
             Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(),
-                "1 つの #if に #else は 1 つしか書けません。");
+                SR.PreprocessorDuplicateElse);
         }
 
         EndInactiveBranch(state, directiveToken);
@@ -1450,7 +1450,7 @@ internal sealed partial class ShaderPreprocessor
         if (_conditionals.Count == 0)
         {
             Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(),
-                "対応する #if がない #endif です。");
+                SR.PreprocessorEndifWithoutIf);
         }
         else
         {
@@ -1907,14 +1907,14 @@ internal sealed partial class ShaderPreprocessor
 
             // 入れ子が深すぎてコンパイルを止めたなら、そこで報告する。
             Report(ShaderDescriptors.PreprocessorError, _nestingExceeded?.GetLocation() ?? Location.Create(source, new TextSpan(source.Length, 0)),
-                $"#if ({line.ToString(System.Globalization.CultureInfo.InvariantCulture)} 行目) に対応する #endif が存在しません。");
+                SR.FormatPreprocessorUnterminatedIfAtLine(line.ToString(System.Globalization.CultureInfo.InvariantCulture)));
             return;
         }
 
         foreach (ConditionalState state in _conditionals)
         {
             Report(ShaderDescriptors.PreprocessorError, state.Directive.GetLocation(),
-                "#if に対応する #endif が存在しません。");
+                SR.PreprocessorUnterminatedIf);
         }
     }
 
@@ -2000,7 +2000,7 @@ internal sealed partial class ShaderPreprocessor
                 return;
             }
 
-            Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(), "#line の後には行番号が必要です。");
+            Report(ShaderDescriptors.PreprocessorError, directiveToken.GetLocation(), SR.PreprocessorLineMissingNumber);
             return;
         }
 
@@ -2019,7 +2019,7 @@ internal sealed partial class ShaderPreprocessor
 
             if (error is not null)
             {
-                Report(ShaderDescriptors.PreprocessorError, line[0].GetLocation(), $"#line の式を解析できません: {error}");
+                Report(ShaderDescriptors.PreprocessorError, line[0].GetLocation(), SR.FormatPreprocessorLineInvalidExpression(error));
                 return;
             }
 
@@ -2028,7 +2028,7 @@ internal sealed partial class ShaderPreprocessor
 
         if (index < expanded.Length)
         {
-            Report(ShaderDescriptors.PreprocessorError, line[0].GetLocation(), $"#line の後に余分な記述があります: '{expanded[index].Text}'");
+            Report(ShaderDescriptors.PreprocessorError, line[0].GetLocation(), SR.FormatPreprocessorLineTrailingTokens(expanded[index].Text));
         }
     }
 
@@ -2144,8 +2144,7 @@ internal sealed partial class ShaderPreprocessor
         if (!line.IsEmpty)
         {
             Report(ShaderDescriptors.PreprocessorError, line[0].GetLocation(),
-                $"#{directive} の後には何も書けません: '{line[0].Text}'。"
-                + "コメントにする場合は // を付けてください。");
+                SR.FormatPreprocessorTrailingTokensAfterBareDirective(directive, line[0].Text));
         }
 
         foreach (ShaderSyntaxToken token in line)

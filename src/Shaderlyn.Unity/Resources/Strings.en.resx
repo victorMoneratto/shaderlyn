@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SL1001_Title" xml:space="preserve">
+    <value>No matching HLSL declaration for property</value>
+  </data>
+  <data name="SL1001_MessageFormat" xml:space="preserve">
+    <value>Property '{0}' is not used in HLSL code.</value>
+  </data>
+  <data name="SL1001_Description" xml:space="preserve">
+    <value>This property is declared in Properties, but no matching uniform exists in HLSL and its name never appears in shader code. It appears in the material Inspector and stores a value, but has no effect on rendering. This is usually a typo in the property name or a leftover unused property.</value>
+  </data>
+  <data name="SL1002_Title" xml:space="preserve">
+    <value>Constant buffer uniform is not exposed in Properties</value>
+  </data>
+  <data name="SL1002_MessageFormat" xml:space="preserve">
+    <value>No matching property in Properties for '{0}' in '{1}'. Its value cannot be set from a material.</value>
+  </data>
+  <data name="SL1002_Description" xml:space="preserve">
+    <value>A uniform in the per-material constant buffer is not exposed in Properties. It cannot be configured in the material Inspector and stays at its default value unless set explicitly from script. Suppress this diagnostic if it is intentionally set only from script.</value>
+  </data>
+  <data name="SL1003_Title" xml:space="preserve">
+    <value>Property type does not match HLSL type</value>
+  </data>
+  <data name="SL1003_MessageFormat" xml:space="preserve">
+    <value>Property '{0}' has type {1}, but it is declared as '{2}' in HLSL. Expected {3}.</value>
+  </data>
+  <data name="SL1003_Description" xml:space="preserve">
+    <value>The type declared in Properties does not match the uniform type in HLSL. Unity does not report an error and transfers only part of the value or nothing at all, causing material colors or sliders to have no visible effect. Differences in component count (such as declaring a Color property as half3) are valid and are not reported.</value>
+  </data>
+  <data name="SL1004_Title" xml:space="preserve">
+    <value>Property is declared in HLSL but unused</value>
+  </data>
+  <data name="SL1004_MessageFormat" xml:space="preserve">
+    <value>Property '{0}' is declared as a uniform, but it is unused in shader code.</value>
+  </data>
+  <data name="SL1004_Description" xml:space="preserve">
+    <value>The uniform is declared, but its value is never read anywhere. This is often a leftover after removing a feature and wastes constant buffer space and material Inspector clutter. Suppress this diagnostic if it is read from script or reserved for future use.</value>
+  </data>
+  <data name="UN0301_Title" xml:space="preserve">
+    <value>No shader stage specified</value>
+  </data>
+  <data name="UN0301_MessageFormat" xml:space="preserve">
+    <value>Code block is missing {0}.{1}</value>
+  </data>
+  <data name="UN0301_Description" xml:space="preserve">
+    <value>No #pragma directive specifies which functions to use as the vertex and fragment shaders. Unity excludes this Pass from compilation (with only a warning), making the entire SubShader unusable. This often happens when a #pragma written in HLSLINCLUDE belongs to a different SubShader and does not reach this Pass.</value>
+  </data>
+  <data name="UN0201_Title" xml:space="preserve">
+    <value>Compiler directive is ignored</value>
+  </data>
+  <data name="UN0201_Description" xml:space="preserve">
+    <value>A #pragma use_dxc or #pragma require directive is ignored because Unity does not recognize it or because it appears where it has no effect. This includes use_dxc d3d12 (all versions), use_dxc dx12 (Unity 6.5 and earlier), directives in include files (Unity 2023.2 and later), and require inlineraytracing (Unity 2022.3). The shader does not switch to DXC and compiles with FXC unless another DXC directive is present.</value>
+  </data>
+  <data name="UN0203_Title" xml:space="preserve">
+    <value>Compiler directive makes the shader unusable on DX11</value>
+  </data>
+  <data name="UN0203_Description" xml:space="preserve">
+    <value>Shaders compiled with DXC cannot run on DX11. An unconditional #pragma require that needs DXC, or use_dxc (without an API name or with d3d11) in Unity 6.5 and earlier, compiles the pass with DXC on DX11 as well. Reported only when DX11 is in the target graphics APIs.</value>
+  </data>
+  <data name="UN0204_Title" xml:space="preserve">
+    <value>Directive changes compiler depending on Unity version</value>
+  </data>
+  <data name="UN0204_Description" xml:space="preserve">
+    <value>When #pragma never_use_dxc and a DXC-requiring #pragma require appear in the same program block, never_use_dxc wins in Unity 6.5 and earlier (FXC), while require wins in Unity 6.6 and later (DXC).</value>
+  </data>
+  <data name="UN0202_Title" xml:space="preserve">
+    <value>Note about compiler directive</value>
+  </data>
+  <data name="UN0202_Description" xml:space="preserve">
+    <value>Reports compiler directives that do not cause a compile error but may behave unexpectedly, such as use_dxc d3d11 (deprecated in Unity 6.6) or require inlineraytracing (not compiled in Unity 2023.2 to 6.3).</value>
+  </data>
+  <data name="UN0101_Title" xml:space="preserve">
+    <value>#pragma once has no effect in Unity</value>
+  </data>
+  <data name="UN0101_MessageFormat" xml:space="preserve">
+    <value>#pragma once has no effect in Unity. Including this file twice causes redefinition errors. Wrap it in an #ifndef / #define / #endif include guard instead.</value>
+  </data>
+  <data name="UN0101_Description" xml:space="preserve">
+    <value>Unity's shader preprocessor ignores #pragma once (verified on Unity 2022.3, 6.3, and 6.6). Including the same file from two places causes redefinition errors for functions and structs. Wrap the file in #ifndef MY_HEADER_INCLUDED / #define MY_HEADER_INCLUDED / #endif, matching Unity's own headers.</value>
+  </data>
+  <data name="UN0001_Title" xml:space="preserve">
+    <value>Unity cannot read UTF-16 files</value>
+  </data>
+  <data name="UN0001_Description" xml:space="preserve">
+    <value>Unity cannot read shader files saved as UTF-16, even with a BOM (verified on Unity 2022.3, 6.3, and 6.6). A .shader file causes a syntax error, and included .hlsl / .cginc files fail with Unexpected directive or syntax errors. Re-save the file as UTF-8 (with or without BOM).</value>
+  </data>
+  <data name="UN0102_Title" xml:space="preserve">
+    <value>Header #include resolved relative to the shader</value>
+  </data>
+  <data name="UN0102_MessageFormat" xml:space="preserve">
+    <value>'{0}' was not found relative to this file and was resolved relative to the including shader instead. It compiles in Unity for this shader, but will fail if included from a shader in another directory. Rewrite it as '{1}', relative to this file.</value>
+  </data>
+  <data name="UN0102_Description" xml:space="preserve">
+    <value>An #include "..." inside a shader header (such as .hlsl) was not found relative to that header and was resolved relative to the including .shader file instead. Unity falls back to searching relative to the shader, so it compiles here, but including this header from a shader in another directory will fail. Rewrite the path relative to the header file.</value>
+  </data>
+  <data name="UN0103_Title" xml:space="preserve">
+    <value>Keyword combination reaches #error</value>
+  </data>
+  <data name="UN0103_MessageFormat" xml:space="preserve">
+    <value>{0}reaches #error ({1}, line {2}) and fails to compile.</value>
+  </data>
+  <data name="UN0103_Description" xml:space="preserve">
+    <value>Unity compiles every declared keyword variant. If expanding a variant reaches #error, compilation fails. With multi_compile, the entire shader becomes unusable (even materials without the keyword turn pink); with shader_feature, materials with the keyword enabled turn pink. Exclude that variant from the declaration or review the #error condition.</value>
+  </data>
+  <data name="UN0205_Title" xml:space="preserve">
+    <value>half in a constant buffer of a pass with 16-bit types enabled</value>
+  </data>
+  <data name="UN0205_Description" xml:space="preserve">
+    <value>In variants with #pragma require native16bit or UNITY_DEVICE_SUPPORTS_NATIVE_16BIT, DXC enables 16-bit types and turns half / min16float into 2-byte float16_t. This changes the constant buffer layout so the shader cannot read the 32-bit values written by Unity. Declare constant buffer members as float and convert them to half where used.</value>
+  </data>
+  <data name="SL1010_Title" xml:space="preserve">
+    <value>Possible typo in tag name</value>
+  </data>
+  <data name="SL1010_MessageFormat" xml:space="preserve">
+    <value>Tag '{0}' is not a known tag name. Did you mean '{1}'?</value>
+  </data>
+  <data name="SL1010_Description" xml:space="preserve">
+    <value>A tag name is very similar to, but does not match, a known tag name. Unity does not report misspelled tag names as errors, so the setting silently fails to take effect. Ignore this diagnostic if it is a custom tag.</value>
+  </data>
+  <data name="SL1041_Title" xml:space="preserve">
+    <value>Duplicate Pass name</value>
+  </data>
+  <data name="SL1041_MessageFormat" xml:space="preserve">
+    <value>Pass name '{0}' is duplicated within the same SubShader.</value>
+  </data>
+  <data name="SL1041_Description" xml:space="preserve">
+    <value>Two Passes in the same SubShader have the same name. Unity normalizes Pass names to uppercase, so names that differ only by case are also duplicates. When referenced with UsePass, it is not guaranteed which Pass will be used.</value>
+  </data>
+  <data name="SL1012_Title" xml:space="preserve">
+    <value>Possible typo in tag value</value>
+  </data>
+  <data name="SL1012_MessageFormat" xml:space="preserve">
+    <value>Value '{1}' for tag '{0}' is not a known value. Did you mean '{2}'?</value>
+  </data>
+  <data name="SL1012_Description" xml:space="preserve">
+    <value>A tag value is very similar to, but does not match, a known value. Unity does not report misspelled tag values as errors, so the setting silently fails to take effect. Ignore this diagnostic if the value is intentional.</value>
+  </data>
+  <data name="SL1011_Title" xml:space="preserve">
+    <value>Invalid tag value</value>
+  </data>
+  <data name="SL1011_MessageFormat" xml:space="preserve">
+    <value>Value '{1}' is invalid for tag '{0}'. {2}</value>
+  </data>
+  <data name="SL1011_Description" xml:space="preserve">
+    <value>A known tag was given a value it does not accept. Unity does not report invalid tag values as errors and silently falls back to defaults, making misconfigurations hard to notice.</value>
+  </data>
+  <data name="SL1020_Title" xml:space="preserve">
+    <value>Depth writing is enabled for transparent rendering</value>
+  </data>
+  <data name="SL1020_MessageFormat" xml:space="preserve">
+    <value>Render queue is '{0}' with blending enabled, but ZWrite is On. Specify ZWrite Off.</value>
+  </data>
+  <data name="SL1020_Description" xml:space="preserve">
+    <value>When a transparent object writes to the depth buffer, transparent objects behind it fail the depth test and disappear depending on draw order. Because ZWrite defaults to On, shaders in the Transparent queue should explicitly specify ZWrite Off. Suppress this rule if depth writes are intentional.</value>
+  </data>
+  <data name="SL1021_Title" xml:space="preserve">
+    <value>Invalid render state value</value>
+  </data>
+  <data name="SL1021_MessageFormat" xml:space="preserve">
+    <value>Value '{1}' is invalid for '{0}'. Allowed values: {2}</value>
+  </data>
+  <data name="SL1021_Description" xml:space="preserve">
+    <value>A render state command was given a value it does not accept. Unity silently falls back to the default value, so the unintended rendering behavior is not noticed until runtime.</value>
+  </data>
+  <data name="SL1030_Title" xml:space="preserve">
+    <value>Property name does not start with an underscore '_'</value>
+  </data>
+  <data name="SL1030_MessageFormat" xml:space="preserve">
+    <value>Property name '{0}' should start with an underscore ('_{0}').</value>
+  </data>
+  <data name="SL1030_Description" xml:space="preserve">
+    <value>Unity shader properties conventionally start with an underscore. Ignoring this risks name collisions with HLSL built-in variables or functions and can break tooling that searches for properties programmatically.</value>
+  </data>
+  <data name="SL1031_Title" xml:space="preserve">
+    <value>Invalid property attribute arguments</value>
+  </data>
+  <data name="SL1031_MessageFormat" xml:space="preserve">
+    <value>Attribute '{0}' {2}. {1} argument(s) is invalid.</value>
+  </data>
+  <data name="SL1031_Description" xml:space="preserve">
+    <value>A known property attribute received too few or too many arguments. The Unity Inspector ignores attributes with invalid arguments, causing the property to display incorrectly.</value>
+  </data>
+  <data name="UN0002_Title" xml:space="preserve">
+    <value>Duplicate BOM at the start of the file</value>
+  </data>
+  <data name="UN0002_MessageFormat" xml:space="preserve">
+    <value>The file starts with {0} BOMs (U+FEFF). Unity can read it, but invisible characters remain at the start of the file. Remove the duplicate BOMs.</value>
+  </data>
+  <data name="UN0002_Description" xml:space="preserve">
+    <value>Two or more UTF-8 BOMs appear consecutively at the start of the file, which can happen when re-saving with another editor or tool. Unity can read it (verified on Unity 6.6), but other tools treat the extra BOM as an invisible character and fail with a syntax error. Keep a single BOM or re-save as UTF-8 without BOM.</value>
+  </data>
+  <data name="SL0005_Title" xml:space="preserve">
+    <value>Code block is not supported for analysis</value>
+  </data>
+  <data name="SL0005_MessageFormat" xml:space="preserve">
+    <value>Code inside {0} is not supported for analysis.</value>
+  </data>
+  <data name="SL0005_Description" xml:space="preserve">
+    <value>Code inside GLSLPROGRAM / GLSLINCLUDE blocks is not analyzed. Neither syntax errors nor property matching are checked for this block.</value>
+  </data>
+  <data name="SL1040_Title" xml:space="preserve">
+    <value>Invalid shader name structure</value>
+  </data>
+  <data name="SL1040_MessageFormat" xml:space="preserve">
+    <value>Invalid shader name '{0}'. {1}</value>
+  </data>
+  <data name="SL1040_Description" xml:space="preserve">
+    <value>Shader names form a slash-separated menu hierarchy in Unity's material Inspector. Empty segments or leading/trailing whitespace can hide the shader from the menu or make it unselectable.</value>
+  </data>
+  <data name="URP0001_Title" xml:space="preserve">
+    <value>Property is not inside the material constant buffer</value>
+  </data>
+  <data name="URP0001_MessageFormat" xml:space="preserve">
+    <value>Property '{0}' is not inside '{1}'. This breaks SRP Batcher compatibility.</value>
+  </data>
+  <data name="URP0001_Description" xml:space="preserve">
+    <value>The SRP Batcher batches draw calls only when all per-material values reside in the designated constant buffer. If even one value declared in Properties sits outside the buffer, the shader is excluded from batching. Because compilation succeeds and rendering looks identical, this often goes unnoticed until checking draw call counts in the profiler.</value>
+  </data>
+  <data name="URP0002_Title" xml:space="preserve">
+    <value>Constant buffer contains a texture or sampler</value>
+  </data>
+  <data name="URP0002_MessageFormat" xml:space="preserve">
+    <value>'{0}' in '{1}' is a texture or sampler. {2}Declare it outside the constant buffer.</value>
+  </data>
+  <data name="URP0002_Description" xml:space="preserve">
+    <value>The compiler moves textures and samplers declared inside a constant buffer back outside. In most cases runtime behavior and SRP Batcher compatibility are unaffected, but Unity 2022.3 DXC fails to compile for Metal. Place texture declarations outside CBUFFER_START / CBUFFER_END and keep only scale and offset (_ST) inside the buffer.</value>
+  </data>
+  <data name="URP0003_Title" xml:space="preserve">
+    <value>Use of an API not recommended for this render pipeline</value>
+  </data>
+  <data name="URP0003_MessageFormat" xml:space="preserve">
+    <value>'{0}' is not recommended in {1}. Use {2} instead.</value>
+  </data>
+  <data name="URP0003_Description" xml:space="preserve">
+    <value>An API intended for the Built-in Render Pipeline is used in an SRP shader. Many of these remain only for compatibility and may behave incorrectly with the SRP Batcher or instancing. This rule applies only when the shader actually includes SRP headers.</value>
+  </data>
+  <data name="UnitKernelDisplayName" xml:space="preserve">
+    <value>Kernel {0}</value>
+  </data>
+  <data name="UnitBlockAtLineDisplayName" xml:space="preserve">
+    <value>{0} (line {1})</value>
+  </data>
+  <data name="ExpectedTypeVector" xml:space="preserve">
+    <value>a vector type such as float4 or half4</value>
+  </data>
+  <data name="ExpectedTypeFloatScalar" xml:space="preserve">
+    <value>a scalar type such as float or half</value>
+  </data>
+  <data name="ExpectedTypeIntScalar" xml:space="preserve">
+    <value>a scalar type such as int or float</value>
+  </data>
+  <data name="ExpectedTypeTexture2D" xml:space="preserve">
+    <value>Texture2D (or legacy Cg sampler2D)</value>
+  </data>
+  <data name="ExpectedTypeTexture3D" xml:space="preserve">
+    <value>Texture3D (or legacy Cg sampler3D)</value>
+  </data>
+  <data name="ExpectedTypeTextureCube" xml:space="preserve">
+    <value>TextureCube (or legacy Cg samplerCUBE)</value>
+  </data>
+  <data name="ExpectedTypeMatching" xml:space="preserve">
+    <value>a matching type</value>
+  </data>
+  <data name="UnknownPropertyKind" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="CompilerDxc16BitLabel" xml:space="preserve">
+    <value>DXC (HLSL 2018, 16-bit types)</value>
+  </data>
+  <data name="CompilerReasonInlineRayTracingNotCompiled" xml:space="preserve">
+    <value>#pragma require inlineraytracing is not compiled</value>
+  </data>
+  <data name="CompilerReasonRequireNeedsDxcNotUsableOnDx11" xml:space="preserve">
+    <value>#pragma require {0} requires DXC and cannot be used on DX11</value>
+  </data>
+  <data name="CompilerReasonUseDxcPre66NotUsableOnDx11" xml:space="preserve">
+    <value>In Unity 6.5 and earlier, #pragma use_dxc also compiles DX11 with DXC, so it cannot be used on DX11</value>
+  </data>
+  <data name="CompilerReasonKeywordInactiveOnDx11" xml:space="preserve">
+    <value>keyword is never active on DX11</value>
+  </data>
+  <data name="CompilerReasonNotUsableOnDx11" xml:space="preserve">
+    <value>{0} cannot be used on DX11</value>
+  </data>
+  <data name="CompilerReasonRequireNotCompiled" xml:space="preserve">
+    <value>#pragma require {0} is not compiled</value>
+  </data>
+  <data name="CompilerReasonBackendIsDxc" xml:space="preserve">
+    <value>Shader Compiler Backend is DXC</value>
+  </data>
+  <data name="CompilerReasonWithVersionBands" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="UnityVersionOrEarlier" xml:space="preserve">
+    <value>Unity {0} and earlier</value>
+  </data>
+  <data name="UnityVersionOrLater" xml:space="preserve">
+    <value>Unity {0} and later</value>
+  </data>
+  <data name="UnityVersionRange" xml:space="preserve">
+    <value>Unity {0} to {1}</value>
+  </data>
+  <data name="UnityGenerateDirectoryNotOwned" xml:space="preserve">
+    <value>{0} contains files that were not exported by --unity-generate. Specify an empty directory or a new directory.</value>
+  </data>
+  <data name="UnityGenerateMissingFiles" xml:space="preserve">
+    <value>The unity: generated directory ({0}) does not contain files exported by --unity-generate. Run --unity-generate when analyzing in an environment without Library or the Unity Editor.</value>
+  </data>
+  <data name="UnityGenerateUnknownVersion" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="UnityGenerateMismatchVersionChanged" xml:space="preserve">
+    <value>The Unity version has changed (exported with {0}, currently {1}).</value>
+  </data>
+  <data name="UnityGenerateMismatchPackagesLockChanged" xml:space="preserve">
+    <value>Packages/packages-lock.json has changed.</value>
+  </data>
+  <data name="UnityGenerateMismatchPackageCacheChanged" xml:space="preserve">
+    <value>Packages in Library/PackageCache have changed ({0}).</value>
+  </data>
+  <data name="UnityGenerateSentenceSeparator" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="UnityGenerateMismatchSummary" xml:space="preserve">
+    <value>The files exported by --unity-generate ({0}) do not match the project. {1} Re-run --unity-generate.</value>
+  </data>
+  <data name="UnityGenerateRecordHeaderComment" xml:space="preserve">
+    <value># Record of files exported by Shaderlyn --unity-generate. Checked at analysis startup to verify it matches the project.</value>
+  </data>
+  <data name="UnityGenerateLicenseMissing" xml:space="preserve">
+    <value>LICENSE file not found</value>
+  </data>
+  <data name="UnityGenerateLicenseUnrecognized" xml:space="preserve">
+    <value>LICENSE could not be identified</value>
+  </data>
+  <data name="UnityShaderModelNotAttached" xml:space="preserve">
+    <value>Not attached to a semantic model.</value>
+  </data>
+  <data name="DefaultMacrosSourceName" xml:space="preserve">
+    <value>&lt;shaderlyn default macros&gt;</value>
+  </data>
+  <data name="UrpObsoleteMatrixMvpReplacement" xml:space="preserve">
+    <value>a combination of UNITY_MATRIX_VP and UNITY_MATRIX_M</value>
+  </data>
+  <data name="CompilerPragmaIgnoredInInclude" xml:space="preserve">
+    <value>#pragma {1} in include file '{0}' is ignored in Unity 2023.2 and later. Move #pragma {1} into a program block or HLSLINCLUDE.</value>
+  </data>
+  <data name="CompilerPragmaNeverUseDxcAndRequire" xml:space="preserve">
+    <value>The same program block contains both never_use_dxc and require {0}, which requires DXC. Unity 6.5 and earlier compile it with FXC, while Unity 6.6 and later compile it with DXC.</value>
+  </data>
+  <data name="CompilerPragmaUseDxcNoApiBreaksDx11" xml:space="preserve">
+    <value>In Unity 6.5 and earlier, use_dxc without an API name compiles with DXC on both Windows DX11 and DX12. Shaders compiled with DXC do not work on Windows DX11. If this shader must also run on Windows DX11, remove use_dxc.</value>
+  </data>
+  <data name="CompilerPragmaUseDxcD3d12Ignored" xml:space="preserve">
+    <value>The use_dxc API name d3d12 is not recognized in any Unity version, so DXC is not used. Unless another directive enables DXC, the shader compiles with FXC. To use DXC on Windows DX12, specify dx12 in Unity 6.6 and later, or d3d11 in Unity 6.5 and earlier (note that d3d11 compiles both Windows DX11 and DX12 with DXC, so it does not work on DX11).</value>
+  </data>
+  <data name="CompilerPragmaUseDxcDx12IgnoredPre66" xml:space="preserve">
+    <value>In Unity 6.5 and earlier, the use_dxc API name dx12 is not recognized, so DXC is not used. Unless another directive enables DXC, the shader compiles with FXC. To compile Windows DX12 with DXC in Unity 6.5 and earlier, specify d3d11 (note that shaders compiled with DXC do not work on Windows DX11).</value>
+  </data>
+  <data name="CompilerPragmaUseDxcD3d11Deprecated" xml:space="preserve">
+    <value>In Unity 6.6, the use_dxc API name d3d11 is deprecated. Use dx12 instead.</value>
+  </data>
+  <data name="CompilerPragmaUseDxcD3d11BreaksDx11" xml:space="preserve">
+    <value>In Unity 6.5 and earlier, use_dxc d3d11 compiles with DXC on both Windows DX11 and DX12. Shaders compiled with DXC do not work on Windows DX11. If this shader must also run on Windows DX11, remove use_dxc.</value>
+  </data>
+  <data name="CompilerPragmaRequireInlineRayTracingIgnored2022" xml:space="preserve">
+    <value>Unity 2022.3 does not recognize the require value inlineraytracing. inlineraytracing is available in Unity 6.4 and later.</value>
+  </data>
+  <data name="CompilerPragmaRequireInlineRayTracingNotCompiledPre64" xml:space="preserve">
+    <value>In Unity 2023.2 to 6.3, Unity assumes no GPU supports inlineraytracing and skips compilation. inlineraytracing is available in Unity 6.4 and later. If this shader must also run on Unity 6.3 and earlier, split variants with multi_compile _ UNITY_DEVICE_SUPPORTS_INLINE_RAY_TRACING and write a non-ray-tracing fallback when the keyword is disabled (this keyword is never active in 6.3 and earlier).</value>
+  </data>
+  <data name="CompilerPragmaRequireUnconditionalBreaksDx11" xml:space="preserve">
+    <value>require {0} is written without a keyword condition. This pass compiles with DXC and does not work on Windows DX11. To also support Windows DX11, add a condition such as require {0} : KEYWORD to separate DXC and FXC variants.</value>
+  </data>
+  <data name="Native16BitConstantBufferNamed" xml:space="preserve">
+    <value>{1} in constant buffer '{0}' is declared as {2}, which becomes a 16-bit type on {3} and cannot correctly read values written by Unity. Declare it as {4} and convert it where it is used.</value>
+  </data>
+  <data name="Native16BitConstantBufferUnnamed" xml:space="preserve">
+    <value>{0} in a constant buffer is declared as {1}, which becomes a 16-bit type on {2} and cannot correctly read values written by Unity. Declare it as {3} and convert it where it is used.</value>
+  </data>
+  <data name="FixChangeTypeTo" xml:space="preserve">
+    <value>Change type to '{0}'</value>
+  </data>
+  <data name="ShaderStagePassExcluded" xml:space="preserve">
+    <value> Unity excludes this Pass from compilation, making the entire SubShader unusable.</value>
+  </data>
+  <data name="Utf16CurrentFile" xml:space="preserve">
+    <value>This file is saved as UTF-16. Unity cannot read UTF-16 files (even with a BOM), causing a shader error. Re-save it as UTF-8.</value>
+  </data>
+  <data name="Utf16IncludedFile" xml:space="preserve">
+    <value>Included file '{0}' is saved as UTF-16. Unity cannot read UTF-16 files (even with a BOM), causing an error in this shader. Re-save '{0}' as UTF-8.</value>
+  </data>
+  <data name="FixMoveDeclarationIntoBuffer" xml:space="preserve">
+    <value>Move declaration of '{0}' into {1}</value>
+  </data>
+  <data name="SrpBatcherTextureDxcMetalError" xml:space="preserve">
+    <value>Unity 2022.3 DXC fails to compile this for Metal. </value>
+  </data>
+  <data name="FixRemoveDuplicateBom" xml:space="preserve">
+    <value>Remove duplicate BOM</value>
+  </data>
+  <data name="PropertyAttributeEnumExpected" xml:space="preserve">
+    <value>requires a single enum type name or an even number of name-value pairs (for example, Enum(Off, 0, On, 1))</value>
+  </data>
+  <data name="PropertyAttributeExactArgsExpected" xml:space="preserve">
+    <value>requires {0} argument(s)</value>
+  </data>
+  <data name="PropertyAttributeRangeArgsExpected" xml:space="preserve">
+    <value>requires {0} to {1} arguments</value>
+  </data>
+  <data name="ShaderNameEmpty" xml:space="preserve">
+    <value>The shader name is empty.</value>
+  </data>
+  <data name="ShaderNameLeadingOrTrailingWhitespace" xml:space="preserve">
+    <value>It has leading or trailing whitespace.</value>
+  </data>
+  <data name="ShaderNameEmptySegment" xml:space="preserve">
+    <value>It contains an empty path segment.</value>
+  </data>
+  <data name="ShaderNameSegmentLeadingOrTrailingWhitespace" xml:space="preserve">
+    <value>Segment '{0}' has leading or trailing whitespace.</value>
+  </data>
+  <data name="TagHintBoolean" xml:space="preserve">
+    <value>Specify True or False.</value>
+  </data>
+  <data name="TagHintDisableBatching" xml:space="preserve">
+    <value>Specify one of: True, False, LODFading.</value>
+  </data>
+  <data name="TagHintPreviewType" xml:space="preserve">
+    <value>Specify one of: Sphere, Plane, Skybox.</value>
+  </data>
+  <data name="FixChangeToSuggestion" xml:space="preserve">
+    <value>Change to {0}</value>
+  </data>
+  <data name="TagHintQueueEmpty" xml:space="preserve">
+    <value>Specify a render queue name or a numeric value.</value>
+  </data>
+  <data name="TagHintQueueAllowedNames" xml:space="preserve">
+    <value>Valid queue names: {0} (an offset can be appended, such as 'Geometry+1')</value>
+  </data>
+  <data name="TagHintQueueInvalidOffset" xml:space="preserve">
+    <value>Specify an integer offset (for example, Transparent+100).</value>
+  </data>
+</root>

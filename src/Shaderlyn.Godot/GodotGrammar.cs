@@ -114,7 +114,7 @@ internal static class GodotGrammar
                         break;
                     }
 
-                    report(token, kind == ShaderSyntaxKind.OpenBracketToken ? "']' が必要です。" : "')' が必要です。");
+                    report(token, kind == ShaderSyntaxKind.OpenBracketToken ? SR.Grammar_ExpectedCloseBracket : SR.Grammar_ExpectedCloseParen);
                     return;
             }
         }
@@ -140,47 +140,47 @@ internal static class GodotGrammar
                 // struct { float a; }; (名前の無い構造体)
                 // do { } (true); (do の後ろの while が無い)
                 case DoWhileStatementSyntax { WhileKeyword.IsMissing: true } loop:
-                    report(loop.OpenParen.IsMissing ? loop.DoKeyword : loop.OpenParen, "do の文の後ろには while が必要です。");
+                    report(loop.OpenParen.IsMissing ? loop.DoKeyword : loop.OpenParen, SR.Grammar_DoRequiresWhile);
                     break;
 
                 case StructDeclarationSyntax { NameToken: null } structure:
-                    report(structure.Keyword, "構造体には名前が必要です。");
+                    report(structure.Keyword, SR.Grammar_StructRequiresName);
                     break;
 
                 // for (i = 0; …) (最初は変数の宣言でなければならない)
                 case ForStatementSyntax { Initializer: ExpressionSyntax initializer } when initializer.FirstToken is { } initializerToken:
-                    report(initializerToken, "for の最初には変数の宣言を書きます。");
+                    report(initializerToken, SR.Grammar_ForRequiresVariableDeclaration);
                     break;
 
                 // struct S { }; (メンバーの無い構造体)
                 case StructDeclarationSyntax { Members.IsEmpty: true } structure:
-                    report(structure.CloseBrace, "構造体には 1 つ以上のメンバーが必要です。");
+                    report(structure.CloseBrace, SR.Grammar_StructRequiresMember);
                     break;
 
                 // switch の中の、最初の case / default より前の文。
                 case SwitchStatementSyntax { Statements: [var first and not SwitchLabelStatementSyntax, ..] }:
                     if (first.FirstToken is { } firstToken)
                     {
-                        report(firstToken, "switch の中には case か default から書きます。");
+                        report(firstToken, SR.Grammar_SwitchMustStartWithLabel);
                     }
 
                     break;
 
                 // 1.0() (名前でないものの呼び出し)
                 case InvocationExpressionSyntax { Target: LiteralExpressionSyntax literal }:
-                    report(literal.Token, "関数の名前でないものは呼び出せません。");
+                    report(literal.Token, SR.Grammar_CannotCallNonFunctionName);
                     break;
 
                 // a. (メンバーの名前が無い)
                 case MemberAccessExpressionSyntax { NameToken.IsMissing: true } member:
-                    report(member.DotToken, "'.' の後ろにはメンバーの名前が必要です。");
+                    report(member.DotToken, SR.Grammar_DotRequiresMemberName);
                     break;
 
                 // vec2 + 1.0 (型の名前の後ろに ( が無い。float[3](…) の配列の値の作成は [ が続く)
                 case IdentifierExpressionSyntax identifier
                     when GodotKeywords.BuiltInTypes.Contains(identifier.Name)
                          && Next(identifier.Identifier) is not (ShaderSyntaxKind.OpenParenToken or ShaderSyntaxKind.OpenBracketToken):
-                    report(identifier.Identifier, $"型の名前 '{identifier.Name}' の後ろには ( が必要です。");
+                    report(identifier.Identifier, SR.FormatGrammar_TypeNameRequiresOpenParen(identifier.Name));
                     break;
             }
         }
@@ -211,20 +211,20 @@ internal static class GodotGrammar
                 case "shader_type":
                     if (shaderType)
                     {
-                        report(tokens[0], "shader_type は 1 度だけ書けます。");
+                        report(tokens[0], SR.Grammar_DuplicateShaderType);
                     }
 
                     // shader_type spatial void … (名前の後ろに ; が無い)
                     if (body.Length > 1)
                     {
-                        report(body[0], $"shader_type {body[0].Text} の後ろには ';' が必要です。");
+                        report(body[0], SR.FormatGrammar_ShaderTypeRequiresSemicolon(body[0].Text));
                     }
 
                     shaderType = true;
                     break;
 
                 case "render_mode" or "stencil_mode" when body.IsEmpty || body[0].Kind != ShaderSyntaxKind.IdentifierToken:
-                    report(body.IsEmpty ? tokens[^1] : body[0], $"{tokens[0].Text} の後ろには、モードの名前が必要です。");
+                    report(body.IsEmpty ? tokens[^1] : body[0], SR.FormatGrammar_ModeRequiresName(tokens[0].Text));
                     break;
 
                 case "group_uniforms":
@@ -232,7 +232,7 @@ internal static class GodotGrammar
                     {
                         if (!groupOpen)
                         {
-                            report(tokens[0], "group_uniforms; で閉じるグループが開かれていません。");
+                            report(tokens[0], SR.Grammar_GroupUniformsNotOpen);
                         }
 
                         groupOpen = false;
@@ -245,7 +245,7 @@ internal static class GodotGrammar
 
                     if (!wellFormed)
                     {
-                        report(body.Length > 1 ? body[1] : body[0], "group_uniforms の後ろには、グループの名前 (a や a.b) と ; を書きます。");
+                        report(body.Length > 1 ? body[1] : body[0], SR.Grammar_GroupUniformsInvalidSyntax);
                     }
 
                     groupOpen = true;
@@ -266,7 +266,7 @@ internal static class GodotGrammar
         {
             if (uniform < 0)
             {
-                report(scope, $"{scope.Text} の後ろには uniform が必要です。");
+                report(scope, SR.FormatGrammar_ScopeQualifierRequiresUniform(scope.Text));
             }
         }
 
@@ -274,30 +274,30 @@ internal static class GodotGrammar
         {
             if (uniform >= 0)
             {
-                report(interpolation, "uniform に補間の修飾子は付けられません。");
+                report(interpolation, SR.Grammar_UniformCannotHaveInterpolation);
             }
             else if (varying < 0 || modifiers.IndexOf(interpolation) < varying)
             {
-                report(interpolation, $"補間の修飾子は varying の後ろに書きます (varying {interpolation.Text} …)。");
+                report(interpolation, SR.FormatGrammar_InterpolationMustFollowVarying(interpolation.Text));
             }
         }
 
         if (uniform < 0 && varying < 0 && !isConst && !modifiers.Any(m => m.Text is "global" or "instance" || Interpolations.Contains(m.Text)))
         {
             ShaderSyntaxToken at = declaration.Variables.FirstOrDefault()?.NameToken ?? declaration.Type.NameToken;
-            report(at, "関数の外には、const の定数・uniform・varying だけを宣言できます。");
+            report(at, SR.Grammar_GlobalMustBeConstUniformOrVarying);
         }
 
         if (isConst)
         {
             if (IsSampler(declaration.Type))
             {
-                report(declaration.Type.NameToken, "サンプラーの定数は宣言できません。");
+                report(declaration.Type.NameToken, SR.Grammar_ConstSamplerNotAllowed);
             }
 
             foreach (VariableDeclaratorSyntax variable in declaration.Variables.Where(v => v.EqualsToken is null))
             {
-                report(variable.NameToken, $"定数 '{variable.Name}' には初期値が必要です。");
+                report(variable.NameToken, SR.FormatGrammar_ConstRequiresInitializer(variable.Name));
             }
         }
 
@@ -310,17 +310,17 @@ internal static class GodotGrammar
         // float f(float x); (Godot には関数の前方宣言が無い)
         if (function.Body is null)
         {
-            report(function.NameToken, $"関数 '{function.Name}' には本体 {{ … }} が必要です (Godot では前方宣言を書けません)。");
+            report(function.NameToken, SR.FormatGrammar_FunctionRequiresBody(function.Name));
         }
 
         if (function.ModifierTokens.FirstOrDefault(m => m.Text == "const") is { } constToken)
         {
-            report(constToken, "関数の戻り値に const は付けられません。");
+            report(constToken, SR.Grammar_FunctionReturnConstNotAllowed);
         }
 
         if (IsSampler(function.ReturnType))
         {
-            report(function.ReturnType.NameToken, "サンプラーを返す関数は宣言できません。");
+            report(function.ReturnType.NameToken, SR.Grammar_FunctionCannotReturnSampler);
         }
 
         foreach (ParameterSyntax parameter in function.ParameterList)
@@ -329,21 +329,21 @@ internal static class GodotGrammar
 
             if (direction is not null && parameter.ModifierTokens.Any(m => m.Text == "const"))
             {
-                report(direction, $"const の仮引数に {direction.Text} は付けられません。");
+                report(direction, SR.FormatGrammar_ConstParameterCannotHaveDirection(direction.Text));
             }
 
             if (direction is not null && IsSampler(parameter.Type))
             {
-                report(parameter.Type.NameToken, "サンプラーは out / inout の仮引数にできません。");
+                report(parameter.Type.NameToken, SR.Grammar_SamplerParameterCannotBeOutOrInout);
             }
 
             if (parameter.Type.Name == "void")
             {
-                report(parameter.Type.NameToken, "仮引数の型に void は使用できません。");
+                report(parameter.Type.NameToken, SR.Grammar_VoidParameterNotAllowed);
             }
             else if (parameter.NameToken.IsMissing || parameter.NameToken.Kind != ShaderSyntaxKind.IdentifierToken)
             {
-                report(parameter.Type.NameToken, "仮引数には名前が必要です。");
+                report(parameter.Type.NameToken, SR.Grammar_ParameterRequiresName);
             }
         }
     }
@@ -353,7 +353,7 @@ internal static class GodotGrammar
     {
         if (IsSampler(declaration.Type))
         {
-            report(declaration.Type.NameToken, "関数の中にサンプラーの変数は宣言できません。");
+            report(declaration.Type.NameToken, SR.Grammar_LocalSamplerNotAllowed);
         }
 
         if (declaration.ModifierTokens.FirstOrDefault(m => Precisions.Contains(m.Text)) is { } precision)
@@ -362,17 +362,17 @@ internal static class GodotGrammar
 
             if (type is "bool" or "bvec2" or "bvec3" or "bvec4")
             {
-                report(precision, "bool の型に精度の修飾子は付けられません。");
+                report(precision, SR.Grammar_PrecisionOnBoolNotAllowed);
             }
             else if (!GodotKeywords.BuiltInTypes.Contains(type))
             {
-                report(precision, "構造体の型に精度の修飾子は付けられません。");
+                report(precision, SR.Grammar_PrecisionOnStructNotAllowed);
             }
         }
 
         foreach (VariableDeclaratorSyntax variable in declaration.Variables.Where(v => v.EqualsToken is null && declaration.HasModifier("const")))
         {
-            report(variable.NameToken, $"定数 '{variable.Name}' には初期値が必要です。");
+            report(variable.NameToken, SR.FormatGrammar_ConstRequiresInitializer(variable.Name));
         }
 
         foreach (VariableDeclaratorSyntax variable in declaration.Variables)
@@ -383,16 +383,16 @@ internal static class GodotGrammar
                 // float a[]; / float a[] = float[](…); (大きさを書かない配列は { … } でだけ初期化できる)
                 if (variable.Initializer is null)
                 {
-                    report(variable.NameToken, $"大きさを書かない配列 '{variable.Name}' には、初期値 {{ … }} が必要です。");
+                    report(variable.NameToken, SR.FormatGrammar_UnsizedArrayRequiresInitializer(variable.Name));
                 }
                 else if (variable.Initializer is not InitializerListExpressionSyntax && variable.Initializer.FirstToken is { } first)
                 {
-                    report(first, $"大きさを書かない配列 '{variable.Name}' は {{ … }} で初期化します。");
+                    report(first, SR.FormatGrammar_UnsizedArrayMustUseBraceInitializer(variable.Name));
                 }
             }
             else if (variable.IsArray && variable.Initializer is LiteralExpressionSyntax literal)
             {
-                report(literal.Token, $"配列 '{variable.Name}' の初期化には {{ … }} か配列の値の作成が必要です。");
+                report(literal.Token, SR.FormatGrammar_ArrayRequiresListOrConstructorInitializer(variable.Name));
             }
         }
 
@@ -411,7 +411,7 @@ internal static class GodotGrammar
         {
             ShaderSyntaxToken second = variable.ArrayRankTokens.Where(t => t.Kind == ShaderSyntaxKind.OpenBracketToken).Skip(1).FirstOrDefault()
                 ?? variable.NameToken;
-            report(second, "Godot の配列は 1 次元だけです (配列の配列は書けません)。");
+            report(second, SR.Grammar_MultiDimensionalArrayNotAllowed);
         }
     }
 
@@ -422,7 +422,7 @@ internal static class GodotGrammar
 
         foreach (ShaderSyntaxToken token in tokens.Where(t => t.Kind == ShaderSyntaxKind.StringLiteralToken && !allowed.Contains(t)))
         {
-            report(token, "Godot では、文字列はヒントの引数と #include の中にしか書けません。");
+            report(token, SR.Grammar_StringLiteralOnlyInHintOrInclude);
         }
     }
 
@@ -437,7 +437,7 @@ internal static class GodotGrammar
             {
                 if (IsValueEnd(arguments[i - 1]) && IsValueStart(arguments[i]))
                 {
-                    report(arguments[i], $"{hint.Name} の引数はカンマで区切ります。");
+                    report(arguments[i], SR.FormatGrammar_HintArgumentsCommaRequired(hint.Name));
                     break;
                 }
             }

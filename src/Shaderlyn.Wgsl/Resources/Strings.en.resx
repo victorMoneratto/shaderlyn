@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Parser_EmptySourceName" xml:space="preserve">
+    <value>&lt;empty&gt;</value>
+  </data>
+  <data name="Parser_ExpectedDeclaration" xml:space="preserve">
+    <value>a declaration</value>
+  </data>
+  <data name="Parser_ExpectedAliasName" xml:space="preserve">
+    <value>an alias name</value>
+  </data>
+  <data name="Parser_ExpectedStructName" xml:space="preserve">
+    <value>a struct name</value>
+  </data>
+  <data name="Parser_ExpectedMemberName" xml:space="preserve">
+    <value>a member name</value>
+  </data>
+  <data name="Parser_ExpectedFunctionName" xml:space="preserve">
+    <value>a function name</value>
+  </data>
+  <data name="Parser_ExpectedParameterName" xml:space="preserve">
+    <value>a parameter name</value>
+  </data>
+  <data name="Parser_ExpectedCommaOrCloseParen" xml:space="preserve">
+    <value>',' or ')'</value>
+  </data>
+  <data name="Parser_TypeArgumentsNotAllowed" xml:space="preserve">
+    <value>'{0}' cannot take template arguments.</value>
+  </data>
+  <data name="Parser_ExpectedVariableName" xml:space="preserve">
+    <value>a variable name</value>
+  </data>
+  <data name="Parser_VariableRequiresTypeOrInitializer" xml:space="preserve">
+    <value>Declaration of '{0}' requires a type or an initializer.</value>
+  </data>
+  <data name="Parser_BindingRequiresInitializer" xml:space="preserve">
+    <value>'{0}' declaration '{1}' requires an initializer.</value>
+  </data>
+  <data name="Parser_ExpectedType" xml:space="preserve">
+    <value>a type</value>
+  </data>
+  <data name="Parser_ExpectedAttributeName" xml:space="preserve">
+    <value>an attribute name</value>
+  </data>
+  <data name="Parser_BraceNestingTooDeep" xml:space="preserve">
+    <value>Brace nesting is too deep (maximum {0}).</value>
+  </data>
+  <data name="Parser_ExpectedStatement" xml:space="preserve">
+    <value>a statement</value>
+  </data>
+  <data name="Parser_BreakIfOnlyInContinuing" xml:space="preserve">
+    <value>'break if' is only allowed directly inside a 'loop' 'continuing' block.</value>
+  </data>
+  <data name="Parser_InvalidExpressionStatement" xml:space="preserve">
+    <value>Only assignments, increments/decrements, and function calls can be used as statements.</value>
+  </data>
+  <data name="Parser_ExpectedCaseOrDefault" xml:space="preserve">
+    <value>'case' or 'default'</value>
+  </data>
+  <data name="Parser_ExpectedExpression" xml:space="preserve">
+    <value>an expression</value>
+  </data>
+  <data name="Parser_ReservedDoubleUnderscoreName" xml:space="preserve">
+    <value>'{0}' cannot be used as an identifier (names starting with '__' are reserved).</value>
+  </data>
+  <data name="Parser_KeywordCannotBeIdentifier" xml:space="preserve">
+    <value>'{0}' is a WGSL keyword and cannot be used as an identifier.</value>
+  </data>
+  <data name="Parser_ReservedWordCannotBeIdentifier" xml:space="preserve">
+    <value>'{0}' is a WGSL reserved word and cannot be used as an identifier.</value>
+  </data>
+  <data name="Parser_ExpectedAtEndOfFile" xml:space="preserve">
+    <value>Expected {0} before end of file.</value>
+  </data>
+  <data name="Parser_ExpectedToken" xml:space="preserve">
+    <value>Expected {0}, but found '{1}'.</value>
+  </data>
+</root>
