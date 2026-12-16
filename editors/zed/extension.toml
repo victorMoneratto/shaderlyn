@@ -20,7 +20,6 @@ repository = "https://github.com/tree-sitter-grammars/tree-sitter-hlsl"
 rev = "5d788a46727c8199a7c63a3c849092e0364375b6"
 
 [language_servers.shaderlyn]
-name = "Shaderlyn"
 languages = [
     "ShaderLab",
     "HLSL",
