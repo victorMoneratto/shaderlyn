@@ -1,0 +1,11 @@
+name = "HLSL Include"
+grammar = "hlsl"
+path_suffixes = ["cginc", "hlslinc", "hlsli", "compute", "usf", "ush"]
+line_comments = ["// "]
+block_comment = ["/* ", " */"]
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["string"] },
+]

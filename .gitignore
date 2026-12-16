@@ -11,6 +11,9 @@ TestResults/
 node_modules/
 editors/vscode/out/
 editors/vscode/server/
+editors/zed/target/
+editors/zed/grammars/
+editors/zed/extension.wasm
 *.vsix
 
 # エディタ・エージェントのローカル設定

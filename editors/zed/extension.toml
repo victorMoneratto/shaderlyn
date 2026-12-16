@@ -1,0 +1,41 @@
+id = "shaderlyn"
+name = "Shaderlyn"
+version = "0.3.6"
+schema_version = 1
+authors = ["OmojiP"]
+description = "ShaderLab, HLSL, GLSL, Godot, Slang, and WGSL diagnostics, hover, completion, and go-to-definition via shaderlyn-lsp."
+repository = "https://github.com/OmojiP/shaderlyn"
+
+languages = [
+    "languages/shaderlab",
+    "languages/hlsl-include",
+]
+
+[grammars.shaderlab]
+repository = "https://github.com/msagca/tree-sitter-shaderlab"
+rev = "5cc8d90f3070c0910a3c548b29612669b67270e0"
+
+[grammars.hlsl]
+repository = "https://github.com/tree-sitter-grammars/tree-sitter-hlsl"
+rev = "5d788a46727c8199a7c63a3c849092e0364375b6"
+
+[language_servers.shaderlyn]
+name = "Shaderlyn"
+languages = [
+    "ShaderLab",
+    "HLSL",
+    "HLSL Include",
+    "GLSL",
+    "Godot Shader",
+    "Slang",
+    "WGSL",
+]
+
+[language_servers.shaderlyn.language_ids]
+"ShaderLab" = "shaderlab"
+"HLSL" = "hlsl"
+"HLSL Include" = "hlsl"
+"GLSL" = "glsl"
+"Godot Shader" = "gdshader"
+"Slang" = "slang"
+"WGSL" = "wgsl"
