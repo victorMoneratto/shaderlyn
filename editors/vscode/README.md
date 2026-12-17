@@ -82,7 +82,7 @@ Fix a diagnostic in one step from the light bulb (`Ctrl+.` / `Cmd+.`).
 
 ### Inspect the analysis
 
-Run **Shaderlyn: 解析の中身を見る** (Inspect the analysis) from the Command Palette to see the syntax tree, tokens, the type of each expression and the macros in a separate tab. This helps find the cause of a diagnostic.
+Run **Shaderlyn: Inspect the analysis** from the Command Palette to see the syntax tree, tokens, the type of each expression and the macros in a separate tab. This helps find the cause of a diagnostic.
 
 ![Showing the syntax tree and inferred types with the inspect command](images/inspect.gif)
 
@@ -98,7 +98,7 @@ A `.compute` file is complete on its own, so they are reported there.
 
 **Checking code inside conditions:**
 If `_FOO` in `#ifdef _FOO` is not defined anywhere in the file, the code inside that branch is not analyzed.
-Check symbols with the button at the top right of the editor (or **Shaderlyn: 条件のシンボルを選ぶ** (Select condition symbols) from the Command Palette) to analyze the file again as if `#define _FOO 1` were written.
+Check symbols with the button at the top right of the editor (or **Shaderlyn: Select condition symbols** from the Command Palette) to analyze the file again as if `#define _FOO 1` were written.
 This is useful for files that are included and do not `#define` the symbol themselves.
 
 * The candidates are names that the file's `#if` / `#ifdef` refer to and that are defined neither by `#define` nor in an included header
@@ -111,13 +111,13 @@ This is useful for files that are included and do not `#define` the symbol thems
 
 This works in `.shader` files and HLSL files.
 
-Branches separated by the symbols of `#pragma multi_compile` / `#pragma shader_feature` are enabled in some configuration, so they are normally not dimmed. Check symbols with the same button (**Shaderlyn: 条件のシンボルを選ぶ**) and confirm, and the branches that are inactive in the configuration with only those symbols enabled are dimmed.
+Branches separated by the symbols of `#pragma multi_compile` / `#pragma shader_feature` are enabled in some configuration, so they are normally not dimmed. Check symbols with the same button (**Shaderlyn: Select condition symbols**) and confirm, and the branches that are inactive in the configuration with only those symbols enabled are dimmed.
 
 * Symbols that are not checked are treated as disabled. Selecting `_A` in `multi_compile _ _A _B` dims the inside of `#ifdef _B` and the `#else` side of `#ifdef _A`
 * Symbols on the same `#pragma` line cannot be enabled together. Checking one clears the other checks on that line
 * On a line without `_` (`multi_compile _A _B`), one symbol is always enabled. The line cannot be empty, and clearing the last one restores it
-* To view the configuration with no symbol enabled, clear **すべての構成を合わせて表示** (Combine all configurations) and confirm. A line without `_` still gets one symbol
-* To go back to the original display, check **すべての構成を合わせて表示**, clear every symbol and confirm
+* To view the configuration with no symbol enabled, clear **Combine all configurations** and confirm. A line without `_` still gets one symbol
+* To go back to the original display, check **Combine all configurations**, clear every symbol and confirm
 * Only the dimmed regions change. Diagnostics are still the result of checking every symbol variant
 * Branches decided by the platform (`SHADER_API_*` and so on) and configurations whose headers cannot be resolved are not dimmed even when a configuration is selected
 
@@ -217,7 +217,7 @@ This extension **does not register its own languages** for `.shader` or `.hlsl` 
 
 ## Documentation
 
-The documentation is written in Japanese. See the [repository](https://github.com/OmojiP/shaderlyn).
+Documentation is available in [English](https://github.com/OmojiP/shaderlyn/blob/main/README.en.md) and [Japanese](https://github.com/OmojiP/shaderlyn/blob/main/README.md). See the [repository](https://github.com/OmojiP/shaderlyn).
 
 ## Privacy
 

@@ -63,8 +63,8 @@ These are reported via [CF0021](../../rules/CF0021.md) with the reason and any U
 If no headers can be found, the following error is reported:
 
 ```
-Assets/Shaders/Lit.shader(9:9): error TOOL0004: 取り込むヘッダを 1 つも解決できません ('Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl')。
-    Unity プロジェクトとして解析する場合は --unity-project "C:\Work\MyGame" を指定してください。
+Assets/Shaders/Lit.shader(9:9): error TOOL0004: None of the included shader headers could be resolved ('Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl').
+    To analyze as a Unity project, specify --unity-project "C:\Work\MyGame".
 ```
 
 ## Unity Editor location
@@ -98,15 +98,15 @@ shaderlyn --unity-project . --unity-generate .shaderlyn/unity
 ```
 
 ```text
-次のパッケージのシェーダーのファイルを書き出します。
-  Unity Companion License (5 個):
+Shader files from the following packages will be generated:
+  Unity Companion License (5):
     com.unity.render-pipelines.core
     com.unity.render-pipelines.universal
-    …
-  Unity Editor のヘッダ (CGIncludes。C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data)
-合わせてファイル 475 個 (3.9 MB)。
-書き出したファイルをリポジトリに含める場合は、各パッケージのライセンスを確認してください。公開リポジトリには含めないでください。
-書き出しますか? [y/n]
+    ...
+  Unity Editor headers (CGIncludes; C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data)
+Total: 475 file(s) (3.9 MB).
+Check each package's license before committing generated files to a repository. Do not commit them to a public repository.
+Proceed with generation? [y/n]
 ```
 
 - Only includable package files (`.hlsl`, `.cginc`, `.hlsli`, etc.), `package.json`, license notices (`LICENSE.md`, etc.), and Unity Editor headers are exported.
@@ -130,7 +130,7 @@ unity:
   Shaderlyn prints a notice to stderr when analysis starts (or shows a notification in the VS Code extension) without stopping analysis.
   This check requires the project path (`--unity-project` or `unity: project`) for comparison. Without it, the generated files are still loaded, but staleness is not checked.
   ```text
-  --unity-generate で書き出したファイル (…/.shaderlyn/unity) が、プロジェクトと合っていません。Unity のバージョンが変わりました (書き出したとき 6000.3.26f1、今 6000.3.30f1)。--unity-generate で書き出し直してください。
+  The files exported by --unity-generate (.../.shaderlyn/unity) do not match the project. The Unity version has changed (exported with 6000.3.26f1, currently 6000.3.30f1). Re-run --unity-generate.
   ```
 
 > **Licensing note:** The exported files are copies of Unity package and Unity Editor files.

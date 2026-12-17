@@ -52,7 +52,7 @@ Plugin settings are under **Settings > Tools > Shaderlyn**.
 
 | Setting | Description | Default |
 | --- | --- | --- |
-| 言語サーバー > 実行ファイル (Language server > Executable) | The language server (`shaderlyn-lsp`) to start. When empty, the bundled one is used. Changing it restarts the language server | Empty |
+| Language server > Executable | The language server (`shaderlyn-lsp`) to start. When empty, the bundled one is used. Changing it restarts the language server | Empty |
 
 If the specified executable does not exist, a notification says so and the bundled one is used.
 
@@ -64,7 +64,7 @@ and set its path in the executable setting.
 
 ## Documentation
 
-The documentation is written in Japanese. See the [repository](https://github.com/OmojiP/shaderlyn).
+Documentation is available in [English](https://github.com/OmojiP/shaderlyn/blob/main/README.en.md) and [Japanese](https://github.com/OmojiP/shaderlyn/blob/main/README.md). See the [repository](https://github.com/OmojiP/shaderlyn).
 
 ## Privacy
 

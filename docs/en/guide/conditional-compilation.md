@@ -364,7 +364,7 @@ If an `#include` and a `#define` used in code appear in the same branch, the reg
 
 ### 3.6 Regions that cannot be merged
 
-Whenever a region cannot be merged, `--inspect` displays the reason and the location of the `#if` directive in the "Symbol handling" (シンボルの扱い) tab:
+Whenever a region cannot be merged, `--inspect` displays the reason and the location of the `#if` directive in the "Symbol handling" tab:
 
 | Reason shown in `--inspect` | Matching code shape |
 | --- | --- |
@@ -673,7 +673,7 @@ What `--inspect` shows for conditional compilation:
 | Tab | Contents |
 | --- | --- |
 | HLSL | Syntax tree of declarations in the file. Conditional nodes are annotated with `#if <condition>`, including each hoisted copy |
-| Symbol handling (シンボルの扱い) | For each declared symbol: whether it was merged by Approach A, expanded by Approach B (and which variants were created), dropped by the limit, or unused in conditions, along with the reason it used Approach B and the location of the `#if` responsible |
+| Symbol handling | For each declared symbol: whether it was merged by Approach A, expanded by Approach B (and which variants were created), dropped by the limit, or unused in conditions, along with the reason it used Approach B and the location of the `#if` responsible |
 
 Selecting a reason row in the "Symbol handling" tab highlights the causing `#if` in the source view.
 See [3.6 Regions that cannot be merged](#36-regions-that-cannot-be-merged) for the reasons and matching code shapes.

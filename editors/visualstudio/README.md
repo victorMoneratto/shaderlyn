@@ -60,12 +60,12 @@ Where the Marketplace is not available, download `shaderlyn-visualstudio.vsix` f
 
 Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used.
 
-Extension settings are under **Tools > Options > Shaderlyn > 全般** (General). The settings page is in Japanese.
-In Visual Studio 2026, selecting **Shaderlyn** in the settings shows that the settings have not been migrated yet. Open the classic Options dialog from the **全般** link below it.
+Extension settings are under **Tools > Options > Shaderlyn > General**.
+In Visual Studio 2026, selecting **Shaderlyn** in the settings shows that the settings have not been migrated yet. Open the classic Options dialog from the **General** link below it.
 
 | Setting | Description | Default |
 | --- | --- | --- |
-| 言語サーバー > 実行ファイル (Language server > Executable) | The language server (`shaderlyn-lsp.exe`) to start. When empty, the bundled one is used. Changing it restarts the language server | Empty |
+| Language server > Executable | The language server (`shaderlyn-lsp.exe`) to start. When empty, the bundled one is used. Changing it restarts the language server | Empty |
 
 If the specified executable does not exist, a message says so and the bundled one is used.
 
@@ -77,7 +77,7 @@ and set its path in the executable setting.
 
 ## Documentation
 
-The documentation is written in Japanese. See the [repository](https://github.com/OmojiP/shaderlyn).
+Documentation is available in [English](https://github.com/OmojiP/shaderlyn/blob/main/README.en.md) and [Japanese](https://github.com/OmojiP/shaderlyn/blob/main/README.md). See the [repository](https://github.com/OmojiP/shaderlyn).
 
 ## Privacy
 

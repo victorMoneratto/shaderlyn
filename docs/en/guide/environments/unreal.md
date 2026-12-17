@@ -154,10 +154,10 @@ unreal:
   If regeneration is needed, Shaderlyn notifies you when analysis starts (stderr in the CLI, notification in the VS Code extension).
   Ini files are checked by content hash; C++ files are checked by timestamp and size. Scanning the C++ file list adds about 2 seconds to analysis time on the UE 5.5 engine.
   ```text
-  前回の --unreal-generate から変更が検出されました。
-  ini が変更されました (DefaultEngine.ini)。
-  C++ ファイルが変更されました (変更 3 件、追加 1 件)。
-  変更を解析に反映する場合は --unreal-generate をやり直してください。
+  Changes were detected since the last --unreal-generate.
+  ini files changed (DefaultEngine.ini).
+  C++ files changed (3 modified, 1 added).
+  Re-run --unreal-generate to reflect these changes in analysis.
   ```
 
 Across UE 5.5 engine shaders (522 `.usf` files under `Engine/Shaders`), the number of files with full declaration checking increases from 8 to 460.
