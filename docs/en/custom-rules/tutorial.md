@@ -137,6 +137,8 @@ shaderlyn Assets/Shaders/Lit.shader --unity-project . --inspect tree.html
 
 ![Inspecting the syntax tree and inferred types](../../../editors/vscode/images/inspect.gif)
 
+*Screenshot (Japanese UI): Inspector tab "Analysis inspection: Shader.shader" (1 embedded block) showing tabs for "ShaderLab syntax tree", "HLSL 1", "uniform", "Expression types", "Macros", "Properties", "Tokens", "include", and "Diagnostics (3)", with "(macro expansion)" annotations.*
+
 ## 4. Write tests
 
 Create a test project and reference `Shaderlyn.Testing` and your rule project.

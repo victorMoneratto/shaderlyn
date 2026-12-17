@@ -158,6 +158,8 @@ Visual Studio extension: [editors/visualstudio/README.md](editors/visualstudio/R
 
 ![Diagnostics shown as squiggles and in the Problems panel in VS Code](./editors/vscode/images/error_hide.png)
 
+*Screenshot (Japanese UI): Problems panel shows `HL0351` ("Function 'NoReturn' has return type 'float', but does not return a value."), with the inactive `#if defined(NO_DEFINED)` block dimmed.*
+
 ### 5. CI integration
 
 Set `--format` to `json`, `sarif`, or `github` to integrate directly with CI pipelines.
@@ -165,6 +167,8 @@ Set `--format` to `json`, `sarif`, or `github` to integrate directly with CI pip
 Example using a GitHub Actions self-hosted runner on pull requests: [docs/en/guide/ci-setup.md](docs/en/guide/ci-setup.md)
 
 ![Diagnostics displayed as annotations on a PR diff](./docs/images/format-github.png)
+
+*Screenshot (Japanese UI): Three PR annotations on line 58 for `COOK0007` ("Literal is too large": `1000.1`, `100000000.0`, and `10000000000000000000000000000000.0` exceed `1000`).*
 
 ## Installation and usage
 
@@ -202,6 +206,8 @@ See [CI setup](docs/en/guide/ci-setup.md) for setup instructions.
 
 ![Diagnostics displayed as annotations on a PR diff](docs/images/format-github.png)
 
+*Screenshot (Japanese UI): Three PR annotations on line 58 for `COOK0007` ("Literal is too large": `1000.1`, `100000000.0`, and `10000000000000000000000000000000.0` exceed `1000`).*
+
 ### 3. VS Code extension
 
 Search for **Shaderlyn** in the VS Code Extensions view and install it ([Marketplace](https://marketplace.visualstudio.com/items?itemName=OmojiP.shaderlyn)).
@@ -209,6 +215,8 @@ Search for **Shaderlyn** in the VS Code Extensions view and install it ([Marketp
 Installation and options: [editors/vscode/README.md](editors/vscode/README.md#installation)
 
 ![Fixing a typo with a quick fix](./editors/vscode/images/typo.gif)
+
+*Screenshot (Japanese UI): Quick Fix menu on `"Opaqeu"` showing "Change to `"Opaque"`" and "Suppress `SL1012` on this line".*
 
 | Feature | Description |
 | --- | --- |

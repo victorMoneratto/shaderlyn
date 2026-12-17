@@ -39,7 +39,9 @@ Analysis is split so that typing stays responsive.
 * **Diagnostics in included headers:** when you open or save a `.shader`, diagnostics in the shared `.hlsl` files it includes are shown in those files. They are checked in the context of the including file (names declared before the `#include`, and the symbol configuration). Headers of Unity and external packages (under `Library` and those bundled with the Unity Editor) are not reported
 * **Inactive regions:** `#if` / `#ifdef` blocks that are false in every configuration are dimmed. Branches enabled by a variant of `multi_compile` and similar symbols are not dimmed (you can select symbols to view one configuration). Branches decided by the platform or version (`SHADER_API_*`, `SHADER_STAGE_*`, `UNITY_VERSION` and so on), configurations whose headers cannot be resolved, and symbols beyond the expansion limit are not dimmed either, because they cannot be decided. The display is updated when a file is opened or saved, and when symbols are selected (settings: `shaderlyn.inactiveRegions.enabled` / `.opacity`)
 
-![A CF0411 diagnostic shown as a squiggle and in the Problems panel, with an inactive #if block dimmed](images/error_hide.png)
+![An HL0351 diagnostic shown as a squiggle and in the Problems panel, with an inactive #if block dimmed](images/error_hide.png)
+
+*Screenshot (Japanese UI): Problems panel shows `HL0351` ("Function 'NoReturn' has return type 'float', but does not return a value."), with the inactive `#if defined(NO_DEFINED)` block dimmed.*
 
 ### Hover
 
@@ -52,9 +54,15 @@ Hover over code to see types, struct layouts and how ShaderLab maps to HLSL.
 
 ![Hover on the property _BaseColor, showing its type and the HLSL declaration (a half4 in UnityPerMaterial)](images/property.png)
 
+*Screenshot (Japanese UI): Hover on `_BaseColor`: "Property type: `Color`" / "HLSL declaration: `half4 _BaseColor` (inside `UnityPerMaterial`)".*
+
 ![Hover on the variable b, showing its type and "exists only in this configuration: #if !_A && _B"](images/condition.png)
 
+*Screenshot (Japanese UI): Hover on `b`: "Type: `float` scalar" / "Exists only in this configuration: `#if !_A && _B`".*
+
 ![Hover on a value of the RenderType tag, listing the commonly used values](images/candidate.png)
+
+*Screenshot (Japanese UI): Hover on `"RenderType" = "Opaque"`: "Common values: Background, Grass, ..., Opaque, Overlay, Transparent, ..." / "Custom values can also be used for shader replacement."*
 
 ### Go to definition, references and completion
 
@@ -67,7 +75,11 @@ Hover over code to see types, struct layouts and how ShaderLab maps to HLSL.
 
 ![Listing the references of the parameter IN](images/f12.png)
 
+*Screenshot (Japanese UI): Peek References view showing "References (3)" for parameter `IN`.*
+
 ![Renaming the parameter IN](images/f2.png)
+
+*Screenshot (Japanese UI): Inline rename box on `IN`: "Enter to Rename, Ctrl+Enter to Preview".*
 
 ### Quick fixes
 
@@ -78,13 +90,19 @@ Fix a diagnostic in one step from the light bulb (`Ctrl+.` / `Cmd+.`).
 
 ![Fixing a typo with a quick fix](images/typo.gif)
 
+*Screenshot (Japanese UI): Quick Fix menu on `"Opaqeu"` showing "Change to `"Opaque"`" and "Suppress `SL1012` on this line".*
+
 ![Inserting a suppression comment with a quick fix](images/comment.gif)
+
+*Screenshot (Japanese UI): Quick Fix menu showing "Suppress `HL0351` on this line", inserting `// shaderlyn-disable-next-line HL0351`.*
 
 ### Inspect the analysis
 
 Run **Shaderlyn: Inspect the analysis** from the Command Palette to see the syntax tree, tokens, the type of each expression and the macros in a separate tab. This helps find the cause of a diagnostic.
 
 ![Showing the syntax tree and inferred types with the inspect command](images/inspect.gif)
+
+*Screenshot (Japanese UI): Inspector tab "Analysis inspection: Shader.shader" (1 embedded block) showing tabs for "ShaderLab syntax tree", "HLSL 1", "uniform", "Expression types", "Macros", "Properties", "Tokens", "include", and "Diagnostics (3)", with "(macro expansion)" annotations.*
 
 ### Analyzing an HLSL file on its own
 
@@ -107,6 +125,8 @@ This is useful for files that are included and do not `#define` the symbol thems
 
 ![Selecting condition symbols from the button at the top right and analyzing the branches again](images/select-symbol.gif)
 
+*Screenshot (Japanese UI): Quick Pick dialog "Select condition symbols" ("Select symbols to dim regions that are inactive in that configuration") selecting `NO_DEFINED` under "Undefined symbols (analyzed as `#define`)".*
+
 ### Viewing one symbol configuration
 
 This works in `.shader` files and HLSL files.
@@ -125,6 +145,8 @@ In the plain HLSL and Unreal environments, the symbols declared in `symbols:` of
 Symbols with values (`QUALITY: [0, 1, 2]` and so on) are listed as `QUALITY = 0` / `QUALITY = 1` / `QUALITY = 2`, and you select one value.
 
 ![Selecting symbols and dimming the branches that are inactive in that configuration](images/select-symbol.gif)
+
+*Screenshot (Japanese UI): Quick Pick dialog "Select condition symbols" ("Select symbols to dim regions that are inactive in that configuration") selecting `NO_DEFINED` under "Undefined symbols (analyzed as `#define`)".*
 
 ---
 

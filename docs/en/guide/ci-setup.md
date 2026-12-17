@@ -339,6 +339,8 @@ With `--format github`, diagnostics appear as inline annotations on the correspo
 
 ![Diagnostics displayed as inline annotations on a PR diff](../../images/format-github.png)
 
+*Screenshot (Japanese UI): Three PR annotations on line 58 for `COOK0007` ("Literal is too large": `1000.1`, `100000000.0`, and `10000000000000000000000000000000.0` exceed `1000`).*
+
 ## 5. Using the cache on a self-hosted runner
 
 On a self-hosted runner, you can store the analysis cache directly on the runner machine. Passing `--cache` reuses previous analysis results so shaders unchanged by a PR are skipped, speeding up subsequent runs.
