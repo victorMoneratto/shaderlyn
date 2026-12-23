@@ -42,29 +42,29 @@ It means that Rider cannot check for updates because it does not know where the 
 
 - For a Unity project, open the project root (the folder that contains `Assets` and `ProjectSettings`). Package headers are resolved automatically
 - Unreal Engine `.usf` and `.ush` files are analyzed as Unreal Engine without any configuration. The engine and project locations are found from the opened file (a file inside the engine, or a `.uproject` in the workspace). If they are not found, set `unreal: engine` / `unreal: project` in `.shaderlyn.yaml`
-- For other environments (plain HLSL and so on), set `environment` in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/environments.md))
+- For other environments (plain HLSL and so on), set `environment` in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/environments.md))
 
 ## Settings
 
-Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used.
+Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used.
 
 Plugin settings are under **Settings > Tools > Shaderlyn**.
 
 | Setting | Description | Default |
 | --- | --- | --- |
-| 言語サーバー > 実行ファイル (Language server > Executable) | The language server (`shaderlyn-lsp`) to start. When empty, the bundled one is used. Changing it restarts the language server | Empty |
+| Language server > Executable | The language server (`shaderlyn-lsp`) to start. When empty, the bundled one is used. Changing it restarts the language server | Empty |
 
 If the specified executable does not exist, a notification says so and the bundled one is used.
 
 ## Using custom rules
 
 The bundled language server runs only the built-in rules.
-To see diagnostics from your own rules in the editor, build a language server that includes them ([writing custom rules, 5-1](https://github.com/OmojiP/shaderlyn/blob/main/docs/custom-rules/tutorial.md#5-1-エディタでも働かせる))
+To see diagnostics from your own rules in the editor, build a language server that includes them ([writing custom rules, 5-1](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/custom-rules/tutorial.md#5-1-run-custom-rules-in-editors))
 and set its path in the executable setting.
 
 ## Documentation
 
-The documentation is written in Japanese. See the [repository](https://github.com/OmojiP/shaderlyn).
+Documentation is available in [English](https://github.com/OmojiP/shaderlyn/blob/main/README.en.md) and [Japanese](https://github.com/OmojiP/shaderlyn/blob/main/README.md). See the [repository](https://github.com/OmojiP/shaderlyn).
 
 ## Privacy
 

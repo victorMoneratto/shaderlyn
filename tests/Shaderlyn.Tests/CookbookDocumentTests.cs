@@ -19,8 +19,11 @@ namespace Shaderlyn.Tests;
 /// </remarks>
 public sealed partial class CookbookDocumentTests
 {
-    private static string DocumentPath
-        => Path.Combine(AppContext.BaseDirectory, "docs", "custom-rules", "cookbook.md");
+    public static TheoryData<string> DocumentPaths =>
+    [
+        Path.Combine(AppContext.BaseDirectory, "docs", "custom-rules", "cookbook.md"),
+        Path.Combine(AppContext.BaseDirectory, "docs", "en", "custom-rules", "cookbook.md"),
+    ];
 
     /// <summary>ドキュメントのコードが前提にしている <c>using</c>。</summary>
     /// <remarks>ドキュメントは読みやすさのために <c>using</c> を省いている。書き写す人が足すものをここに並べる。</remarks>
@@ -70,10 +73,11 @@ public sealed partial class CookbookDocumentTests
         }
         """;
 
-    [Fact]
-    public void 実例集のコードは今のAPIでコンパイルできる()
+    [Theory]
+    [MemberData(nameof(DocumentPaths))]
+    public void 実例集のコードは今のAPIでコンパイルできる(string documentPath)
     {
-        List<(int Line, string Code)> blocks = [.. ReadCSharpBlocks(File.ReadAllText(DocumentPath))];
+        List<(int Line, string Code)> blocks = [.. ReadCSharpBlocks(File.ReadAllText(documentPath))];
 
         Assert.NotEmpty(blocks);
 
@@ -82,7 +86,7 @@ public sealed partial class CookbookDocumentTests
         for (int i = 0; i < blocks.Count; i++)
         {
             (int line, string code) = blocks[i];
-            trees.Add(CSharpSyntaxTree.ParseText(Wrap(i, code), path: $"cookbook.md:{line}"));
+            trees.Add(CSharpSyntaxTree.ParseText(Wrap(i, code, blocks.Count), path: $"{documentPath}:{line}"));
         }
 
         CSharpCompilation compilation = CSharpCompilation.Create(
@@ -142,7 +146,7 @@ public sealed partial class CookbookDocumentTests
     /// 文だけのブロック (自作ルール入りの CLI の <c>Program.cs</c> に書く部分) は、メソッドの本体として包む。
     /// </para>
     /// </remarks>
-    private static string Wrap(int index, string code)
+    private static string Wrap(int index, string code, int blockCount)
     {
         bool declaresType = TypeDeclaration().IsMatch(code);
         string body = declaresType
@@ -157,14 +161,13 @@ public sealed partial class CookbookDocumentTests
                 }
                 """;
 
-        return $"{Usings}\n{AllNamespaces()}\nnamespace Shaderlyn.CookbookDocument.Block{index};\n\n{body}";
+        return $"{Usings}\n{AllNamespaces(blockCount)}\nnamespace Shaderlyn.CookbookDocument.Block{index};\n\n{body}";
     }
 
     /// <summary>すべてのブロックの名前空間を見えるようにする <c>using</c>。</summary>
     /// <returns>並べた <c>using</c>。</returns>
-    private static string AllNamespaces()
+    private static string AllNamespaces(int count)
     {
-        int count = ReadCSharpBlocks(File.ReadAllText(DocumentPath)).Count();
         return string.Join("\n", Enumerable.Range(0, count).Select(i => $"using Shaderlyn.CookbookDocument.Block{i};"));
     }
 

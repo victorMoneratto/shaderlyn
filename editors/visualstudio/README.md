@@ -10,7 +10,7 @@ For GLSL, Godot, Slang and WGSL, it reports the same errors as each language's c
 | --- | --- | --- |
 | Unity ShaderLab and HLSL | `.shader` `.hlsl` `.cginc` `.hlslinc` `.compute` | Not needed (open the Unity project root) |
 | Unreal Engine | `.usf` `.ush` | Not needed (the engine and project are found from the opened file) |
-| HLSL compiled directly with DXC | `.hlsl` `.hlsli` | Select the environment in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/environments.md)) |
+| HLSL compiled directly with DXC | `.hlsl` `.hlsli` | Select the environment in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/environments.md)) |
 | GLSL | `.vert` `.frag` `.comp` `.geom` `.tesc` `.tese` `.task` `.rgen` `.rint` `.rahit` `.rchit` `.rmiss` `.rcall` `.glsl` | Not needed |
 | Godot | `.gdshader` `.gdshaderinc` | Not needed (the renderer is read from `project.godot`) |
 | Slang | `.slang` | Not needed (`import`ed modules and the standard library are used) |
@@ -54,30 +54,30 @@ Where the Marketplace is not available, download `shaderlyn-visualstudio.vsix` f
 
 - For a Unity project, open the project root (the folder that contains `Assets` and `ProjectSettings`) with **File > Open > Folder**. Package headers are resolved automatically
 - Unreal Engine `.usf` and `.ush` files are analyzed as Unreal Engine without any configuration. The engine and project locations are found from the opened file (a file inside the engine, or a `.uproject` in the workspace). If they are not found, set `unreal: engine` / `unreal: project` in `.shaderlyn.yaml`
-- For other environments (plain HLSL and so on), set `environment` in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/environments.md))
+- For other environments (plain HLSL and so on), set `environment` in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/environments.md))
 
 ## Settings
 
-Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used.
+Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used.
 
-Extension settings are under **Tools > Options > Shaderlyn > 全般** (General). The settings page is in Japanese.
-In Visual Studio 2026, selecting **Shaderlyn** in the settings shows that the settings have not been migrated yet. Open the classic Options dialog from the **全般** link below it.
+Extension settings are under **Tools > Options > Shaderlyn > General**.
+In Visual Studio 2026, selecting **Shaderlyn** in the settings shows that the settings have not been migrated yet. Open the classic Options dialog from the **General** link below it.
 
 | Setting | Description | Default |
 | --- | --- | --- |
-| 言語サーバー > 実行ファイル (Language server > Executable) | The language server (`shaderlyn-lsp.exe`) to start. When empty, the bundled one is used. Changing it restarts the language server | Empty |
+| Language server > Executable | The language server (`shaderlyn-lsp.exe`) to start. When empty, the bundled one is used. Changing it restarts the language server | Empty |
 
 If the specified executable does not exist, a message says so and the bundled one is used.
 
 ## Using custom rules
 
 The bundled language server runs only the built-in rules.
-To see diagnostics from your own rules in the editor, build a language server that includes them ([writing custom rules, 5-1](https://github.com/OmojiP/shaderlyn/blob/main/docs/custom-rules/tutorial.md#5-1-エディタでも働かせる))
+To see diagnostics from your own rules in the editor, build a language server that includes them ([writing custom rules, 5-1](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/custom-rules/tutorial.md#5-1-run-custom-rules-in-editors))
 and set its path in the executable setting.
 
 ## Documentation
 
-The documentation is written in Japanese. See the [repository](https://github.com/OmojiP/shaderlyn).
+Documentation is available in [English](https://github.com/OmojiP/shaderlyn/blob/main/README.en.md) and [Japanese](https://github.com/OmojiP/shaderlyn/blob/main/README.md). See the [repository](https://github.com/OmojiP/shaderlyn).
 
 ## Privacy
 

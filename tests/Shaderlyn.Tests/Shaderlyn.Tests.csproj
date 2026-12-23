@@ -37,6 +37,7 @@
   -->
   <ItemGroup>
     <None Include="..\..\docs\rules\*.md" CopyToOutputDirectory="PreserveNewest" LinkBase="docs\rules" />
+    <None Include="..\..\docs\en\rules\*.md" CopyToOutputDirectory="PreserveNewest" LinkBase="docs\en\rules" />
   </ItemGroup>
 
   <!--
@@ -56,6 +57,8 @@
   <ItemGroup>
     <None Include="..\..\docs\custom-rules\api-reference.md" CopyToOutputDirectory="PreserveNewest" LinkBase="docs\custom-rules" />
     <None Include="..\..\docs\custom-rules\cookbook.md" CopyToOutputDirectory="PreserveNewest" LinkBase="docs\custom-rules" />
+    <None Include="..\..\docs\en\custom-rules\api-reference.md" CopyToOutputDirectory="PreserveNewest" LinkBase="docs\en\custom-rules" />
+    <None Include="..\..\docs\en\custom-rules\cookbook.md" CopyToOutputDirectory="PreserveNewest" LinkBase="docs\en\custom-rules" />
   </ItemGroup>
 
   <!-- NuGet で配るライブラリの公開 API の記録 (PublicApiTests)。 -->

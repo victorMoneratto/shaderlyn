@@ -10,7 +10,7 @@ For GLSL, Godot, Slang and WGSL, it reports the same errors as each language's c
 | --- | --- | --- |
 | Unity ShaderLab and HLSL | `.shader` `.hlsl` `.cginc` `.hlslinc` `.compute` | Not needed (open the Unity project root) |
 | Unreal Engine | `.usf` `.ush` | Not needed (the engine and project are found from the opened file) |
-| HLSL compiled directly with DXC | `.hlsl` `.hlsli` | Select the environment in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/environments.md)) |
+| HLSL compiled directly with DXC | `.hlsl` `.hlsli` | Select the environment in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/environments.md)) |
 | GLSL | `.vert` `.frag` `.comp` `.geom` `.tesc` `.tese` `.task` `.rgen` `.rint` `.rahit` `.rchit` `.rmiss` `.rcall` `.glsl` | Not needed |
 | Godot | `.gdshader` `.gdshaderinc` | Not needed (the renderer is read from `project.godot`) |
 | Slang | `.slang` | Not needed (`import`ed modules and the standard library are used) |
@@ -39,7 +39,9 @@ Analysis is split so that typing stays responsive.
 * **Diagnostics in included headers:** when you open or save a `.shader`, diagnostics in the shared `.hlsl` files it includes are shown in those files. They are checked in the context of the including file (names declared before the `#include`, and the symbol configuration). Headers of Unity and external packages (under `Library` and those bundled with the Unity Editor) are not reported
 * **Inactive regions:** `#if` / `#ifdef` blocks that are false in every configuration are dimmed. Branches enabled by a variant of `multi_compile` and similar symbols are not dimmed (you can select symbols to view one configuration). Branches decided by the platform or version (`SHADER_API_*`, `SHADER_STAGE_*`, `UNITY_VERSION` and so on), configurations whose headers cannot be resolved, and symbols beyond the expansion limit are not dimmed either, because they cannot be decided. The display is updated when a file is opened or saved, and when symbols are selected (settings: `shaderlyn.inactiveRegions.enabled` / `.opacity`)
 
-![A CF0411 diagnostic shown as a squiggle and in the Problems panel, with an inactive #if block dimmed](images/error_hide.png)
+![An HL0351 diagnostic shown as a squiggle and in the Problems panel, with an inactive #if block dimmed](images/error_hide.png)
+
+*Screenshot (Japanese UI): Problems panel shows `HL0351` ("Function 'NoReturn' has return type 'float', but does not return a value."), with the inactive `#if defined(NO_DEFINED)` block dimmed.*
 
 ### Hover
 
@@ -52,9 +54,15 @@ Hover over code to see types, struct layouts and how ShaderLab maps to HLSL.
 
 ![Hover on the property _BaseColor, showing its type and the HLSL declaration (a half4 in UnityPerMaterial)](images/property.png)
 
+*Screenshot (Japanese UI): Hover on `_BaseColor`: "Property type: `Color`" / "HLSL declaration: `half4 _BaseColor` (inside `UnityPerMaterial`)".*
+
 ![Hover on the variable b, showing its type and "exists only in this configuration: #if !_A && _B"](images/condition.png)
 
+*Screenshot (Japanese UI): Hover on `b`: "Type: `float` scalar" / "Exists only in this configuration: `#if !_A && _B`".*
+
 ![Hover on a value of the RenderType tag, listing the commonly used values](images/candidate.png)
+
+*Screenshot (Japanese UI): Hover on `"RenderType" = "Opaque"`: "Common values: Background, Grass, ..., Opaque, Overlay, Transparent, ..." / "Custom values can also be used for shader replacement."*
 
 ### Go to definition, references and completion
 
@@ -67,7 +75,11 @@ Hover over code to see types, struct layouts and how ShaderLab maps to HLSL.
 
 ![Listing the references of the parameter IN](images/f12.png)
 
+*Screenshot (Japanese UI): Peek References view showing "References (3)" for parameter `IN`.*
+
 ![Renaming the parameter IN](images/f2.png)
+
+*Screenshot (Japanese UI): Inline rename box on `IN`: "Enter to Rename, Ctrl+Enter to Preview".*
 
 ### Quick fixes
 
@@ -78,13 +90,19 @@ Fix a diagnostic in one step from the light bulb (`Ctrl+.` / `Cmd+.`).
 
 ![Fixing a typo with a quick fix](images/typo.gif)
 
+*Screenshot (Japanese UI): Quick Fix menu on `"Opaqeu"` showing "Change to `"Opaque"`" and "Suppress `SL1012` on this line".*
+
 ![Inserting a suppression comment with a quick fix](images/comment.gif)
+
+*Screenshot (Japanese UI): Quick Fix menu showing "Suppress `HL0351` on this line", inserting `// shaderlyn-disable-next-line HL0351`.*
 
 ### Inspect the analysis
 
-Run **Shaderlyn: 解析の中身を見る** (Inspect the analysis) from the Command Palette to see the syntax tree, tokens, the type of each expression and the macros in a separate tab. This helps find the cause of a diagnostic.
+Run **Shaderlyn: Inspect the analysis** from the Command Palette to see the syntax tree, tokens, the type of each expression and the macros in a separate tab. This helps find the cause of a diagnostic.
 
 ![Showing the syntax tree and inferred types with the inspect command](images/inspect.gif)
+
+*Screenshot (Japanese UI): Inspector tab "Analysis inspection: Shader.shader" (1 embedded block) showing tabs for "ShaderLab syntax tree", "HLSL 1", "uniform", "Expression types", "Macros", "Properties", "Tokens", "include", and "Diagnostics (3)", with "(macro expansion)" annotations.*
 
 ### Analyzing an HLSL file on its own
 
@@ -98,7 +116,7 @@ A `.compute` file is complete on its own, so they are reported there.
 
 **Checking code inside conditions:**
 If `_FOO` in `#ifdef _FOO` is not defined anywhere in the file, the code inside that branch is not analyzed.
-Check symbols with the button at the top right of the editor (or **Shaderlyn: 条件のシンボルを選ぶ** (Select condition symbols) from the Command Palette) to analyze the file again as if `#define _FOO 1` were written.
+Check symbols with the button at the top right of the editor (or **Shaderlyn: Select condition symbols** from the Command Palette) to analyze the file again as if `#define _FOO 1` were written.
 This is useful for files that are included and do not `#define` the symbol themselves.
 
 * The candidates are names that the file's `#if` / `#ifdef` refer to and that are defined neither by `#define` nor in an included header
@@ -107,17 +125,19 @@ This is useful for files that are included and do not `#define` the symbol thems
 
 ![Selecting condition symbols from the button at the top right and analyzing the branches again](images/select-symbol.gif)
 
+*Screenshot (Japanese UI): Quick Pick dialog "Select condition symbols" ("Select symbols to dim regions that are inactive in that configuration") selecting `NO_DEFINED` under "Undefined symbols (analyzed as `#define`)".*
+
 ### Viewing one symbol configuration
 
 This works in `.shader` files and HLSL files.
 
-Branches separated by the symbols of `#pragma multi_compile` / `#pragma shader_feature` are enabled in some configuration, so they are normally not dimmed. Check symbols with the same button (**Shaderlyn: 条件のシンボルを選ぶ**) and confirm, and the branches that are inactive in the configuration with only those symbols enabled are dimmed.
+Branches separated by the symbols of `#pragma multi_compile` / `#pragma shader_feature` are enabled in some configuration, so they are normally not dimmed. Check symbols with the same button (**Shaderlyn: Select condition symbols**) and confirm, and the branches that are inactive in the configuration with only those symbols enabled are dimmed.
 
 * Symbols that are not checked are treated as disabled. Selecting `_A` in `multi_compile _ _A _B` dims the inside of `#ifdef _B` and the `#else` side of `#ifdef _A`
 * Symbols on the same `#pragma` line cannot be enabled together. Checking one clears the other checks on that line
 * On a line without `_` (`multi_compile _A _B`), one symbol is always enabled. The line cannot be empty, and clearing the last one restores it
-* To view the configuration with no symbol enabled, clear **すべての構成を合わせて表示** (Combine all configurations) and confirm. A line without `_` still gets one symbol
-* To go back to the original display, check **すべての構成を合わせて表示**, clear every symbol and confirm
+* To view the configuration with no symbol enabled, clear **Combine all configurations** and confirm. A line without `_` still gets one symbol
+* To go back to the original display, check **Combine all configurations**, clear every symbol and confirm
 * Only the dimmed regions change. Diagnostics are still the result of checking every symbol variant
 * Branches decided by the platform (`SHADER_API_*` and so on) and configurations whose headers cannot be resolved are not dimmed even when a configuration is selected
 
@@ -125,6 +145,8 @@ In the plain HLSL and Unreal environments, the symbols declared in `symbols:` of
 Symbols with values (`QUALITY: [0, 1, 2]` and so on) are listed as `QUALITY = 0` / `QUALITY = 1` / `QUALITY = 2`, and you select one value.
 
 ![Selecting symbols and dimming the branches that are inactive in that configuration](images/select-symbol.gif)
+
+*Screenshot (Japanese UI): Quick Pick dialog "Select condition symbols" ("Select symbols to dim regions that are inactive in that configuration") selecting `NO_DEFINED` under "Undefined symbols (analyzed as `#define`)".*
 
 ---
 
@@ -160,11 +182,11 @@ VS Code refuses a vsix for a different platform.
 
 * For a Unity project, open the project root (the folder that contains `Assets` and `ProjectSettings`) in VS Code. Package references are resolved automatically
 * Unreal Engine `.usf` and `.ush` files are analyzed as Unreal Engine without any configuration. The engine and project locations are found from the opened file (a file inside the engine, or a `.uproject` in the workspace). If they are not found, set `unreal: engine` / `unreal: project` in `.shaderlyn.yaml`
-* For other environments (plain HLSL and so on), set `environment` in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/environments.md)). Templates to try are in [samples/environments](https://github.com/OmojiP/shaderlyn/tree/main/samples/environments)
+* For other environments (plain HLSL and so on), set `environment` in `.shaderlyn.yaml` ([environments](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/environments.md)). Templates to try are in [samples/environments](https://github.com/OmojiP/shaderlyn/tree/main/samples/environments)
 
 ## Settings
 
-Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used, and changes take effect from the next analysis.
+Rule severities and disabling rules are configured in `.shaderlyn.yaml` ([configuration](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/configuration.md)). The nearest `.shaderlyn.yaml` above the opened file is used, and changes take effect from the next analysis.
 
 Extension settings (`settings.json`):
 
@@ -179,7 +201,7 @@ Extension settings (`settings.json`):
 
 The bundled language server runs only the built-in rules. To see diagnostics from your own rules in the editor, build a language server that includes them and point `shaderlyn.serverPath` to it.
 
-How to build the server (project, `Program.cs`, publish) is described in [writing custom rules, 5-1](https://github.com/OmojiP/shaderlyn/blob/main/docs/custom-rules/tutorial.md#5-1-エディタでも働かせる). This section describes how to use the built server from VS Code.
+How to build the server (project, `Program.cs`, publish) is described in [writing custom rules, 5-1](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/custom-rules/tutorial.md#5-1-run-custom-rules-in-editors). This section describes how to use the built server from VS Code.
 
 ### 1. Point VS Code to the server
 
@@ -208,8 +230,8 @@ After reloading, open and save a `.shader` and check that your rules report diag
 
 ### Troubleshooting
 
-Causes and fixes for each symptom are in [troubleshooting, VS Code extension](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/troubleshooting.md#vs-code-拡張).
-If a rule itself reports nothing, see [custom rules](https://github.com/OmojiP/shaderlyn/blob/main/docs/guide/troubleshooting.md#自作ルール) on the same page.
+Causes and fixes for each symptom are in [troubleshooting, VS Code extension](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/troubleshooting.md#vs-code-extension).
+If a rule itself reports nothing, see [custom rules](https://github.com/OmojiP/shaderlyn/blob/main/docs/en/guide/troubleshooting.md#custom-rules) on the same page.
 
 ## Other shader extensions
 
@@ -217,7 +239,7 @@ This extension **does not register its own languages** for `.shader` or `.hlsl` 
 
 ## Documentation
 
-The documentation is written in Japanese. See the [repository](https://github.com/OmojiP/shaderlyn).
+Documentation is available in [English](https://github.com/OmojiP/shaderlyn/blob/main/README.en.md) and [Japanese](https://github.com/OmojiP/shaderlyn/blob/main/README.md). See the [repository](https://github.com/OmojiP/shaderlyn).
 
 ## Privacy
 

@@ -1,5 +1,7 @@
 # 貢献の手引き
 
+日本語 | [English](CONTRIBUTING.en.md)
+
 Shaderlyn への不具合の報告・提案・プルリクエストを歓迎します。
 
 ## 報告する

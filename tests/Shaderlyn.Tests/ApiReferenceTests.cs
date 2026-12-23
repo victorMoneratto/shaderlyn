@@ -19,9 +19,12 @@ namespace Shaderlyn.Tests;
 /// </remarks>
 public sealed partial class ApiReferenceTests
 {
-    /// <summary>リファレンスの場所。</summary>
-    private static string ReferencePath
-        => Path.Combine(AppContext.BaseDirectory, "docs", "custom-rules", "api-reference.md");
+    /// <summary>リファレンスの場所（日本語・英語）。</summary>
+    public static TheoryData<string> ReferencePaths =>
+    [
+        Path.Combine(AppContext.BaseDirectory, "docs", "custom-rules", "api-reference.md"),
+        Path.Combine(AppContext.BaseDirectory, "docs", "en", "custom-rules", "api-reference.md"),
+    ];
 
     /// <summary>ドキュメントに書かれている型名を拾う正規表現。</summary>
     /// <returns>照合に使う正規表現。</returns>
@@ -81,10 +84,11 @@ public sealed partial class ApiReferenceTests
         return names;
     }
 
-    [Fact]
-    public void すべてのノード型がリファレンスに載っている()
+    [Theory]
+    [MemberData(nameof(ReferencePaths))]
+    public void すべてのノード型がリファレンスに載っている(string referencePath)
     {
-        string document = File.ReadAllText(ReferencePath);
+        string document = File.ReadAllText(referencePath);
 
         List<string> missing =
         [
@@ -96,15 +100,16 @@ public sealed partial class ApiReferenceTests
 
         Assert.True(
             missing.Count == 0,
-            $"次のノード型が docs/custom-rules/api-reference.md にありません "
+            $"次のノード型が {referencePath} にありません "
             + $"({missing.Count} 件):{Environment.NewLine}"
             + string.Join(Environment.NewLine, missing));
     }
 
-    [Fact]
-    public void リファレンスに実在しない型が書かれていない()
+    [Theory]
+    [MemberData(nameof(ReferencePaths))]
+    public void リファレンスに実在しない型が書かれていない(string referencePath)
     {
-        string document = File.ReadAllText(ReferencePath);
+        string document = File.ReadAllText(referencePath);
         HashSet<string> existing = AllPublicTypeNames();
 
         List<string> unknown =
