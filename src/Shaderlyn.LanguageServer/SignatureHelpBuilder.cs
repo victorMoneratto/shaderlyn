@@ -189,7 +189,7 @@ internal static class SignatureHelpBuilder
 
         // 条件で形が変わる関数では、どちらを見ているのかが分からないと書きようがない。
         return new SignatureInfo(
-            condition.IsAlways ? label : $"{label}  —  #if {condition} のとき",
+            condition.IsAlways ? label : SR.FormatSignatureHelp_ConditionalLabel(label, condition),
             parameters);
     }
 

@@ -8,8 +8,8 @@ internal static partial class AnalysisInspector
         const tabs = [];
 
         tabs.push({
-          label: "ShaderLab 構文木",
-          build: () => treeView([DATA.shaderLab], "構文木がありません。"),
+          label: UI.tabShaderLabTree,
+          build: () => treeView([DATA.shaderLab], UI.emptySyntaxTree),
         });
 
         DATA.programs.forEach((program, index) => {
@@ -17,21 +17,15 @@ internal static partial class AnalysisInspector
             label: "HLSL " + (index + 1),
             build: () => {
               const box = document.createElement("div");
-              box.append(note(program.label + " — このファイルに書かれた宣言のみを表示しています。" +
-                              "include したヘッダの中身は含みません。"));
-              box.append(note("「マクロ展開」と付いたノードは、展開の結果として現れたものです。" +
-                              "位置は展開元のマクロを呼び出した場所を指すため、同じ行が重なって表示されます。" +
-                              "「本体」が付いているものは、このファイル自身が書いたマクロから来たもので、" +
-                              "その行が報告の位置になります。"));
+              box.append(note(fmt(UI.programDeclarationsNote, program.label)));
+              box.append(note(UI.macroExpansionNote));
               if (program.hoistedUnits) {
-                box.append(note("条件で中身が変わるマクロを使用する文や、文の途中で分かれる #if を含む文を " + program.hoistedUnits +
-                                " か所で定義・分岐ごとに複製し、それぞれに条件を付けています。" +
-                                "同じ位置に複数の形が並ぶのはこのためです。"));
+                box.append(note(fmt(UI.hoistedNote, program.hoistedUnits)));
               }
               if (program.truncated) {
-                box.append(note("ノード数の上限に達したため、途中で打ち切っています。"));
+                box.append(note(UI.truncatedNote));
               }
-              box.append(treeView(program.declarations, "このブロックに宣言はありません。"));
+              box.append(treeView(program.declarations, UI.emptyDeclarations));
               return box;
             },
           });
@@ -41,13 +35,10 @@ internal static partial class AnalysisInspector
         // 展開は解析を遅くし、上限に届けば CF0102 になる。書き方で避けられることが多いが、
         // 原因の #if が見えなければ直しようがない。
         tabs.push({
-          label: "シンボルの扱い",
+          label: UI.tabSymbols,
           build: () => {
             const box = document.createElement("div");
-            box.append(note("#pragma で宣言したシンボルごとに、#if の両方の分岐を 1 本の木に並べたか (方法 A)、" +
-                            "そのシンボルを有効にした構成を別に展開したか (方法 B) を示します。" +
-                            "方法 B は解析を遅くし、上限 (--max-symbol-variants) に届くと CF0102 になります。" +
-                            "理由の行を選ぶと、原因の #if をソースで示します。"));
+            box.append(note(UI.symbolsNote));
 
             DATA.programs.forEach(program => {
               if (!program.symbols) { return; }
@@ -70,20 +61,20 @@ internal static partial class AnalysisInspector
                 }));
               });
 
-              box.append(tableView(["シンボル", "扱い", "並べなかった理由", "位置"], rows,
-                                   "宣言されたシンボルはありません。"));
+              box.append(tableView([UI.colSymbol, UI.colHandling, UI.colDeclineReason, UI.colLocation], rows,
+                                   UI.emptySymbols));
 
               if (program.configurations.length) {
-                box.append(note("展開した構成: " + program.configurations.join(" / ") +
-                                " (A+B は同時に有効にした組、{A,B} は互いに関係しないシンボルを 1 回にまとめた展開)"));
+                box.append(note(UI.expandedConfigsPrefix + program.configurations.join(" / ") +
+                                UI.expandedConfigsLegend));
               }
             });
 
             if (DATA.unexploredCombinations.length) {
               const heading = document.createElement("h3");
-              heading.textContent = "上限で展開しなかった組 (CF0102)";
+              heading.textContent = UI.unexploredHeading;
               box.append(heading);
-              box.append(tableView(["組", "位置"],
+              box.append(tableView([UI.colCombination, UI.colLocation],
                 DATA.unexploredCombinations.map(c => ({ start: c.start, length: c.length, cells: [c.label, c.where] })),
                 ""));
             }
@@ -104,59 +95,56 @@ internal static partial class AnalysisInspector
               }));
             });
             const box = document.createElement("div");
-            box.append(note("このファイルに書かれた宣言のみを表示しています。"));
-            box.append(tableView(["名前", "型", "定数バッファ", "ブロック"], rows, "uniform はありません。"));
+            box.append(note(UI.uniformsNote));
+            box.append(tableView([UI.colName, UI.colType, UI.colConstantBuffer, UI.colBlock], rows, UI.emptyUniforms));
             return box;
           },
         });
 
         tabs.push({
-          label: "式の型",
+          label: UI.tabExpressionTypes,
           build: () => {
             const box = document.createElement("div");
-            box.append(note("ルールが「この式は何型か」をどう判定したかです。" +
-                            "型が空欄の式は判定できておらず、型を根拠にするルールは何も報告しません。"));
+            box.append(note(UI.expressionsNote));
 
             const known = DATA.expressions.filter(e => e.type).length;
-            box.append(note("判定できた式: " + known + " / " + DATA.expressions.length));
+            box.append(note(fmt(UI.resolvedExpressionsCount, known, DATA.expressions.length)));
 
             box.append(tableView(
-              ["式", "型", "構文", "位置"],
+              [UI.colExpression, UI.colType, UI.colSyntax, UI.colLocation],
               DATA.expressions.map(e => ({
                 start: e.start,
                 length: e.length,
                 cells: [
                   { html: "<code>" + esc(e.text) + "</code>" },
                   e.type ? { html: "<b>" + esc(e.type) + "</b>" } : "—",
-                  e.kind + (e.expanded ? " (マクロ展開)" : ""),
+                  e.kind + (e.expanded ? UI.macroExpandedTag : ""),
                   e.line,
                 ],
               })),
-              "式がありません。"));
+              UI.emptyExpressions));
 
             return box;
           },
         });
 
         tabs.push({
-          label: "マクロ",
+          label: UI.tabMacros,
           build: () => {
             const box = document.createElement("div");
-            box.append(note("展開の時点で定義されていたマクロです。" +
-                            "呼び出しをトークン列から探すか構文木から探すかは、" +
-                            "名前が関数形式マクロとして定義されているかで決まります。"));
+            box.append(note(UI.macrosNote));
             box.append(tableView(
-              ["名前", "形式", "本体"],
+              [UI.colName, UI.colForm, UI.colBody],
               DATA.macros.map(m => ({
                 start: 0,
                 length: 0,
                 cells: [
                   m.name,
-                  m.isFunctionLike ? "関数形式 (" + m.parameters + ")" : "オブジェクト形式",
+                  m.isFunctionLike ? fmt(UI.macroFunctionLike, m.parameters) : UI.macroObjectLike,
                   { html: "<code>" + esc(m.body.length > 120 ? m.body.slice(0, 120) + "…" : m.body) + "</code>" },
                 ],
               })),
-              "マクロはありません。"));
+              UI.emptyMacros));
             return box;
           },
         });
@@ -164,25 +152,24 @@ internal static partial class AnalysisInspector
         tabs.push({
           label: "Properties",
           build: () => tableView(
-            ["名前", "種類"],
+            [UI.colName, UI.colKind],
             DATA.properties.map(p => ({ start: p.start, length: p.length, cells: [p.name, p.kind] })),
-            "Properties はありません。"),
+            UI.emptyProperties),
         });
 
         tabs.push({
-          label: "トークン",
+          label: UI.tabTokens,
           build: () => {
             const box = document.createElement("div");
-            box.append(note("マクロ展開前のトークンです。" +
-                            "「この識別子は使用しない」という形のルールはこれを見て判断します。"));
+            box.append(note(UI.tokensNote));
             box.append(tableView(
-              ["種別", "文字列", "位置"],
+              [UI.colTokenKind, UI.colText, UI.colLocation],
               DATA.tokens.map(t => ({
                 start: t.start,
                 length: t.length,
                 cells: [t.kind, { html: "<code>" + esc(t.text) + "</code>" }, t.line],
               })),
-              "トークンがありません。"));
+              UI.emptyTokens));
             return box;
           },
         });
@@ -192,24 +179,24 @@ internal static partial class AnalysisInspector
           build: () => {
             const box = document.createElement("div");
             box.append(note(DATA.hasCompleteDependencies
-              ? "依存関係はすべて解決できています。"
-              : "解決できていない依存関係があります。この状態では一部の検査を見送ります (CF0101)。"));
+              ? UI.includesCompleteNote
+              : UI.includesIncompleteNote));
 
             const rows = DATA.resolvedIncludes.map(path => ({
               start: 0,
               length: 0,
-              cells: [DATA.unresolvedIncludes.includes(path) ? "未解決" : "解決", path],
+              cells: [DATA.unresolvedIncludes.includes(path) ? UI.includeUnresolved : UI.includeResolved, path],
             }));
 
-            box.append(tableView(["状態", "パス"], rows, "include はありません。"));
+            box.append(tableView([UI.colStatus, UI.colPath], rows, UI.emptyIncludes));
             return box;
           },
         });
 
         tabs.push({
-          label: "診断 (" + DATA.diagnostics.length + ")",
+          label: fmt(UI.tabDiagnostics, DATA.diagnostics.length),
           build: () => tableView(
-            ["ID", "重要度", "位置", "メッセージ"],
+            ["ID", UI.colSeverity, UI.colLocation, UI.colMessage],
             DATA.diagnostics.map(d => ({
               start: d.start,
               length: d.length,
@@ -220,7 +207,7 @@ internal static partial class AnalysisInspector
                 d.message,
               ],
             })),
-            "指摘はありません。"),
+            UI.emptyDiagnostics),
         });
 
         function showTab(index) {
@@ -235,7 +222,7 @@ internal static partial class AnalysisInspector
           document.getElementById("title").textContent =
             DATA.shaderName || DATA.filePath.split(/[\/]/).pop();
           document.getElementById("meta").textContent =
-            DATA.filePath + " / " + DATA.profile + " / 埋め込みブロック " + DATA.programs.length + " 件";
+            fmt(UI.metaLine, DATA.filePath, DATA.profile, DATA.programs.length);
 
           const bar = document.getElementById("tabs");
           tabs.forEach((tab, index) => {

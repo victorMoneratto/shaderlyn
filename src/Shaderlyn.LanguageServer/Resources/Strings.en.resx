@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- AnalysisSession -->
+  <data name="EnvironmentDoesNotCreateHlslSemanticModel" xml:space="preserve">
+    <value>Environment '{0}' does not build an HLSL semantic model.</value>
+  </data>
+  <data name="FailedToParseArguments" xml:space="preserve">
+    <value>Failed to parse arguments.</value>
+  </data>
+
+  <!-- CodeActionBuilder -->
+  <data name="SuppressDiagnosticOnLine" xml:space="preserve">
+    <value>Suppress {0} on this line</value>
+  </data>
+
+  <!-- CompletionBuilder -->
+  <data name="CompletionDetail_ShaderType" xml:space="preserve">
+    <value>Shader type</value>
+  </data>
+  <data name="CompletionDetail_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="CompletionDetail_Repeat" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="CompletionDetail_Hint" xml:space="preserve">
+    <value>Hint</value>
+  </data>
+  <data name="CompletionDetail_FieldConditional" xml:space="preserve">
+    <value>{0} - only when #if {1}</value>
+  </data>
+  <data name="CompletionDetail_MemberConditional" xml:space="preserve">
+    <value>{0} - in variant {1}</value>
+  </data>
+  <data name="CompletionDetail_Component" xml:space="preserve">
+    <value>Component</value>
+  </data>
+  <data name="CompletionDetail_BuiltInFunction" xml:space="preserve">
+    <value>Built-in function</value>
+  </data>
+  <data name="CompletionDetail_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="CompletionDetail_BuiltInValue" xml:space="preserve">
+    <value>{0} (built-in value)</value>
+  </data>
+  <data name="CompletionDetail_BuiltInVariableWithType" xml:space="preserve">
+    <value>{0} (built-in variable)</value>
+  </data>
+  <data name="CompletionDetail_StencilMode" xml:space="preserve">
+    <value>Stencil mode</value>
+  </data>
+  <data name="CompletionDetail_RenderMode" xml:space="preserve">
+    <value>Render mode</value>
+  </data>
+  <data name="BuiltInConstant" xml:space="preserve">
+    <value>Built-in constant</value>
+  </data>
+  <data name="BuiltInVariableReadOnly" xml:space="preserve">
+    <value>Built-in variable, read-only</value>
+  </data>
+  <data name="BuiltInVariable" xml:space="preserve">
+    <value>Built-in variable</value>
+  </data>
+  <data name="CompletionDetail_Parameter" xml:space="preserve">
+    <value>{0} (parameter)</value>
+  </data>
+
+  <!-- CompletionDirectives -->
+  <data name="Directive_Define" xml:space="preserve">
+    <value>Define a macro.</value>
+  </data>
+  <data name="Directive_Undef" xml:space="preserve">
+    <value>Undefine a macro.</value>
+  </data>
+  <data name="Directive_Include" xml:space="preserve">
+    <value>Include a file.</value>
+  </data>
+  <data name="Directive_If" xml:space="preserve">
+    <value>Use the following code only when the condition holds.</value>
+  </data>
+  <data name="Directive_Ifdef" xml:space="preserve">
+    <value>Use the following code only when the macro or symbol is defined.</value>
+  </data>
+  <data name="Directive_Ifndef" xml:space="preserve">
+    <value>Use the following code only when the macro or symbol is not defined.</value>
+  </data>
+  <data name="Directive_Elif" xml:space="preserve">
+    <value>Use when the previous condition does not hold and this condition holds.</value>
+  </data>
+  <data name="Directive_Else" xml:space="preserve">
+    <value>Use when none of the previous conditions hold.</value>
+  </data>
+  <data name="Directive_Endif" xml:space="preserve">
+    <value>Close #if / #ifdef / #ifndef.</value>
+  </data>
+  <data name="Directive_Pragma" xml:space="preserve">
+    <value>Directives for the compiler and Unity (entry points, symbol declarations, etc.).</value>
+  </data>
+  <data name="Directive_PragmaGlsl" xml:space="preserve">
+    <value>Directives for the compiler (such as #pragma optimize(off)).</value>
+  </data>
+  <data name="Directive_Error" xml:space="preserve">
+    <value>Fail compilation if this line is reached.</value>
+  </data>
+  <data name="Directive_Line" xml:space="preserve">
+    <value>Override the line number and file name for subsequent lines.</value>
+  </data>
+  <data name="Directive_Version" xml:space="preserve">
+    <value>GLSL version and profile (such as 450 or 310 es). Must appear at the start of the file.</value>
+  </data>
+  <data name="Directive_Extension" xml:space="preserve">
+    <value>Use an extension (#extension GL_EXT_... : require / enable).</value>
+  </data>
+  <data name="CompletionDetail_Directive" xml:space="preserve">
+    <value>Directive</value>
+  </data>
+  <data name="CompletionDetail_Operator" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="Directive_DefinedOperator" xml:space="preserve">
+    <value>Evaluates to 1 if the name is defined, or 0 otherwise.</value>
+  </data>
+  <data name="CompletionDetail_ShaderSymbol" xml:space="preserve">
+    <value>Shader symbol</value>
+  </data>
+  <data name="CompletionDetail_ConditionReferencedName" xml:space="preserve">
+    <value>Name referenced in condition</value>
+  </data>
+  <data name="CompletionDetail_Macro" xml:space="preserve">
+    <value>Macro</value>
+  </data>
+
+  <!-- DocumentModel -->
+  <data name="ModelSuperseded" xml:space="preserve">
+    <value>Superseded by a newer model version.</value>
+  </data>
+
+  <!-- HoverBuilder -->
+  <data name="Hover_CodeVariesByVariant" xml:space="preserve">
+    <value>**Code at this location varies by variant.**</value>
+  </data>
+  <data name="Hover_ConditionDefault" xml:space="preserve">
+    <value>**Default**</value>
+  </data>
+  <data name="Hover_ConditionUntracked" xml:space="preserve">
+    <value>**Variant with untracked condition**</value>
+  </data>
+  <data name="Hover_ConditionWhen" xml:space="preserve">
+    <value>When **`#if {0}`**</value>
+  </data>
+  <data name="Hover_IfdefConditionUntracked" xml:space="preserve">
+    <value>The `#ifdef` condition at this location could not be tracked.</value>
+  </data>
+  <data name="Hover_ExistsOnlyInVariant" xml:space="preserve">
+    <value>Exists only in this variant: `#if {0}`</value>
+  </data>
+
+  <!-- HoverDescriptions -->
+  <data name="Hover_TypeScalar" xml:space="preserve">
+    <value>{0} scalar</value>
+  </data>
+  <data name="Hover_TypeVector" xml:space="preserve">
+    <value>{1}-component {0} vector</value>
+  </data>
+  <data name="Hover_TypeMatrix" xml:space="preserve">
+    <value>{1}x{2} {0} matrix</value>
+  </data>
+  <data name="Hover_TypeNumeric" xml:space="preserve">
+    <value>Numeric type</value>
+  </data>
+  <data name="Hover_TypeUnknown" xml:space="preserve">
+    <value>Type (struct or a type unknown to this tool)</value>
+  </data>
+  <data name="Hover_TypeSampler" xml:space="preserve">
+    <value>Sampler</value>
+  </data>
+  <data name="Hover_TypeBuffer" xml:space="preserve">
+    <value>Buffer</value>
+  </data>
+  <data name="Hover_TypeTexture" xml:space="preserve">
+    <value>Texture ({0})</value>
+  </data>
+  <data name="Hover_Constant" xml:space="preserve">
+    <value>constant</value>
+  </data>
+  <data name="Hover_GodotHints" xml:space="preserve">
+    <value> (hints: {0})</value>
+  </data>
+  <data name="Hover_UniformInBuffer" xml:space="preserve">
+    <value>uniform (inside `{0}`)</value>
+  </data>
+  <data name="Hover_UniformOutsideBuffer" xml:space="preserve">
+    <value>uniform (outside constant buffer)</value>
+  </data>
+  <data name="Hover_TypeLabel" xml:space="preserve">
+    <value>Type: {0}</value>
+  </data>
+  <data name="Hover_Parameter" xml:space="preserve">
+    <value>Parameter</value>
+  </data>
+  <data name="Hover_Function" xml:space="preserve">
+    <value>Function</value>
+  </data>
+  <data name="Hover_MaterialConstantBufferNote" xml:space="preserve">
+    <value>Constant buffer used by {0} for material values. Any uniform placed outside it disables the SRP Batcher.</value>
+  </data>
+  <data name="Hover_ConstantBufferSummary" xml:space="preserve">
+    <value>Constant buffer ({0} uniform(s))</value>
+  </data>
+  <data name="Hover_MoreOverloads" xml:space="preserve">
+    <value>{0} more overload(s) available.</value>
+  </data>
+  <data name="Hover_RequiresExtension" xml:space="preserve">
+    <value>Requires extension ({0}).</value>
+  </data>
+  <data name="Hover_UsedAsConstructor" xml:space="preserve">
+    <value>Used as a constructor here.</value>
+  </data>
+  <data name="Hover_MultipleFunctionOverloadsNote" xml:space="preserve">
+    <value>Multiple declarations share this name. If the argument count does not narrow them down, no return type is inferred.</value>
+  </data>
+  <data name="Hover_DeclaredFunction" xml:space="preserve">
+    <value>Declared function</value>
+  </data>
+  <data name="Hover_AritySingle" xml:space="preserve">
+    <value>1 argument</value>
+  </data>
+  <data name="Hover_ArityExact" xml:space="preserve">
+    <value>{0} arguments</value>
+  </data>
+  <data name="Hover_ArityRange" xml:space="preserve">
+    <value>{0}-{1} arguments</value>
+  </data>
+  <data name="Hover_DeclarationNotFound" xml:space="preserve">
+    <value>Declaration not found. An include file may be unresolved, or this may be defined as a macro.</value>
+  </data>
+  <data name="Hover_ExpressionType" xml:space="preserve">
+    <value>Type: **`{0}`**</value>
+  </data>
+  <data name="Hover_TypeCannotBeDetermined" xml:space="preserve">
+    <value>**Type cannot be determined.**&#10;&#10;Rules that depend on types will not report diagnostics for this expression.</value>
+  </data>
+  <data name="Hover_GlslBuiltInVariable" xml:space="preserve">
+    <value>Built-in variable ({0})</value>
+  </data>
+  <data name="Hover_GlslBuiltInVariableWithExtensions" xml:space="preserve">
+    <value>Built-in variable ({0}, requires {1})</value>
+  </data>
+  <data name="Hover_ListOrSeparator" xml:space="preserve">
+    <value> or </value>
+  </data>
+  <data name="Hover_ListAndSeparator" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="Hover_GodotAvailableEverywhere" xml:space="preserve">
+    <value>available everywhere</value>
+  </data>
+  <data name="Hover_GodotAvailableInAnyFunction" xml:space="preserve">
+    <value>available in any function</value>
+  </data>
+  <data name="Hover_GodotAvailableInStageFunction" xml:space="preserve">
+    <value>available in {0} function</value>
+  </data>
+  <data name="Hover_GodotHighEndFunction" xml:space="preserve">
+    <value>High-end function. Not available in the Compatibility renderer (available in Forward+ and Mobile).</value>
+  </data>
+  <data name="Hover_GodotStageOnlyFunctionSingle" xml:space="preserve">
+    <value>Available only inside the {0} function.</value>
+  </data>
+  <data name="Hover_GodotStageOnlyFunctionMultiple" xml:space="preserve">
+    <value>Available only inside the {0} functions.</value>
+  </data>
+  <data name="Hover_TypeSameAcrossVariants" xml:space="preserve">
+    <value>The declaration varies by variant, but the type is the same in all variants.</value>
+  </data>
+  <data name="Hover_TypeVariesByVariant" xml:space="preserve">
+    <value>**Type varies by variant.**</value>
+  </data>
+  <data name="Hover_TypeVariantDefault" xml:space="preserve">
+    <value>- Default: **`{0}`**</value>
+  </data>
+  <data name="Hover_TypeVariantCondition" xml:space="preserve">
+    <value>- When `{0}`: **`{1}`**</value>
+  </data>
+
+  <!-- HoverMacros -->
+  <data name="Hover_FunctionLikeMacro" xml:space="preserve">
+    <value>Function-like macro</value>
+  </data>
+  <data name="Hover_MacroExpansionVariesByVariant" xml:space="preserve">
+    <value>{0}. **Expansion at this location varies by variant.**</value>
+  </data>
+  <data name="Hover_MacroDefinitionVariesByVariant" xml:space="preserve">
+    <value>{0}. **Definition varies by variant.**</value>
+  </data>
+  <data name="Hover_MacroNotInExpandedCode" xml:space="preserve">
+    <value>{0}. The name does not appear in the expanded code.</value>
+  </data>
+  <data name="Hover_MacroWrittenUntracked" xml:space="preserve">
+    <value>{0}. The `#ifdef` condition leading to this definition could not be tracked. The name does not appear in the expanded code.</value>
+  </data>
+  <data name="Hover_MacroWrittenConditional" xml:space="preserve">
+    <value>{0}. Defined when `#if {1}`. The name does not appear in the expanded code.</value>
+  </data>
+  <data name="Hover_MacroOtherDefinitions" xml:space="preserve">
+    <value>Definitions with the same name:</value>
+  </data>
+  <data name="Hover_MacroDefUnconditional" xml:space="preserve">
+    <value>- Unconditional: `{0}`</value>
+  </data>
+  <data name="Hover_MacroDefUntracked" xml:space="preserve">
+    <value>- Variant with untracked condition: `{0}`</value>
+  </data>
+  <data name="Hover_MacroDefConditional" xml:space="preserve">
+    <value>- When `{0}`: `{1}`</value>
+  </data>
+  <data name="Hover_MacroExpansionUntracked" xml:space="preserve">
+    <value>- Variant with untracked condition: **`{0}`**</value>
+  </data>
+  <data name="Hover_MacroExpansionConditional" xml:space="preserve">
+    <value>- When `{0}`: **`{1}`**</value>
+  </data>
+  <data name="Hover_ValueSymbolHeader" xml:space="preserve">
+    <value>Value symbol. **Value varies by variant.**</value>
+  </data>
+  <data name="Hover_ValueSymbolDeclaredValues" xml:space="preserve">
+    <value>Declared values: {0} (this tree is expanded with {1})</value>
+  </data>
+  <data name="Hover_ValueSymbolValueSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+
+  <!-- HoverPragmas -->
+  <data name="Pragma_Vertex" xml:space="preserve">
+    <value>Specify the vertex shader entry point.</value>
+  </data>
+  <data name="Pragma_Fragment" xml:space="preserve">
+    <value>Specify the fragment (pixel) shader entry point.</value>
+  </data>
+  <data name="Pragma_Geometry" xml:space="preserve">
+    <value>Specify the geometry shader entry point. Requires `#pragma target 4.0` or higher.</value>
+  </data>
+  <data name="Pragma_Hull" xml:space="preserve">
+    <value>Specify the hull shader entry point. Used for tessellation; requires `#pragma target 4.6` or higher.</value>
+  </data>
+  <data name="Pragma_Domain" xml:space="preserve">
+    <value>Specify the domain shader entry point. Used for tessellation; requires `#pragma target 4.6` or higher.</value>
+  </data>
+  <data name="Pragma_Kernel" xml:space="preserve">
+    <value>Declare a compute shader kernel. Retrieve it by name in C# with `FindKernel` and run it with `Dispatch`. Macros listed after the name are defined only when compiling this kernel.</value>
+  </data>
+  <data name="Pragma_Surface" xml:space="preserve">
+    <value>Specify the surface shader function and lighting model. Built-in Render Pipeline only.</value>
+  </data>
+  <data name="Pragma_Target" xml:space="preserve">
+    <value>Specify the minimum shader model. GPUs that do not meet this level skip this SubShader.</value>
+  </data>
+  <data name="Pragma_Require" xml:space="preserve">
+    <value>Specify individual required GPU features (such as `geometry` or `compute`). GPUs that do not support them skip this SubShader. Values such as `int64`, `native16bit`, wave ops (`wavebasic`, etc.), and `barycentrics` switch the pass to DXC (HLSL 2018), making it unusable on DX11. `inlineraytracing` switches to DXC starting in Unity 6.4.</value>
+  </data>
+  <data name="Pragma_OnlyRenderers" xml:space="preserve">
+    <value>Compile only for the specified graphics APIs.</value>
+  </data>
+  <data name="Pragma_ExcludeRenderers" xml:space="preserve">
+    <value>Skip compilation for the specified graphics APIs.</value>
+  </data>
+  <data name="Pragma_SkipVariants" xml:space="preserve">
+    <value>Skip compiling variants that include the specified symbols.</value>
+  </data>
+  <data name="Pragma_InstancingOptions" xml:space="preserve">
+    <value>Configure GPU instancing behavior (such as `assumeuniformscaling` or `procedural:FunctionName`).</value>
+  </data>
+  <data name="Pragma_HardwareTierVariants" xml:space="preserve">
+    <value>Generate shader variants per graphics hardware tier.</value>
+  </data>
+  <data name="Pragma_EditorSyncCompilation" xml:space="preserve">
+    <value>Compile this shader synchronously in the Editor instead of asynchronously before use.</value>
+  </data>
+  <data name="Pragma_EnableD3d11DebugSymbols" xml:space="preserve">
+    <value>Compile with debug symbols for D3D11. Reduces optimization, so remove it after debugging.</value>
+  </data>
+  <data name="Pragma_UseDxc" xml:space="preserve">
+    <value>Compile with DXC (HLSL 2018). When APIs are listed, applies only to those APIs (`vulkan`, and `dx12` from 6.6; in 6.5 and earlier, DX12 uses `d3d11` and `d3d12` is ignored). In 6.5 and earlier, omitting APIs also switches DX11 to DXC, making it unusable on DX11. Ignored inside include files from Unity 2023.2 onward.</value>
+  </data>
+  <data name="Pragma_Once" xml:space="preserve">
+    <value>Include this file only once (DXC / FXC). Not supported in Unity (verified in 2022.3 / 6.3 / 6.6). Use `#ifndef` / `#define` / `#endif` include guards in Unity instead (UN0101).</value>
+  </data>
+  <data name="Pragma_NeverUseDxc" xml:space="preserve">
+    <value>Compile with FXC instead of DXC. In 6.5 and earlier, overrides `require` directives that need DXC; from 6.6 onward, `require` takes precedence. Overrides the 6.6 Shader Compiler Backend DXC setting.</value>
+  </data>
+  <data name="Pragma_MultiCompileFog" xml:space="preserve">
+    <value>Generate variants for each fog mode (`FOG_LINEAR` / `FOG_EXP` / `FOG_EXP2`). Unused fog mode variants are stripped during builds.</value>
+  </data>
+  <data name="Pragma_MultiCompileInstancing" xml:space="preserve">
+    <value>Generate GPU instancing variants (such as `INSTANCING_ON`). Used when Enable GPU Instancing is enabled on a material.</value>
+  </data>
+  <data name="Pragma_MultiCompileFwdbase" xml:space="preserve">
+    <value>Generate variants required for the Built-in ForwardBase pass (lightmaps, shadows, spherical harmonics, etc.).</value>
+  </data>
+  <data name="Pragma_MultiCompileFwdadd" xml:space="preserve">
+    <value>Generate variants required for the Built-in ForwardAdd pass (per light type). Does not include shadows for additional lights.</value>
+  </data>
+  <data name="Pragma_MultiCompileFwdaddFullshadows" xml:space="preserve">
+    <value>In addition to `multi_compile_fwdadd`, also generate variants required for additional light shadows.</value>
+  </data>
+  <data name="Pragma_MultiCompileShadowcaster" xml:space="preserve">
+    <value>Generate variants required for the ShadowCaster pass (such as point light shadows).</value>
+  </data>
+  <data name="Pragma_MultiCompilePrepassfinal" xml:space="preserve">
+    <value>Generate variants required for the Built-in Deferred pass and similar passes (lightmaps, GI, etc.).</value>
+  </data>
+  <data name="Pragma_MultiCompileParticles" xml:space="preserve">
+    <value>Generate variants for Built-in particles (such as soft particles).</value>
+  </data>
+  <data name="Pragma_ShaderFeature" xml:space="preserve">
+    <value>Include only symbol combinations used by materials as variants in builds. **Variants unused by any material are stripped from builds, so enabling them from scripts at runtime has no effect.**</value>
+  </data>
+  <data name="Pragma_MultiCompile" xml:space="preserve">
+    <value>Include all combinations of the listed symbols as variants in builds. Can be toggled at runtime, but variant count multiplies with each declaration.</value>
+  </data>
+  <data name="Pragma_DynamicBranch" xml:space="preserve">
+    <value>Branch on symbols at runtime with `if` instead of creating variants. Avoids adding variants, but incurs runtime branching cost.</value>
+  </data>
+  <data name="ShaderStage_Vertex" xml:space="preserve">
+    <value>vertex shader</value>
+  </data>
+  <data name="ShaderStage_Fragment" xml:space="preserve">
+    <value>fragment shader</value>
+  </data>
+  <data name="ShaderStage_Hull" xml:space="preserve">
+    <value>hull shader</value>
+  </data>
+  <data name="ShaderStage_Domain" xml:space="preserve">
+    <value>domain shader</value>
+  </data>
+  <data name="ShaderStage_Geometry" xml:space="preserve">
+    <value>geometry shader</value>
+  </data>
+  <data name="ShaderStage_Raytracing" xml:space="preserve">
+    <value>ray tracing shader</value>
+  </data>
+  <data name="ShaderStage_Surface" xml:space="preserve">
+    <value>surface shader</value>
+  </data>
+  <data name="Pragma_Unknown" xml:space="preserve">
+    <value>An undocumented `#pragma` in this tool. It may be specific to a Unity version or platform.</value>
+  </data>
+  <data name="Pragma_LocalSuffixNote" xml:space="preserve">
+    <value>`_local`: Local to this shader only. Does not count against the global keyword limit, but cannot be toggled with `Shader.EnableKeyword`.</value>
+  </data>
+  <data name="Pragma_StageSuffixNote" xml:space="preserve">
+    <value>`{0}`: Variants are generated only for the {1} stage and shared across other stages.</value>
+  </data>
+  <data name="PragmaArg_NoSymbolPlaceholder" xml:space="preserve">
+    <value>Placeholder representing the variant where none of the symbols are enabled.</value>
+  </data>
+  <data name="PragmaArg_DeclaredSymbol" xml:space="preserve">
+    <value>Shader symbol declared by `#pragma {0}`.</value>
+  </data>
+  <data name="PragmaArg_ComputeKernelFunction" xml:space="preserve">
+    <value>Function declared as a compute shader kernel.</value>
+  </data>
+  <data name="PragmaArg_ComputeKernelMacro" xml:space="preserve">
+    <value>Macro defined only when compiling this kernel.</value>
+  </data>
+  <data name="PragmaArg_SurfaceFunction" xml:space="preserve">
+    <value>Surface shader function.</value>
+  </data>
+  <data name="PragmaArg_SurfaceLightingModel" xml:space="preserve">
+    <value>Lighting model. Uses a function named `Lighting{0}`.</value>
+  </data>
+  <data name="PragmaArg_EntryPointFunction" xml:space="preserve">
+    <value>Function specified as the {0} entry point.</value>
+  </data>
+
+  <!-- HoverSemantics -->
+  <data name="Semantic_SvPosition" xml:space="preserve">
+    <value>Vertex shader output position (clip space) used by the rasterizer to determine screen position. When received as a fragment shader input, contains the pixel screen coordinates.</value>
+  </data>
+  <data name="Semantic_Position" xml:space="preserve">
+    <value>Vertex position in object space. Contains the raw mesh vertex coordinates.</value>
+  </data>
+  <data name="Semantic_Normal" xml:space="preserve">
+    <value>Vertex normal (object space).</value>
+  </data>
+  <data name="Semantic_Tangent" xml:space="preserve">
+    <value>Vertex tangent (object space). The w component stores the bitangent sign.</value>
+  </data>
+  <data name="Semantic_Texcoord" xml:space="preserve">
+    <value>UV coordinates. The index identifies the UV channel. Also used as a general-purpose interpolator between vertex and fragment stages.</value>
+  </data>
+  <data name="Semantic_Color" xml:space="preserve">
+    <value>Vertex color. When used as a fragment output, specifies the color written to the render target.</value>
+  </data>
+  <data name="Semantic_SvTarget" xml:space="preserve">
+    <value>Fragment shader output target. The index identifies the render target. **If omitted, the returned color will not be written to the screen.**</value>
+  </data>
+  <data name="Semantic_SvDepth" xml:space="preserve">
+    <value>Depth value written by the fragment shader. Modifying it disables early depth testing.</value>
+  </data>
+  <data name="Semantic_SvVertexId" xml:space="preserve">
+    <value>Vertex index. Used to compute positions in vertex-bufferless rendering.</value>
+  </data>
+  <data name="Semantic_SvInstanceId" xml:space="preserve">
+    <value>Instance index. Used to distinguish instances in GPU instancing.</value>
+  </data>
+  <data name="Semantic_SvPrimitiveId" xml:space="preserve">
+    <value>Primitive index (for example, triangle index).</value>
+  </data>
+  <data name="Semantic_SvIsFrontFace" xml:space="preserve">
+    <value>Whether the primitive is front-facing. Used to flip normals on back faces in double-sided rendering.</value>
+  </data>
+  <data name="Semantic_SvDispatchThreadId" xml:space="preserve">
+    <value>Compute shader global thread index (unique across the entire dispatch).</value>
+  </data>
+  <data name="Semantic_SvGroupThreadId" xml:space="preserve">
+    <value>Compute shader thread index within its thread group.</value>
+  </data>
+  <data name="Semantic_SvGroupId" xml:space="preserve">
+    <value>Compute shader thread group index.</value>
+  </data>
+  <data name="Semantic_SvGroupIndex" xml:space="preserve">
+    <value>Flattened 1D compute shader thread index within its thread group.</value>
+  </data>
+  <data name="Semantic_BlendWeight" xml:space="preserve">
+    <value>Bone weights for skinning.</value>
+  </data>
+  <data name="Semantic_BlendIndices" xml:space="preserve">
+    <value>Bone indices for skinning.</value>
+  </data>
+  <data name="Semantic_Psize" xml:space="preserve">
+    <value>Point size.</value>
+  </data>
+  <data name="Binding_Register" xml:space="preserve">
+    <value>Resource register binding. `t` is for textures, `s` for samplers, `b` for constant buffers, and `u` for read-write resources.</value>
+  </data>
+  <data name="Binding_PackOffset" xml:space="preserve">
+    <value>Packing offset inside a constant buffer.</value>
+  </data>
+  <data name="Semantic_Unknown" xml:space="preserve">
+    <value>Semantic. Its meaning is unknown to this tool; it may be platform-specific or newly introduced.</value>
+  </data>
+
+  <!-- HoverShaderLab -->
+  <data name="Hover_ShaderLabPropertiesBlock" xml:space="preserve">
+    <value>Declarations for values shown in the Material Inspector ({0}).&#10;&#10;Declaring a property here alone has no effect. A matching uniform with the same name is also required in HLSL.</value>
+  </data>
+  <data name="Hover_ShaderLabTagsNote" xml:space="preserve">
+    <value>Unity does not report errors for misspelled tags.</value>
+  </data>
+  <data name="Hover_ShaderLabKnownTag" xml:space="preserve">
+    <value>Known tag</value>
+  </data>
+  <data name="Hover_ShaderLabUnknownTag" xml:space="preserve">
+    <value>Unknown tag to this tool. Safe if it is a custom tag.</value>
+  </data>
+  <data name="Hover_ShaderLabRenderTypeValues" xml:space="preserve">
+    <value>Common values: {0}&#10;&#10;Custom values are also allowed for shader replacement.</value>
+  </data>
+  <data name="Hover_ShaderLabQueueValues" xml:space="preserve">
+    <value>Allowed values: {0} (offsets such as 'Geometry+1' are allowed: [queue name] [offset])</value>
+  </data>
+  <data name="Hover_ShaderLabAllowedValues" xml:space="preserve">
+    <value>Allowed values: {0}</value>
+  </data>
+  <data name="Hover_ShaderLabRenderStateCommand" xml:space="preserve">
+    <value>Render state command</value>
+  </data>
+  <data name="Hover_ShaderLabHlslDeclInBuffer" xml:space="preserve">
+    <value>HLSL declaration: **`{0} {1}`** (inside `{2}`)</value>
+  </data>
+  <data name="Hover_ShaderLabHlslDeclOutsideBuffer" xml:space="preserve">
+    <value>HLSL declaration: **`{0} {1}`** (outside constant buffer)</value>
+  </data>
+  <data name="Hover_ShaderLabHlslDeclNotFound" xml:space="preserve">
+    <value>**No matching declaration found in HLSL.**</value>
+  </data>
+  <data name="Hover_ShaderLabPropertyType" xml:space="preserve">
+    <value>Property type: **`{0}`**</value>
+  </data>
+
+  <!-- HoverShaderLabParts -->
+  <data name="Hover_ShaderLabMenuHierarchy" xml:space="preserve">
+    <value>Menu: listed as `{1}` under `{0}`</value>
+  </data>
+  <data name="Hover_ShaderLabMenuNoHierarchy" xml:space="preserve">
+    <value>No menu hierarchy. Using `Category/Name` makes it easier to find.</value>
+  </data>
+  <data name="Hover_ShaderLabRenderPipeline" xml:space="preserve">
+    <value>Render pipeline: {0}</value>
+  </data>
+  <data name="Hover_ShaderLabSubShader" xml:space="preserve">
+    <value>{0} Pass(es).&#10;&#10;Unity evaluates SubShaders from top to bottom and uses the first supported one.</value>
+  </data>
+  <data name="Hover_ShaderLabPassUnnamed" xml:space="preserve">
+    <value>(unnamed)</value>
+  </data>
+  <data name="Hover_ShaderLabLightModeUnspecified" xml:space="preserve">
+    <value>Not specified</value>
+  </data>
+  <data name="Hover_PropTypeColorVector" xml:space="preserve">
+    <value>Received in HLSL as `float4` / `half4`</value>
+  </data>
+  <data name="Hover_PropTypeFloatRange" xml:space="preserve">
+    <value>Received in HLSL as `float` / `half`</value>
+  </data>
+  <data name="Hover_PropTypeInt" xml:space="preserve">
+    <value>Received in HLSL as `int`</value>
+  </data>
+  <data name="Hover_PropType2D" xml:space="preserve">
+    <value>Received in HLSL as `TEXTURE2D` and `SAMPLER`. Also requires `float4` if `_ST` is used</value>
+  </data>
+  <data name="Hover_PropType3D" xml:space="preserve">
+    <value>Received in HLSL as `TEXTURE3D`</value>
+  </data>
+  <data name="Hover_PropTypeCube" xml:space="preserve">
+    <value>Received in HLSL as `TEXTURECUBE`</value>
+  </data>
+  <data name="Hover_PropType2DArray" xml:space="preserve">
+    <value>Received in HLSL as `TEXTURE2D_ARRAY`</value>
+  </data>
+  <data name="Hover_PropTypeUnknown" xml:space="preserve">
+    <value>Corresponding HLSL type is unknown</value>
+  </data>
+  <data name="Hover_ShaderLabPropertyTypeSummary" xml:space="preserve">
+    <value>Property type. {0}.</value>
+  </data>
+  <data name="Hover_AttrMainColor" xml:space="preserve">
+    <value>Main color of this shader, accessed via `Material.color`.</value>
+  </data>
+  <data name="Hover_AttrMainTexture" xml:space="preserve">
+    <value>Main texture of this shader, accessed via `Material.mainTexture`.</value>
+  </data>
+  <data name="Hover_AttrHideInInspector" xml:space="preserve">
+    <value>Hidden in the Inspector. The value is still serialized.</value>
+  </data>
+  <data name="Hover_AttrNoScaleOffset" xml:space="preserve">
+    <value>Hides texture Tiling / Offset fields. `_ST` is not needed.</value>
+  </data>
+  <data name="Hover_AttrNormal" xml:space="preserve">
+    <value>Treated as a normal map. Warns if an incompatible texture is assigned.</value>
+  </data>
+  <data name="Hover_AttrHdr" xml:space="preserve">
+    <value>Treated as an HDR color. Allows values above 1.</value>
+  </data>
+  <data name="Hover_AttrPerRendererData" xml:space="preserve">
+    <value>Supplied per renderer rather than by the material. Cannot be edited in the Inspector.</value>
+  </data>
+  <data name="Hover_AttrToggle" xml:space="preserve">
+    <value>Shown as a checkbox that toggles the corresponding shader symbol.</value>
+  </data>
+  <data name="Hover_AttrKeywordEnum" xml:space="preserve">
+    <value>Shown as a dropdown that toggles the corresponding shader symbols.</value>
+  </data>
+  <data name="Hover_AttrEnum" xml:space="preserve">
+    <value>Shown as a dropdown.</value>
+  </data>
+  <data name="Hover_AttrSpaceHeader" xml:space="preserve">
+    <value>Adjusts Inspector layout.</value>
+  </data>
+  <data name="Hover_AttrUnknown" xml:space="preserve">
+    <value>Unknown attribute to this tool. It may be defined by a custom `MaterialPropertyDrawer`.</value>
+  </data>
+  <data name="Hover_ShaderLabIncludeBlockNote" xml:space="preserve">
+    <value>Shared code snippet prepended to each PROGRAM block in the same scope.</value>
+  </data>
+  <data name="Hover_ShaderLabProgramUniformsNote" xml:space="preserve">
+    <value>{0} uniform(s) visible.</value>
+  </data>
+  <data name="Hover_ShaderLabUnresolvedIncludesNote" xml:space="preserve">
+    <value>**{0} unresolved include(s).** Correspondence checks are skipped in this state (CF0101).</value>
+  </data>
+
+  <!-- IncludeReadLog -->
+  <data name="IncludeCache_ModifiedWhileReading" xml:space="preserve">
+    <value>an include file was modified while reading</value>
+  </data>
+  <data name="IncludeCache_UnresolvedIncludes" xml:space="preserve">
+    <value>there are unresolved include files</value>
+  </data>
+  <data name="IncludeCache_SavedIncludedFile" xml:space="preserve">
+    <value>the saved file is included</value>
+  </data>
+  <data name="IncludeCache_IncludeChanged" xml:space="preserve">
+    <value>include file changed ({0})</value>
+  </data>
+
+  <!-- ShaderLanguageServer & ShaderLanguageServerNavigation -->
+  <data name="Log_ClearingIncludeCache" xml:space="preserve">
+    <value>Clearing include cache ({0}).</value>
+  </data>
+  <data name="Log_OperationFailed" xml:space="preserve">
+    <value>Failed to {0}: {1}</value>
+  </data>
+  <data name="Operation_BuildHover" xml:space="preserve">
+    <value>build hover</value>
+  </data>
+  <data name="Operation_FindDefinition" xml:space="preserve">
+    <value>find definition</value>
+  </data>
+  <data name="Operation_HandleRequest" xml:space="preserve">
+    <value>handle request</value>
+  </data>
+  <data name="Operation_CheckUnrealGeneration" xml:space="preserve">
+    <value>check Unreal generated files</value>
+  </data>
+  <data name="Operation_CheckUnityGeneration" xml:space="preserve">
+    <value>check files generated by --unity-generate</value>
+  </data>
+  <data name="Operation_CollectConditionSymbols" xml:space="preserve">
+    <value>collect condition symbols</value>
+  </data>
+  <data name="Operation_BuildInspectionHtml" xml:space="preserve">
+    <value>generate analysis inspection output</value>
+  </data>
+  <data name="Operation_AnalyzeDocument" xml:space="preserve">
+    <value>analyze '{0}'</value>
+  </data>
+  <data name="Operation_BuildCompletions" xml:space="preserve">
+    <value>build completions</value>
+  </data>
+  <data name="Operation_BuildSignatureHelp" xml:space="preserve">
+    <value>build signature help</value>
+  </data>
+  <data name="Operation_FindReferences" xml:space="preserve">
+    <value>find references</value>
+  </data>
+  <data name="Operation_RenameSymbol" xml:space="preserve">
+    <value>rename symbol</value>
+  </data>
+  <data name="Error_ModelNotAvailable" xml:space="preserve">
+    <value>Model is not available.</value>
+  </data>
+  <data name="Error_EnvironmentHasNoSemanticModel" xml:space="preserve">
+    <value>This environment does not build a semantic model.</value>
+  </data>
+  <data name="RelatedInfo_IncludedFromFile" xml:space="preserve">
+    <value>Included from {0}</value>
+  </data>
+  <data name="RelatedInfo_IncludedFromFileOrigin" xml:space="preserve">
+    <value>Included from {1} in {0}</value>
+  </data>
+  <data name="RelatedInfo_IncludedFromHere" xml:space="preserve">
+    <value>Included from here</value>
+  </data>
+
+  <!-- SignatureHelpBuilder -->
+  <data name="SignatureHelp_ConditionalLabel" xml:space="preserve">
+    <value>{0}  -  when #if {1}</value>
+  </data>
+</root>

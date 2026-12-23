@@ -207,7 +207,7 @@ internal sealed class AnalysisSession
         // どの言語として読むかは環境が決める。CLI と同じ口を通す。片方だけ別に判定すると、
         // 「CLI では見るのにエディタでは見ない」という食い違いが生まれる。
         ShaderCompilation compilation = DeepStack.Run(() => _environment.Prepare(text, semantics, timings: null)).Compilation
-            ?? throw new InvalidOperationException($"環境 '{_environment.Name}' は HLSL のセマンティックモデルを作りません。");
+            ?? throw new InvalidOperationException(SR.FormatEnvironmentDoesNotCreateHlslSemanticModel(_environment.Name));
 
         Reads.Record(compilation, started);
         return compilation;
@@ -411,7 +411,7 @@ internal sealed class AnalysisSession
             ? options
             : CommandLineOptions.TryParse([], out CommandLineOptions? fallback, out _)
                 ? fallback
-                : throw new InvalidOperationException("引数の解析に失敗しました。");
+                : throw new InvalidOperationException(SR.FailedToParseArguments);
     }
 
     /// <summary>Unity プロジェクトのルートを探す。</summary>

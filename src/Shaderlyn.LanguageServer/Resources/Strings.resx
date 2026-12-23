@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- AnalysisSession -->
+  <data name="EnvironmentDoesNotCreateHlslSemanticModel" xml:space="preserve">
+    <value>環境 '{0}' は HLSL のセマンティックモデルを作りません。</value>
+  </data>
+  <data name="FailedToParseArguments" xml:space="preserve">
+    <value>引数の解析に失敗しました。</value>
+  </data>
+
+  <!-- CodeActionBuilder -->
+  <data name="SuppressDiagnosticOnLine" xml:space="preserve">
+    <value>この行で {0} を抑制する</value>
+  </data>
+
+  <!-- CompletionBuilder -->
+  <data name="CompletionDetail_ShaderType" xml:space="preserve">
+    <value>シェーダーの種類</value>
+  </data>
+  <data name="CompletionDetail_Filter" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="CompletionDetail_Repeat" xml:space="preserve">
+    <value>繰り返し</value>
+  </data>
+  <data name="CompletionDetail_Hint" xml:space="preserve">
+    <value>ヒント</value>
+  </data>
+  <data name="CompletionDetail_FieldConditional" xml:space="preserve">
+    <value>{0} — #if {1} のときだけ</value>
+  </data>
+  <data name="CompletionDetail_MemberConditional" xml:space="preserve">
+    <value>{0} — 構成：{1} のとき</value>
+  </data>
+  <data name="CompletionDetail_Component" xml:space="preserve">
+    <value>成分</value>
+  </data>
+  <data name="CompletionDetail_BuiltInFunction" xml:space="preserve">
+    <value>組み込み関数</value>
+  </data>
+  <data name="CompletionDetail_Type" xml:space="preserve">
+    <value>型</value>
+  </data>
+  <data name="CompletionDetail_BuiltInValue" xml:space="preserve">
+    <value>{0} (組み込みの値)</value>
+  </data>
+  <data name="CompletionDetail_BuiltInVariableWithType" xml:space="preserve">
+    <value>{0} (組み込み変数)</value>
+  </data>
+  <data name="CompletionDetail_StencilMode" xml:space="preserve">
+    <value>ステンシルのモード</value>
+  </data>
+  <data name="CompletionDetail_RenderMode" xml:space="preserve">
+    <value>描画のモード</value>
+  </data>
+  <data name="BuiltInConstant" xml:space="preserve">
+    <value>組み込みの定数</value>
+  </data>
+  <data name="BuiltInVariableReadOnly" xml:space="preserve">
+    <value>組み込み変数、読み取り専用</value>
+  </data>
+  <data name="BuiltInVariable" xml:space="preserve">
+    <value>組み込み変数</value>
+  </data>
+  <data name="CompletionDetail_Parameter" xml:space="preserve">
+    <value>{0} (仮引数)</value>
+  </data>
+
+  <!-- CompletionDirectives -->
+  <data name="Directive_Define" xml:space="preserve">
+    <value>マクロを定義する。</value>
+  </data>
+  <data name="Directive_Undef" xml:space="preserve">
+    <value>マクロの定義を取り消す。</value>
+  </data>
+  <data name="Directive_Include" xml:space="preserve">
+    <value>ファイルを取り込む。</value>
+  </data>
+  <data name="Directive_If" xml:space="preserve">
+    <value>条件が成り立つときだけ、続くコードを使用する。</value>
+  </data>
+  <data name="Directive_Ifdef" xml:space="preserve">
+    <value>マクロかシンボルが定義されているときだけ、続くコードを使用する。</value>
+  </data>
+  <data name="Directive_Ifndef" xml:space="preserve">
+    <value>マクロかシンボルが定義されていないときだけ、続くコードを使用する。</value>
+  </data>
+  <data name="Directive_Elif" xml:space="preserve">
+    <value>前の条件が成り立たず、この条件が成り立つときに使用する。</value>
+  </data>
+  <data name="Directive_Else" xml:space="preserve">
+    <value>前の条件がどれも成り立たないときに使用する。</value>
+  </data>
+  <data name="Directive_Endif" xml:space="preserve">
+    <value>#if / #ifdef / #ifndef を閉じる。</value>
+  </data>
+  <data name="Directive_Pragma" xml:space="preserve">
+    <value>コンパイラと Unity への指示 (エントリポイント、シンボルの宣言など)。</value>
+  </data>
+  <data name="Directive_PragmaGlsl" xml:space="preserve">
+    <value>コンパイラへの指示 (#pragma optimize(off) など)。</value>
+  </data>
+  <data name="Directive_Error" xml:space="preserve">
+    <value>この行に来たらコンパイルを失敗させる。</value>
+  </data>
+  <data name="Directive_Line" xml:space="preserve">
+    <value>以降の行番号とファイル名を付け替える。</value>
+  </data>
+  <data name="Directive_Version" xml:space="preserve">
+    <value>GLSL のバージョンとプロファイル (450、310 es など)。ファイルの先頭に書く。</value>
+  </data>
+  <data name="Directive_Extension" xml:space="preserve">
+    <value>拡張を使用する (#extension GL_EXT_… : require / enable)。</value>
+  </data>
+  <data name="CompletionDetail_Directive" xml:space="preserve">
+    <value>指令</value>
+  </data>
+  <data name="CompletionDetail_Operator" xml:space="preserve">
+    <value>演算子</value>
+  </data>
+  <data name="Directive_DefinedOperator" xml:space="preserve">
+    <value>名前が定義されていれば 1、されていなければ 0 になる。</value>
+  </data>
+  <data name="CompletionDetail_ShaderSymbol" xml:space="preserve">
+    <value>シェーダーのシンボル</value>
+  </data>
+  <data name="CompletionDetail_ConditionReferencedName" xml:space="preserve">
+    <value>条件で参照している名前</value>
+  </data>
+  <data name="CompletionDetail_Macro" xml:space="preserve">
+    <value>マクロ</value>
+  </data>
+
+  <!-- DocumentModel -->
+  <data name="ModelSuperseded" xml:space="preserve">
+    <value>新しいバージョンのモデルに置き換えられました。</value>
+  </data>
+
+  <!-- HoverBuilder -->
+  <data name="Hover_CodeVariesByVariant" xml:space="preserve">
+    <value>**この位置のコードは構成によって変わります。**</value>
+  </data>
+  <data name="Hover_ConditionDefault" xml:space="preserve">
+    <value>**既定**</value>
+  </data>
+  <data name="Hover_ConditionUntracked" xml:space="preserve">
+    <value>**条件を追えていない構成**</value>
+  </data>
+  <data name="Hover_ConditionWhen" xml:space="preserve">
+    <value>**`#if {0}`** のとき</value>
+  </data>
+  <data name="Hover_IfdefConditionUntracked" xml:space="preserve">
+    <value>この箇所の `#ifdef` の条件は追えていません。</value>
+  </data>
+  <data name="Hover_ExistsOnlyInVariant" xml:space="preserve">
+    <value>この構成でだけ存在します: `#if {0}`</value>
+  </data>
+
+  <!-- HoverDescriptions -->
+  <data name="Hover_TypeScalar" xml:space="preserve">
+    <value>{0} のスカラー</value>
+  </data>
+  <data name="Hover_TypeVector" xml:space="preserve">
+    <value>{0} の {1} 成分ベクトル</value>
+  </data>
+  <data name="Hover_TypeMatrix" xml:space="preserve">
+    <value>{0} の {1} 行 {2} 列の行列</value>
+  </data>
+  <data name="Hover_TypeNumeric" xml:space="preserve">
+    <value>数値型</value>
+  </data>
+  <data name="Hover_TypeUnknown" xml:space="preserve">
+    <value>型 (構造体、またはこのツールが知らない型)</value>
+  </data>
+  <data name="Hover_TypeSampler" xml:space="preserve">
+    <value>サンプラ</value>
+  </data>
+  <data name="Hover_TypeBuffer" xml:space="preserve">
+    <value>バッファ</value>
+  </data>
+  <data name="Hover_TypeTexture" xml:space="preserve">
+    <value>テクスチャ ({0})</value>
+  </data>
+  <data name="Hover_Constant" xml:space="preserve">
+    <value>定数</value>
+  </data>
+  <data name="Hover_GodotHints" xml:space="preserve">
+    <value> (ヒント: {0})</value>
+  </data>
+  <data name="Hover_UniformInBuffer" xml:space="preserve">
+    <value>uniform (`{0}` の中)</value>
+  </data>
+  <data name="Hover_UniformOutsideBuffer" xml:space="preserve">
+    <value>uniform (定数バッファの外)</value>
+  </data>
+  <data name="Hover_TypeLabel" xml:space="preserve">
+    <value>型: {0}</value>
+  </data>
+  <data name="Hover_Parameter" xml:space="preserve">
+    <value>仮引数</value>
+  </data>
+  <data name="Hover_Function" xml:space="preserve">
+    <value>関数</value>
+  </data>
+  <data name="Hover_MaterialConstantBufferNote" xml:space="preserve">
+    <value>{0} がマテリアルの値に使用する定数バッファ。ここに入っていない uniform があると SRP Batcher が無効になる。</value>
+  </data>
+  <data name="Hover_ConstantBufferSummary" xml:space="preserve">
+    <value>定数バッファ ({0} 件の uniform)</value>
+  </data>
+  <data name="Hover_MoreOverloads" xml:space="preserve">
+    <value>ほかに {0} 個の形がある。</value>
+  </data>
+  <data name="Hover_RequiresExtension" xml:space="preserve">
+    <value>使用するには拡張が必要 ({0})。</value>
+  </data>
+  <data name="Hover_UsedAsConstructor" xml:space="preserve">
+    <value>この位置ではコンストラクタとして使用されている。</value>
+  </data>
+  <data name="Hover_MultipleFunctionOverloadsNote" xml:space="preserve">
+    <value>同じ名前の宣言が複数ある。実引数の個数で絞れない場合、戻り値の型は主張しない。</value>
+  </data>
+  <data name="Hover_DeclaredFunction" xml:space="preserve">
+    <value>宣言されている関数</value>
+  </data>
+  <data name="Hover_AritySingle" xml:space="preserve">
+    <value>引数 1 個</value>
+  </data>
+  <data name="Hover_ArityExact" xml:space="preserve">
+    <value>引数 {0} 個</value>
+  </data>
+  <data name="Hover_ArityRange" xml:space="preserve">
+    <value>引数 {0}〜{1} 個</value>
+  </data>
+  <data name="Hover_DeclarationNotFound" xml:space="preserve">
+    <value>宣言が見つからない。include が解決できていないか、マクロとして定義されている可能性がある。</value>
+  </data>
+  <data name="Hover_ExpressionType" xml:space="preserve">
+    <value>型: **`{0}`**</value>
+  </data>
+  <data name="Hover_TypeCannotBeDetermined" xml:space="preserve">
+    <value>**型を判定できません。**&#10;&#10;型を根拠にするルールは、この式について何も報告しません。</value>
+  </data>
+  <data name="Hover_GlslBuiltInVariable" xml:space="preserve">
+    <value>組み込み変数 ({0})</value>
+  </data>
+  <data name="Hover_GlslBuiltInVariableWithExtensions" xml:space="preserve">
+    <value>組み込み変数 ({0}、{1} が必要)</value>
+  </data>
+  <data name="Hover_ListOrSeparator" xml:space="preserve">
+    <value> か </value>
+  </data>
+  <data name="Hover_ListAndSeparator" xml:space="preserve">
+    <value> と </value>
+  </data>
+  <data name="Hover_GodotAvailableEverywhere" xml:space="preserve">
+    <value>どこでも使用できる</value>
+  </data>
+  <data name="Hover_GodotAvailableInAnyFunction" xml:space="preserve">
+    <value>どの関数でも使用できる</value>
+  </data>
+  <data name="Hover_GodotAvailableInStageFunction" xml:space="preserve">
+    <value>{0} 関数で使用できる</value>
+  </data>
+  <data name="Hover_GodotHighEndFunction" xml:space="preserve">
+    <value>high-end の関数。Compatibility のレンダラーでは使用できない (Forward+ と Mobile で使用できる)。</value>
+  </data>
+  <data name="Hover_GodotStageOnlyFunctionSingle" xml:space="preserve">
+    <value>{0} 関数の中でだけ使用できる。</value>
+  </data>
+  <data name="Hover_GodotStageOnlyFunctionMultiple" xml:space="preserve">
+    <value>{0} 関数の中でだけ使用できる。</value>
+  </data>
+  <data name="Hover_TypeSameAcrossVariants" xml:space="preserve">
+    <value>宣言は構成によって変わりますが、型はどの構成でも同じです。</value>
+  </data>
+  <data name="Hover_TypeVariesByVariant" xml:space="preserve">
+    <value>**型は構成によって変わります。**</value>
+  </data>
+  <data name="Hover_TypeVariantDefault" xml:space="preserve">
+    <value>- 既定 のとき **`{0}`**</value>
+  </data>
+  <data name="Hover_TypeVariantCondition" xml:space="preserve">
+    <value>- `{0}` のとき **`{1}`**</value>
+  </data>
+
+  <!-- HoverMacros -->
+  <data name="Hover_FunctionLikeMacro" xml:space="preserve">
+    <value>関数形式マクロ</value>
+  </data>
+  <data name="Hover_MacroExpansionVariesByVariant" xml:space="preserve">
+    <value>{0}。**この位置の展開結果は構成によって変わります。**</value>
+  </data>
+  <data name="Hover_MacroDefinitionVariesByVariant" xml:space="preserve">
+    <value>{0}。**定義は構成によって変わります。**</value>
+  </data>
+  <data name="Hover_MacroNotInExpandedCode" xml:space="preserve">
+    <value>{0}。展開後のコードに名前は含まれない。</value>
+  </data>
+  <data name="Hover_MacroWrittenUntracked" xml:space="preserve">
+    <value>{0}。この定義に至る `#ifdef` の条件は追えていません。展開後のコードに名前は含まれない。</value>
+  </data>
+  <data name="Hover_MacroWrittenConditional" xml:space="preserve">
+    <value>{0}。`#if {1}` のときの定義。展開後のコードに名前は含まれない。</value>
+  </data>
+  <data name="Hover_MacroOtherDefinitions" xml:space="preserve">
+    <value>同じ名前の定義:</value>
+  </data>
+  <data name="Hover_MacroDefUnconditional" xml:space="preserve">
+    <value>- 条件なし: `{0}`</value>
+  </data>
+  <data name="Hover_MacroDefUntracked" xml:space="preserve">
+    <value>- 条件を追えていない構成: `{0}`</value>
+  </data>
+  <data name="Hover_MacroDefConditional" xml:space="preserve">
+    <value>- `{0}` のとき: `{1}`</value>
+  </data>
+  <data name="Hover_MacroExpansionUntracked" xml:space="preserve">
+    <value>- `条件を追えていない構成` のとき **`{0}`**</value>
+  </data>
+  <data name="Hover_MacroExpansionConditional" xml:space="preserve">
+    <value>- `{0}` のとき **`{1}`**</value>
+  </data>
+  <data name="Hover_ValueSymbolHeader" xml:space="preserve">
+    <value>値を持つシンボル。**値は構成によって変わります。**</value>
+  </data>
+  <data name="Hover_ValueSymbolDeclaredValues" xml:space="preserve">
+    <value>宣言した値: {0} (この木は {1} で展開)</value>
+  </data>
+  <data name="Hover_ValueSymbolValueSeparator" xml:space="preserve">
+    <value>・</value>
+  </data>
+
+  <!-- HoverPragmas -->
+  <data name="Pragma_Vertex" xml:space="preserve">
+    <value>頂点シェーダーのエントリポイントを指定する。</value>
+  </data>
+  <data name="Pragma_Fragment" xml:space="preserve">
+    <value>フラグメント (ピクセル) シェーダーのエントリポイントを指定する。</value>
+  </data>
+  <data name="Pragma_Geometry" xml:space="preserve">
+    <value>ジオメトリシェーダーのエントリポイントを指定する。`#pragma target 4.0` 以上が必要になる。</value>
+  </data>
+  <data name="Pragma_Hull" xml:space="preserve">
+    <value>ハルシェーダーのエントリポイントを指定する。テッセレーションに使用し、`#pragma target 4.6` 以上が必要になる。</value>
+  </data>
+  <data name="Pragma_Domain" xml:space="preserve">
+    <value>ドメインシェーダーのエントリポイントを指定する。テッセレーションに使用し、`#pragma target 4.6` 以上が必要になる。</value>
+  </data>
+  <data name="Pragma_Kernel" xml:space="preserve">
+    <value>コンピュートシェーダーのカーネルを宣言する。C# からは `FindKernel` で名前から取得して `Dispatch` する。名前の後ろに書いたマクロは、このカーネルのコンパイルでだけ定義される。</value>
+  </data>
+  <data name="Pragma_Surface" xml:space="preserve">
+    <value>サーフェスシェーダーの関数と照明モデルを指定する。ビルトインレンダーパイプライン専用。</value>
+  </data>
+  <data name="Pragma_Target" xml:space="preserve">
+    <value>シェーダーモデルの下限を指定する。満たさない GPU では、この SubShader は使用されない。</value>
+  </data>
+  <data name="Pragma_Require" xml:space="preserve">
+    <value>必要な GPU の機能を個別に指定する (`geometry`、`compute` など)。満たさない GPU では、この SubShader は使用されない。`int64` / `native16bit` / ウェーブの命令 (`wavebasic` など) / `barycentrics` などの値は、パスを DXC (HLSL 2018) でコンパイルさせ、DX11 では使用できなくなる。`inlineraytracing` は Unity 6.4 から DXC になる。</value>
+  </data>
+  <data name="Pragma_OnlyRenderers" xml:space="preserve">
+    <value>指定したグラフィックス API に対してだけコンパイルする。</value>
+  </data>
+  <data name="Pragma_ExcludeRenderers" xml:space="preserve">
+    <value>指定したグラフィックス API に対してはコンパイルしない。</value>
+  </data>
+  <data name="Pragma_SkipVariants" xml:space="preserve">
+    <value>指定したシンボルを含むバリアントをコンパイルしない。</value>
+  </data>
+  <data name="Pragma_InstancingOptions" xml:space="preserve">
+    <value>GPU インスタンシングの動作を調整する (`assumeuniformscaling`、`procedural:関数名` など)。</value>
+  </data>
+  <data name="Pragma_HardwareTierVariants" xml:space="preserve">
+    <value>グラフィックスの階層 (Tier) ごとにバリアントを作る。</value>
+  </data>
+  <data name="Pragma_EditorSyncCompilation" xml:space="preserve">
+    <value>エディタでこのシェーダーを非同期にコンパイルせず、使用する前に同期でコンパイルする。</value>
+  </data>
+  <data name="Pragma_EnableD3d11DebugSymbols" xml:space="preserve">
+    <value>D3D11 向けにデバッグ情報を付けてコンパイルする。最適化も弱まるため、調査が済んだら外す。</value>
+  </data>
+  <data name="Pragma_UseDxc" xml:space="preserve">
+    <value>DXC (HLSL 2018) でコンパイルする。API を書くとその API だけ (`vulkan`、6.6 から `dx12`。6.5 以前の DX12 は `d3d11`。`d3d12` は無視される)。6.5 以前は API を書かないと DX11 も DXC になり、DX11 では使用できなくなる。include ファイルの中に書いても、2023.2 以降は反映されない。</value>
+  </data>
+  <data name="Pragma_Once" xml:space="preserve">
+    <value>このファイルを 1 度だけ取り込む (DXC / FXC)。Unity では無効 (2022.3 / 6.3 / 6.6 で確認した)。Unity では `#ifndef` / `#define` / `#endif` のインクルードガードを使用する (UN0101)。</value>
+  </data>
+  <data name="Pragma_NeverUseDxc" xml:space="preserve">
+    <value>DXC を使用せず、FXC でコンパイルする。6.5 以前は DXC が必要な `require` より優先され、6.6 からは `require` に負ける。6.6 の Shader Compiler Backend の DXC の設定には勝つ。</value>
+  </data>
+  <data name="Pragma_MultiCompileFog" xml:space="preserve">
+    <value>霧のモード (`FOG_LINEAR` / `FOG_EXP` / `FOG_EXP2`) ごとのバリアントを作る。ビルドでは、プロジェクトで使用していない霧のモードのバリアントが取り除かれる。</value>
+  </data>
+  <data name="Pragma_MultiCompileInstancing" xml:space="preserve">
+    <value>GPU インスタンシング用のバリアント (`INSTANCING_ON` など) を作る。マテリアルで Enable GPU Instancing を有効にしたときに使用される。</value>
+  </data>
+  <data name="Pragma_MultiCompileFwdbase" xml:space="preserve">
+    <value>ビルトインの ForwardBase パスに必要なバリアント (ライトマップ、影、球面調和など) を作る。</value>
+  </data>
+  <data name="Pragma_MultiCompileFwdadd" xml:space="preserve">
+    <value>ビルトインの ForwardAdd パスに必要なバリアント (ライトの種類ごと) を作る。追加ライトの影は含まない。</value>
+  </data>
+  <data name="Pragma_MultiCompileFwdaddFullshadows" xml:space="preserve">
+    <value>`multi_compile_fwdadd` に加え、追加ライトの影に必要なバリアントも作る。</value>
+  </data>
+  <data name="Pragma_MultiCompileShadowcaster" xml:space="preserve">
+    <value>ShadowCaster パスに必要なバリアント (点光源の影など) を作る。</value>
+  </data>
+  <data name="Pragma_MultiCompilePrepassfinal" xml:space="preserve">
+    <value>ビルトインの Deferred パスなどに必要なバリアント (ライトマップ、GI など) を作る。</value>
+  </data>
+  <data name="Pragma_MultiCompileParticles" xml:space="preserve">
+    <value>ビルトインのパーティクル用のバリアント (ソフトパーティクルなど) を作る。</value>
+  </data>
+  <data name="Pragma_ShaderFeature" xml:space="preserve">
+    <value>マテリアルが使用しているシンボルの組み合わせだけを、バリアントとしてビルドに含める。**どのマテリアルも使用していないバリアントはビルドで取り除かれるため、実行時にスクリプトから有効にしても反映されない。**</value>
+  </data>
+  <data name="Pragma_MultiCompile" xml:space="preserve">
+    <value>列挙したシンボルのすべての組み合わせを、バリアントとしてビルドに含める。実行時に切り替えられるが、バリアントの数は宣言ごとに掛け算で増える。</value>
+  </data>
+  <data name="Pragma_DynamicBranch" xml:space="preserve">
+    <value>バリアントを作らず、シンボルを実行時の `if` として分岐させる。バリアントは増えないが、分岐のコストが毎回かかる。</value>
+  </data>
+  <data name="ShaderStage_Vertex" xml:space="preserve">
+    <value>頂点シェーダー</value>
+  </data>
+  <data name="ShaderStage_Fragment" xml:space="preserve">
+    <value>フラグメントシェーダー</value>
+  </data>
+  <data name="ShaderStage_Hull" xml:space="preserve">
+    <value>ハルシェーダー</value>
+  </data>
+  <data name="ShaderStage_Domain" xml:space="preserve">
+    <value>ドメインシェーダー</value>
+  </data>
+  <data name="ShaderStage_Geometry" xml:space="preserve">
+    <value>ジオメトリシェーダー</value>
+  </data>
+  <data name="ShaderStage_Raytracing" xml:space="preserve">
+    <value>レイトレーシングシェーダー</value>
+  </data>
+  <data name="ShaderStage_Surface" xml:space="preserve">
+    <value>サーフェスシェーダー</value>
+  </data>
+  <data name="Pragma_Unknown" xml:space="preserve">
+    <value>このツールが説明を持たない `#pragma`。Unity のバージョンやプラットフォーム固有のものである可能性がある。</value>
+  </data>
+  <data name="Pragma_LocalSuffixNote" xml:space="preserve">
+    <value>`_local`: このシンボルはこのシェーダーの中だけのもの。グローバルキーワードの上限を消費しないが、`Shader.EnableKeyword` では切り替わらない。</value>
+  </data>
+  <data name="Pragma_StageSuffixNote" xml:space="preserve">
+    <value>`{0}`: バリアントは{1}にだけ作られ、他の段階では共有される。</value>
+  </data>
+  <data name="PragmaArg_NoSymbolPlaceholder" xml:space="preserve">
+    <value>シンボルを 1 つも有効にしない構成を表すプレースホルダー。</value>
+  </data>
+  <data name="PragmaArg_DeclaredSymbol" xml:space="preserve">
+    <value>`#pragma {0}` で宣言されたシェーダーのシンボル。</value>
+  </data>
+  <data name="PragmaArg_ComputeKernelFunction" xml:space="preserve">
+    <value>コンピュートシェーダーのカーネルとして宣言された関数。</value>
+  </data>
+  <data name="PragmaArg_ComputeKernelMacro" xml:space="preserve">
+    <value>このカーネルのコンパイルでだけ定義されるマクロ。</value>
+  </data>
+  <data name="PragmaArg_SurfaceFunction" xml:space="preserve">
+    <value>サーフェスシェーダーの関数。</value>
+  </data>
+  <data name="PragmaArg_SurfaceLightingModel" xml:space="preserve">
+    <value>照明モデル。`Lighting{0}` という名前の関数が使用される。</value>
+  </data>
+  <data name="PragmaArg_EntryPointFunction" xml:space="preserve">
+    <value>{0}のエントリポイントとして指定された関数。</value>
+  </data>
+
+  <!-- HoverSemantics -->
+  <data name="Semantic_SvPosition" xml:space="preserve">
+    <value>頂点シェーダーの出力位置 (クリップ空間)。ラスタライザがこれを使用して画面上の位置を決める。フラグメントシェーダーの入力として受け取ると、ピクセルの画面座標が入る。</value>
+  </data>
+  <data name="Semantic_Position" xml:space="preserve">
+    <value>頂点のオブジェクト空間での位置。メッシュの頂点座標がそのまま入る。</value>
+  </data>
+  <data name="Semantic_Normal" xml:space="preserve">
+    <value>頂点の法線 (オブジェクト空間)。</value>
+  </data>
+  <data name="Semantic_Tangent" xml:space="preserve">
+    <value>頂点の接線 (オブジェクト空間)。w に従法線の向きが入る。</value>
+  </data>
+  <data name="Semantic_Texcoord" xml:space="preserve">
+    <value>UV 座標。番号は何番目の UV セットかを表す。頂点とフラグメントの間で任意の値を渡す入れ物としても使用する。</value>
+  </data>
+  <data name="Semantic_Color" xml:space="preserve">
+    <value>頂点カラー。フラグメントの出力に使用すると描画先へ書き込む色になる。</value>
+  </data>
+  <data name="Semantic_SvTarget" xml:space="preserve">
+    <value>フラグメントシェーダーの出力先。番号は何番目のレンダーターゲットかを表す。**これを付け忘れると、色を返しても画面には何も出ない。**</value>
+  </data>
+  <data name="Semantic_SvDepth" xml:space="preserve">
+    <value>フラグメントが書き込む深度値。書き換えると早期深度テストが無効になる。</value>
+  </data>
+  <data name="Semantic_SvVertexId" xml:space="preserve">
+    <value>頂点の通し番号。頂点バッファを使用しない描画で位置を計算するのに使用する。</value>
+  </data>
+  <data name="Semantic_SvInstanceId" xml:space="preserve">
+    <value>インスタンスの通し番号。GPU インスタンシングで個体を見分けるのに使用する。</value>
+  </data>
+  <data name="Semantic_SvPrimitiveId" xml:space="preserve">
+    <value>プリミティブ (三角形など) の通し番号。</value>
+  </data>
+  <data name="Semantic_SvIsFrontFace" xml:space="preserve">
+    <value>表面から見ているかどうか。両面描画で裏面の法線を反転するのに使用する。</value>
+  </data>
+  <data name="Semantic_SvDispatchThreadId" xml:space="preserve">
+    <value>コンピュートシェーダーのスレッドの通し番号 (ディスパッチ全体で一意)。</value>
+  </data>
+  <data name="Semantic_SvGroupThreadId" xml:space="preserve">
+    <value>コンピュートシェーダーのスレッドの、グループ内での番号。</value>
+  </data>
+  <data name="Semantic_SvGroupId" xml:space="preserve">
+    <value>コンピュートシェーダーのスレッドグループの番号。</value>
+  </data>
+  <data name="Semantic_SvGroupIndex" xml:space="preserve">
+    <value>コンピュートシェーダーのスレッドの、グループ内での通し番号 (1 次元)。</value>
+  </data>
+  <data name="Semantic_BlendWeight" xml:space="preserve">
+    <value>スキニングのボーンの重み。</value>
+  </data>
+  <data name="Semantic_BlendIndices" xml:space="preserve">
+    <value>スキニングのボーンの番号。</value>
+  </data>
+  <data name="Semantic_Psize" xml:space="preserve">
+    <value>点の大きさ。</value>
+  </data>
+  <data name="Binding_Register" xml:space="preserve">
+    <value>リソースを置くレジスタの指定。`t` はテクスチャ、`s` はサンプラ、`b` は定数バッファ、`u` は読み書きできるリソースを表す。</value>
+  </data>
+  <data name="Binding_PackOffset" xml:space="preserve">
+    <value>定数バッファの中での配置の指定。</value>
+  </data>
+  <data name="Semantic_Unknown" xml:space="preserve">
+    <value>セマンティクス。このツールは意味を知らないが、プラットフォーム固有のものか、新しく増えたものである可能性がある。</value>
+  </data>
+
+  <!-- HoverShaderLab -->
+  <data name="Hover_ShaderLabPropertiesBlock" xml:space="preserve">
+    <value>マテリアルのインスペクタに出す値の宣言 ({0} 件)。&#10;&#10;ここに書いただけでは反映されない。HLSL 側にも同じ名前の uniform が必要。</value>
+  </data>
+  <data name="Hover_ShaderLabTagsNote" xml:space="preserve">
+    <value>Unity はタグのスペルミスをエラーにしない。</value>
+  </data>
+  <data name="Hover_ShaderLabKnownTag" xml:space="preserve">
+    <value>既知のタグ</value>
+  </data>
+  <data name="Hover_ShaderLabUnknownTag" xml:space="preserve">
+    <value>このツールが知らないタグ。独自のタグであれば問題ない</value>
+  </data>
+  <data name="Hover_ShaderLabRenderTypeValues" xml:space="preserve">
+    <value>よく使用される値: {0}&#10;&#10;置き換え用に独自の値を付けてもよい。</value>
+  </data>
+  <data name="Hover_ShaderLabQueueValues" xml:space="preserve">
+    <value>指定できる値: {0} ('Geometry+1' のようにオフセットを指定可能 [queue name] [offset] )</value>
+  </data>
+  <data name="Hover_ShaderLabAllowedValues" xml:space="preserve">
+    <value>指定できる値: {0}</value>
+  </data>
+  <data name="Hover_ShaderLabRenderStateCommand" xml:space="preserve">
+    <value>レンダーステート命令</value>
+  </data>
+  <data name="Hover_ShaderLabHlslDeclInBuffer" xml:space="preserve">
+    <value>HLSL 側の宣言: **`{0} {1}`** (`{2}` の中)</value>
+  </data>
+  <data name="Hover_ShaderLabHlslDeclOutsideBuffer" xml:space="preserve">
+    <value>HLSL 側の宣言: **`{0} {1}`** (定数バッファの外)</value>
+  </data>
+  <data name="Hover_ShaderLabHlslDeclNotFound" xml:space="preserve">
+    <value>**HLSL 側に対応する宣言が見つかりません。**</value>
+  </data>
+  <data name="Hover_ShaderLabPropertyType" xml:space="preserve">
+    <value>プロパティの型: **`{0}`**</value>
+  </data>
+
+  <!-- HoverShaderLabParts -->
+  <data name="Hover_ShaderLabMenuHierarchy" xml:space="preserve">
+    <value>メニュー: `{0}` の下に `{1}` として並ぶ</value>
+  </data>
+  <data name="Hover_ShaderLabMenuNoHierarchy" xml:space="preserve">
+    <value>メニューの階層が存在しない。`分類/名前` の形にすると探しやすくなる</value>
+  </data>
+  <data name="Hover_ShaderLabRenderPipeline" xml:space="preserve">
+    <value>レンダーパイプライン: {0}</value>
+  </data>
+  <data name="Hover_ShaderLabSubShader" xml:space="preserve">
+    <value>{0} 件の Pass。&#10;&#10;Unity は上から順に見て、動く最初の SubShader を使用する。</value>
+  </data>
+  <data name="Hover_ShaderLabPassUnnamed" xml:space="preserve">
+    <value>(名前なし)</value>
+  </data>
+  <data name="Hover_ShaderLabLightModeUnspecified" xml:space="preserve">
+    <value>指定なし</value>
+  </data>
+  <data name="Hover_PropTypeColorVector" xml:space="preserve">
+    <value>HLSL 側は `float4` / `half4` で受ける</value>
+  </data>
+  <data name="Hover_PropTypeFloatRange" xml:space="preserve">
+    <value>HLSL 側は `float` / `half` で受ける</value>
+  </data>
+  <data name="Hover_PropTypeInt" xml:space="preserve">
+    <value>HLSL 側は `int` で受ける</value>
+  </data>
+  <data name="Hover_PropType2D" xml:space="preserve">
+    <value>HLSL 側は `TEXTURE2D` と `SAMPLER`。`_ST` を使用する場合は `float4` も必要</value>
+  </data>
+  <data name="Hover_PropType3D" xml:space="preserve">
+    <value>HLSL 側は `TEXTURE3D`</value>
+  </data>
+  <data name="Hover_PropTypeCube" xml:space="preserve">
+    <value>HLSL 側は `TEXTURECUBE`</value>
+  </data>
+  <data name="Hover_PropType2DArray" xml:space="preserve">
+    <value>HLSL 側は `TEXTURE2D_ARRAY`</value>
+  </data>
+  <data name="Hover_PropTypeUnknown" xml:space="preserve">
+    <value>HLSL 側で受ける型は不明</value>
+  </data>
+  <data name="Hover_ShaderLabPropertyTypeSummary" xml:space="preserve">
+    <value>プロパティの型。{0}</value>
+  </data>
+  <data name="Hover_AttrMainColor" xml:space="preserve">
+    <value>このシェーダーの主色。`Material.color` から読み書きされる</value>
+  </data>
+  <data name="Hover_AttrMainTexture" xml:space="preserve">
+    <value>このシェーダーの主テクスチャ。`Material.mainTexture` から読み書きされる</value>
+  </data>
+  <data name="Hover_AttrHideInInspector" xml:space="preserve">
+    <value>インスペクタに出さない。値は保存される</value>
+  </data>
+  <data name="Hover_AttrNoScaleOffset" xml:space="preserve">
+    <value>テクスチャの Tiling / Offset を出さない。`_ST` も不要になる</value>
+  </data>
+  <data name="Hover_AttrNormal" xml:space="preserve">
+    <value>法線マップとして扱う。設定を誤ると警告が出る</value>
+  </data>
+  <data name="Hover_AttrHdr" xml:space="preserve">
+    <value>HDR の色として扱う。1 を超える値を入れられる</value>
+  </data>
+  <data name="Hover_AttrPerRendererData" xml:space="preserve">
+    <value>マテリアルではなく描画側から与える。インスペクタでは編集できない</value>
+  </data>
+  <data name="Hover_AttrToggle" xml:space="preserve">
+    <value>チェックボックスとして出し、対応するシンボルを切り替える</value>
+  </data>
+  <data name="Hover_AttrKeywordEnum" xml:space="preserve">
+    <value>選択肢として出し、対応するシンボルを切り替える</value>
+  </data>
+  <data name="Hover_AttrEnum" xml:space="preserve">
+    <value>選択肢として出す</value>
+  </data>
+  <data name="Hover_AttrSpaceHeader" xml:space="preserve">
+    <value>インスペクタの見た目を整える</value>
+  </data>
+  <data name="Hover_AttrUnknown" xml:space="preserve">
+    <value>このツールが知らない属性。`MaterialPropertyDrawer` で足したものかもしれない</value>
+  </data>
+  <data name="Hover_ShaderLabIncludeBlockNote" xml:space="preserve">
+    <value>同じブロック内の各 PROGRAM の先頭へ差し込まれる共通コード片。</value>
+  </data>
+  <data name="Hover_ShaderLabProgramUniformsNote" xml:space="preserve">
+    <value>{0} 件の uniform を参照できる。</value>
+  </data>
+  <data name="Hover_ShaderLabUnresolvedIncludesNote" xml:space="preserve">
+    <value>**解決できない include が {0} 件ある。**この状態では対応検査を見送る (CF0101)。</value>
+  </data>
+
+  <!-- IncludeReadLog -->
+  <data name="IncludeCache_ModifiedWhileReading" xml:space="preserve">
+    <value>読み込みの途中で取り込み先が書き換えられた</value>
+  </data>
+  <data name="IncludeCache_UnresolvedIncludes" xml:space="preserve">
+    <value>解決できなかった取り込みがある</value>
+  </data>
+  <data name="IncludeCache_SavedIncludedFile" xml:space="preserve">
+    <value>保存したファイルを取り込んでいる</value>
+  </data>
+  <data name="IncludeCache_IncludeChanged" xml:space="preserve">
+    <value>取り込み先が変わった ({0})</value>
+  </data>
+
+  <!-- ShaderLanguageServer & ShaderLanguageServerNavigation -->
+  <data name="Log_ClearingIncludeCache" xml:space="preserve">
+    <value>取り込みのキャッシュを捨てます ({0})。</value>
+  </data>
+  <data name="Log_OperationFailed" xml:space="preserve">
+    <value>{0}に失敗しました: {1}</value>
+  </data>
+  <data name="Operation_BuildHover" xml:space="preserve">
+    <value>ホバーの組み立て</value>
+  </data>
+  <data name="Operation_FindDefinition" xml:space="preserve">
+    <value>定義の検索</value>
+  </data>
+  <data name="Operation_HandleRequest" xml:space="preserve">
+    <value>要求の処理</value>
+  </data>
+  <data name="Operation_CheckUnrealGeneration" xml:space="preserve">
+    <value>Unreal の生成物の確認</value>
+  </data>
+  <data name="Operation_CheckUnityGeneration" xml:space="preserve">
+    <value>--unity-generate で書き出したファイルの確認</value>
+  </data>
+  <data name="Operation_CollectConditionSymbols" xml:space="preserve">
+    <value>条件のシンボルの収集</value>
+  </data>
+  <data name="Operation_BuildInspectionHtml" xml:space="preserve">
+    <value>解析の中身の書き出し</value>
+  </data>
+  <data name="Operation_AnalyzeDocument" xml:space="preserve">
+    <value>'{0}' の解析</value>
+  </data>
+  <data name="Operation_BuildCompletions" xml:space="preserve">
+    <value>補完の候補の組み立て</value>
+  </data>
+  <data name="Operation_BuildSignatureHelp" xml:space="preserve">
+    <value>引数の案内の組み立て</value>
+  </data>
+  <data name="Operation_FindReferences" xml:space="preserve">
+    <value>参照の検索</value>
+  </data>
+  <data name="Operation_RenameSymbol" xml:space="preserve">
+    <value>名前の変更</value>
+  </data>
+  <data name="Error_ModelNotAvailable" xml:space="preserve">
+    <value>モデルがありません。</value>
+  </data>
+  <data name="Error_EnvironmentHasNoSemanticModel" xml:space="preserve">
+    <value>この環境はセマンティックモデルを作りません。</value>
+  </data>
+  <data name="RelatedInfo_IncludedFromFile" xml:space="preserve">
+    <value>{0} から取り込んでいます</value>
+  </data>
+  <data name="RelatedInfo_IncludedFromFileOrigin" xml:space="preserve">
+    <value>{0} の {1} から取り込んでいます</value>
+  </data>
+  <data name="RelatedInfo_IncludedFromHere" xml:space="preserve">
+    <value>そこから取り込んでいます</value>
+  </data>
+
+  <!-- SignatureHelpBuilder -->
+  <data name="SignatureHelp_ConditionalLabel" xml:space="preserve">
+    <value>{0}  —  #if {1} のとき</value>
+  </data>
+</root>

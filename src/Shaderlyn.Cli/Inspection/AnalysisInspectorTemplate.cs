@@ -7,10 +7,10 @@ internal static partial class AnalysisInspector
     /// <summary>雛形。<c>/*DATA*/</c> を解析結果の JSON に置き換えて使う。</summary>
     private const string HtmlTemplate = """
         <!doctype html>
-        <html lang="ja">
+        <html lang="/*LANG*/">
         <head>
         <meta charset="utf-8">
-        <title>シェーダー解析ビューアー</title>
+        <title>/*TITLE*/</title>
         <style>
         :root {
           color-scheme: light dark;
@@ -99,6 +99,7 @@ internal static partial class AnalysisInspector
         </main>
         <script>
         const DATA = /*DATA*/;
+        const UI = /*UI*/;
         /*SCRIPT*/
         </script>
         </body>

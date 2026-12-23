@@ -93,40 +93,40 @@ internal sealed class AnalysisTimings : IAnalyzerTimingRecorder, ISyntaxTimingRe
         long total = _shaderLabTicks + _expandTicks + _unitTicks + _ruleTicks;
         StringBuilder text = new();
 
-        text.AppendLine("解析の内訳 (CPU 時間の合計。並列に走るので実時間より大きい)");
-        Append(text, "ShaderLab の構文解析", _shaderLabTicks, total);
-        Append(text, "展開とセマンティックモデル", _expandTicks, total);
+        text.AppendLine(SR.TimingsHeader);
+        Append(text, SR.TimingsShaderLabParse, _shaderLabTicks, total);
+        Append(text, SR.TimingsExpandAndSemantics, _expandTicks, total);
 
         // 「展開とセマンティックモデル」の中身。ここは対策が段ごとに全く違うので分けて出す。
         // キャッシュで減らせるのは展開だけであり、
         // 構文解析と親の設定を減らすには作る節そのものを減らすしかない。
         if (_preprocessTicks + _parseTicks + _wireTicks > 0)
         {
-            Append(text, "  うち 展開", _preprocessTicks, _expandTicks);
-            Append(text, "  うち 構文解析", _parseTicks, _expandTicks);
-            Append(text, "  うち 親の設定", _wireTicks, _expandTicks);
+            Append(text, SR.TimingsSubPreprocess, _preprocessTicks, _expandTicks);
+            Append(text, SR.TimingsSubParse, _parseTicks, _expandTicks);
+            Append(text, SR.TimingsSubWireParents, _wireTicks, _expandTicks);
         }
 
-        Append(text, "解析単位の組み立て", _unitTicks, total);
-        Append(text, "ルール", _ruleTicks, total);
-        Append(text, "合計", total, total);
+        Append(text, SR.TimingsBuildTarget, _unitTicks, total);
+        Append(text, SR.TimingsRules, _ruleTicks, total);
+        Append(text, SR.TimingsTotal, total, total);
 
-        text.AppendLine(CultureInfo.InvariantCulture, $"  コードブロック {_programs:N0} 個 / バリアント {_variants:N0} 個 / 展開後トークン {_tokens:N0} 個");
+        text.AppendLine(SR.FormatTimingsScaleSummary(_programs, _variants, _tokens));
 
         if (includeCache is { } cache)
         {
-            text.AppendLine(CultureInfo.InvariantCulture, $"  取り込みの使い回し {cache.Hits:N0} 回 / 展開 {cache.Misses:N0} 回 / 覚えた {cache.Count:N0} 件");
+            text.AppendLine(SR.FormatTimingsIncludeCacheSummary(cache.Hits, cache.Misses, cache.Count));
         }
 
         if (analysisCache is { } results)
         {
-            text.AppendLine(CultureInfo.InvariantCulture, $"  前回の結果の使い回し {results.Hits:N0} 件 / 解析 {results.Misses:N0} 件 / 記録済み {results.LoadedCount:N0} 件");
+            text.AppendLine(SR.FormatTimingsAnalysisCacheSummary(results.Hits, results.Misses, results.LoadedCount));
         }
 
         if (!_byAnalyzer.IsEmpty)
         {
             text.AppendLine();
-            text.AppendLine("重い順のルール (ルールの合計に対する割合)");
+            text.AppendLine(SR.TimingsHeaviestRulesHeader);
 
             foreach ((string name, long ticks) in _byAnalyzer.OrderByDescending(p => p.Value).Take(10))
             {

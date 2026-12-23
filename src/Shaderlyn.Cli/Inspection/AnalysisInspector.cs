@@ -47,8 +47,84 @@ internal static partial class AnalysisInspector
         ArgumentNullException.ThrowIfNull(compilation);
 
         return HtmlTemplate
+            .Replace("/*LANG*/", SR.InspectorHtmlLang, StringComparison.Ordinal)
+            .Replace("/*TITLE*/", SR.InspectorPageTitle, StringComparison.Ordinal)
             .Replace("/*DATA*/", BuildJson(compilation, diagnostics), StringComparison.Ordinal)
+            .Replace("/*UI*/", BuildUiJson(), StringComparison.Ordinal)
             .Replace("/*SCRIPT*/", Script + "\n" + TabsScript, StringComparison.Ordinal);
+    }
+
+    /// <summary>画面の UI 文字列を JSON として組み立てる。</summary>
+    /// <returns>JSON 文字列。</returns>
+    private static string BuildUiJson()
+    {
+        using MemoryStream stream = new();
+        using (Utf8JsonWriter writer = new(stream, new JsonWriterOptions { Indented = false }))
+        {
+            writer.WriteStartObject();
+            writer.WriteString("macroExpandedTag", SR.InspectorMacroExpandedTag);
+            writer.WriteString("macroBodyPrefix", SR.InspectorMacroBodyPrefix);
+            writer.WriteString("tabShaderLabTree", SR.InspectorTabShaderLabTree);
+            writer.WriteString("emptySyntaxTree", SR.InspectorEmptySyntaxTree);
+            writer.WriteString("programDeclarationsNote", SR.InspectorProgramDeclarationsNote);
+            writer.WriteString("macroExpansionNote", SR.InspectorMacroExpansionNote);
+            writer.WriteString("hoistedNote", SR.InspectorHoistedNote);
+            writer.WriteString("hoistedNoteWithGiveUps", SR.InspectorHoistedNoteWithGiveUps);
+            writer.WriteString("truncatedNote", SR.InspectorTruncatedNote);
+            writer.WriteString("emptyDeclarations", SR.InspectorEmptyDeclarations);
+            writer.WriteString("tabSymbols", SR.InspectorTabSymbols);
+            writer.WriteString("symbolsNote", SR.InspectorSymbolsNote);
+            writer.WriteString("colSymbol", SR.InspectorColSymbol);
+            writer.WriteString("colHandling", SR.InspectorColHandling);
+            writer.WriteString("colDeclineReason", SR.InspectorColDeclineReason);
+            writer.WriteString("colLocation", SR.InspectorColLocation);
+            writer.WriteString("emptySymbols", SR.InspectorEmptySymbols);
+            writer.WriteString("expandedConfigsPrefix", SR.InspectorExpandedConfigsPrefix);
+            writer.WriteString("expandedConfigsLegend", SR.InspectorExpandedConfigsLegend);
+            writer.WriteString("unexploredHeading", SR.InspectorUnexploredHeading);
+            writer.WriteString("colCombination", SR.InspectorColCombination);
+            writer.WriteString("uniformsNote", SR.InspectorUniformsNote);
+            writer.WriteString("colName", SR.InspectorColName);
+            writer.WriteString("colType", SR.InspectorColType);
+            writer.WriteString("colConstantBuffer", SR.InspectorColConstantBuffer);
+            writer.WriteString("colBlock", SR.InspectorColBlock);
+            writer.WriteString("emptyUniforms", SR.InspectorEmptyUniforms);
+            writer.WriteString("tabExpressionTypes", SR.InspectorTabExpressionTypes);
+            writer.WriteString("expressionsNote", SR.InspectorExpressionsNote);
+            writer.WriteString("resolvedExpressionsCount", SR.InspectorResolvedExpressionsCount);
+            writer.WriteString("colExpression", SR.InspectorColExpression);
+            writer.WriteString("colSyntax", SR.InspectorColSyntax);
+            writer.WriteString("emptyExpressions", SR.InspectorEmptyExpressions);
+            writer.WriteString("tabMacros", SR.InspectorTabMacros);
+            writer.WriteString("macrosNote", SR.InspectorMacrosNote);
+            writer.WriteString("colForm", SR.InspectorColForm);
+            writer.WriteString("colBody", SR.InspectorColBody);
+            writer.WriteString("macroFunctionLike", SR.InspectorMacroFunctionLike);
+            writer.WriteString("macroObjectLike", SR.InspectorMacroObjectLike);
+            writer.WriteString("emptyMacros", SR.InspectorEmptyMacros);
+            writer.WriteString("colKind", SR.InspectorColKind);
+            writer.WriteString("emptyProperties", SR.InspectorEmptyProperties);
+            writer.WriteString("tabTokens", SR.InspectorTabTokens);
+            writer.WriteString("tokensNote", SR.InspectorTokensNote);
+            writer.WriteString("colTokenKind", SR.InspectorColTokenKind);
+            writer.WriteString("colText", SR.InspectorColText);
+            writer.WriteString("emptyTokens", SR.InspectorEmptyTokens);
+            writer.WriteString("includesCompleteNote", SR.InspectorIncludesCompleteNote);
+            writer.WriteString("includesIncompleteNote", SR.InspectorIncludesIncompleteNote);
+            writer.WriteString("includeUnresolved", SR.InspectorIncludeUnresolved);
+            writer.WriteString("includeResolved", SR.InspectorIncludeResolved);
+            writer.WriteString("colStatus", SR.InspectorColStatus);
+            writer.WriteString("colPath", SR.InspectorColPath);
+            writer.WriteString("emptyIncludes", SR.InspectorEmptyIncludes);
+            writer.WriteString("tabDiagnostics", SR.InspectorTabDiagnostics);
+            writer.WriteString("colSeverity", SR.InspectorColSeverity);
+            writer.WriteString("colMessage", SR.InspectorColMessage);
+            writer.WriteString("emptyDiagnostics", SR.InspectorEmptyDiagnostics);
+            writer.WriteString("metaLine", SR.InspectorMetaLine);
+            writer.WriteEndObject();
+        }
+
+        return Encoding.UTF8.GetString(stream.ToArray());
     }
 
     /// <summary>画面が読み取るデータを JSON として組み立てる。</summary>
@@ -418,7 +494,7 @@ internal static partial class AnalysisInspector
         if (!program.EnabledSymbols.IsDefaultOrEmpty)
         {
             // 2 つ以上になるのは、条件に書かれた論理積を 1 つの構成として作った場合である。
-            return $"{pass} — {string.Join(" かつ ", program.EnabledSymbols)} を有効にして展開し直したもの";
+            return SR.FormatInspectorReexpandedProgram(pass, string.Join(SR.InspectorAndSeparator, program.EnabledSymbols));
         }
 
         int index = compilation.Programs.IndexOf(program) + 1;

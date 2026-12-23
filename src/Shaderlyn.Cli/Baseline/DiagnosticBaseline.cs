@@ -101,14 +101,13 @@ internal sealed class DiagnosticBaseline
 
             if (document is null)
             {
-                error = "ベースラインファイルの内容が空です。";
+                error = SR.BaselineEmpty;
                 return null;
             }
 
             if (document.Version > SupportedVersion)
             {
-                error = $"ベースラインのバージョン {document.Version} はこのツールより新しいものです "
-                    + $"(対応しているバージョン: {SupportedVersion})。";
+                error = SR.FormatBaselineUnsupportedVersion(document.Version, SupportedVersion);
                 return null;
             }
 
@@ -129,7 +128,7 @@ internal sealed class DiagnosticBaseline
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            error = ex is JsonException ? "中身が壊れているか、ベースラインの形式ではありません。" : FileErrorDescriber.Describe(ex, filePath);
+            error = ex is JsonException ? SR.BaselineCorrupt : FileErrorDescriber.Describe(ex, filePath);
             return null;
         }
     }

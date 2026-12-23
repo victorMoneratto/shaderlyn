@@ -97,15 +97,15 @@ internal static class SemanticsSetup
             ? UnityProjectSettings.Read(path)
             : UnityProjectSettings.Empty;
 
-        const string FromConfiguration = "設定ファイル";
-        const string FromProject = "Unity プロジェクト";
-        const string FromDefault = "既定";
+        string fromConfiguration = SR.SourceConfiguration;
+        string fromProject = SR.SourceUnityProject;
+        string fromDefault = SR.SourceDefault;
 
         (string? version, string versionSource) = configuration.UnityVersion is { } configuredVersion
-            ? (configuredVersion, FromConfiguration)
+            ? (configuredVersion, fromConfiguration)
             : project.EditorVersion is { } projectVersion
-                ? (projectVersion, FromProject)
-                : ((string?)null, FromDefault);
+                ? (projectVersion, fromProject)
+                : ((string?)null, fromDefault);
 
         ImmutableArray<UnityGraphicsApi> configuredApis =
         [
@@ -129,18 +129,18 @@ internal static class SemanticsSetup
             : configuredApis;
 
         (ImmutableArray<UnityGraphicsApi> apis, string apisSource) = !definedApis.IsEmpty
-            ? (definedApis, "定義済みマクロ")
+            ? (definedApis, SR.SourcePredefinedMacro)
             : !configuredWindows.IsEmpty
-                ? (configuredWindows, FromConfiguration)
+                ? (configuredWindows, fromConfiguration)
                 : !project.GraphicsApis.IsEmpty
-                    ? (project.GraphicsApis, FromProject)
-                    : (UnityGraphicsApis.Default, FromDefault);
+                    ? (project.GraphicsApis, fromProject)
+                    : (UnityGraphicsApis.Default, fromDefault);
 
         ImmutableArray<UnityPlatform> platforms =
         [
             .. configuration.UnityPlatforms.Select(name => UnityPlatforms.TryParse(name, out UnityPlatform platform) ? (UnityPlatform?)platform : null).OfType<UnityPlatform>(),
         ];
-        string platformsSource = platforms.IsEmpty ? FromDefault : FromConfiguration;
+        string platformsSource = platforms.IsEmpty ? fromDefault : fromConfiguration;
         platforms = platforms.IsEmpty ? UnityPlatforms.All : platforms;
 
         // Windows 以外の API は、設定ファイル、プロジェクト、Unity の既定の順に決める。
@@ -150,16 +150,16 @@ internal static class SemanticsSetup
         foreach (UnityPlatform platform in platforms.Where(p => p != UnityPlatform.Windows))
         {
             (ImmutableArray<UnityGraphicsApi> list, string source) = configuration.UnityPlatformGraphicsApis.TryGetValue(UnityPlatforms.GetName(platform), out ImmutableArray<string> names) && !ParseApis(names).IsEmpty
-                ? (ParseApis(names), FromConfiguration)
-                : project.PlatformGraphicsApis.TryGetValue(platform, out ImmutableArray<UnityGraphicsApi> fromProject) && !fromProject.IsEmpty
-                    ? (fromProject, FromProject)
-                    : (UnityPlatforms.DefaultApis(platform), FromDefault);
+                ? (ParseApis(names), fromConfiguration)
+                : project.PlatformGraphicsApis.TryGetValue(platform, out ImmutableArray<UnityGraphicsApi> fromProjectApis) && !fromProjectApis.IsEmpty
+                    ? (fromProjectApis, fromProject)
+                    : (UnityPlatforms.DefaultApis(platform), fromDefault);
 
             // SHADER_API_* を定義した場合は、その API だけを解析する。
             if (!definedApis.IsEmpty)
             {
                 list = [.. list.Where(definedApis.Contains)];
-                source = "定義済みマクロ";
+                source = SR.SourcePredefinedMacro;
             }
 
             platformApis[platform] = list;
@@ -175,9 +175,9 @@ internal static class SemanticsSetup
 
         (ImmutableArray<UnityGraphicsApi> dxc, string dxcSource) = configuration.UnityShaderCompilerBackend switch
         {
-            "dxc" => ([.. targets.CompiledApis.Where(api => api != UnityGraphicsApi.Direct3D11)], FromConfiguration),
-            "fxc" => ([], FromConfiguration),
-            _ => !project.DxcBackendApis.IsEmpty ? (project.DxcBackendApis, FromProject) : ([], FromDefault),
+            "dxc" => ([.. targets.CompiledApis.Where(api => api != UnityGraphicsApi.Direct3D11)], fromConfiguration),
+            "fxc" => ([], fromConfiguration),
+            _ => !project.DxcBackendApis.IsEmpty ? (project.DxcBackendApis, fromProject) : ([], fromDefault),
         };
 
         return new UnityCompilerSettings(version, versionSource, apis, apisSource, dxc, dxcSource)
@@ -476,9 +476,9 @@ internal static class SemanticsSetup
         bool isUnity = settings.Environment == UnityAnalysisEnvironment.EnvironmentName;
         string? candidate = isUnity && options.UnityProjectPath is null ? UnityInstallation.FindProjectAbove(options.InputPaths) : null;
         Lazy<string?> editorData = new(() => ResolveEditorDataPath(options, settings));
-        string projectHint = candidate is null
-            ? "Unity プロジェクトとして解析する場合は --unity-project でプロジェクトのルートを指定してください。"
-            : $"Unity プロジェクトとして解析する場合は --unity-project \"{candidate}\" を指定してください。";
+        string ProjectHint() => candidate is null
+            ? SR.UnresolvedIncludeUnityProjectHint
+            : SR.FormatUnresolvedIncludeUnityProjectHintWithPath(candidate);
 
         return include =>
         {
@@ -489,7 +489,7 @@ internal static class SemanticsSetup
                 bool inCandidate = candidate is not null
                     && Path.GetFullPath(outside).StartsWith(Path.GetFullPath(candidate) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
-                return inCandidate ? projectHint : "読み込んでよい範囲の外にあるため読み込みません。読み込む場合は --include-path (設定ファイルは include-paths) に加えてください。";
+                return inCandidate ? ProjectHint() : SR.UnresolvedIncludeOutsideBoundary;
             }
 
             if (isUnity
@@ -497,7 +497,7 @@ internal static class SemanticsSetup
                 && (normalized.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase)
                     || normalized.StartsWith("Packages/", StringComparison.OrdinalIgnoreCase)))
             {
-                return projectHint;
+                return ProjectHint();
             }
 
             // Unity 同梱のヘッダ (UnityCG.cginc など) はフォルダーを付けずに .cginc で書く。
@@ -508,8 +508,8 @@ internal static class SemanticsSetup
                 && !HasEditorHeaders(editorData.Value))
             {
                 return editorData.Value is null
-                    ? $"{include.Path} は Unity Editor 同梱のヘッダですが、Unity Editor が見つかりません。--unity-editor で Editor のデータフォルダー (…/Editor/Data) を指定してください。"
-                    : $"{include.Path} は Unity Editor 同梱のヘッダですが、Editor のデータフォルダー ({editorData.Value}) に同梱のヘッダがありません。--unity-editor で Editor のデータフォルダー (…/Editor/Data) を指定してください。";
+                    ? SR.FormatUnresolvedIncludeMissingUnityEditor(include.Path)
+                    : SR.FormatUnresolvedIncludeMissingUnityEditorHeaders(include.Path, editorData.Value);
             }
 
             return null;
@@ -651,7 +651,7 @@ internal sealed record UnityCompilerSettings(
     public ImmutableArray<UnityPlatform> Platforms { get; init; } = UnityPlatforms.All;
 
     /// <summary>プラットフォームを読んだ場所。</summary>
-    public string PlatformsSource { get; init; } = "既定";
+    public string PlatformsSource { get; init; } = SR.SourceDefault;
 
     /// <summary>Windows 以外のプラットフォームの API。</summary>
     public ImmutableDictionary<UnityPlatform, ImmutableArray<UnityGraphicsApi>> PlatformGraphicsApis { get; init; } =

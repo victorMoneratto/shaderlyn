@@ -234,7 +234,7 @@ internal static partial class HoverBuilder
             groups.Select(g => $"{DescribeCondition(g.Condition)}\n\n{g.Described.Markdown}"));
 
         return new HoverResult(
-            "**この位置のコードは構成によって変わります。**\n\n---\n\n" + sections,
+            $"{SR.Hover_CodeVariesByVariant}\n\n---\n\n{sections}",
             groups[0].Described.Span);
     }
 
@@ -242,10 +242,10 @@ internal static partial class HoverBuilder
     /// <returns>組み立てた文字列。</returns>
     private static string DescribeCondition(SymbolCondition condition)
         => condition.IsAlways
-            ? "**既定**"
+            ? SR.Hover_ConditionDefault
             : condition.IsUnknown
-                ? "**条件を追えていない構成**"
-                : $"**`#if {condition}`** のとき";
+                ? SR.Hover_ConditionUntracked
+                : SR.FormatHover_ConditionWhen(condition);
 
     /// <summary>ノード 1 つを説明する。</summary>
     /// <param name="compilation">対象シェーダーのセマンティックモデル。</param>
@@ -340,8 +340,8 @@ internal static partial class HoverBuilder
         }
 
         string note = condition.IsUnknown
-            ? "この箇所の `#ifdef` の条件は追えていません。"
-            : $"この構成でだけ存在します: `#if {condition}`";
+            ? SR.Hover_IfdefConditionUntracked
+            : SR.FormatHover_ExistsOnlyInVariant(condition);
 
         return described with { Markdown = $"{described.Markdown}\n\n---\n\n{note}" };
     }

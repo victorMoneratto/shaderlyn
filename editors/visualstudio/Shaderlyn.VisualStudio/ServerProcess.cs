@@ -81,8 +81,7 @@ internal static class ServerProcess
         await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
         VsShellUtilities.ShowMessageBox(
             ServiceProvider.GlobalProvider,
-            $"設定の言語サーバーが見つからないため、拡張機能に同梱したものを使います。\n\n{server}\n\n"
-            + "ツール > オプション > Shaderlyn の「実行ファイル」を確認してください。",
+            Strings.MissingConfiguredServer(server),
             "Shaderlyn",
             OLEMSGICON.OLEMSGICON_WARNING,
             OLEMSGBUTTON.OLEMSGBUTTON_OK,

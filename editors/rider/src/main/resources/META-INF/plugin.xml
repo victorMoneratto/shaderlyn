@@ -22,10 +22,13 @@
   <depends>com.intellij.modules.platform</depends>
   <depends>com.intellij.modules.lsp</depends>
 
+  <resource-bundle>messages.ShaderlynBundle</resource-bundle>
+
   <extensions defaultExtensionNs="com.intellij">
     <platform.lsp.integrationProvider implementation="dev.shaderlyn.rider.ShaderlynLspIntegrationProvider"/>
-    <notificationGroup id="Shaderlyn" displayType="BALLOON"/>
-    <applicationConfigurable parentId="tools" id="dev.shaderlyn.rider.settings" displayName="Shaderlyn"
+    <notificationGroup id="Shaderlyn" displayType="BALLOON" key="plugin.name"/>
+    <applicationConfigurable parentId="tools" id="dev.shaderlyn.rider.settings"
+                             bundle="messages.ShaderlynBundle" key="settings.displayName"
                              instance="dev.shaderlyn.rider.ShaderlynConfigurable"/>
   </extensions>
 </idea-plugin>

@@ -1,0 +1,18 @@
+{
+  "The Shaderlyn language server was not found. Set the path to the executable in shaderlyn.serverPath.": "shaderlyn の言語サーバが見つかりません。shaderlyn.serverPath に実行ファイルのパスを設定してください。",
+  "Open a shader file before running this command.": "シェーダーを開いた状態で実行してください。",
+  "Could not retrieve the analysis inspection.": "解析の中身を取得できませんでした。",
+  "Analysis inspection: {0}": "解析の中身: {0}",
+  "Could not retrieve the list of symbols.": "シンボルの一覧を取得できませんでした。",
+  "There are no selectable condition symbols in this file.": "このファイルの条件には、選べるシンボルがありません。",
+  "Combine all configurations": "すべての構成を合わせて表示",
+  "When no symbol is selected, do not dim branches separated by symbols": "シンボルを選ばないとき、シンボルで分かれる分岐を薄くしない",
+  "Symbols (unselected symbols are shown as disabled)": "シンボル（選ばなかったものは無効として表示）",
+  "Undefined symbols (analyzed as #define)": "定義されていないシンボル（#define して解析）",
+  "Select one value for {0}": "{0} の値を 1 つ選びます",
+  "Belongs to multiple groups; cannot be enabled together with another symbol in any group": "複数の組に入っています。どの組でも、ほかのシンボルと同時には有効にできません",
+  "One symbol on this line is always enabled (cannot be cleared)": "同じ行のどれか 1 つが必ず有効（外せません）",
+  "Only one symbol on this line can be enabled": "同じ行では 1 つだけ有効にできます",
+  "Select condition symbols": "条件のシンボルを選ぶ",
+  "Select symbols to dim regions that are inactive in that configuration": "シンボルを選ぶと、その構成で無効な範囲を薄く表示します"
+}

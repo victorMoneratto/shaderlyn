@@ -46,7 +46,10 @@ private class ShaderlynLspClientDescriptor(project: Project) : ProjectWideLspCli
 
     override fun createCommandLine(): GeneralCommandLine = GeneralCommandLine(serverPath().toString())
 
-    override fun createInitializationOptions(): Any = JsonObject().apply { addProperty("languageFeatures", false) }
+    override fun createInitializationOptions(): Any = JsonObject().apply {
+        addProperty("languageFeatures", false)
+        addProperty("locale", resolveLocale(ShaderlynSettings.getInstance().state.locale))
+    }
 
     override val lspCustomization: LspCustomization = object : LspCustomization() {
         override val hoverCustomizer: LspHoverCustomizer = LspHoverDisabled
@@ -65,9 +68,8 @@ private class ShaderlynLspClientDescriptor(project: Project) : ProjectWideLspCli
 
             NotificationGroupManager.getInstance().getNotificationGroup(NOTIFICATION_GROUP)
                 .createNotification(
-                    "Shaderlyn",
-                    "設定の言語サーバーが見つからないため、プラグインに同梱したものを使います: $path<br>" +
-                        "Settings > Tools > Shaderlyn の「実行ファイル」を確認してください。",
+                    ShaderlynBundle.message("plugin.name"),
+                    ShaderlynBundle.message("notification.missingServer", path),
                     NotificationType.WARNING,
                 )
                 .notify(project)
@@ -75,15 +77,15 @@ private class ShaderlynLspClientDescriptor(project: Project) : ProjectWideLspCli
 
         // PluginManagerCore.getPlugin などは内部 API (Plugin Verifier が報告する) なので、このクラスを読み込んだクラスローダーから求める。
         val plugin = (javaClass.classLoader as? PluginAwareClassLoader)?.pluginDescriptor
-            ?: error("プラグイン $PLUGIN_ID が見つかりません。")
+            ?: error(ShaderlynBundle.message("error.pluginNotFound", PLUGIN_ID))
         val executable = if (SystemInfo.isWindows) "shaderlyn-lsp.exe" else "shaderlyn-lsp"
         val path = plugin.pluginPath.resolve("server").resolve(executable)
-        check(Files.isRegularFile(path)) { "言語サーバーが見つかりません: $path" }
+        check(Files.isRegularFile(path)) { ShaderlynBundle.message("error.serverNotFound", path) }
 
         // プラグインの zip を展開するときに、実行の権限が落ちることがある (Linux・macOS)。
         if (!SystemInfo.isWindows && !Files.isExecutable(path)) {
             check(path.toFile().setExecutable(true)) {
-                "言語サーバーに実行の権限を付けられません。プラグインのフォルダーに書き込めるかを確認してください: $path"
+                ShaderlynBundle.message("error.serverNotExecutable", path)
             }
         }
 

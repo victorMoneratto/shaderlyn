@@ -28,17 +28,17 @@ internal static partial class HoverBuilder
         string body = types.TryDescribeNumeric(name, out ShaderNumericShape shape)
             ? shape.Kind switch
             {
-                ShaderNumericKind.Scalar => $"{shape.BaseName} のスカラー",
-                ShaderNumericKind.Vector => $"{shape.BaseName} の {shape.Columns} 成分ベクトル",
-                ShaderNumericKind.Matrix => $"{shape.BaseName} の {shape.Rows} 行 {shape.Columns} 列の行列",
-                _ => "数値型",
+                ShaderNumericKind.Scalar => SR.FormatHover_TypeScalar(shape.BaseName),
+                ShaderNumericKind.Vector => SR.FormatHover_TypeVector(shape.BaseName, shape.Columns),
+                ShaderNumericKind.Matrix => SR.FormatHover_TypeMatrix(shape.BaseName, shape.Rows, shape.Columns),
+                _ => SR.Hover_TypeNumeric,
             }
             : types.Classify(name) switch
             {
-                ShaderTypeClass.Unknown => "型 (構造体、またはこのツールが知らない型)",
-                ShaderTypeClass.Sampler => "サンプラ",
-                ShaderTypeClass.Buffer => "バッファ",
-                { } classified => $"テクスチャ ({classified})",
+                ShaderTypeClass.Unknown => SR.Hover_TypeUnknown,
+                ShaderTypeClass.Sampler => SR.Hover_TypeSampler,
+                ShaderTypeClass.Buffer => SR.Hover_TypeBuffer,
+                { } classified => SR.FormatHover_TypeTexture(classified),
             };
 
         return new HoverResult($"```hlsl\n{name}\n```\n\n{body}", span);
@@ -63,24 +63,24 @@ internal static partial class HoverBuilder
             // Godot には定数バッファが無い。uniform と varying は、ヒントと補間の修飾子を添える。
             string[] hints = [.. declarator.Semantics.Select(h => h.Name)];
             string[] modifiers = [.. declaration.ModifierTokens.Select(t => t.Text).Where(t => t is "instance" or "global" or "flat" or "smooth")];
-            string kind = declaration.HasModifier("uniform") ? "uniform" : declaration.HasModifier("varying") ? "varying" : declaration.HasModifier("const") ? "定数" : string.Empty;
+            string kind = declaration.HasModifier("uniform") ? "uniform" : declaration.HasModifier("varying") ? "varying" : declaration.HasModifier("const") ? SR.Hover_Constant : string.Empty;
 
             if (kind.Length > 0)
             {
                 body += $"\n\n{string.Join(" ", modifiers.Append(kind))}"
-                        + (hints.Length == 0 ? string.Empty : $" (ヒント: {string.Join(", ", hints)})");
+                        + (hints.Length == 0 ? string.Empty : SR.FormatHover_GodotHints(string.Join(", ", hints)));
             }
         }
         else if (compilation.TryGetUniform(declarator.Name, out UniformSymbol? uniform))
         {
             body += uniform.ContainingBufferName is { } buffer
-                ? $"\n\nuniform (`{buffer}` の中)"
-                : "\n\nuniform (定数バッファの外)";
+                ? "\n\n" + SR.FormatHover_UniformInBuffer(buffer)
+                : "\n\n" + SR.Hover_UniformOutsideBuffer;
         }
 
         if (declaration.Type.Name is { Length: > 0 })
         {
-            body += $"\n\n型: {DescribeTypeBody(compilation.TypeSystem, declaration.Type.Name)}";
+            body += "\n\n" + SR.FormatHover_TypeLabel(DescribeTypeBody(compilation.TypeSystem, declaration.Type.Name));
         }
 
         return new HoverResult(body, declarator.NameToken.Span);
@@ -97,7 +97,7 @@ internal static partial class HoverBuilder
             : " : " + string.Join(" ", parameter.Semantics.Select(s => s.Name));
 
         return new HoverResult(
-            $"```hlsl\n{parameter.Type.Name} {parameter.Name}{semantics}\n```\n\n仮引数",
+            $"```hlsl\n{parameter.Type.Name} {parameter.Name}{semantics}\n```\n\n{SR.Hover_Parameter}",
             parameter.NameToken.Span);
     }
 
@@ -105,7 +105,7 @@ internal static partial class HoverBuilder
     /// <returns>説明。</returns>
     private static HoverResult DescribeFunction(FunctionDeclarationSyntax function)
         => new(
-            $"```hlsl\n{FormatSignature(function)}\n```\n\n関数",
+            $"```hlsl\n{FormatSignature(function)}\n```\n\n{SR.Hover_Function}",
             function.NameToken.Span);
 
     /// <summary>関数の形を 1 行で表す。</summary>
@@ -148,12 +148,11 @@ internal static partial class HoverBuilder
 
         string note = compilation.GetUnity()?.Profile.MaterialConstantBufferName is { } material
                       && string.Equals(buffer.Name, material, StringComparison.Ordinal)
-            ? $"\n\n{compilation.GetUnity()?.Profile.DisplayName} がマテリアルの値に使用する定数バッファ。"
-              + "ここに入っていない uniform があると SRP Batcher が無効になる。"
+            ? "\n\n" + SR.FormatHover_MaterialConstantBufferNote(compilation.GetUnity()?.Profile.DisplayName)
             : string.Empty;
 
         return new HoverResult(
-            $"```hlsl\nCBUFFER_START({buffer.Name})\n```\n\n定数バッファ ({members} 件の uniform){note}",
+            $"```hlsl\nCBUFFER_START({buffer.Name})\n```\n\n{SR.FormatHover_ConstantBufferSummary(members)}{note}",
             nameToken.Span);
     }
 
@@ -172,12 +171,12 @@ internal static partial class HoverBuilder
         IEnumerable<string> forms = overloads
             .Take(MaxListedOverloads)
             .Select(f => $"{f.ReturnType} {name}({string.Join(", ", f.Parameters.Select((p, i) => f.WritesBack[i] ? $"out {p}" : p))})");
-        string rest = overloads.Length > MaxListedOverloads ? $"\n\nほかに {overloads.Length - MaxListedOverloads} 個の形がある。" : string.Empty;
+        string rest = overloads.Length > MaxListedOverloads ? "\n\n" + SR.FormatHover_MoreOverloads(overloads.Length - MaxListedOverloads) : string.Empty;
         string extensions = overloads.All(f => !f.Extensions.IsEmpty)
-            ? $"\n\n使用するには拡張が必要 ({string.Join(", ", overloads.SelectMany(f => f.Extensions).Distinct(StringComparer.Ordinal).Take(3))})。"
+            ? "\n\n" + SR.FormatHover_RequiresExtension(string.Join(", ", overloads.SelectMany(f => f.Extensions).Distinct(StringComparer.Ordinal).Take(3)))
             : string.Empty;
 
-        return $"```hlsl\n{string.Join("\n", forms)}\n```\n\n組み込み関数{rest}{extensions}";
+        return $"```hlsl\n{string.Join("\n", forms)}\n```\n\n{SR.CompletionDetail_BuiltInFunction}{rest}{extensions}";
     }
 
     /// <summary>呼び出しの対象を説明する。</summary>
@@ -194,7 +193,7 @@ internal static partial class HoverBuilder
         if (types.IsBuiltInTypeName(name))
         {
             HoverResult type = DescribeType(types, name, identifier.Span);
-            return type with { Markdown = type.Markdown + "\n\nこの位置ではコンストラクタとして使用されている。" };
+            return type with { Markdown = type.Markdown + "\n\n" + SR.Hover_UsedAsConstructor };
         }
 
         // 実際の宣言が見つかるなら、そこから仮引数を取り出す。
@@ -204,11 +203,11 @@ internal static partial class HoverBuilder
         if (declared.Count > 0)
         {
             string note = declared.Count > 1
-                ? "\n\n同じ名前の宣言が複数ある。実引数の個数で絞れない場合、戻り値の型は主張しない。"
+                ? "\n\n" + SR.Hover_MultipleFunctionOverloadsNote
                 : string.Empty;
 
             return new HoverResult(
-                $"```hlsl\n{string.Join("\n", declared)}\n```\n\n宣言されている関数{note}", identifier.Span);
+                $"```hlsl\n{string.Join("\n", declared)}\n```\n\n{SR.Hover_DeclaredFunction}{note}", identifier.Span);
         }
 
         if (program.FunctionSignatures.TryGetValue(name, out var signatures) && !signatures.IsEmpty)
@@ -216,13 +215,13 @@ internal static partial class HoverBuilder
             // 宣言そのものを取り出せなかった場合の控え。
             // マクロで組み立てられた関数などがここに来る。
             string forms = string.Join(
-                "\n", signatures.Select(s => $"{s.ReturnType} {name}(引数 {DescribeArity(s)})"));
+                "\n", signatures.Select(s => $"{s.ReturnType} {name}({DescribeArity(s)})"));
 
             string note = signatures.Length > 1
-                ? "\n\n同じ名前の宣言が複数ある。実引数の個数で絞れない場合、戻り値の型は主張しない。"
+                ? "\n\n" + SR.Hover_MultipleFunctionOverloadsNote
                 : string.Empty;
 
-            return new HoverResult($"```hlsl\n{forms}\n```\n\n宣言されている関数{note}", identifier.Span);
+            return new HoverResult($"```hlsl\n{forms}\n```\n\n{SR.Hover_DeclaredFunction}{note}", identifier.Span);
         }
 
         // Godot も組み込み関数の多重定義の表 (Godot のソースから作ったもの) を持つ。
@@ -247,10 +246,9 @@ internal static partial class HoverBuilder
 
         return types.GetResultShape(name) != IntrinsicResultRule.Unknown
                || types.GetTextureMethodReturnType(name) != TextureMethodReturnType.Unknown
-            ? new HoverResult($"```hlsl\n{name}\n```\n\n組み込み関数", identifier.Span)
+            ? new HoverResult($"```hlsl\n{name}\n```\n\n{SR.CompletionDetail_BuiltInFunction}", identifier.Span)
             : new HoverResult(
-                $"```hlsl\n{name}\n```\n\n宣言が見つからない。"
-                + "include が解決できていないか、マクロとして定義されている可能性がある。",
+                $"```hlsl\n{name}\n```\n\n{SR.Hover_DeclarationNotFound}",
                 identifier.Span);
     }
 
@@ -298,8 +296,10 @@ internal static partial class HoverBuilder
     /// <returns>組み立てた文字列。</returns>
     private static string DescribeArity(FunctionSignature signature)
         => signature.MinimumArguments == signature.MaximumArguments
-            ? $"{signature.MinimumArguments} 個"
-            : $"{signature.MinimumArguments}〜{signature.MaximumArguments} 個";
+            ? signature.MinimumArguments == 1
+                ? SR.Hover_AritySingle
+                : SR.FormatHover_ArityExact(signature.MinimumArguments)
+            : SR.FormatHover_ArityRange(signature.MinimumArguments, signature.MaximumArguments);
 
     /// <summary>値を表す式を説明する。</summary>
     /// <param name="compilation">対象シェーダーのセマンティックモデル。</param>
@@ -329,10 +329,9 @@ internal static partial class HoverBuilder
         string text = Shorten(compilation.Text.ToString(expression.Span));
 
         string body = binder.GetEvaluatorFor(expression).Evaluate(expression) is { } type
-            ? $"型: **`{type}`**"
+            ? SR.FormatHover_ExpressionType(type)
             : DescribeTypeByConfiguration(compilation, binder, expression)
-              ?? "**型を判定できません。**\n\n"
-                 + "型を根拠にするルールは、この式について何も報告しません。";
+              ?? SR.Hover_TypeCannotBeDetermined;
 
         // 宣言の無い名前が組み込み変数 (GLSL の gl_FragCoord など) なら、そう添える。
         if (expression is IdentifierExpressionSyntax identifier
@@ -340,7 +339,9 @@ internal static partial class HoverBuilder
             && binder.ResolveName(identifier).Kind == DeclaredNameKind.NotFound
             && glsl.Builtins.GetVariable(identifier.Name) is { } builtin)
         {
-            body += $"\n\n組み込み変数 ({builtin.Storage}{(builtin.Extensions.IsEmpty ? string.Empty : $"、{string.Join(" か ", builtin.Extensions)} が必要")})";
+            body += "\n\n" + (builtin.Extensions.IsEmpty
+                ? SR.FormatHover_GlslBuiltInVariable(builtin.Storage)
+                : SR.FormatHover_GlslBuiltInVariableWithExtensions(builtin.Storage, string.Join(SR.Hover_ListOrSeparator, builtin.Extensions)));
         }
 
         // Godot の組み込みの変数と定数 (ALBEDO、TIME、PI)。どの関数で使えるかと、書き込めるかを添える。
@@ -351,9 +352,9 @@ internal static partial class HoverBuilder
         {
             string where = variable.Function switch
             {
-                "constants" => "どこでも使用できる",
-                "global" => "どの関数でも使用できる",
-                { } stage => $"{stage} 関数で使用できる",
+                "constants" => SR.Hover_GodotAvailableEverywhere,
+                "global" => SR.Hover_GodotAvailableInAnyFunction,
+                { } stage => SR.FormatHover_GodotAvailableInStageFunction(stage),
             };
             body += $"\n\n{CompletionBuilder.DescribeGodotBuiltin(variable)} ({where})";
         }
@@ -385,14 +386,18 @@ internal static partial class HoverBuilder
     {
         GodotBuiltinFunction[] ordered = [.. SignatureHelpBuilder.OrderGodotBuiltins(overloads, argumentTypes)];
         IEnumerable<string> forms = ordered.Take(MaxListedOverloads).Select(SignatureHelpBuilder.FormatGodotBuiltin);
-        string rest = ordered.Length > MaxListedOverloads ? $"\n\nほかに {ordered.Length - MaxListedOverloads} 個の形がある。" : string.Empty;
+        string rest = ordered.Length > MaxListedOverloads ? "\n\n" + SR.FormatHover_MoreOverloads(ordered.Length - MaxListedOverloads) : string.Empty;
         string highEnd = overloads.All(f => f.HighEnd)
-            ? "\n\nhigh-end の関数。Compatibility のレンダラーでは使用できない (Forward+ と Mobile で使用できる)。"
+            ? "\n\n" + SR.Hover_GodotHighEndFunction
             : string.Empty;
         string[] stages = [.. GodotBuiltins.Instance.StageFunctions.Where(f => f.Function.Name == name).Select(f => f.StageFunction).Distinct(StringComparer.Ordinal)];
-        string stage = stages.Length > 0 ? $"\n\n{string.Join(" と ", stages)} 関数の中でだけ使用できる。" : string.Empty;
+        string stage = stages.Length > 0
+            ? "\n\n" + (stages.Length == 1
+                ? SR.FormatHover_GodotStageOnlyFunctionSingle(stages[0])
+                : SR.FormatHover_GodotStageOnlyFunctionMultiple(string.Join(SR.Hover_ListAndSeparator, stages)))
+            : string.Empty;
 
-        return $"```hlsl\n{string.Join("\n", forms)}\n```\n\n組み込み関数{rest}{highEnd}{stage}";
+        return $"```hlsl\n{string.Join("\n", forms)}\n```\n\n{SR.CompletionDetail_BuiltInFunction}{rest}{highEnd}{stage}";
     }
 
     /// <summary>構成ごとに型を求めて説明する。</summary>
@@ -439,14 +444,15 @@ internal static partial class HoverBuilder
 
         if (types.Length == 1)
         {
-            return $"型: **`{types[0]}`**\n\n"
-                   + "宣言は構成によって変わりますが、型はどの構成でも同じです。";
+            return $"{SR.FormatHover_ExpressionType(types[0])}\n\n{SR.Hover_TypeSameAcrossVariants}";
         }
 
-        return "**型は構成によって変わります。**\n\n"
+        return $"{SR.Hover_TypeVariesByVariant}\n\n"
                + string.Join(
                    "\n",
-                   found.Select(f => $"- {(f.Condition.IsAlways ? "既定" : $"`{f.Condition}`")} のとき **`{f.Type}`**"));
+                   found.Select(f => f.Condition.IsAlways
+                       ? SR.FormatHover_TypeVariantDefault(f.Type)
+                       : SR.FormatHover_TypeVariantCondition(f.Condition, f.Type)));
     }
 
     /// <summary>型の分類を短く表す。</summary>

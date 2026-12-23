@@ -33,7 +33,7 @@ public sealed partial class ShaderLanguageServer
         catch (Exception e)
         {
             // 候補が出ないだけで、常駐は続ける。
-            await LogFailureAsync("補完の候補の組み立て", e).ConfigureAwait(false);
+            await LogFailureAsync(SR.Operation_BuildCompletions, e).ConfigureAwait(false);
         }
 
         await _connection.WriteAsync(
@@ -100,7 +100,7 @@ public sealed partial class ShaderLanguageServer
         catch (Exception e)
         {
             // 案内が出ないだけで、常駐は続ける。
-            await LogFailureAsync("引数の案内の組み立て", e).ConfigureAwait(false);
+            await LogFailureAsync(SR.Operation_BuildSignatureHelp, e).ConfigureAwait(false);
         }
 
         if (help is not { } found)
@@ -168,7 +168,7 @@ public sealed partial class ShaderLanguageServer
         catch (Exception e)
         {
             // 一覧が出ないだけで、常駐は続ける。
-            await LogFailureAsync("参照の検索", e).ConfigureAwait(false);
+            await LogFailureAsync(SR.Operation_FindReferences, e).ConfigureAwait(false);
         }
 
         await _connection.WriteAsync(
@@ -221,7 +221,7 @@ public sealed partial class ShaderLanguageServer
         catch (Exception e)
         {
             // 書き換えないだけで、常駐は続ける。
-            await LogFailureAsync("名前の変更", e).ConfigureAwait(false);
+            await LogFailureAsync(SR.Operation_RenameSymbol, e).ConfigureAwait(false);
         }
 
         if (newName is null || spans.IsEmpty || document is null)

@@ -62,13 +62,13 @@ internal static partial class EnvironmentReport
 
         if (group is not { Index: > 1 })
         {
-            Line(builder, $"Shaderlyn {version} の解析環境 (解析はしていません)");
+            Line(builder, SR.FormatEnvHeader(version));
         }
 
         if (group is { } current)
         {
             builder.AppendLine();
-            Line(builder, $"━━ 解析設定 {current.Index}/{current.Count}: 環境 {environment.DisplayName}、設定ファイル {settings.Configuration.FilePath ?? "(なし)"} ━━");
+            Line(builder, SR.FormatEnvSettingGroupHeader(current.Index, current.Count, environment.DisplayName, settings.Configuration.FilePath ?? SR.EnvNone));
         }
 
         WriteInputs(builder, options, environment, files, missingPaths);
@@ -142,26 +142,28 @@ internal static partial class EnvironmentReport
         ImmutableArray<string> files,
         ImmutableArray<string> missingPaths)
     {
-        Section(builder, "解析対象");
+        Section(builder, SR.EnvSectionInputs);
 
         if (options.InputPaths.IsEmpty)
         {
-            Line(builder, "  (指定なし)");
+            Line(builder, SR.EnvInputsNotSpecified);
         }
 
         foreach (string path in options.InputPaths)
         {
-            string kind = Directory.Exists(path) ? "フォルダー" : File.Exists(path) ? "ファイル" : "存在しない";
-            Line(builder, $"  {(kind == "存在しない" ? Warning : string.Empty)}{FullPath(path)} ({kind})");
+            bool existsAsDirectory = Directory.Exists(path);
+            bool existsAsFile = !existsAsDirectory && File.Exists(path);
+            string kind = existsAsDirectory ? SR.EnvPathKindDirectory : existsAsFile ? SR.EnvPathKindFile : SR.EnvPathKindMissing;
+            Line(builder, $"  {(!existsAsDirectory && !existsAsFile ? Warning : string.Empty)}{FullPath(path)} ({kind})");
         }
 
-        Line(builder, $"  見つかったシェーダー: {files.Length} 件 ({string.Join(" / ", environment.DefaultExtensions)})");
+        Line(builder, SR.FormatEnvDiscoveredShaders(files.Length, string.Join(" / ", environment.DefaultExtensions)));
 
         if (!options.InputPaths.IsEmpty && files.IsEmpty && missingPaths.IsEmpty)
         {
             Line(builder, environment.Name == UnityAnalysisEnvironment.EnvironmentName
-                ? $"  {Warning}解析するファイルがありません。.hlsl / .cginc はフォルダーからは探しません。"
-                : $"  {Warning}解析するファイルがありません。.hlsli はフォルダーからは探しません。");
+                ? SR.FormatEnvNoFilesToAnalyzeUnity(Warning)
+                : SR.FormatEnvNoFilesToAnalyzeOther(Warning));
         }
     }
 
@@ -176,82 +178,82 @@ internal static partial class EnvironmentReport
         EffectiveSettings settings,
         IAnalysisEnvironment environment)
     {
-        Section(builder, $"設定ファイル ({ShaderlynConfiguration.FileName})");
+        Section(builder, SR.FormatEnvSectionConfiguration(ShaderlynConfiguration.FileName));
 
         ShaderlynConfiguration configuration = settings.Configuration;
 
         if (options.NoConfig)
         {
-            Line(builder, "  --no-config のため読み込んでいません。");
+            Line(builder, SR.EnvConfigDisabled);
         }
         else if (options.ConfigPath is { } explicitPath)
         {
             Line(builder, File.Exists(explicitPath)
-                ? $"  --config で指定: {FullPath(explicitPath)}"
-                : $"  {Warning}--config で指定したファイルがありません: {FullPath(explicitPath)}");
+                ? SR.FormatEnvConfigExplicit(FullPath(explicitPath))
+                : SR.FormatEnvConfigExplicitMissing(Warning, FullPath(explicitPath)));
         }
         else
         {
-            Line(builder, $"  探し始めた場所: {settings.ConfigurationSearchDirectory} (ここから上のフォルダーへ辿ります)");
+            Line(builder, SR.FormatEnvConfigSearchStart(settings.ConfigurationSearchDirectory));
             Line(builder, configuration.FilePath is { } found
-                ? $"  見つかったファイル: {found}"
-                : "  見つかりませんでした。既定の設定で解析します。");
+                ? SR.FormatEnvConfigFound(found)
+                : SR.EnvConfigNotFound);
         }
 
         foreach (ConfigurationProblem problem in configuration.Problems)
         {
-            Line(builder, $"  {Warning}{problem.Line + 1} 行目: {problem.Message}");
+            Line(builder, SR.FormatEnvConfigProblemLine(Warning, problem.Line + 1, problem.Message));
         }
 
         string profileSource = options.Profile is not null
-            ? "コマンドライン"
-            : configuration.Profile is not null ? "設定ファイル"
-            : settings.Profile != Shaderlyn.Unity.Profiles.RenderPipelineProfiles.Default.Name ? "プロジェクトの Packages/manifest.json"
-            : "既定";
+            ? SR.SourceCommandLine
+            : configuration.Profile is not null ? SR.SourceConfiguration
+            : settings.Profile != Shaderlyn.Unity.Profiles.RenderPipelineProfiles.Default.Name ? SR.SourceProjectManifest
+            : SR.SourceDefault;
 
         string environmentSource = options.Environment is not null
-            ? "コマンドライン"
-            : configuration.Environment is not null ? "設定ファイル" : "既定";
+            ? SR.SourceCommandLine
+            : configuration.Environment is not null ? SR.SourceConfiguration : SR.SourceDefault;
 
-        Line(builder, $"  環境: {environment.DisplayName} ({environmentSource})");
+        Line(builder, SR.FormatEnvEnvironmentLine(environment.DisplayName, environmentSource));
 
         // レンダーパイプラインのプロファイルは Unity の環境だけのもの。
         if (environment.Name == UnityAnalysisEnvironment.EnvironmentName)
         {
-            Line(builder, $"  プロファイル: {settings.Profile} ({profileSource})");
+            Line(builder, SR.FormatEnvProfileLine(settings.Profile, profileSource));
         }
 
         foreach (string define in configuration.Defines)
         {
-            Line(builder, $"  追加のマクロ: {define} (設定ファイル)");
+            Line(builder, SR.FormatEnvExtraDefineLine(define, SR.SourceConfiguration));
         }
 
         foreach (string define in options.Defines)
         {
-            Line(builder, $"  追加のマクロ: {define} (コマンドライン)");
+            Line(builder, SR.FormatEnvExtraDefineLine(define, SR.SourceCommandLine));
         }
 
         DiagnosticSeverity minimum = settings.GetMinimumReportedSeverity(options.Format, options.MinSeverity);
 
         if (minimum > DiagnosticSeverity.Info)
         {
-            string minimumSource = options.MinSeverity is not null ? "コマンドライン" : "設定ファイル";
-            Line(builder, $"  出力する指摘 ({options.Format.ToString().ToLowerInvariant()}): {minimum.ToString().ToLowerInvariant()} 以上 ({minimumSource})");
+            string minimumSource = options.MinSeverity is not null ? SR.SourceCommandLine : SR.SourceConfiguration;
+            Line(builder, SR.FormatEnvMinSeverityLine(options.Format.ToString().ToLowerInvariant(), minimum.ToString().ToLowerInvariant(), minimumSource));
         }
 
         if (!configuration.RuleSeverities.IsEmpty)
         {
-            Line(builder, $"  重要度を変えたルール: {string.Join(", ", configuration.RuleSeverities.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"{p.Key}={p.Value.ToString().ToLowerInvariant()}"))}");
+            Line(builder, SR.FormatEnvRuleSeveritiesLine(string.Join(", ", configuration.RuleSeverities.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"{p.Key}={p.Value.ToString().ToLowerInvariant()}"))));
         }
 
         if (!configuration.RuleSeverityPatterns.IsEmpty)
         {
-            Line(builder, $"  正規表現で重要度を変えたルール: {string.Join(", ", configuration.RuleSeverityPatterns.Select(p => $"/{p.Pattern}/={p.Severity.ToString().ToLowerInvariant()}"))}");
+            Line(builder, SR.FormatEnvRuleSeverityPatternsLine(string.Join(", ", configuration.RuleSeverityPatterns.Select(p => $"/{p.Pattern}/={p.Severity.ToString().ToLowerInvariant()}"))));
         }
 
         if (!configuration.RuleOptions.IsEmpty)
         {
-            Line(builder, $"  オプションを設定したルール: {string.Join(", ", configuration.RuleOptions.Keys.Order(StringComparer.Ordinal))}");
+            Line(builder, SR.FormatEnvRuleOptionsLine(string.Join(", ", configuration.RuleOptions.Keys.Order(StringComparer.Ordinal))));
         }
     }
 
@@ -260,18 +262,18 @@ internal static partial class EnvironmentReport
     /// <param name="options">コマンドライン引数の解析結果。</param>
     private static void WriteProject(StringBuilder builder, CommandLineOptions options)
     {
-        Section(builder, "Unity プロジェクト");
+        Section(builder, SR.EnvSectionUnityProject);
 
         if (options.UnityProjectPath is not { } project)
         {
-            Line(builder, "  --unity-project: 指定なし (Editor 同梱のパッケージだけを解決します)");
+            Line(builder, SR.EnvUnityProjectNotSpecified);
 
             // 指定を推定では補わない (解析は明示を求める)。候補と、指定しないと何が読めないかを伝える。
             if (UnityInstallation.FindProjectAbove(options.InputPaths) is { } candidate)
             {
-                Line(builder, $"  {Warning}解析対象は Unity プロジェクトの中にあります: {candidate}");
-                Line(builder, $"     --unity-project \"{candidate}\" を指定しないと、Assets/... と Packages/... の #include、");
-                Line(builder, "     解析対象のフォルダーより上を指す相対パス (../...) の #include を解決できません。");
+                Line(builder, SR.FormatEnvUnityProjectDetectedAbove(Warning, candidate));
+                Line(builder, SR.FormatEnvUnityProjectHintLine1(candidate));
+                Line(builder, SR.EnvUnityProjectHintLine2);
             }
 
             return;
@@ -281,7 +283,7 @@ internal static partial class EnvironmentReport
 
         if (!Directory.Exists(project))
         {
-            Line(builder, $"  {Warning}フォルダーがありません。");
+            Line(builder, SR.FormatEnvDirectoryNotFound(Warning));
             return;
         }
 
@@ -289,12 +291,12 @@ internal static partial class EnvironmentReport
         {
             string path = Path.Combine(project, part);
             bool exists = Directory.Exists(path) || File.Exists(path);
-            Line(builder, $"  {(exists ? string.Empty : Warning)}{part}: {(exists ? "あり" : "なし")}");
+            Line(builder, $"  {(exists ? string.Empty : Warning)}{part}: {(exists ? SR.EnvExists : SR.EnvMissing)}");
         }
 
         if (!Directory.Exists(Path.Combine(project, "Library", "PackageCache")))
         {
-            Line(builder, "     Library/PackageCache は Unity でプロジェクトを 1 度開くと作られます。無いとパッケージのヘッダを解決できません。");
+            Line(builder, SR.EnvPackageCacheHint);
         }
     }
 
@@ -304,7 +306,7 @@ internal static partial class EnvironmentReport
     /// <remarks>パスごとの判定 (<c>#pragma use_dxc</c> など) は解析するときに決まるので、ここでは規則だけを書く。</remarks>
     private static void WriteUnityCompiler(StringBuilder builder, EffectiveSettings settings)
     {
-        Section(builder, "シェーダーのコンパイラ");
+        Section(builder, SR.EnvSectionShaderCompiler);
 
         UnityCompilerSettings compiler = SemanticsSetup.ResolveUnityCompilerSettings(settings);
 
@@ -312,36 +314,36 @@ internal static partial class EnvironmentReport
         {
             string band = UnityVersions.TryGetBand(version, out UnityVersionBand? found)
                 ? UnityVersions.Describe(found.Value)
-                : "知らないバージョン";
-            Line(builder, $"  Unity のバージョン: {version} ({band} の規則、{compiler.EditorVersionSource})");
+                : SR.EnvUnknownVersion;
+            Line(builder, SR.FormatEnvUnityVersionKnown(version, band, compiler.EditorVersionSource));
         }
         else
         {
-            Line(builder, "  Unity のバージョン: 不明 (バージョンで変わる判定は、どのバージョンの結果も並べます。unity: の version で指定できます)");
+            Line(builder, SR.EnvUnityVersionUnknown);
         }
 
-        Line(builder, $"  プラットフォーム: {string.Join(", ", compiler.Platforms.Select(UnityPlatforms.GetName))} ({compiler.PlatformsSource}。unity: の platforms で指定できます)");
+        Line(builder, SR.FormatEnvPlatforms(string.Join(", ", compiler.Platforms.Select(UnityPlatforms.GetName)), compiler.PlatformsSource));
 
         if (compiler.Platforms.Contains(UnityPlatform.Windows))
         {
-            Line(builder, $"  グラフィックス API: {string.Join(", ", compiler.GraphicsApis.Select(UnityGraphicsApis.GetName))} ({compiler.GraphicsApisSource})");
+            Line(builder, SR.FormatEnvGraphicsApis(string.Join(", ", compiler.GraphicsApis.Select(UnityGraphicsApis.GetName)), compiler.GraphicsApisSource));
         }
 
         foreach ((UnityPlatform platform, ImmutableArray<UnityGraphicsApi> apis) in compiler.PlatformGraphicsApis.OrderBy(p => p.Key))
         {
-            Line(builder, $"  {UnityPlatforms.GetName(platform)} のグラフィックス API: {string.Join(", ", apis.Select(UnityGraphicsApis.GetName))} ({compiler.PlatformGraphicsApisSource.GetValueOrDefault(platform, "既定")})");
+            Line(builder, SR.FormatEnvPlatformGraphicsApis(UnityPlatforms.GetName(platform), string.Join(", ", apis.Select(UnityGraphicsApis.GetName)), compiler.PlatformGraphicsApisSource.GetValueOrDefault(platform, SR.SourceDefault)));
         }
 
         UnityGraphicsSettings graphics = compiler.GraphicsSettings;
-        Line(builder, "  ライトマップの符号化: " + string.Join(", ", compiler.Platforms.Select(p => $"{UnityPlatforms.GetName(p)}={graphics.LightmapEncodingOf(p)}")));
-        Line(builder, "  法線マップの符号化: " + string.Join(", ", compiler.Platforms.Select(p => $"{UnityPlatforms.GetName(p)}={(graphics.NormalMapEncodingOf(p) == UnityNormalMapEncoding.Xyz ? "XYZ" : "DXT5nm")}")));
+        Line(builder, SR.FormatEnvLightmapEncoding(string.Join(", ", compiler.Platforms.Select(p => $"{UnityPlatforms.GetName(p)}={graphics.LightmapEncodingOf(p)}"))));
+        Line(builder, SR.FormatEnvNormalMapEncoding(string.Join(", ", compiler.Platforms.Select(p => $"{UnityPlatforms.GetName(p)}={(graphics.NormalMapEncodingOf(p) == UnityNormalMapEncoding.Xyz ? "XYZ" : "DXT5nm")}"))));
         Line(builder, compiler.DxcBackendApis.IsEmpty
-            ? $"  Shader Compiler Backend: FXC ({compiler.DxcBackendSource})"
-            : $"  Shader Compiler Backend: DXC ({string.Join(", ", compiler.DxcBackendApis.Select(UnityGraphicsApis.GetName))}、{compiler.DxcBackendSource})");
+            ? SR.FormatEnvBackendFxc(compiler.DxcBackendSource)
+            : SR.FormatEnvBackendDxc(string.Join(", ", compiler.DxcBackendApis.Select(UnityGraphicsApis.GetName)), compiler.DxcBackendSource));
         Line(builder, compiler.DxcBackendApis.IsEmpty
-            ? "  既定は FXC です。#pragma use_dxc、DXC が必要な #pragma require、UNITY_DEVICE_SUPPORTS_NATIVE_16BIT などの構成で"
-            : "  Backend を DXC にした API は、#pragma never_use_dxc が存在しないパスを DXC でコンパイルします。ほかの API は FXC で、#pragma use_dxc などの構成で");
-        Line(builder, "  DXC (HLSL 2018) になります。DXC になるパスは DX11 では使用できません。");
+            ? SR.EnvBackendFxcNote1
+            : SR.EnvBackendDxcNote1);
+        Line(builder, SR.EnvBackendNote2);
     }
 
     /// <summary>Unreal の仮想パスの割り当てと、生成される取り込みを書き出す。</summary>
@@ -357,35 +359,34 @@ internal static partial class EnvironmentReport
         // 設定ファイルに書いていない場所は、解析するファイルから探す (UnrealLocator)。どう決めたかを出す。
         if (settings.UnrealLocations is { } found)
         {
-            Line(builder, $"  エンジンとプロジェクトの自動検出: {found.Description}");
+            Line(builder, SR.FormatEnvUnrealAutoDetect(found.Description));
         }
 
         if (mappings.IsEmpty)
         {
-            Line(builder, $"  {Warning}仮想パスの割り当てがありません。/Engine/... を解決するには unreal: の engine を書くか、エンジンの中のファイルか .uproject のあるプロジェクトの中のファイルを解析してください。");
+            Line(builder, SR.FormatEnvUnrealNoVirtualPaths(Warning));
         }
 
         foreach ((string virtualPath, string directory) in mappings.OrderBy(pair => pair.Key, StringComparer.Ordinal))
         {
             bool exists = Directory.Exists(directory);
-            Line(builder, $"  {(exists ? string.Empty : Warning)}{virtualPath} → {directory}{(exists ? string.Empty : " (ありません)")}");
+            Line(builder, SR.FormatEnvUnrealVirtualPathMapping(exists ? string.Empty : Warning, virtualPath, directory, exists ? string.Empty : SR.EnvNotFoundSuffix));
         }
 
-        Line(builder, $"  生成される取り込み (解決せず、CF0021 にしない): {string.Join(", ", Unreal.UnrealOptions.GeneratedIncludePrefixes)}");
-        Line(builder, $"  定義するマクロ: {string.Join(", ", Unreal.UnrealOptions.DefaultPredefinedMacros.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"{p.Key}={p.Value}"))}"
-                      + " (HLSL 2021 で解析するシェーダーには COMPILER_SUPPORTS_HLSL2021=1 も)");
+        Line(builder, SR.FormatEnvUnrealGeneratedIncludes(string.Join(", ", Unreal.UnrealOptions.GeneratedIncludePrefixes)));
+        Line(builder, SR.FormatEnvUnrealPredefinedMacros(string.Join(", ", Unreal.UnrealOptions.DefaultPredefinedMacros.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"{p.Key}={p.Value}"))));
 
         if (unreal.FollowEngineLanguageVersion && unreal.Compiler == Hlsl.Parsing.HlslCompiler.Dxc)
         {
             string decided = unreal.EngineHlsl2021Default switch
             {
-                null => $"エンジンの設定を読み込めないため {(int)unreal.LanguageVersion} (既定)",
-                1 => "グローバルシェーダーは 2021、マテリアルのシェーダー (Material.ush を取り込むもの) は 2018",
-                2 => "どのシェーダーも 2021",
-                _ => "どのシェーダーも 2018",
+                null => SR.FormatEnvUnrealHlslVersionFallback((int)unreal.LanguageVersion),
+                1 => SR.EnvUnrealHlslVersionGlobal2021,
+                2 => SR.EnvUnrealHlslVersionAll2021,
+                _ => SR.EnvUnrealHlslVersionAll2018,
             };
 
-            Line(builder, $"  言語のバージョン: {decided} (エンジンの {unreal.ShaderPlatform} の EnablesHLSL2021ByDefault から決めた。hlsl: version で固定できます)");
+            Line(builder, SR.FormatEnvUnrealLanguageVersion(decided, unreal.ShaderPlatform));
         }
     }
 
@@ -399,26 +400,26 @@ internal static partial class EnvironmentReport
         Section(builder, "HLSL");
 
         bool fxc = configuration.HlslCompiler == "fxc";
-        Line(builder, $"  コンパイラ: {(fxc ? "FXC" : "DXC")}{(configuration.HlslCompiler is null ? " (既定)" : string.Empty)}");
+        Line(builder, SR.FormatEnvHlslCompiler(fxc ? "FXC" : "DXC", configuration.HlslCompiler is null ? SR.EnvDefaultSuffix : string.Empty));
         Line(builder, fxc
-            ? "  言語のバージョン: (FXC には無い)"
+            ? SR.EnvHlslVersionNoneForFxc
             : versionFromEngine
-                ? "  言語のバージョン: Unreal Engine の設定に従う (下記)"
-                : $"  言語のバージョン: {configuration.HlslVersion ?? defaultVersion}{(configuration.HlslVersion is null ? " (既定)" : string.Empty)}");
-        Line(builder, $"  16 ビットの型 (enable-16bit-types): {(configuration.HlslEnable16BitTypes == true ? "使う (__HLSL_ENABLE_16_BIT=1)" : "使わない")}");
+                ? SR.EnvHlslVersionFollowsUnreal
+                : SR.FormatEnvHlslVersionValue(configuration.HlslVersion ?? defaultVersion, configuration.HlslVersion is null ? SR.EnvDefaultSuffix : string.Empty));
+        Line(builder, SR.FormatEnvHlsl16BitLine(configuration.HlslEnable16BitTypes == true ? SR.EnvHlsl16BitEnabled : SR.EnvHlsl16BitDisabled));
         WriteSymbols(builder, configuration);
 
         if (configuration.Units.IsEmpty)
         {
-            Line(builder, "  コンパイル単位 (units): (なし。ファイル全体を 1 つの単位として解析します)");
+            Line(builder, SR.EnvCompilationUnitsNone);
             return;
         }
 
-        Line(builder, "  コンパイル単位 (units):");
+        Line(builder, SR.EnvCompilationUnitsHeader);
 
         foreach (ConfiguredUnit unit in configuration.Units)
         {
-            Line(builder, $"    {unit.Files}: entry {unit.Entry ?? "(なし)"}, target {unit.Target ?? "(なし)"}"
+            Line(builder, $"    {unit.Files}: entry {unit.Entry ?? SR.EnvNone}, target {unit.Target ?? SR.EnvNone}"
                           + (unit.Symbols is { } used ? $", symbols [{string.Join(", ", used)}]" : string.Empty));
         }
     }
@@ -429,8 +430,8 @@ internal static partial class EnvironmentReport
     private static void WriteGlsl(StringBuilder builder, ShaderlynConfiguration configuration)
     {
         Section(builder, "GLSL");
-        Line(builder, "  ステージ: ファイルの拡張子で決める (.vert / .frag など。.glsl は取り込まれる断片)");
-        Line(builder, "  言語のバージョン: ファイルの #version で決める (無ければ glslang と同じく ES の 100)");
+        Line(builder, SR.EnvGlslStage);
+        Line(builder, SR.EnvGlslVersion);
         WriteSymbols(builder, configuration);
     }
 
@@ -442,19 +443,19 @@ internal static partial class EnvironmentReport
     private static void WriteGodot(StringBuilder builder, ShaderlynConfiguration configuration, Semantics.Environments.GodotEnvironment environment, ImmutableArray<string> files)
     {
         Section(builder, "Godot");
-        Line(builder, "  シェーダーの種類: ファイルの shader_type で決める (.gdshaderinc は取り込まれる断片)");
+        Line(builder, SR.EnvGodotShaderType);
 
         string? first = files.IsDefaultOrEmpty ? null : files[0];
         string? root = configuration.GodotProjectPath ?? Godot.GodotProject.FindRoot(first);
-        string rootSource = configuration.GodotProjectPath is not null ? "godot: project" : root is not null ? "ファイルから上へ辿って見つけた project.godot" : "project.godot が見つからない";
-        Line(builder, $"  プロジェクト (res://): {root ?? "(なし)"} ({rootSource})");
+        string rootSource = configuration.GodotProjectPath is not null ? "godot: project" : root is not null ? SR.EnvGodotRootFoundAbove : SR.EnvGodotRootNotFound;
+        Line(builder, SR.FormatEnvGodotProjectLine(root ?? SR.EnvNone, rootSource));
 
         string rendererSource = configuration.GodotRenderer is not null
             ? "godot: renderer"
             : root is not null && Godot.GodotProject.ReadRenderer(root) is not null
-                ? "project.godot の rendering/renderer/rendering_method"
-                : "既定";
-        Line(builder, $"  レンダラー: {Godot.GodotRenderers.DisplayName(environment.ResolveRenderer(first))} ({rendererSource})");
+                ? SR.EnvGodotRendererFromProject
+                : SR.SourceDefault;
+        Line(builder, SR.FormatEnvGodotRendererLine(Godot.GodotRenderers.DisplayName(environment.ResolveRenderer(first)), rendererSource));
         WriteSymbols(builder, configuration);
     }
 
@@ -467,7 +468,7 @@ internal static partial class EnvironmentReport
             ", ",
             configuration.Symbols.Select(s => s.Values.IsEmpty ? s.Name : $"{s.Name} ∈ {{{string.Join(", ", s.Values)}}}")
                 .Concat(configuration.SymbolGroups.Select(g => $"{(g.RequiresOne ? "one-of" : "at-most-one")} [{string.Join(", ", g.Symbols)}]")));
-        Line(builder, $"  構成を切り替えるシンボル (symbols): {(symbols.Length == 0 ? "(なし)" : symbols)}");
+        Line(builder, SR.FormatEnvSymbolsLine(symbols.Length == 0 ? SR.EnvNone : symbols));
     }
 
     /// <summary>Unity Editor を書き出す。</summary>
@@ -481,35 +482,35 @@ internal static partial class EnvironmentReport
 
         if (generated)
         {
-            Line(builder, $"  データフォルダー: {editorData}");
-            Line(builder, "  決め方: プロジェクトと同じバージョンの Editor が見つからないため、unity: generated の中の Editor のヘッダを使用する");
-            Line(builder, $"  探したインストール先: {(editor.HubRoots.IsEmpty ? "(なし)" : string.Join(", ", editor.HubRoots))}");
-            Line(builder, $"  インストール済み: {(editor.InstalledVersions.IsEmpty ? "(なし)" : string.Join(", ", editor.InstalledVersions))}");
+            Line(builder, SR.FormatEnvEditorDataDirectory(editorData));
+            Line(builder, SR.EnvEditorSourceGenerated);
+            Line(builder, SR.FormatEnvEditorHubRoots(editor.HubRoots.IsEmpty ? SR.EnvNone : string.Join(", ", editor.HubRoots)));
+            Line(builder, SR.FormatEnvEditorInstalledVersions(editor.InstalledVersions.IsEmpty ? SR.EnvNone : string.Join(", ", editor.InstalledVersions)));
             return;
         }
 
         string source = editor.Source switch
         {
-            EditorDataSource.Explicit => "--unity-editor で指定",
-            EditorDataSource.ProjectVersion => $"プロジェクトの ProjectVersion.txt と同じバージョン ({editor.ProjectVersion})",
+            EditorDataSource.Explicit => SR.EnvEditorSourceExplicit,
+            EditorDataSource.ProjectVersion => SR.FormatEnvEditorSourceProjectVersion(editor.ProjectVersion),
             EditorDataSource.NewestInstalledInsteadOfProject => editor.ProjectVersion is { } wanted
-                ? $"{Warning}プロジェクトのバージョン {wanted} が見つからないため、インストール済みの最新バージョンで代用"
-                : $"{Warning}プロジェクトのバージョンを読み取れないため、インストール済みの最新バージョンで代用",
-            EditorDataSource.NewestInstalled => "インストール済みの最新バージョン",
-            _ => $"{Warning}見つかりませんでした",
+                ? SR.FormatEnvEditorSourceFallbackWithVersion(Warning, wanted)
+                : SR.FormatEnvEditorSourceFallbackUnknown(Warning),
+            EditorDataSource.NewestInstalled => SR.EnvEditorSourceNewestInstalled,
+            _ => SR.FormatEnvEditorSourceNotFound(Warning),
         };
 
-        Line(builder, $"  データフォルダー: {editor.DataPath ?? "(なし)"}");
-        Line(builder, $"  決め方: {source}");
+        Line(builder, SR.FormatEnvEditorDataDirectory(editor.DataPath ?? SR.EnvNone));
+        Line(builder, SR.FormatEnvEditorSourceLine(source));
 
         if (editor.DataPath is { } data)
         {
             bool hasIncludes = Directory.Exists(UnityInstallation.GetCgIncludesDirectory(data));
-            Line(builder, $"  {(hasIncludes ? string.Empty : Warning)}CGIncludes: {(hasIncludes ? "あり" : "なし (Editor のデータフォルダーではない可能性があります)")}");
+            Line(builder, $"  {(hasIncludes ? string.Empty : Warning)}CGIncludes: {(hasIncludes ? SR.EnvExists : SR.EnvCgIncludesMissing)}");
         }
 
-        Line(builder, $"  探したインストール先: {(editor.HubRoots.IsEmpty ? "(なし)" : string.Join(", ", editor.HubRoots))}");
-        Line(builder, $"  インストール済み: {(editor.InstalledVersions.IsEmpty ? "(なし)" : string.Join(", ", editor.InstalledVersions))}");
+        Line(builder, SR.FormatEnvEditorHubRoots(editor.HubRoots.IsEmpty ? SR.EnvNone : string.Join(", ", editor.HubRoots)));
+        Line(builder, SR.FormatEnvEditorInstalledVersions(editor.InstalledVersions.IsEmpty ? SR.EnvNone : string.Join(", ", editor.InstalledVersions)));
     }
 
     /// <summary><c>--unity-generate</c> で書き出したフォルダー (<c>unity: generated</c>) を書き出す。指定が無ければ何も書かない。</summary>
@@ -525,12 +526,12 @@ internal static partial class EnvironmentReport
         string full = Path.GetFullPath(generated);
         bool exists = File.Exists(Path.Combine(full, UnityIncludeGeneration.RecordFileName));
 
-        Section(builder, "--unity-generate で書き出したファイル (unity: generated)");
-        Line(builder, $"  {(exists ? string.Empty : Warning)}フォルダー: {full}{(exists ? string.Empty : " (書き出したファイルがありません。--unity-generate で書き出してください)")}");
+        Section(builder, SR.EnvSectionUnityGenerated);
+        Line(builder, SR.FormatEnvUnityGeneratedDirectoryLine(exists ? string.Empty : Warning, full, exists ? string.Empty : SR.EnvUnityGeneratedMissingSuffix));
 
         if (exists)
         {
-            Line(builder, "  プロジェクトの Library/PackageCache と、プロジェクトと同じバージョンの Unity Editor が見つからないときに、代わりに読み込みます。");
+            Line(builder, SR.EnvUnityGeneratedUsageNote);
         }
     }
 
@@ -549,15 +550,15 @@ internal static partial class EnvironmentReport
         UnityPackageIncludeResolver? packages,
         bool isUnity)
     {
-        Section(builder, "#include を探す順序");
+        Section(builder, SR.EnvSectionIncludeSearchOrder);
 
         int index = 1;
-        Line(builder, $"  {index++}. #include を書いているファイルからの相対");
+        Line(builder, SR.FormatEnvIncludeOrderRelativeToCurrent(index++));
 
         foreach (string path in SemanticsSetup.GetIncludeSearchPaths(options, settings, editorData))
         {
             bool exists = Directory.Exists(path);
-            Line(builder, $"  {index++}. {(exists ? string.Empty : Warning)}{FullPath(path)}{(exists ? string.Empty : " (ありません)")}");
+            Line(builder, $"  {index++}. {(exists ? string.Empty : Warning)}{FullPath(path)}{(exists ? string.Empty : SR.EnvNotFoundSuffix)}");
         }
 
         if (!isUnity)
@@ -566,11 +567,11 @@ internal static partial class EnvironmentReport
         }
 
         Line(builder, packages is null
-            ? $"  {index++}. {Warning}Packages/<名前>/... は解決できません (--unity-project も Editor もありません)"
-            : $"  {index++}. Packages/<名前>/... はパッケージの置き場所から: {string.Join(", ", packages.PackageRoots.Select(FullPath))}");
+            ? SR.FormatEnvIncludeOrderPackagesUnavailable(index++, Warning)
+            : SR.FormatEnvIncludeOrderPackagesFrom(index++, string.Join(", ", packages.PackageRoots.Select(FullPath))));
 
         // Unity は、ヘッダの中の取り込みをヘッダから引けなければ、シェーダーから引き直す。
-        Line(builder, $"  {index}. ヘッダの中の #include は、ここまでで見つからなければ、解析しているシェーダーからの相対");
+        Line(builder, SR.FormatEnvIncludeOrderRelativeToShader(index));
     }
 
     /// <summary>パッケージの解決先を書き出す。</summary>
@@ -585,7 +586,7 @@ internal static partial class EnvironmentReport
         UnityPackageIncludeResolver? packages,
         ImmutableArray<IncludeLine> includes)
     {
-        Section(builder, "パッケージの解決先");
+        Section(builder, SR.EnvSectionPackages);
 
         SortedSet<string> referenced = new(
             includes.Select(i => PackageNameOf(i.Path)).OfType<string>(),
@@ -597,21 +598,21 @@ internal static partial class EnvironmentReport
 
         if (referenced.Count == 0 && fromManifest.Count == 0)
         {
-            Line(builder, "  解析対象は Packages/ のヘッダを参照していません。");
+            Line(builder, SR.EnvPackagesNoneReferenced);
             return;
         }
 
         foreach (string name in referenced.Union(fromManifest).Order(StringComparer.Ordinal))
         {
             string? found = packages?.FindPackage(name);
-            string origin = referenced.Contains(name) ? "参照あり" : "manifest.json";
+            string origin = referenced.Contains(name) ? SR.EnvPackageOriginReferenced : "manifest.json";
 
             // 参照しているのに見つからないものだけを問題として示す。manifest.json にはヘッダを持たないパッケージも並ぶ。
             string mark = found is null && referenced.Contains(name) ? Warning : string.Empty;
 
             Line(builder, found is null
-                ? $"  {mark}{name} → 見つかりません ({origin})"
-                : $"  {name} → {FullPath(found)} ({DescribePackageRoot(found)}、{origin})");
+                ? SR.FormatEnvPackageNotFound(mark, name, origin)
+                : SR.FormatEnvPackageFound(name, FullPath(found), DescribePackageRoot(found), origin));
         }
     }
 
@@ -625,8 +626,8 @@ internal static partial class EnvironmentReport
         return root switch
         {
             "PackageCache" => "Library/PackageCache",
-            "Packages" => "Packages (埋め込み)",
-            "BuiltInPackages" => "Editor 同梱",
+            "Packages" => SR.EnvPackageRootEmbedded,
+            "BuiltInPackages" => SR.EnvPackageRootBuiltIn,
             _ => root ?? "?",
         };
     }
@@ -637,17 +638,17 @@ internal static partial class EnvironmentReport
     /// <param name="includes">解析対象に直接書かれた <c>#include</c>。</param>
     private static void WriteIncludes(StringBuilder builder, IIncludeResolver resolver, ImmutableArray<IncludeLine> includes)
     {
-        Section(builder, "解析対象に書かれた #include (直接書かれたものだけ。#if の条件は見ていません)");
+        Section(builder, SR.EnvSectionIncludes);
 
         if (includes.IsEmpty)
         {
-            Line(builder, "  ありません。");
+            Line(builder, SR.EnvIncludesNone);
             return;
         }
 
         List<IncludeLine> unresolved = [.. includes.Where(i => !resolver.TryResolve(i.Path, i.FilePath, out _))];
 
-        Line(builder, $"  解決できた: {includes.Length - unresolved.Count} / {includes.Length}");
+        Line(builder, SR.FormatEnvIncludesResolvedCount(includes.Length - unresolved.Count, includes.Length));
 
         foreach (IncludeLine include in unresolved.Take(MaxListedUnresolved))
         {
@@ -656,7 +657,7 @@ internal static partial class EnvironmentReport
 
         if (unresolved.Count > MaxListedUnresolved)
         {
-            Line(builder, $"  ほか {unresolved.Count - MaxListedUnresolved} 件");
+            Line(builder, SR.FormatEnvIncludesMoreUnresolved(unresolved.Count - MaxListedUnresolved));
         }
     }
 
@@ -665,7 +666,7 @@ internal static partial class EnvironmentReport
     /// <param name="settings">設定ファイルを反映した実行時の設定。</param>
     private static void WriteMacros(StringBuilder builder, EffectiveSettings settings)
     {
-        Section(builder, "定義済みマクロ (展開に使用する値)");
+        Section(builder, SR.EnvSectionPredefinedMacros);
 
         ImmutableDictionary<string, string> macros = SemanticsSetup.BuildPredefinedMacros(settings.Environment, settings.Defines);
 

@@ -75,7 +75,7 @@ internal static partial class CompletionBuilder
                 return BuildMacroNames(compilation);
 
             case CompletionPlace.GodotShaderType:
-                return [.. GodotBuiltins.Instance.ShaderTypes.Order(StringComparer.Ordinal).Select(t => new CompletionItem(t, KindKeyword, "シェーダーの種類"))];
+                return [.. GodotBuiltins.Instance.ShaderTypes.Order(StringComparer.Ordinal).Select(t => new CompletionItem(t, KindKeyword, SR.CompletionDetail_ShaderType))];
 
             case CompletionPlace.GodotRenderMode:
                 return BuildGodotModes(compilation, stencil: false);
@@ -85,7 +85,7 @@ internal static partial class CompletionBuilder
 
             case CompletionPlace.GodotUniformHint:
                 return [.. Godot.Parsing.GodotKeywords.Hints.Order(StringComparer.Ordinal).Select(h => new CompletionItem(h, KindKeyword,
-                    h.StartsWith("filter_", StringComparison.Ordinal) ? "フィルター" : h.StartsWith("repeat_", StringComparison.Ordinal) ? "繰り返し" : "ヒント"))];
+                    h.StartsWith("filter_", StringComparison.Ordinal) ? SR.CompletionDetail_Filter : h.StartsWith("repeat_", StringComparison.Ordinal) ? SR.CompletionDetail_Repeat : SR.CompletionDetail_Hint))];
 
             default:
                 break;
@@ -197,7 +197,7 @@ internal static partial class CompletionBuilder
             string detail = string.Join(
                 " / ",
                 uses.GroupBy(u => u.Item.Detail, StringComparer.Ordinal)
-                    .Select(g => $"{g.Key} — 構成：{conditions.Simplify(g.Aggregate(SymbolCondition.Never, (all, u) => all.Or(u.When)))} のとき"));
+                    .Select(g => SR.FormatCompletionDetail_MemberConditional(g.Key, conditions.Simplify(g.Aggregate(SymbolCondition.Never, (all, u) => all.Or(u.When))))));
             items.Add(uses[0].Item with { Detail = detail });
         }
 
@@ -243,7 +243,7 @@ internal static partial class CompletionBuilder
 
             string detail = condition.IsAlways
                 ? field.Type.Name
-                : $"{field.Type.Name} — #if {condition} のときだけ";
+                : SR.FormatCompletionDetail_FieldConditional(field.Type.Name, condition);
 
             foreach (VariableDeclaratorSyntax variable in field.Variables)
             {
@@ -266,7 +266,7 @@ internal static partial class CompletionBuilder
         {
             for (int i = 0; i < components && i < set.Length; i++)
             {
-                items.Add(new CompletionItem(set[i].ToString(), KindField, "成分"));
+                items.Add(new CompletionItem(set[i].ToString(), KindField, SR.CompletionDetail_Component));
             }
         }
 
@@ -357,7 +357,7 @@ internal static partial class CompletionBuilder
                 continue;
             }
 
-            Add(name, KindFunction, "組み込み関数");
+            Add(name, KindFunction, SR.CompletionDetail_BuiltInFunction);
         }
 
         if (types is GodotTypeSystem godot)
@@ -374,43 +374,43 @@ internal static partial class CompletionBuilder
 
             foreach (string name in Godot.Parsing.GodotKeywords.BuiltInTypes)
             {
-                Add(name, KindKeyword, "型");
+                Add(name, KindKeyword, SR.CompletionDetail_Type);
             }
         }
         else if (types is WgslTypeSystem wgsl)
         {
             foreach ((string name, string type) in wgsl.BuiltinValues)
             {
-                Add(name, KindVariable, $"{type} (組み込みの値)");
+                Add(name, KindVariable, SR.FormatCompletionDetail_BuiltInValue(type));
             }
 
             foreach (string name in wgsl.CompletionTypeNames)
             {
-                Add(name, KindKeyword, "型");
+                Add(name, KindKeyword, SR.CompletionDetail_Type);
             }
         }
         else if (types is GlslTypeSystem glsl)
         {
             foreach (string name in glsl.Builtins.VariableNames)
             {
-                Add(name, KindVariable, $"{glsl.Builtins.GetVariable(name)?.Type} (組み込み変数)");
+                Add(name, KindVariable, SR.FormatCompletionDetail_BuiltInVariableWithType(glsl.Builtins.GetVariable(name)?.Type));
             }
 
             foreach (string name in GlslKeywords.BuiltInTypes)
             {
-                Add(name, KindKeyword, "型");
+                Add(name, KindKeyword, SR.CompletionDetail_Type);
             }
         }
         else
         {
             foreach (string name in HlslKeywords.BuiltInTypes)
             {
-                Add(name, KindKeyword, "型");
+                Add(name, KindKeyword, SR.CompletionDetail_Type);
             }
 
             foreach (string name in HlslKeywords.ObjectTypes)
             {
-                Add(name, KindKeyword, "型");
+                Add(name, KindKeyword, SR.CompletionDetail_Type);
             }
 
             // Slang の標準ライブラリの型 (CoopVec・Optional・Tuple など)。__ で始まる内部の型は出さない。
@@ -418,7 +418,7 @@ internal static partial class CompletionBuilder
             {
                 foreach (string name in slang.StandardLibraryTypeNames.Where(n => !n.StartsWith("__", StringComparison.Ordinal)))
                 {
-                    Add(name, KindKeyword, "型");
+                    Add(name, KindKeyword, SR.CompletionDetail_Type);
                 }
             }
         }
@@ -434,7 +434,7 @@ internal static partial class CompletionBuilder
     {
         string? shaderType = compilation.Programs.IsEmpty ? null : (compilation.Programs[0].Tree.Language as Godot.GodotLanguageOptions)?.ShaderType;
         IEnumerable<string> types = shaderType is null ? GodotBuiltins.Instance.ShaderTypes : [shaderType];
-        string detail = stencil ? "ステンシルのモード" : "描画のモード";
+        string detail = stencil ? SR.CompletionDetail_StencilMode : SR.CompletionDetail_RenderMode;
 
         return
         [
@@ -452,8 +452,8 @@ internal static partial class CompletionBuilder
     /// <returns>「組み込みの定数」「組み込み変数、読み取り専用」など。</returns>
     internal static string DescribeGodotBuiltin(GodotBuiltinVariable variable)
         => variable.Function == "constants"
-            ? "組み込みの定数"
-            : variable.IsConstant ? "組み込み変数、読み取り専用" : "組み込み変数";
+            ? SR.BuiltInConstant
+            : variable.IsConstant ? SR.BuiltInVariableReadOnly : SR.BuiltInVariable;
 
     /// <summary>関数の中で宣言された名前を候補に足す。</summary>
     /// <param name="function">対象の関数。</param>
@@ -467,7 +467,7 @@ internal static partial class CompletionBuilder
             switch (node)
             {
                 case ParameterSyntax parameter:
-                    add(parameter.Name, KindVariable, $"{parameter.Type.Name} (仮引数)");
+                    add(parameter.Name, KindVariable, SR.FormatCompletionDetail_Parameter(parameter.Type.Name));
                     break;
 
                 case VariableDeclarationSyntax declaration:

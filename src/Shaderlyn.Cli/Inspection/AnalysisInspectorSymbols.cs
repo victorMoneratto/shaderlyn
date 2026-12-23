@@ -20,10 +20,11 @@ namespace Shaderlyn.Cli.Inspection;
 internal static partial class AnalysisInspector
 {
     /// <summary>すべての構成を 1 本の木に残せなかった理由の、画面に出す説明。</summary>
-    private static readonly Dictionary<BothBranchDeclineReason, string> DeclineReasonLabels = new()
+    private static string GetDeclineReasonLabel(BothBranchDeclineReason reason) => reason switch
     {
-        [BothBranchDeclineReason.RegionNotSelfContained] = "1 つの文や宣言で分かれる構成の組み合わせが、上限を超えている",
-        [BothBranchDeclineReason.CallsConfigurationDependentMacro] = "1 回のマクロの使用で分かれる構成の組み合わせが、上限を超えている",
+        BothBranchDeclineReason.RegionNotSelfContained => SR.InspectorDeclineRegionNotSelfContained,
+        BothBranchDeclineReason.CallsConfigurationDependentMacro => SR.InspectorDeclineCallsConfigMacro,
+        _ => reason.ToString(),
     };
 
     /// <summary>コードブロック 1 つの、シンボルごとの扱いを書き出す。</summary>
@@ -69,16 +70,16 @@ internal static partial class AnalysisInspector
             string[] expanded = [.. variants.Where(v => v.EnabledSymbols.Contains(symbol)).Select(DescribeConfiguration)];
 
             (string state, string label) = expanded.Length > 0
-                ? ("variant", "方法 B: 構成ごとに展開した")
+                ? ("variant", SR.InspectorSymbolStateVariant)
                 : compilation.UnexploredSymbols.Contains(symbol)
-                    ? ("unexplored", "方法 B が必要だが、上限で展開していない (CF0102)")
+                    ? ("unexplored", SR.InspectorSymbolStateUnexplored)
                     : declined.Contains(symbol) && defaults.Contains(symbol)
-                        ? ("default", "既定の構成で有効。無効な側は同じ行の別のシンボルの構成で解析する")
+                        ? ("default", SR.InspectorSymbolStateDefault)
                         : declined.Contains(symbol)
-                            ? ("declined", "並べられなかったが、構成は作っていない")
+                            ? ("declined", SR.InspectorSymbolStateDeclined)
                             : conditional.Contains(symbol)
-                                ? ("merged", "方法 A: 両方の分岐を 1 本の木に並べた")
-                                : ("unused", "条件に現れない");
+                                ? ("merged", SR.InspectorSymbolStateMerged)
+                                : ("unused", SR.InspectorSymbolStateUnused);
 
             writer.WriteStartObject();
             writer.WriteString("name", symbol);
@@ -92,9 +93,10 @@ internal static partial class AnalysisInspector
             {
                 if (string.Equals(decline.Symbol, symbol, StringComparison.Ordinal))
                 {
-                    WriteReason(writer, compilation, DeclineReasonLabels.GetValueOrDefault(decline.Reason, decline.Reason.ToString()), decline.FilePath, null);
+                    WriteReason(writer, compilation, GetDeclineReasonLabel(decline.Reason), decline.FilePath, null);
                 }
             }
+
 
             writer.WriteEndArray();
             writer.WriteEndObject();

@@ -312,7 +312,7 @@ internal sealed class SarifDiagnosticReporter
 
                 string origin = s == 0 && route.Origin is { } o ? $" ({o})" : string.Empty;
                 writer.WriteStartObject("message");
-                writer.WriteString("text", $"取り込み元 (経路 {r + 1} の {s + 1} 段目){origin}");
+                writer.WriteString("text", SR.FormatSarifIncludedFromStep(r + 1, s + 1, origin));
                 writer.WriteEndObject();
 
                 writer.WriteEndObject();

@@ -1,0 +1,18 @@
+{
+  "The Shaderlyn language server was not found. Set the path to the executable in shaderlyn.serverPath.": "The Shaderlyn language server was not found. Set the path to the executable in shaderlyn.serverPath.",
+  "Open a shader file before running this command.": "Open a shader file before running this command.",
+  "Could not retrieve the analysis inspection.": "Could not retrieve the analysis inspection.",
+  "Analysis inspection: {0}": "Analysis inspection: {0}",
+  "Could not retrieve the list of symbols.": "Could not retrieve the list of symbols.",
+  "There are no selectable condition symbols in this file.": "There are no selectable condition symbols in this file.",
+  "Combine all configurations": "Combine all configurations",
+  "When no symbol is selected, do not dim branches separated by symbols": "When no symbol is selected, do not dim branches separated by symbols",
+  "Symbols (unselected symbols are shown as disabled)": "Symbols (unselected symbols are shown as disabled)",
+  "Undefined symbols (analyzed as #define)": "Undefined symbols (analyzed as #define)",
+  "Select one value for {0}": "Select one value for {0}",
+  "Belongs to multiple groups; cannot be enabled together with another symbol in any group": "Belongs to multiple groups; cannot be enabled together with another symbol in any group",
+  "One symbol on this line is always enabled (cannot be cleared)": "One symbol on this line is always enabled (cannot be cleared)",
+  "Only one symbol on this line can be enabled": "Only one symbol on this line can be enabled",
+  "Select condition symbols": "Select condition symbols",
+  "Select symbols to dim regions that are inactive in that configuration": "Select symbols to dim regions that are inactive in that configuration"
+}

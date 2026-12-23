@@ -12,7 +12,7 @@ namespace Shaderlyn.VisualStudio;
 [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
 [ProvideBindingPath] // 拡張機能のフォルダーからこのアセンブリを探させる。ないとパッケージを作れない。
 [Guid(PackageGuid)]
-[ProvideOptionPage(typeof(ShaderlynOptionsPage), "Shaderlyn", "全般", 0, 0, supportsAutomation: true)]
+[ProvideOptionPage(typeof(ShaderlynOptionsPage), "Shaderlyn", "General", 0, 0, supportsAutomation: true)]
 public sealed class ShaderlynPackage : AsyncPackage
 {
     /// <summary>パッケージの GUID。</summary>
@@ -25,10 +25,19 @@ public sealed class ShaderlynPackage : AsyncPackage
 public sealed class ShaderlynOptionsPage : DialogPage
 {
     /// <summary>起動する言語サーバーの実行ファイル。空の場合は、拡張機能に同梱したものを使う。</summary>
-    [Category("言語サーバー")]
-    [DisplayName("実行ファイル")]
-    [Description("起動する言語サーバー (shaderlyn-lsp.exe) のパス。空の場合は、拡張機能に同梱したものを使います。変更すると言語サーバーを起動し直します。")]
+    [LocalizedCategory(Strings.CategoryLanguageServer)]
+    [LocalizedDisplayName(Strings.ServerPathDisplayName)]
+    [LocalizedDescription(Strings.ServerPathDescription)]
     public string ServerPath { get; set; } = string.Empty;
+
+    /// <summary>
+    /// 言語サーバーへ渡す表示言語 (<c>auto</c> / <c>en</c> / <c>ja</c>)。
+    /// </summary>
+    [LocalizedCategory(Strings.CategoryLanguageServer)]
+    [LocalizedDisplayName(Strings.LocaleDisplayName)]
+    [LocalizedDescription(Strings.LocaleDescription)]
+    [TypeConverter(typeof(LocaleConverter))]
+    public string Locale { get; set; } = "auto";
 
     /// <inheritdoc/>
     protected override void OnApply(PageApplyEventArgs e)
@@ -40,4 +49,21 @@ public sealed class ShaderlynOptionsPage : DialogPage
             ShaderlynOptions.NotifyChanged();
         }
     }
+}
+
+/// <summary>
+/// 表示言語の選択肢 (<c>auto</c> / <c>en</c> / <c>ja</c>) をオプション画面のドロップダウンに出すコンバーター。
+/// </summary>
+public sealed class LocaleConverter : StringConverter
+{
+    private static readonly string[] Values = ["auto", "en", "ja"];
+
+    /// <inheritdoc/>
+    public override bool GetStandardValuesSupported(ITypeDescriptorContext? context) => true;
+
+    /// <inheritdoc/>
+    public override bool GetStandardValuesExclusive(ITypeDescriptorContext? context) => true;
+
+    /// <inheritdoc/>
+    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext? context) => new(Values);
 }

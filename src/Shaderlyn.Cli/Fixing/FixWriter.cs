@@ -35,12 +35,12 @@ internal static class FixWriter
 
         if (source.Length != file.SourceLength)
         {
-            return (null, "解析の後にファイルが変わりました");
+            return (null, SR.FixFileChangedAfterAnalysis);
         }
 
         if (!source.InvalidUtf8Offsets.IsEmpty)
         {
-            return (null, "UTF-8 として認識できないバイトがあります");
+            return (null, SR.FixFileInvalidUtf8);
         }
 
         return (source, null);

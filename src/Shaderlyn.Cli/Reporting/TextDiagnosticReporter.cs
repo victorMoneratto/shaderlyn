@@ -91,14 +91,14 @@ internal sealed class TextDiagnosticReporter
 
         foreach (IncludeRoute route in shown)
         {
-            builder.Append(MessageIndent).Append("取り込み元: ").AppendLine(route.Describe(static path => path));
+            builder.Append(MessageIndent).Append(SR.ReporterIncludedFromPrefix).AppendLine(route.Describe(static path => path));
         }
 
         int rest = diagnostic.IncludeRoutes.Length - shown.Count();
 
         if (rest > 0)
         {
-            builder.Append(MessageIndent).AppendLine(CultureInfo.InvariantCulture, $"ほかに {rest} 本の経路があります (--include-trace all ですべて出します)。");
+            builder.Append(MessageIndent).AppendLine(SR.FormatReporterMoreRoutesText(rest));
         }
     }
 
@@ -208,13 +208,12 @@ internal sealed class TextDiagnosticReporter
         int warnings = diagnostics.Count(d => d.Severity == DiagnosticSeverity.Warning);
         int infos = diagnostics.Count(d => d.Severity == DiagnosticSeverity.Info);
 
-        builder.Append(CultureInfo.InvariantCulture,
-            $"{analyzedFileCount} ファイルを解析: エラー {errors} 件, 警告 {warnings} 件, 情報 {infos} 件");
+        builder.Append(SR.FormatReporterSummary(analyzedFileCount, errors, warnings, infos));
 
         // 絞ったことが分からないと、指摘が無いのか見せていないのかを読み手が区別できない。
         if (hiddenCount > 0)
         {
-            builder.Append(CultureInfo.InvariantCulture, $" (重要度で絞り、ほかに {hiddenCount} 件を出力していません)");
+            builder.Append(SR.FormatReporterHiddenSummarySuffix(hiddenCount));
         }
 
         builder.AppendLine();

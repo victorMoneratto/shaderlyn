@@ -33,7 +33,7 @@ internal static class DiagnosticFixes
         {
             // 置き換える文字列が既に引用符を持つ場合、さらに囲むと読みにくくなる。
             string shown = replacement.StartsWith('"') ? replacement : $"'{replacement}'";
-            fixes.Add(DiagnosticFix.Replace($"{shown} に修正する", diagnostic.Location.Span, replacement));
+            fixes.Add(DiagnosticFix.Replace(SR.FormatReplaceWithFixTitle(shown), diagnostic.Location.Span, replacement));
         }
 
         foreach (DiagnosticFix fix in diagnostic.Fixes)

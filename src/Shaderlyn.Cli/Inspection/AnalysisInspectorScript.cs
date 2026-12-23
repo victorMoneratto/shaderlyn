@@ -19,6 +19,10 @@ internal static partial class AnalysisInspector
         // ソースをクリックしたときに、そこを含む最も内側のノードを引くために持つ。
         let treeNodes = [];
 
+        function fmt(template, ...args) {
+          return template.replace(/\{(\d+)\}/g, (_, i) => String(args[Number(i)]));
+        }
+
         function esc(s) {
           return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
@@ -163,8 +167,8 @@ internal static partial class AnalysisInspector
           const pos = document.createElement("span");
           pos.className = "pos";
           pos.textContent = node.line
-            + (node.expanded ? " (マクロ展開)" : "")
-            + (node.macroBody ? " 本体 " + node.macroBody : "");
+            + (node.expanded ? UI.macroExpandedTag : "")
+            + (node.macroBody ? UI.macroBodyPrefix + node.macroBody : "");
 
           const snip = document.createElement("span");
           snip.className = "snip";
