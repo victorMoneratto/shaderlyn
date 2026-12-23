@@ -12,6 +12,11 @@ Entries describe user-visible changes. Implementation changes are included only 
 
 ## [Unreleased]
 
+### Added
+
+- English localization for diagnostic messages, CLI output, language server hover/completion/code actions, and editor extension UI (configurable via `--lang <ja|en>`, `SHADERLYN_LANG`, LSP `locale`, and editor settings; defaults to Japanese)
+- English documentation under `docs/en/` and `*.en.md`, with diagnostic help links pointing to `docs/en/rules/` when English is active
+
 ## [0.3.7] - 2026-12-21
 
 ### Added
