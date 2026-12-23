@@ -84,7 +84,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                     && i + 2 < tokens.Length && tokens[i + 2].Kind is not (ShaderSyntaxKind.LessThanToken or ShaderSyntaxKind.DotToken or ShaderSyntaxKind.ColonColonToken))
                 {
                     Report(SlangRuleDescriptors.GenericParameterForm, tokens[i + 1],
-                        $"インターフェイス {tokens[i + 1].Text} は extension で広げられません。適合する型すべてに追加する場合は extension<T : {tokens[i + 1].Text}> T と書いてください。");
+                        SR.FormatSlang_GenericDecl_ExtendInterface(tokens[i + 1].Text));
                 }
             }
 
@@ -158,7 +158,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                     && (entry == "shader" || compilation.Environment is not Semantics.Environments.SlangEnvironment { Target: "cuda" or "ptx" }))
                 {
                     Report(SlangRuleDescriptors.GenericParameterForm, token,
-                        $"エントリポイント '{token.Text}' のジェネリックの仮引数が決まりません。slangc の -specialize か API (specialize) で型引数を決める場合は、設定ファイルの slang: generic-entry-points を true にしてください。");
+                        SR.FormatSlang_GenericDecl_GenericEntryPoint(token.Text));
                 }
 
                 // where D : int (宣言の後ろの where)
@@ -179,9 +179,12 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                     if (tokens[j].Text == "where" && tokens[j + 1].Kind == ShaderSyntaxKind.IdentifierToken && tokens[j + 2].Kind == ShaderSyntaxKind.ColonToken
                         && parameters.FirstOrDefault(p => p.Name.Text == tokens[j + 1].Text && !p.Value) is { } constrained
                         && tokens[j + 3].Kind == ShaderSyntaxKind.IdentifierToken
-                        && DescribeNonInterface(tokens[j + 3].Text, kinds, binder) is { } what)
+                        && IsBuiltInNonInterface(tokens[j + 3].Text, kinds, binder) is { } isBuiltIn)
                     {
-                        Report(SlangRuleDescriptors.GenericParameterForm, tokens[j + 3], $"{tokens[j + 3].Text} は{what}なので、制約に書けません。{(what == "組み込みの型" ? $"値の仮引数の場合は let {constrained.Name.Text} : {tokens[j + 3].Text} と書いてください。" : "インターフェイスを書いてください。")}");
+                        Report(SlangRuleDescriptors.GenericParameterForm, tokens[j + 3],
+                            isBuiltIn
+                                ? SR.FormatSlang_GenericDecl_WhereConstraintBuiltIn(tokens[j + 3].Text, constrained.Name.Text)
+                                : SR.FormatSlang_GenericDecl_ConstraintStruct(tokens[j + 3].Text));
                     }
                 }
 
@@ -190,7 +193,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                     && (close + 1 >= tokens.Length || tokens[close + 1].Kind != ShaderSyntaxKind.DotToken)
                     && !HasWhereFor(tokens, close, bare.Name.Text))
                 {
-                    Report(SlangRuleDescriptors.GenericParameterForm, tokens[close], $"制約が存在しない型の仮引数 {bare.Name.Text} は、extension で広げられません。extension<{bare.Name.Text} : IFoo> {bare.Name.Text} のように制約を書いてください。");
+                    Report(SlangRuleDescriptors.GenericParameterForm, tokens[close], SR.FormatSlang_GenericDecl_UnconstrainedExtensionParam(bare.Name.Text));
                 }
 
                 // extension<T> int (拡張する型に出てこない型の仮引数)
@@ -223,7 +226,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                     foreach (Parameter parameter in parameters.Where(p => !referenced.Contains(p.Name.Text)))
                     {
                         Report(SlangRuleDescriptors.GenericParameterForm, parameter.Name,
-                            $"extension の型の仮引数 {parameter.Name.Text} が、拡張する型 ({string.Join(" ", target)}) に出てきません。");
+                            SR.FormatSlang_GenericDecl_UnusedExtensionParam(parameter.Name.Text, string.Join(" ", target)));
                     }
                 }
             }
@@ -245,7 +248,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                     return;
                 }
 
-                Report(SlangRuleDescriptors.GenericParameterForm, name, $"'{name.Text}' はジェネリックの関数ではないので、型引数 (<…>) を書けません。");
+                Report(SlangRuleDescriptors.GenericParameterForm, name, SR.FormatSlang_GenericDecl_NotGenericFunction(name.Text));
             }
 
             foreach (ShaderSyntaxNode node in root.DescendantNodesAndSelf())
@@ -264,7 +267,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                     case VariableDeclarationSyntax { Parent: StructDeclarationSyntax { Keyword.Text: "interface" } } requirement:
                         foreach (VariableDeclaratorSyntax variable in requirement.Variables.Where(v => v.Initializer is not null))
                         {
-                            Report(SlangRuleDescriptors.DeclarationNotAllowed, variable.NameToken, $"インターフェイスの要件 '{variable.Name}' に初期値は書けません。値は、適合する型の側で決めてください。");
+                            Report(SlangRuleDescriptors.DeclarationNotAllowed, variable.NameToken, SR.FormatSlang_GenericDecl_InterfaceReqInitializer(variable.Name));
                         }
 
                         break;
@@ -276,7 +279,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                              && (bare.NameToken.Text is "Tuple" or "Buffer" or "RWBuffer"
                                  || (requiresArguments.TryGetValue(bare.NameToken.Text, out bool required) && required))
                              && !program.Tree.Root.TypeAliases.ContainsKey(bare.NameToken.Text):
-                        Report(SlangRuleDescriptors.GenericParameterForm, bare.NameToken, $"ジェネリックの型 {bare.NameToken.Text} には型引数を書いてください ({bare.NameToken.Text}<…>)。");
+                        Report(SlangRuleDescriptors.GenericParameterForm, bare.NameToken, SR.FormatSlang_GenericDecl_MissingTypeArgs(bare.NameToken.Text));
                         break;
                 }
             }
@@ -335,8 +338,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
         foreach ((string name, ShaderSyntaxToken at) in declared.Where(p => used.Contains(p.Key)))
         {
             report(SlangRuleDescriptors.GenericParameterForm, at,
-                $"ファイル全体のジェネリックの仮引数 '{name}' を、エントリポイントから届くコードで使用しています。型引数が決まらないので、slangc はコンパイルの誤り (E38207) にします。"
-                + "slangc の -specialize か API で型引数を決める場合は、設定ファイルの slang: generic-entry-points を true にしてください。");
+                SR.FormatSlang_GenericDecl_GlobalGenericParamUsed(name));
         }
     }
 
@@ -439,7 +441,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 if (arguments == 0)
                 {
-                    report(SlangRuleDescriptors.GenericParameterForm, name, $"{name.Text}<> には、要素の型を書いてください ({name.Text}<float>)。");
+                    report(SlangRuleDescriptors.GenericParameterForm, name, SR.FormatSlang_GenericDecl_EmptyBufferTypeArgs(name.Text));
                 }
 
                 continue;
@@ -450,17 +452,21 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
             if (arguments < required || arguments > total)
             {
                 report(SlangRuleDescriptors.GenericParameterForm, name,
-                    $"ジェネリックの型 {name.Text} の型引数は {(required == total ? $"{required} 個" : total == int.MaxValue ? $"{required} 個以上" : $"{required} 個から {total} 個")}ですが、{arguments} 個書いています。");
+                    required == total
+                        ? SR.FormatSlang_GenericDecl_ArityExact(name.Text, required, arguments)
+                        : total == int.MaxValue
+                            ? SR.FormatSlang_GenericDecl_ArityAtLeast(name.Text, required, arguments)
+                            : SR.FormatSlang_GenericDecl_ArityRange(name.Text, required, total, arguments));
             }
             else if (packGroups.TryGetValue(name.Text, out int groups) && arguments % groups != 0)
             {
                 report(SlangRuleDescriptors.GenericParameterForm, name,
-                    $"ジェネリックの型 {name.Text} の {groups} つの並びに、型引数 {arguments} 個を同じ数ずつ分けられません。");
+                    SR.FormatSlang_GenericDecl_PackGroupDivisibility(name.Text, groups, arguments));
             }
             else if (brokenDefaults.TryGetValue(name.Text, out (int Index, string Text) broken) && arguments <= broken.Index)
             {
                 report(SlangRuleDescriptors.GenericParameterForm, name,
-                    $"ジェネリックの型 {name.Text} の既定の型引数 {broken.Text} は、制約が存在しない型の仮引数のメンバーなので決まりません。型引数を書くか、制約を書いてください。");
+                    SR.FormatSlang_GenericDecl_BrokenDefaultTypeArg(name.Text, broken.Text));
             }
             else if (typeParameters.GetValueOrDefault(name.Text) is { } names && starts.Count == arguments)
             {
@@ -471,7 +477,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                         && (starts[k].Kind == ShaderSyntaxKind.NumericLiteralToken || starts[k].Text is "true" or "false"))
                     {
                         report(SlangRuleDescriptors.GenericParameterForm, starts[k],
-                            $"ジェネリックの型 {name.Text} の仮引数 {parameter} は型の仮引数なので、型を書いてください (値は書けません)。");
+                            SR.FormatSlang_GenericDecl_ValueForTypeParam(name.Text, parameter));
                     }
                 }
             }
@@ -495,13 +501,13 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
                 return;
             }
 
-            if (parameters.Any(p => p.Name.Text == target.Text) || DescribeNonInterface(target.Text, kinds, binder) is not null)
+            if (parameters.Any(p => p.Name.Text == target.Text) || IsBuiltInNonInterface(target.Text, kinds, binder) is not null)
             {
-                report(SlangRuleDescriptors.GenericParameterForm, target, $"nonempty(…) には、可変長の並びの仮引数 (each で宣言したもの) を書いてください ({target.Text} はそうではありません)。");
+                report(SlangRuleDescriptors.GenericParameterForm, target, SR.FormatSlang_GenericDecl_NonEmptyNotPack(target.Text));
             }
             else if (packNames.Contains(target.Text))
             {
-                report(SlangRuleDescriptors.GenericParameterForm, target, $"nonempty(…) には、この宣言の可変長の並びの仮引数を書いてください ({target.Text} は外の宣言の仮引数です)。");
+                report(SlangRuleDescriptors.GenericParameterForm, target, SR.FormatSlang_GenericDecl_NonEmptyOuterPack(target.Text));
             }
 
             return;
@@ -518,7 +524,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
         if (left + 1 < tokens.Length && tokens[left].Text is "__trimFirst" or "__trimLast" && tokens[left + 1].Kind == ShaderSyntaxKind.OpenParenToken
             && Matching(tokens, left + 1) is { } trimClose && trimClose + 1 < tokens.Length && tokens[trimClose + 1].Kind == ShaderSyntaxKind.ColonToken)
         {
-            report(SlangRuleDescriptors.GenericParameterForm, tokens[left], $"{tokens[left].Text}(…) の結果は、where の制約の左に書けません。ジェネリックの型の仮引数を書いてください。");
+            report(SlangRuleDescriptors.GenericParameterForm, tokens[left], SR.FormatSlang_GenericDecl_WhereLeftTrim(tokens[left].Text));
             return;
         }
 
@@ -526,7 +532,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
         if (i + 1 < tokens.Length && tokens[i].Kind == ShaderSyntaxKind.IdentifierToken && tokens[i + 1].Kind == ShaderSyntaxKind.ColonToken
             && !parameters.Any(p => p.Name.Text == tokens[i].Text) && binder.TypeSystem.TryDescribeNumeric(tokens[i].Text, out _))
         {
-            report(SlangRuleDescriptors.GenericParameterForm, tokens[i], $"where の制約の左には、ジェネリックの型の仮引数を書いてください ({tokens[i].Text} は組み込みの型です)。");
+            report(SlangRuleDescriptors.GenericParameterForm, tokens[i], SR.FormatSlang_GenericDecl_WhereLeftBuiltIn(tokens[i].Text));
             return;
         }
 
@@ -570,7 +576,9 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
         if (conjunction || isInterface)
         {
             report(SlangRuleDescriptors.GenericParameterForm, right[0],
-                $"== の制約の右に、{(conjunction ? "インターフェイスを & でつないだ型" : $"インターフェイス {right[0].Text}")} は書けません。具体的な型を書くか、: の制約にしてください。");
+                conjunction
+                    ? SR.Slang_GenericDecl_EqualsRightConjunction
+                    : SR.FormatSlang_GenericDecl_EqualsRightInterface(right[0].Text));
         }
     }
 
@@ -583,7 +591,7 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
             // <each T, U> (可変長の並びの後ろの仮引数。E30522)
             if (!parameter.Pack && parameters.Take(i).FirstOrDefault(p => p.Pack) is { } pack)
             {
-                report(SlangRuleDescriptors.GenericParameterForm, parameter.Name, $"可変長の並びの仮引数 {pack.Name.Text} の後ろに、仮引数 {parameter.Name.Text} は書けません。可変長の並びは最後に書いてください。");
+                report(SlangRuleDescriptors.GenericParameterForm, parameter.Name, SR.FormatSlang_GenericDecl_ParamAfterPack(pack.Name.Text, parameter.Name.Text));
             }
 
             // <A = B, B = int> (後ろの仮引数を指す既定の値。E30122)
@@ -591,28 +599,30 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (parameter.Default.FirstOrDefault(t => t.Kind == ShaderSyntaxKind.IdentifierToken && following.Contains(t.Text)) is { } forwardDefault)
             {
-                report(SlangRuleDescriptors.GenericParameterForm, forwardDefault, $"既定の値の中の {forwardDefault.Text} は、後ろで宣言する仮引数です。{forwardDefault.Text} を {parameter.Name.Text} より前に書いてください。");
+                report(SlangRuleDescriptors.GenericParameterForm, forwardDefault, SR.FormatSlang_GenericDecl_ForwardRefInDefault(forwardDefault.Text, parameter.Name.Text));
             }
 
             if (parameter.Value)
             {
                 if (parameter.Constraint.Count == 0)
                 {
-                    report(SlangRuleDescriptors.GenericParameterForm, parameter.Name, $"値の仮引数 {parameter.Name.Text} には型を書いてください (let {parameter.Name.Text} : int)。");
+                    report(SlangRuleDescriptors.GenericParameterForm, parameter.Name, SR.FormatSlang_GenericDecl_ValueParamMissingType(parameter.Name.Text));
                 }
                 else if (parameter.Constraint is [{ Text: "float" or "double" or "half" } floating])
                 {
-                    report(SlangRuleDescriptors.GenericParameterForm, floating, $"値の仮引数の型に {floating.Text} は使用できません。整数か列挙型か bool にしてください。");
+                    report(SlangRuleDescriptors.GenericParameterForm, floating, SR.FormatSlang_GenericDecl_ValueParamFloatType(floating.Text));
                 }
 
                 continue;
             }
 
-            if (parameter.Constraint is [{ Kind: ShaderSyntaxKind.IdentifierToken } single] && DescribeNonInterface(single.Text, kinds, binder) is { } what)
+            if (parameter.Constraint is [{ Kind: ShaderSyntaxKind.IdentifierToken } single] && IsBuiltInNonInterface(single.Text, kinds, binder) is { } isBuiltIn)
             {
-                report(SlangRuleDescriptors.GenericParameterForm, single, what == "組み込みの型"
-                    ? $"{single.Text} は制約に書けません。値の仮引数の場合は let {(parameter.Pack ? "each " : string.Empty)}{parameter.Name.Text} : {single.Text} と書いてください。"
-                    : $"{single.Text} は{what}なので、制約に書けません。インターフェイスを書いてください。");
+                report(SlangRuleDescriptors.GenericParameterForm, single, isBuiltIn
+                    ? (parameter.Pack
+                        ? SR.FormatSlang_GenericDecl_ParamConstraintBuiltInPack(single.Text, parameter.Name.Text)
+                        : SR.FormatSlang_GenericDecl_ParamConstraintBuiltIn(single.Text, parameter.Name.Text))
+                    : SR.FormatSlang_GenericDecl_ConstraintStruct(single.Text));
                 continue;
             }
 
@@ -621,20 +631,20 @@ internal sealed class SlangGenericDeclarationAnalyzer : SemanticRuleAnalyzer
 
             if (parameter.Constraint.FirstOrDefault(t => t.Kind == ShaderSyntaxKind.IdentifierToken && later.Contains(t.Text)) is { } forward)
             {
-                report(SlangRuleDescriptors.GenericParameterForm, forward, $"制約の中の {forward.Text} は、後ろで宣言する仮引数です。{forward.Text} を {parameter.Name.Text} より前に書いてください。");
+                report(SlangRuleDescriptors.GenericParameterForm, forward, SR.FormatSlang_GenericDecl_ForwardRefInConstraint(forward.Text, parameter.Name.Text));
             }
         }
     }
 
-    /// <summary>インターフェイスでない型の説明 (組み込みの型・構造体)。インターフェイスか分からなければ <see langword="null"/>。</summary>
-    private static string? DescribeNonInterface(string name, Dictionary<string, string> kinds, ExpressionTypeBinder binder)
+    /// <summary>インターフェイスでない型の種別 (組み込みの型なら <see langword="true"/>、構造体なら <see langword="false"/>)。インターフェイスか分からなければ <see langword="null"/>。</summary>
+    private static bool? IsBuiltInNonInterface(string name, Dictionary<string, string> kinds, ExpressionTypeBinder binder)
     {
         if (kinds.TryGetValue(name, out string? kind))
         {
-            return kind is "struct" or "class" ? "構造体" : null;
+            return kind is "struct" or "class" ? false : null;
         }
 
-        return binder.TypeSystem.TryDescribeNumeric(name, out _) || name == "bool" ? "組み込みの型" : null;
+        return binder.TypeSystem.TryDescribeNumeric(name, out _) || name == "bool" ? true : null;
     }
 
     /// <summary><c>&lt;…&gt;</c> の仮引数を読む。仮引数の並びでなければ <see langword="null"/>。</summary>

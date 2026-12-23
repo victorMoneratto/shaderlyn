@@ -96,31 +96,31 @@ internal sealed class WgslLayoutAnalyzer : SemanticRuleAnalyzer
             {
                 if (align <= 0 || (align & (align - 1)) != 0)
                 {
-                    report(WgslRuleDescriptors.InvalidLayout, alignAttribute.Arguments.FirstOrDefault(), $"メンバー '{name}' の @align({align}) は 2 の累乗でなければなりません。");
+                    report(WgslRuleDescriptors.InvalidLayout, alignAttribute.Arguments.FirstOrDefault(), SR.FormatWgsl_Layout_AlignMustBePowerOfTwo(name, align));
                 }
                 else if (natural is { } required && align < required.Align)
                 {
-                    report(WgslRuleDescriptors.InvalidLayout, alignAttribute.Arguments.FirstOrDefault(), $"メンバー '{name}' の @align({align}) は、型の揃え ({required.Align}) 以上でなければなりません。");
+                    report(WgslRuleDescriptors.InvalidLayout, alignAttribute.Arguments.FirstOrDefault(), SR.FormatWgsl_Layout_AlignTooSmall(name, align, required.Align));
                 }
             }
 
             if (attributes.FirstOrDefault(a => a.Name.Text == "size") is { Name: not null } sizeAttribute && layout.Number(attributes, "size") is { } size
                 && natural is { } minimum && size < minimum.Size)
             {
-                report(WgslRuleDescriptors.InvalidLayout, sizeAttribute.Arguments.FirstOrDefault(), $"メンバー '{name}' の @size({size}) は、型の大きさ ({minimum.Size}) 以上でなければなりません。");
+                report(WgslRuleDescriptors.InvalidLayout, sizeAttribute.Arguments.FirstOrDefault(), SR.FormatWgsl_Layout_SizeTooSmall(name, size, minimum.Size));
             }
 
             if (natural is { Size: > WgslLayout.MaxSize })
             {
                 memberTooLarge = true;
-                report(WgslRuleDescriptors.TypeTooLarge, member.Type.NameToken, $"メンバー '{name}' の型 {types.Of(member.Type)} が大きすぎます (2147483647 バイトまで)。");
+                report(WgslRuleDescriptors.TypeTooLarge, member.Type.NameToken, SR.FormatWgsl_Layout_MemberTypeTooLarge(name, types.Of(member.Type)));
             }
         }
 
         if (!memberTooLarge && structure.NameToken is { } structName
             && layout.Of(new WgslTypeRef(structName.Text, [], [structName])) is { Size: > WgslLayout.MaxSize })
         {
-            report(WgslRuleDescriptors.TypeTooLarge, structName, $"構造体 {structName.Text} が大きすぎます (2147483647 バイトまで)。");
+            report(WgslRuleDescriptors.TypeTooLarge, structName, SR.FormatWgsl_Layout_StructTooLarge(structName.Text));
         }
     }
 
@@ -137,7 +137,7 @@ internal sealed class WgslLayoutAnalyzer : SemanticRuleAnalyzer
 
         if (type.Name == "array" && layout.Of(type) is { Size: > WgslLayout.MaxSize })
         {
-            report(WgslRuleDescriptors.TypeTooLarge, type.First ?? at, $"型 {type} が大きすぎます (2147483647 バイトまで)。");
+            report(WgslRuleDescriptors.TypeTooLarge, type.First ?? at, SR.FormatWgsl_Layout_TypeTooLarge(type));
             return true;
         }
 
@@ -156,7 +156,7 @@ internal sealed class WgslLayoutAnalyzer : SemanticRuleAnalyzer
         {
             if (layout.StrideOf(type) is { } stride && stride % 16 != 0)
             {
-                report(WgslRuleDescriptors.InvalidLayout, at, $"var<uniform> の配列の要素の間隔は 16 の倍数でなければなりませんが、{type} の間隔は {stride} です。要素を vec4 などにするか、@align(16) の構造体にしてください。");
+                report(WgslRuleDescriptors.InvalidLayout, at, SR.FormatWgsl_Layout_UniformArrayStride(type, stride));
                 return;
             }
 

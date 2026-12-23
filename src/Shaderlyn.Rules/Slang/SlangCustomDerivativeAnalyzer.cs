@@ -113,7 +113,9 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
                         && DifferentiabilityLevel(function) < required)
                     {
                         Report(attribute.NameToken,
-                            $"'{original.Name}' は{(required == 2 ? "後ろ向き" : "前向き")}に微分する関数なので、置き換える関数 '{function.Name}' にも [{(required == 2 ? "Differentiable" : "ForwardDifferentiable")}] を書いてください。");
+                            required == 2
+                                ? SR.FormatSlang_CustomDeriv_PrimalSubstituteBackward(original.Name, function.Name)
+                                : SR.FormatSlang_CustomDeriv_PrimalSubstituteForward(original.Name, function.Name));
                         continue;
                     }
 
@@ -132,7 +134,7 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
                     if (!of && primal.Parent is StructDeclarationSyntax && ReferenceEquals(primal.Parent, derivative.Parent)
                         && IsStatic(primal) && !IsStatic(derivative))
                     {
-                        Report(attribute.NameToken, $"static のメソッド '{primal.Name}' の微分 '{derivative.Name}' も、static にしてください。");
+                        Report(attribute.NameToken, SR.FormatSlang_CustomDeriv_StaticMethodMustBeStatic(primal.Name, derivative.Name));
                         continue;
                     }
 
@@ -144,7 +146,7 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
 
                     if (CheckSignature(primal, derivative, backward) is { } problem)
                     {
-                        Report(attribute.NameToken, $"微分の関数 '{derivative.Name}' の形が、'{primal.Name}' から決まる形と合いません。{problem}");
+                        Report(attribute.NameToken, SR.FormatSlang_CustomDeriv_SignatureMismatch(derivative.Name, primal.Name, problem));
                     }
                 }
 
@@ -186,11 +188,11 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
 
             if (primalIsRequirement)
             {
-                report(attribute.NameToken, "インターフェイスの要件に、微分の関数を当てられません。微分は、要件を満たす型の側で書いてください。");
+                report(attribute.NameToken, SR.Slang_CustomDeriv_RequirementCannotHaveDerivative);
             }
             else if (derivativeIsRequirement)
             {
-                report(attribute.NameToken, "インターフェイスの要件を、微分の関数にはできません。");
+                report(attribute.NameToken, SR.Slang_CustomDeriv_RequirementCannotBeDerivative);
             }
         }
     }
@@ -209,7 +211,7 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
                 && DifferentiableType().IsMatch(TypeText(parameter.Type))
                 && !parameter.ModifierTokens.Any(t => t.Text == "no_diff") && !parameter.Type.ModifierTokens.Any(t => t.Text == "no_diff"))
             {
-                report(constref, $"微分する関数の微分する仮引数 '{parameter.Name}' に、__constref は書けません。");
+                report(constref, SR.FormatSlang_CustomDeriv_ConstRefParam(parameter.Name));
             }
         }
 
@@ -217,7 +219,7 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
             && function.Parent is StructDeclarationSyntax owner && owner.Keyword.Text is "struct" or "class"
             && owner.BaseTypeName == "IDifferentiable")
         {
-            report(attribute.NameToken, "IDifferentiable の型の微分するメソッドに、[constref] は書けません。");
+            report(attribute.NameToken, SR.Slang_CustomDeriv_ConstRefMethod);
         }
     }
 
@@ -260,7 +262,7 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
 
             if (isDifferentiated)
             {
-                report(tokens[i], $"微分する関数 '{function.Name}' の中では、後ろ向きの微分 ({tokens[i].Text}) を呼べません。後ろ向きの微分の結果は、さらに微分できません。");
+                report(tokens[i], SR.FormatSlang_CustomDeriv_BackwardInDifferentiable(function.Name, tokens[i].Text));
                 continue;
             }
 
@@ -280,7 +282,7 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
                     && tokens[j - 1].Kind is ShaderSyntaxKind.OpenParenToken or ShaderSyntaxKind.CommaToken
                     && tokens[j + 1].Kind is ShaderSyntaxKind.CommaToken or ShaderSyntaxKind.CloseParenToken)
                 {
-                    report(tokens[i], $"後ろ向きの微分の実引数 '{tokens[j].Text}' は let の値なので、微分を書き込めません。var で宣言してください。");
+                    report(tokens[i], SR.FormatSlang_CustomDeriv_BackwardLetArgument(tokens[j].Text));
                     break;
                 }
             }
@@ -362,8 +364,7 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
                 if (declarations.Length > 0 && declarations.All(d => InFile(d.NameToken, hidden.Contains)))
                 {
                     report(attribute.NameToken,
-                        $"'{target.Text}' は __exported import でなく取り込んだモジュールの関数なので、公開する関数 '{function.Name}' の微分にできません。"
-                        + "そのモジュールを __exported import で取り込むか、微分の関数をこのモジュールで定義してください。");
+                        SR.FormatSlang_CustomDeriv_NonExportedDerivative(target.Text, function.Name));
                 }
             }
         }
@@ -495,7 +496,9 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
                 if (!substituted && Math.Max(DifferentiabilityLevel(method), custom) < level &&compilation.IsReportable(method.NameToken) && method.NameToken.GetLocation() is { } location)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.InterfaceRequirement, location,
-                        $"'{method.Name}' は{(level == 2 ? "後ろ向き" : "前向き")}に微分するインターフェイスの要件なので、{(level == 2 ? "[Differentiable] を" : "[ForwardDifferentiable] 以上の微分の属性を")}書いてください。"));
+                        level == 2
+                            ? SR.FormatSlang_CustomDeriv_InterfaceReqBackward(method.Name)
+                            : SR.FormatSlang_CustomDeriv_InterfaceReqForward(method.Name)));
                 }
             }
         }
@@ -555,7 +558,10 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
 
         if (actual.Length != expected.Count)
         {
-            return $"仮引数は {expected.Count} 個 ({string.Join(", ", expected.Select(e => (e.InOut ? "inout " : string.Empty) + e.Type))}) ですが、{actual.Length} 個あります。";
+            return SR.FormatSlang_CustomDeriv_ParamCountMismatch(
+                expected.Count,
+                string.Join(", ", expected.Select(e => (e.InOut ? "inout " : string.Empty) + e.Type)),
+                actual.Length);
         }
 
         for (int i = 0; i < actual.Length; i++)
@@ -575,7 +581,11 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
 
             if (!typeMatches || (expected[i].InOut && !inout))
             {
-                return $"{i + 1} 番目の仮引数は {(expected[i].InOut ? "inout " : string.Empty)}{expected[i].Type}{(lastDifferential ? $" (か {expected[i].Type}.Differential)" : string.Empty)} ですが、{(inout ? "inout " : string.Empty)}{type} です。";
+                string expectedSig = (expected[i].InOut ? "inout " : string.Empty) + expected[i].Type;
+                string actualSig = (inout ? "inout " : string.Empty) + type;
+                return lastDifferential
+                    ? SR.FormatSlang_CustomDeriv_ParamTypeMismatchOrDiff(i + 1, expectedSig, expected[i].Type, actualSig)
+                    : SR.FormatSlang_CustomDeriv_ParamTypeMismatch(i + 1, expectedSig, actualSig);
             }
         }
 
@@ -629,13 +639,13 @@ internal sealed partial class SlangCustomDerivativeAnalyzer : SemanticRuleAnalyz
                     or ShaderSyntaxKind.PlusToken or ShaderSyntaxKind.MinusToken or ShaderSyntaxKind.AsteriskToken or ShaderSyntaxKind.SlashToken
                 && i > 0 && (tokens[i - 1].Kind is ShaderSyntaxKind.EqualsToken or ShaderSyntaxKind.OpenParenToken or ShaderSyntaxKind.CommaToken || tokens[i - 1].Text == "return"))
             {
-                report(tokens[i], "no_diff は、関数の呼び出しにだけ書けます (no_diff f(x))。");
+                report(tokens[i], SR.Slang_CustomDeriv_NoDiffOnlyCalls);
                 continue;
             }
 
             if (!differentiable)
             {
-                report(tokens[i], $"微分しない関数 '{function.Name}' の中では、no_diff は使用できません。");
+                report(tokens[i], SR.FormatSlang_CustomDeriv_NoDiffInNonDiffFunc(function.Name));
             }
         }
     }

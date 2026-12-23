@@ -61,7 +61,7 @@ internal sealed class GlslFunctionRedeclarationAnalyzer : SemanticRuleAnalyzer
                 if (control == (Inline | NoInline) && !function.Attributes.IsEmpty && compilation.IsReportable(function.NameToken))
                 {
                     requirement.Report(GlslRuleDescriptors.FunctionRedeclarationMismatch, function.NameToken,
-                        $"関数 '{function.Name}' の属性 inline と noinline は一緒に使用できません (前の宣言の属性も合わせます)。");
+                        SR.FormatGlslA_FuncRedecl_InlineAndNoInline(function.Name));
                 }
 
                 if (!first.TryGetValue(key, out FunctionDeclarationSyntax? previous))
@@ -83,13 +83,13 @@ internal sealed class GlslFunctionRedeclarationAnalyzer : SemanticRuleAnalyzer
                     if (Storage(before[i]) != Storage(parameters[i]))
                     {
                         requirement.Report(GlslRuleDescriptors.FunctionRedeclarationMismatch, at,
-                            $"関数 '{function.Name}' の {i + 1} つ目の仮引数の記憶域 ({Storage(parameters[i])}) が、前の宣言 ({Storage(before[i])}) と違います。");
+                            SR.FormatGlslA_FuncRedecl_ParamStorageMismatch(function.Name, i + 1, Storage(parameters[i]), Storage(before[i])));
                     }
 
                     if (requirement.IsEs && Precision(before[i]) is { } was && Precision(parameters[i]) is { } now && was != now)
                     {
                         requirement.Report(GlslRuleDescriptors.FunctionRedeclarationMismatch, at,
-                            $"関数 '{function.Name}' の {i + 1} つ目の仮引数の精度 ({now}) が、前の宣言 ({was}) と違います。");
+                            SR.FormatGlslA_FuncRedecl_ParamPrecisionMismatch(function.Name, i + 1, now, was));
                     }
                 }
 
@@ -98,7 +98,7 @@ internal sealed class GlslFunctionRedeclarationAnalyzer : SemanticRuleAnalyzer
                 if (returnType != ReturnKey(previous))
                 {
                     requirement.Report(GlslRuleDescriptors.FunctionRedeclarationMismatch, at,
-                        $"関数 '{function.Name}' の戻り値の型 ({returnType}) が、同じ仮引数の前の宣言 ({ReturnKey(previous)}) と違います。");
+                        SR.FormatGlslA_FuncRedecl_ReturnTypeMismatch(function.Name, returnType, ReturnKey(previous)));
                 }
             }
         }

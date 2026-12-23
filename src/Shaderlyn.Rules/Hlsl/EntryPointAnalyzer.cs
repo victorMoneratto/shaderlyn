@@ -85,7 +85,7 @@ internal sealed class EntryPointAnalyzer : SemanticRuleAnalyzer
             }
 
             ImmutableArray<HlslCompileTarget> targets = [.. CompileTargets.Reaching(compilation, function, program)];
-            string bufferName = buffer.Name.Length > 0 ? buffer.Name : "(名前なし)";
+            string bufferName = buffer.Name.Length > 0 ? buffer.Name : SR.Hlsl_Entry_UnnamedConstantBuffer;
             Location location = entryPoint.Location ?? program.GetBlockLocation();
 
             if (targets.IsEmpty)
@@ -110,7 +110,7 @@ internal sealed class EntryPointAnalyzer : SemanticRuleAnalyzer
                 entryPoint.Origin,
                 entryPoint.Name,
                 bufferName,
-                string.Join("、", (dxcTargets.IsEmpty ? targets : dxcTargets).Select(t => t.Subject).Distinct(StringComparer.Ordinal))));
+                string.Join(SR.Hlsl_ListSeparator, (dxcTargets.IsEmpty ? targets : dxcTargets).Select(t => t.Subject).Distinct(StringComparer.Ordinal))));
             return;
         }
     }
@@ -164,7 +164,7 @@ internal sealed class EntryPointAnalyzer : SemanticRuleAnalyzer
 
         string suffix = nowhere || missing.IsAlways
             ? string.Empty
-            : $" ({missing} のとき)";
+            : SR.FormatHlsl_Entry_WhenMissingSuffix(missing);
 
         context.ReportDiagnostic(Diagnostic.Create(
             HlslRuleDescriptors.EntryPointNotFound,

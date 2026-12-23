@@ -59,11 +59,11 @@ internal sealed class GodotNameAnalyzer : SemanticRuleAnalyzer
             {
                 if (builtins.Contains(name.Text))
                 {
-                    Report(GodotRuleDescriptors.BuiltinRedefinition, name, $"'{name.Text}' は組み込みの名前なので、再宣言できません。");
+                    Report(GodotRuleDescriptors.BuiltinRedefinition, name, SR.FormatGodot_Name_CannotRedefineBuiltin(name.Text));
                 }
                 else if (function && GodotBuiltins.Instance.Functions.ContainsKey(name.Text))
                 {
-                    Report(GodotRuleDescriptors.BuiltinRedefinition, name, $"'{name.Text}' は組み込み関数の名前なので、関数の名前にできません。");
+                    Report(GodotRuleDescriptors.BuiltinRedefinition, name, SR.FormatGodot_Name_CannotRedefineBuiltinFunction(name.Text));
                 }
             }
 
@@ -117,7 +117,7 @@ internal sealed class GodotNameAnalyzer : SemanticRuleAnalyzer
                                 if (types.IsBuiltinVariableAvailable(declarator.Name, function.Name))
                                 {
                                     Report(GodotRuleDescriptors.BuiltinRedefinition, declarator.NameToken,
-                                        $"'{declarator.Name}' は組み込みの名前なので、再宣言できません。");
+                                        SR.FormatGodot_Name_CannotRedefineBuiltin(declarator.Name));
                                 }
                                 else if (globals.TryGetValue(declarator.Name, out ShaderSyntaxToken? global)
                                          && global.GetLocation() is { } location)

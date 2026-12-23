@@ -160,13 +160,13 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
 
         if (NotOverloadable.Contains(symbol))
         {
-            Report(context, declaration.NameToken, $"operator{symbol} は多重定義できません。", reported);
+            Report(context, declaration.NameToken, SR.FormatHlsl_StructOp_CannotOverload(symbol), reported);
             return;
         }
 
         if (!declaration.Ancestors().Any(a => a is StructDeclarationSyntax))
         {
-            Report(context, declaration.NameToken, $"operator{symbol} は構造体の中でだけ定義できます。構造体の外の演算子は使用できません。", reported);
+            Report(context, declaration.NameToken, SR.FormatHlsl_StructOp_MemberOnly(symbol), reported);
         }
     }
 
@@ -193,7 +193,7 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
                 {
                     return HasOperator(binder, left, symbol, parameters: 1)
                         ? null
-                        : (binary.OperatorToken, $"構造体 '{left}' の値に演算子 '{symbol}' は使用できません。{HintFor(left, symbol)}");
+                        : (binary.OperatorToken, SR.FormatHlsl_StructOp_NotAvailable(left, symbol, HintFor(left, symbol)));
                 }
 
                 // 左辺の型が分からなければ、左辺の構造体の演算子が使われるかもしれない。
@@ -204,7 +204,7 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
                 }
 
                 return StructOf(binary.Right) is { } right
-                    ? (binary.OperatorToken, $"構造体 '{right}' の値に演算子 '{symbol}' は使用できません。構造体の中で定義した演算子は、左辺が構造体のときだけ使用されます ({right} を左に書いてください)。")
+                    ? (binary.OperatorToken, SR.FormatHlsl_StructOp_LeftOperandMustBeStruct(right, symbol))
                     : null;
             }
 
@@ -214,7 +214,7 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
 
                 return StructOf(unary.Operand) is { } operand
                        && !HasOperator(binder, operand, symbol, parameters: 0)
-                    ? (unary.OperatorToken, $"構造体 '{operand}' の値に演算子 '{symbol}' は使用できません。{HintFor(operand, symbol)}")
+                    ? (unary.OperatorToken, SR.FormatHlsl_StructOp_NotAvailable(operand, symbol, HintFor(operand, symbol)))
                     : null;
             }
 
@@ -223,7 +223,7 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
                 string symbol = postfix.OperatorToken.Text;
 
                 return StructOf(postfix.Operand) is { } operand
-                    ? (postfix.OperatorToken, $"構造体 '{operand}' の値に演算子 '{symbol}' は使用できません。{HintFor(operand, symbol)}")
+                    ? (postfix.OperatorToken, SR.FormatHlsl_StructOp_NotAvailable(operand, symbol, HintFor(operand, symbol)))
                     : null;
             }
 
@@ -233,13 +233,13 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
                 string symbol = assignment.OperatorToken.Text;
 
                 return (StructOf(assignment.Left) ?? StructOf(assignment.Right)) is { } operand
-                    ? (assignment.OperatorToken, $"構造体 '{operand}' の値に演算子 '{symbol}' は使用できません。{HintFor(operand, symbol)}")
+                    ? (assignment.OperatorToken, SR.FormatHlsl_StructOp_NotAvailable(operand, symbol, HintFor(operand, symbol)))
                     : null;
             }
 
             case ConditionalExpressionSyntax conditional:
                 return (StructOf(conditional.WhenTrue) ?? StructOf(conditional.WhenFalse)) is { } chosen
-                    ? (conditional.QuestionToken, $"条件演算子 (?:) で構造体 '{chosen}' の値は選べません。数値型の値しか選べないので、if 文で書いてください。")
+                    ? (conditional.QuestionToken, SR.FormatHlsl_StructOp_ConditionalNotAllowed(chosen))
                     : null;
 
             default:
@@ -275,8 +275,6 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
         bool IsReference(string structName)
             => program.Structs.Any(s => s.Name == structName && s.Modifiers.Any(m => m.Text == "buffer_reference"));
 
-        const string Allowed = "GLSL の構造体に使用できる演算子は =、==、!=、?: とメンバーの選択 (.) だけです。";
-
         (ExpressionSyntax[] Operands, ShaderSyntaxToken Token, bool AddressArithmetic)? use = expression switch
         {
             BinaryExpressionSyntax { OperatorToken.Kind: not (ShaderSyntaxKind.CommaToken or ShaderSyntaxKind.EqualsEqualsToken or ShaderSyntaxKind.ExclamationEqualsToken) } binary
@@ -297,7 +295,7 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
         {
             if (StructOf(operand) is { } structName && !(found.AddressArithmetic && IsReference(structName)))
             {
-                return (found.Token, $"構造体 '{structName}' の値に演算子 '{found.Token.Text}' は使用できません。{Allowed}");
+                return (found.Token, SR.FormatHlsl_StructOp_NotAvailable(structName, found.Token.Text, SR.Hlsl_StructOp_GlslAllowed));
             }
         }
 
@@ -363,7 +361,7 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
         {
             return program.Tree.Hlsl().Features.StructIncrement
                 ? (token, IgnoredMessage(type, symbol), HlslRuleDescriptors.StructIncrementIgnored)
-                : (token, $"構造体 '{type}' の値に演算子 '{symbol}' は使用できません。{HintFor(type, symbol)}", HlslRuleDescriptors.StructOperatorNotAvailable);
+                : (token, SR.FormatHlsl_StructOp_NotAvailable(type, symbol, HintFor(type, symbol)), HlslRuleDescriptors.StructOperatorNotAvailable);
         }
 
         HlslCompileTarget[] reaching = [.. CompileTargets.Reaching(compilation, expression, program)];
@@ -371,7 +369,7 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
 
         if (rejecting.Length > 0)
         {
-            return (token, $"構造体 '{type}' の値に演算子 '{symbol}' は {string.Join("・", rejecting)} では使用できません。{HintFor(type, symbol)}", HlslRuleDescriptors.StructOperatorNotAvailable);
+            return (token, SR.FormatHlsl_StructOp_NotAvailableInTargets(type, symbol, string.Join(SR.Hlsl_CompilerListSeparator, rejecting), HintFor(type, symbol)), HlslRuleDescriptors.StructOperatorNotAvailable);
         }
 
         return reaching.Length > 0 ? (token, IgnoredMessage(type, symbol), HlslRuleDescriptors.StructIncrementIgnored) : null;
@@ -382,7 +380,7 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
     /// <param name="symbol">演算子の記号。</param>
     /// <returns>文。</returns>
     private static string IgnoredMessage(string type, string symbol)
-        => $"構造体 '{type}' の値への '{symbol}' は、FXC ではエラーになりませんが無視されます。";
+        => SR.FormatHlsl_StructOp_FxcIncrementIgnored(type, symbol);
 
     /// <summary>構造体がその演算子を定義しているかを調べる。</summary>
     /// <param name="binder">式の型を取得する仕組み。</param>
@@ -400,8 +398,8 @@ internal sealed class StructOperatorAnalyzer : SemanticRuleAnalyzer
     /// <returns>添える文。</returns>
     private static string HintFor(string structName, string symbol)
         => NotOverloadable.Contains(symbol)
-            ? $"'{symbol}' はオーバーロードできないので、メンバーごとに計算してください。"
-            : "HLSL 2021 以降の場合は演算子オーバーロードを行ってください。";
+            ? SR.FormatHlsl_StructOp_HintNotOverloadable(symbol)
+            : SR.Hlsl_StructOp_HintOverloadInHlsl2021;
 
     /// <summary>報告する。</summary>
     /// <param name="context">解析コンテキスト。</param>

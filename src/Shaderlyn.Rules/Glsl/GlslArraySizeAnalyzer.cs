@@ -62,24 +62,24 @@ internal sealed class GlslArraySizeAnalyzer : SemanticRuleAnalyzer
         if (node is VariableDeclaratorSyntax sized
             && DimensionTokens(sized.ArrayRankTokens).Select(d => d.IsEmpty ? null : GlslLayoutQualifier.Evaluate(d, _ => null)).FirstOrDefault(v => v is { } size && size.Value <= 0) is { } negative)
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, sized.NameToken, sized.Name, $"配列の大きさは正の整数でなければなりません (今は {negative.Integer})。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, sized.NameToken, sized.Name, SR.FormatGlslA_ArraySize_MustBePositive(negative.Integer));
         }
 
         switch (node)
         {
             case FunctionDeclarationSyntax function when HasUnsized(function.ReturnType.ArrayRanks):
-                requirement.Report(GlslRuleDescriptors.ArraySizeRequired, function.ReturnType.NameToken, "関数の戻り値");
+                requirement.Report(GlslRuleDescriptors.ArraySizeRequired, function.ReturnType.NameToken, SR.GlslA_ArraySize_FunctionReturn);
                 break;
 
             case ParameterSyntax parameter when HasUnsized([.. parameter.ArrayRankTokens, .. parameter.Type.ArrayRanks]):
-                requirement.Report(GlslRuleDescriptors.ArraySizeRequired, parameter.Type.NameToken, "仮引数");
+                requirement.Report(GlslRuleDescriptors.ArraySizeRequired, parameter.Type.NameToken, SR.GlslA_ArraySize_Parameter);
                 break;
 
             // 構造体のメンバー (structArrayCheck)。
             case VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: StructDeclarationSyntax { Keyword.Text: "struct" } } field } member:
                 if (HasUnsized([.. member.ArrayRankTokens, .. field.Type.ArrayRanks]))
                 {
-                    requirement.Report(GlslRuleDescriptors.ArraySizeRequired, member.NameToken, "構造体のメンバー");
+                    requirement.Report(GlslRuleDescriptors.ArraySizeRequired, member.NameToken, SR.GlslA_ArraySize_StructMember);
                 }
 
                 break;
@@ -143,7 +143,7 @@ internal sealed class GlslArraySizeAnalyzer : SemanticRuleAnalyzer
 
         if (perView && unsized.Length <= viewDimension)
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, at, declarator.Name, "perviewNV の出力は、ビューの次元を持つ配列でなければなりません。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, at, declarator.Name, SR.GlslA_ArraySize_PerViewNeedsDim);
             return;
         }
 
@@ -151,7 +151,7 @@ internal sealed class GlslArraySizeAnalyzer : SemanticRuleAnalyzer
             && GlslLayoutQualifier.Evaluate(DimensionTokens(ranks)[viewDimension], t => t.Text == "gl_MaxMeshViewCountNV" ? new GlslConstant(MaxMeshViewCount, GlslConstantKind.Int, IsLiteral: false) : null) is { } viewCount
             && viewCount.Value != MaxMeshViewCount)
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, at, declarator.Name, "perviewNV の出力のビューの次元の大きさは、gl_MaxMeshViewCountNV にするか省かなければなりません。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, at, declarator.Name, SR.GlslA_ArraySize_PerViewDimSize);
         }
 
         if (unsized.IsEmpty)
@@ -162,14 +162,14 @@ internal sealed class GlslArraySizeAnalyzer : SemanticRuleAnalyzer
         // atomic_uint の配列は大きさを書かなければならない (glslang の「array must be explicitly sized」)。
         if (unsized[0] && declarator.Parent is VariableDeclarationSyntax { Type.Name: "atomic_uint" })
         {
-            requirement.Report(GlslRuleDescriptors.ArraySizeRequired, at, "atomic_uint ");
+            requirement.Report(GlslRuleDescriptors.ArraySizeRequired, at, SR.GlslA_ArraySize_AtomicUint);
             return;
         }
 
         // 内側の次元の大きさは省けない。ただし perviewNV のビューの次元は除く。
         if (unsized.Select((u, i) => u && i > 0 && !(HasStorage(modifiers, "perviewNV") && i == viewDimension)).Any(u => u))
         {
-            requirement.Report(GlslRuleDescriptors.ArraySizeRequired, at, "配列の配列の内側の次元");
+            requirement.Report(GlslRuleDescriptors.ArraySizeRequired, at, SR.GlslA_ArraySize_InnerDimension);
         }
 
         if (!requirement.IsEs || !unsized[0] || IsImplicitlySizedAllowed(requirement, modifiers, lastMember, at))
@@ -177,7 +177,7 @@ internal sealed class GlslArraySizeAnalyzer : SemanticRuleAnalyzer
             return;
         }
 
-        requirement.Report(GlslRuleDescriptors.ArraySizeRequired, at, "ES の、初期化子が存在しない変数とブロック");
+        requirement.Report(GlslRuleDescriptors.ArraySizeRequired, at, SR.GlslA_ArraySize_EsUninitializedVarOrBlock);
     }
 
     /// <summary>ES で大きさを省ける例外か。</summary>

@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Immutable;
 using Shaderlyn.CFamily.Syntax;
 using Shaderlyn.Core.Analysis;
@@ -44,19 +43,19 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
     protected override bool AnalyzesWgsl => true;
 
     /// <summary>成分名の組を、利用者に見せるときの呼び名。</summary>
-    private static readonly FrozenDictionary<string, string> ComponentSetNames = new Dictionary<string, string>(StringComparer.Ordinal)
+    private static string GetComponentSetName(string set) => set switch
     {
-        ["xyzw"] = "位置",
-        ["rgba"] = "色",
-        ["stpq"] = "テクスチャ座標",
-    }.ToFrozenDictionary(StringComparer.Ordinal);
+        "xyzw" => SR.Hlsl_Member_ComponentSetPosition,
+        "rgba" => SR.Hlsl_Member_ComponentSetColor,
+        "stpq" => SR.Hlsl_Member_ComponentSetTexcoord,
+        _ => set,
+    };
 
     /// <summary>スウィズルで取り出せる最大の成分数。</summary>
     private const int MaxSwizzleLength = 4;
 
     /// <summary>行列の成分の書き方を示す文言。</summary>
-    private const string MatrixFormHint =
-        "行列の成分は _m00 形式か _11 形式で書きます。混ぜて書くことはできません。";
+    private static string MatrixFormHint => SR.Hlsl_Member_MatrixFormHint;
 
     /// <inheritdoc/>
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
@@ -142,8 +141,8 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
                     HlslRuleDescriptors.MemberNotFound,
                     enumLocation,
                     $"enum '{enumName}'",
-                    $"列挙子 '{access.Name}' ",
-                    DescribeCandidates(enumeration.Members, "列挙子")));
+                    SR.FormatHlsl_Member_EnumeratorName(access.Name),
+                    DescribeCandidates(enumeration.Members, SR.Hlsl_Member_KindEnumerator)));
             }
 
             return;
@@ -163,9 +162,9 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
             context.ReportDiagnostic(Diagnostic.Create(
                 HlslRuleDescriptors.MemberNotFound,
                 lengthLocation,
-                "配列",
-                "メンバー 'length' ",
-                "length() と括弧を付けて呼んでください。"));
+                SR.Hlsl_Member_TargetArray,
+                SR.Hlsl_Member_MemberLength,
+                SR.Hlsl_Member_CallLengthWithParens));
             return;
         }
 
@@ -176,9 +175,9 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
             context.ReportDiagnostic(Diagnostic.Create(
                 HlslRuleDescriptors.MemberNotFound,
                 arrayLocation,
-                "配列",
-                $"メンバー '{access.Name}' ",
-                "配列には成分もメンバーもありません。要素を [ ] で参照してから選んでください。"));
+                SR.Hlsl_Member_TargetArray,
+                SR.FormatHlsl_Member_MemberName(access.Name),
+                SR.Hlsl_Member_ArrayHasNoMembers));
             return;
         }
 
@@ -222,8 +221,8 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
                 HlslRuleDescriptors.MemberNotFound,
                 opaqueLocation,
                 typeName,
-                $"メンバー '{access.Name}' ",
-                "サンプラーとイメージには、メンバーも成分もありません。"));
+                SR.FormatHlsl_Member_MemberName(access.Name),
+                SR.Hlsl_Member_OpaqueHasNoMembers));
             return;
         }
 
@@ -264,9 +263,9 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
                     context.ReportDiagnostic(Diagnostic.Create(
                         HlslRuleDescriptors.MemberNotFound,
                         location,
-                        $"構造体 '{typeName}'",
-                        $"メンバー '{access.Name}' ",
-                        DescribeCandidates(AllMembers(structs, structure), "メンバー")));
+                        SR.FormatHlsl_Member_TargetStruct(typeName),
+                        SR.FormatHlsl_Member_MemberName(access.Name),
+                        DescribeCandidates(AllMembers(structs, structure), SR.Hlsl_Member_KindMember)));
                 }
 
                 return;
@@ -301,7 +300,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
                 HlslRuleDescriptors.StructMemberNotPresent,
                 location,
                 typeName + "\u0001" + name,
-                missing => [typeName, name, missing.IsAlways ? "どの構成でも" : $"構成：{missing} のとき"]))
+                missing => [typeName, name, missing.IsAlways ? SR.Hlsl_Member_MissingAnyVariant : SR.FormatHlsl_Member_MissingInVariant(missing)]))
         {
             // 同じ位置に、ほかの木から「そもそもメンバーが無い」(CF0312) を重ねない。
             reported.Add(location);
@@ -341,8 +340,8 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
                 HlslRuleDescriptors.MemberNotFound,
                 methodLocation,
                 $"'{target.Name}'",
-                $"メソッド '{access.Name}()' ",
-                "GLSL の変数のメソッドは length() だけです。"));
+                SR.FormatHlsl_Member_MethodName(access.Name),
+                SR.Hlsl_Member_GlslOnlyLengthMethod));
             return;
         }
 
@@ -360,9 +359,9 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
         context.ReportDiagnostic(Diagnostic.Create(
             HlslRuleDescriptors.MemberNotFound,
             location,
-            $"構造体 '{typeName}'",
-            $"メンバー '{access.Name}' ",
-            DescribeCandidates(AllMembers(structs, structure, includeMethods: true), "メンバー")));
+            SR.FormatHlsl_Member_TargetStruct(typeName),
+            SR.FormatHlsl_Member_MemberName(access.Name),
+            DescribeCandidates(AllMembers(structs, structure, includeMethods: true), SR.Hlsl_Member_KindMember)));
     }
 
     /// <summary>GLSL の <c>.length()</c> を、配列でもベクトルでも行列でもない値 (スカラー) に使っているかを検査する。</summary>
@@ -390,9 +389,9 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
                 context.ReportDiagnostic(Diagnostic.Create(
                     HlslRuleDescriptors.MemberNotFound,
                     argumentsLocation,
-                    "配列・ベクトル・行列",
-                    "実引数を取る 'length(…)' ",
-                    "length() には実引数を書けません。"));
+                    SR.Hlsl_Member_TargetArrayVectorMatrix,
+                    SR.Hlsl_Member_LengthWithArgs,
+                    SR.Hlsl_Member_LengthTakesNoArgs));
             }
 
             return;
@@ -423,8 +422,8 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
             HlslRuleDescriptors.MemberNotFound,
             location,
             typeName,
-            "メソッド 'length()' ",
-            "length() は配列・ベクトル・行列にだけ使用できます。"));
+            SR.Hlsl_Member_MethodLength,
+            SR.Hlsl_Member_LengthOnlyForAggregate));
     }
 
     /// <summary>型が構成によって変わる名前について、構成ごとに型を求めて成分の取り出しを検査する。</summary>
@@ -464,7 +463,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
 
             string note = assumption.IsAlways
                 ? string.Empty
-                : $"構成：{assumption} のとき、この式は {typeName} です。";
+                : SR.FormatHlsl_Member_SwizzleAssumptionNote(assumption, typeName);
 
             if (AnalyzeSwizzle(context, binder.TypeSystem, typeName, access, reported, note))
             {
@@ -515,7 +514,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
 
         if (copy is { } where && where.Conditions.GetCopyCondition(access) is not null)
         {
-            string member = $"成分 {access.Name} ";
+            string member = SR.FormatHlsl_Member_ComponentName(access.Name);
             return reported.AddConditional(
                 where.Program,
                 access,
@@ -523,7 +522,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
                 HlslRuleDescriptors.MemberNotFound,
                 location,
                 typeName + "\u0001" + member + "\u0001" + reason,
-                when => [typeName, member, (when.IsAlways ? string.Empty : $"構成：{when} のとき、この式は {typeName} です。") + reason]);
+                when => [typeName, member, (when.IsAlways ? string.Empty : SR.FormatHlsl_Member_SwizzleAssumptionNote(when, typeName)) + reason]);
         }
 
         if (!reported.Add(location))
@@ -532,7 +531,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
         }
 
         context.ReportDiagnostic(Diagnostic.Create(
-            HlslRuleDescriptors.MemberNotFound, location, typeName, $"成分 {access.Name} ", note + reason));
+            HlslRuleDescriptors.MemberNotFound, location, typeName, SR.FormatHlsl_Member_ComponentName(access.Name), note + reason));
         return true;
     }
 
@@ -565,7 +564,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
 
         if (taken > MaxSwizzleLength)
         {
-            return $"一度に取り出せるのは {MaxSwizzleLength} 成分までです。";
+            return SR.FormatHlsl_Member_MaxSwizzleLength(MaxSwizzleLength);
         }
 
         for (int i = 0; i < taken; i++)
@@ -582,7 +581,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
 
             if (row >= shape.Rows || column >= shape.Columns)
             {
-                return $"この行列は {shape.Rows} 行 {shape.Columns} 列です。";
+                return SR.FormatHlsl_Member_MatrixDimensions(shape.Rows, shape.Columns);
             }
         }
 
@@ -631,7 +630,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
 
         if (name.Length > MaxSwizzleLength)
         {
-            return $"一度に取り出せるのは {MaxSwizzleLength} 成分までです。";
+            return SR.FormatHlsl_Member_MaxSwizzleLength(MaxSwizzleLength);
         }
 
         string? set = sets.FirstOrDefault(s => name.All(c => s.Contains(c, StringComparison.Ordinal)));
@@ -640,8 +639,8 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
         {
             // どれかの組の文字だけでできているなら、組を混ぜたということである。
             return name.All(c => sets.Any(s => s.Contains(c, StringComparison.Ordinal)))
-                ? string.Join(" と ", sets.Select(s => $"{ComponentSetNames.GetValueOrDefault(s, s)} ({string.Join(", ", s.Select(c => c.ToString()))})"))
-                  + " は混ぜられません。"
+                ? SR.FormatHlsl_Member_CannotMixComponentSets(
+                    string.Join(SR.Hlsl_Member_ComponentSetJoinSeparator, sets.Select(s => $"{GetComponentSetName(s)} ({string.Join(", ", s.Select(c => c.ToString()))})")))
                 : DescribeComponents(sets[0], components);
         }
 
@@ -661,7 +660,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
     /// <param name="components">成分数。</param>
     /// <returns>画面に出す文字列。</returns>
     private static string DescribeComponents(string set, int components)
-        => $"使用できる成分は {string.Join(", ", set[..components].Select(c => c.ToString()))} です。";
+        => SR.FormatHlsl_Member_AvailableComponents(string.Join(", ", set[..components].Select(c => c.ToString())));
 
     /// <summary>構造体にあるメンバーを並べた文字列を返す。</summary>
     /// <param name="members">メンバーの名前。</param>
@@ -671,7 +670,7 @@ internal sealed class MemberAccessAnalyzer : SemanticRuleAnalyzer
     private static string DescribeCandidates(IReadOnlySet<string> members, string kind)
         => members.Count is 0 or > 12
             ? string.Empty
-            : $"存在する{kind}は {string.Join(", ", members.Order(StringComparer.Ordinal))} です。";
+            : SR.FormatHlsl_Member_AvailableCandidates(kind, string.Join(", ", members.Order(StringComparer.Ordinal)));
 
     /// <summary>継承の深さの上限。循環した継承 (誤ったコード) で止まらなくならないようにする。</summary>
     private const int MaxInheritanceDepth = 8;

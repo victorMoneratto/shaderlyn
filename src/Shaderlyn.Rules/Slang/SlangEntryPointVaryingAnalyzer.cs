@@ -53,14 +53,14 @@ internal sealed class SlangEntryPointVaryingAnalyzer : SemanticRuleAnalyzer
                     if (Problem(program, parameter.Type, stage, 0) is { } problem)
                     {
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.InvalidDeclarationType, parameter.NameToken.GetLocation(),
-                            $"仮引数 '{parameter.Name}' の{problem}"));
+                            SR.FormatSlang_EntryVarying_Param(parameter.Name, problem)));
                     }
                 }
 
                 if (Problem(program, function.ReturnType, stage, 0) is { } returned)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.InvalidDeclarationType, function.NameToken.GetLocation(),
-                        $"エントリポイント '{function.Name}' の戻り値の{returned}"));
+                        SR.FormatSlang_EntryVarying_Return(function.Name, returned)));
                 }
             }
         }
@@ -78,22 +78,22 @@ internal sealed class SlangEntryPointVaryingAnalyzer : SemanticRuleAnalyzer
 
         if (NeverVarying.Contains(name))
         {
-            return $"型 {name} は、エントリポイントの入力と出力には使用できません。";
+            return SR.FormatSlang_EntryVarying_NeverVarying(name);
         }
 
         if (Cooperative.Contains(name) && stage is HlslShaderStage.Vertex or HlslShaderStage.Pixel)
         {
-            return $"型 {name} は、頂点シェーダーとピクセルシェーダーの入力と出力には使用できません。";
+            return SR.FormatSlang_EntryVarying_NoVertexOrPixel(name);
         }
 
         if (MeshOutputs.Contains(name) && stage != HlslShaderStage.Mesh)
         {
-            return $"型 {name} は、メッシュシェーダーの出力にだけ使用できます。";
+            return SR.FormatSlang_EntryVarying_MeshOnly(name);
         }
 
         if (Streams.Contains(name) && stage != HlslShaderStage.Geometry)
         {
-            return $"型 {name} は、ジオメトリシェーダーの出力にだけ使用できます。";
+            return SR.FormatSlang_EntryVarying_GeometryOnly(name);
         }
 
         if (name == "OutputIndices"
@@ -101,14 +101,14 @@ internal sealed class SlangEntryPointVaryingAnalyzer : SemanticRuleAnalyzer
             && type.TemplateArguments.Length > 1 && type.TemplateArguments[1].Text == ","
             && element.Text is not ("uint" or "uint2" or "uint3"))
         {
-            return $"型 OutputIndices の要素は uint・uint2・uint3 にしてください ({element.Text} は使用できません)。";
+            return SR.FormatSlang_EntryVarying_OutputIndicesElement(element.Text);
         }
 
         if (name == "matrix"
             && type.TemplateArguments is [_, { Text: "," }, { Kind: ShaderSyntaxKind.NumericLiteralToken } rows, { Text: "," }, { Kind: ShaderSyntaxKind.NumericLiteralToken } columns]
             && (OutOfRange(rows.Text) || OutOfRange(columns.Text)))
         {
-            return $"行列の行と列は 1 から 4 にしてください (matrix<…, {rows.Text}, {columns.Text}> は入力と出力に使用できません)。";
+            return SR.FormatSlang_EntryVarying_MatrixDims(rows.Text, columns.Text);
         }
 
         if (depth > 8 || program.Structs.FirstOrDefault(s => s.Keyword.Text == "struct" && s.Name == name) is not { } declaration)
@@ -124,7 +124,7 @@ internal sealed class SlangEntryPointVaryingAnalyzer : SemanticRuleAnalyzer
             }
 
             string fieldName = field.Variables.FirstOrDefault()?.Name ?? "?";
-            return $"構造体 {name} のフィールド '{fieldName}' の{inner}";
+            return SR.FormatSlang_EntryVarying_StructField(name, fieldName, inner);
         }
 
         return null;

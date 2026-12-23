@@ -75,11 +75,11 @@ internal sealed class GlslTensorAnalyzer : SemanticRuleAnalyzer
             {
                 if (evaluator.Evaluate(arguments[1]) is not { } dim)
                 {
-                    requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, "tensorSizeARM の次元の実引数");
+                    requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, SR.GlslB_TensorSizeDimArg);
                 }
                 else if (tensor.Rank is { } rank && (dim.Integer < 0 || dim.Integer >= rank))
                 {
-                    requirement.Report(GlslRuleDescriptors.ArgumentOutOfRange, at, "tensorSizeARM の次元の実引数", $"0 から {rank - 1} (テンソルの階数より小さい数)");
+                    requirement.Report(GlslRuleDescriptors.ArgumentOutOfRange, at, SR.GlslB_TensorSizeDimArg, SR.FormatGlslB_TensorSizeDimRange(rank - 1));
                 }
 
                 continue;
@@ -92,23 +92,23 @@ internal sealed class GlslTensorAnalyzer : SemanticRuleAnalyzer
                 && binder.ResolveName(target).Candidates is [{ Declarator: VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: CompilationUnitSyntax } declaration } }]
                 && declaration.HasModifier(dropped))
             {
-                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 1, $"{dropped} でないテンソルでなければなりません");
+                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 1, SR.FormatGlslB_TensorArgDroppedQualifier(dropped));
             }
 
             if (tensor.Rank is { } coordinates && CoordinateCount(binder, arguments[1]) is { } count && count != coordinates)
             {
-                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 2, $"テンソルの階数と同じ {coordinates} 個の要素の座標の配列でなければなりません (今は {count} 個)");
+                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 2, SR.FormatGlslB_TensorArgCoordCount(coordinates, count));
             }
 
             if (arguments.Length >= 3 && TypeOf(binder, arguments[2]) is { } data && tensor.Element.Length > 0 && Canonical(data) != Canonical(tensor.Element))
             {
-                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 3, $"テンソルの要素と同じ型 ({tensor.Element}) でなければなりません (今は {data})");
+                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 3, SR.FormatGlslB_TensorArgElementType(tensor.Element, data));
             }
 
             // テンソルの演算子の指定 (4 つ目の実引数) は、定数の整数の式でなければならない。
             if (arguments.Length >= 4 && evaluator.IsCertainlyNotConstant(arguments[3]))
             {
-                requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, $"{name} のテンソルの演算子の指定 (4 つ目の実引数)");
+                requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, SR.FormatGlslB_TensorOperandsConstArg(name));
                 continue;
             }
 
@@ -116,19 +116,19 @@ internal sealed class GlslTensorAnalyzer : SemanticRuleAnalyzer
             {
                 if (name == "tensorWriteARM")
                 {
-                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 4, "範囲の外の値 (gl_TensorOperandsOutOfBoundsValueARM) を書けません。範囲の外の値は tensorReadARM にだけ書けます");
+                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 4, SR.GlslB_TensorWriteNoOutOfBounds);
                 }
                 else if (arguments.Length < 5)
                 {
-                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 5, "範囲の外の値でなければなりません (gl_TensorOperandsOutOfBoundsValueARM の後ろに書きます)");
+                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 5, SR.GlslB_TensorReadOutOfBoundsMissing);
                 }
                 else if (evaluator.Evaluate(arguments[4]) is null)
                 {
-                    requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, "tensorReadARM の範囲の外の値");
+                    requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, at, SR.GlslB_TensorReadOutOfBoundsConstArg);
                 }
                 else if (TypeOf(binder, arguments[4]) is { } outType && tensor.Element.Length > 0 && Canonical(outType) != Canonical(tensor.Element))
                 {
-                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 5, $"テンソルの要素と同じ型 ({tensor.Element}) でなければなりません (今は {outType})");
+                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 5, SR.FormatGlslB_TensorArgElementType(tensor.Element, outType));
                 }
             }
         }
@@ -154,7 +154,7 @@ internal sealed class GlslTensorAnalyzer : SemanticRuleAnalyzer
             }
 
             requirement.Report(HlslRuleDescriptors.ArgumentNotConvertible, callee.Identifier, callee.Name, i + 1,
-                $"tensorARM<{actual.Element}, {actual.Rank}>", $"tensorARM<{formal.Element}, {formal.Rank}>", "要素の型か階数を書いた tensorARM の仮引数は、同じ要素の型と階数のテンソルしか受け取れません。");
+                $"tensorARM<{actual.Element}, {actual.Rank}>", $"tensorARM<{formal.Element}, {formal.Rank}>", SR.GlslB_TensorParamMismatchReason);
             return;
         }
     }

@@ -61,7 +61,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                     && element.OpenBracket.GetLocation() is { } subscriptLocation)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.NotAccessible, subscriptLocation,
-                        $"{indexedType} の __subscript は private なので、{indexedType} の外からは添字を使用できません。"));
+                        SR.FormatSlang_Visibility_PrivateSubscript(indexedType)));
                 }
 
                 continue;
@@ -89,7 +89,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
             }
 
             context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.NotAccessible, location,
-                $"'{access.Name}' は {type} の private のメンバーなので、{type} の外からは使用できません。"));
+                SR.FormatSlang_Visibility_PrivateMember(access.Name, type)));
         }
     }
 
@@ -295,11 +295,11 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                          && identifier.Parent is not MemberAccessExpressionSyntax { DotToken.Kind: ShaderSyntaxKind.ColonColonToken }
                          && !(identifier.Parent is MemberAccessExpressionSyntax parentAccess && ReferenceEquals(parentAccess.NameToken, identifier.FirstToken))
                          && binder.ResolveName(identifier).Kind is DeclaredNameKind.NotFound or DeclaredNameKind.Global:
-                    Report(identifier.FirstToken!, $"'{identifier.Name}' は別のモジュール ({hiddenFile[identifier.Name]}) の public でない宣言なので、このモジュールからは使用できません。");
+                    Report(identifier.FirstToken!, SR.FormatSlang_Visibility_NonPublicModuleDecl(identifier.Name, hiddenFile[identifier.Name]));
                     break;
 
                 case TypeSyntax { QualifierTokens.IsEmpty: true, NameToken: { } typeName } when hidden.Contains(typeName.Text):
-                    Report(typeName, $"'{typeName.Text}' は別のモジュール ({hiddenFile[typeName.Text]}) の public でない宣言なので、このモジュールからは使用できません。");
+                    Report(typeName, SR.FormatSlang_Visibility_NonPublicModuleDecl(typeName.Text, hiddenFile[typeName.Text]));
                     break;
 
                 // B(0.0) (別のモジュールの構造体の、public でない __init の呼び出し)。
@@ -307,7 +307,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                     when foreignStructs.TryGetValue(constructed, out (string File, bool Since2026, HashSet<string> Hidden) constructedInfo)
                          && constructedInfo.Hidden.Contains("__init")
                          && construction.Target.FirstToken is { } constructedToken:
-                    Report(constructedToken, $"{constructed} の __init は別のモジュール ({constructedInfo.File}) の public でない宣言なので、このモジュールからは呼べません。");
+                    Report(constructedToken, SR.FormatSlang_Visibility_NonPublicModuleInit(constructed, constructedInfo.File));
                     break;
 
                 // PublicOuter.Hidden.A・Namespace.internalVar (型と名前空間の名前からの、public でないメンバー)。
@@ -316,7 +316,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                          && binder.ResolveName(owner).Kind == DeclaredNameKind.NotFound:
                     if (ownerInfo.Hidden.Contains(ownerAccess.Name))
                     {
-                        Report(ownerAccess.NameToken, $"'{ownerAccess.Name}' は別のモジュール ({ownerInfo.File}) の {owner.Name} の public でないメンバーなので、このモジュールからは使用できません。");
+                        Report(ownerAccess.NameToken, SR.FormatSlang_Visibility_NonPublicModuleMember(ownerAccess.Name, ownerInfo.File, owner.Name));
                     }
 
                     break;
@@ -325,7 +325,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                 case TypeSyntax { QualifierTokens: [.., { Kind: ShaderSyntaxKind.IdentifierToken } qualifier, _], NameToken: { } nestedType }
                     when foreignStructs.TryGetValue(qualifier.Text, out (string File, bool Since2026, HashSet<string> Hidden) qualifierInfo)
                          && qualifierInfo.Hidden.Contains(nestedType.Text):
-                    Report(nestedType, $"'{nestedType.Text}' は別のモジュール ({qualifierInfo.File}) の {qualifier.Text} の public でない宣言なので、このモジュールからは使用できません。");
+                    Report(nestedType, SR.FormatSlang_Visibility_NonPublicModuleNestedDecl(nestedType.Text, qualifierInfo.File, qualifier.Text));
                     break;
 
                 case MemberAccessExpressionSyntax { DotToken.Kind: ShaderSyntaxKind.DotToken } access
@@ -334,7 +334,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                          && foreignStructs.TryGetValue(type, out (string File, bool Since2026, HashSet<string> Hidden) info)
                          && info.Hidden.Contains(access.Name)
                          && !open.Contains(type):
-                    Report(access.NameToken, $"'{access.Name}' は別のモジュール ({info.File}) の {type} の public でないメンバーなので、このモジュールからは使用できません。");
+                    Report(access.NameToken, SR.FormatSlang_Visibility_NonPublicModuleMember(access.Name, info.File, type));
                     break;
             }
         }
@@ -411,14 +411,14 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
         {
             if (LessVisible(function.ReturnType) is { } returned)
             {
-                Report(function.ReturnType.NameToken, $"public の '{function.Name}' の戻り値の型 {returned} は public ではありません。");
+                Report(function.ReturnType.NameToken, SR.FormatSlang_Visibility_PublicFuncReturnNotPublic(function.Name, returned));
             }
 
             foreach (ParameterSyntax parameter in function.ParameterList)
             {
                 if (LessVisible(parameter.Type) is { } parameterType)
                 {
-                    Report(parameter.Type.NameToken, $"public の '{function.Name}' の仮引数の型 {parameterType} は public ではありません。");
+                    Report(parameter.Type.NameToken, SR.FormatSlang_Visibility_PublicFuncParamNotPublic(function.Name, parameterType));
                 }
             }
         }
@@ -440,7 +440,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
 
                     if (visibility == "private")
                     {
-                        Report(function.ModifierTokens.First(t => t.Text == "private"), $"'{function.Name}' は型のメンバーではないので、private にできません。");
+                        Report(function.ModifierTokens.First(t => t.Text == "private"), SR.FormatSlang_Visibility_TopLevelCannotBePrivate(function.Name));
                     }
                     else if (visibility == "public")
                     {
@@ -454,11 +454,11 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                 {
                     if (variable.ModifierTokens.FirstOrDefault(t => t.Text == "private") is { } privateToken)
                     {
-                        Report(privateToken, "関数の外の変数は型のメンバーではないので、private にできません。");
+                        Report(privateToken, SR.Slang_Visibility_GlobalVarCannotBePrivate);
                     }
                     else if (variable.ModifierTokens.Any(t => t.Text == "public") && LessVisible(variable.Type) is { } variableType)
                     {
-                        Report(variable.Type.NameToken, $"public の変数の型 {variableType} は public ではありません。");
+                        Report(variable.Type.NameToken, SR.FormatSlang_Visibility_PublicVarTypeNotPublic(variableType));
                     }
 
                     break;
@@ -467,7 +467,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                 case IncompleteDeclarationSyntax { Tokens: [{ Text: "typealias" } alias, ..] incomplete } when topLevel && Visibility(alias, []) == "public":
                     foreach (ShaderSyntaxToken target in incomplete.SkipWhile(t => t.Kind != ShaderSyntaxKind.EqualsToken).Where(t => lessVisible.Contains(t.Text)))
                     {
-                        Report(target, $"public の typealias が指す型 {target.Text} は public ではありません。");
+                        Report(target, SR.FormatSlang_Visibility_PublicTypealiasNotPublic(target.Text));
                     }
 
                     break;
@@ -478,7 +478,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
 
                     if (topLevel && visibility == "private")
                     {
-                        Report(structure.Keyword, $"'{structName.Text}' は型のメンバーではないので、private にできません。");
+                        Report(structure.Keyword, SR.FormatSlang_Visibility_TopLevelCannotBePrivate(structName.Text));
                         break;
                     }
 
@@ -496,7 +496,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                             && lessVisible.Contains(propertyType.Text)
                             && propertyTokens[keywordAt + 2] is { Kind: ShaderSyntaxKind.IdentifierToken } propertyName)
                         {
-                            Report(propertyName, $"public の property '{propertyName.Text}' の型 {propertyType.Text} は public ではありません。");
+                            Report(propertyName, SR.FormatSlang_Visibility_PublicPropertyTypeNotPublic(propertyName.Text, propertyType.Text));
                             continue;
                         }
 
@@ -514,13 +514,13 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
 
                         if (visibility != "public")
                         {
-                            Report(memberName, $"'{memberName.Text}' を public にしていますが、親の {structName.Text} が public ではありません。メンバーの公開範囲は親より広くできません。");
+                            Report(memberName, SR.FormatSlang_Visibility_PublicMemberInNonPublicParent(memberName.Text, structName.Text));
                             continue;
                         }
 
                         if (member is VariableDeclarationSyntax publicField && LessVisible(publicField.Type) is { } fieldType)
                         {
-                            Report(publicField.Type.NameToken, $"public のフィールド '{memberName.Text}' の型 {fieldType} は public ではありません。");
+                            Report(publicField.Type.NameToken, SR.FormatSlang_Visibility_PublicFieldTypeNotPublic(memberName.Text, fieldType));
                             exposesLessVisible = true;
                         }
                         else if (member is FunctionDeclarationSyntax publicMethod)
@@ -531,7 +531,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
 
                     if (exposesLessVisible)
                     {
-                        Report(structName, $"public の {structName.Text} の public のメンバーが、public でない型を使用しています。");
+                        Report(structName, SR.FormatSlang_Visibility_PublicStructExposesNonPublic(structName.Text));
                     }
 
                     break;
@@ -542,7 +542,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
                 case IncompleteDeclarationSyntax { Tokens: [{ Text: "extension" or "__extension" } keyword, ..] } extension when !extension.BodyMembers.IsEmpty:
                 {
                     string visibility = Visibility(keyword, []);
-                    string target = ExtensionTarget(extension.Tokens) ?? "型";
+                    string target = ExtensionTarget(extension.Tokens) ?? SR.Slang_Visibility_FallbackType;
 
                     foreach (FunctionDeclarationSyntax method in extension.BodyMembers.OfType<FunctionDeclarationSyntax>())
                     {
@@ -553,7 +553,7 @@ internal sealed class SlangVisibilityAnalyzer : SemanticRuleAnalyzer
 
                         if (visibility != "public")
                         {
-                            Report(method.NameToken, $"'{method.Name}' を public にしていますが、{target} の extension が public ではありません。メンバーの公開範囲は親より広くできません。");
+                            Report(method.NameToken, SR.FormatSlang_Visibility_PublicMemberInNonPublicExtension(method.Name, target));
                         }
 
                         CheckSignature(method);

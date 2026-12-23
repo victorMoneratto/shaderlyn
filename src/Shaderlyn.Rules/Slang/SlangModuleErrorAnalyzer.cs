@@ -64,13 +64,13 @@ internal sealed class SlangModuleErrorAnalyzer : SemanticRuleAnalyzer
             if (i > 0 && tokens[i - 1].Text == "export" && compilation.IsReportable(tokens[i - 1]) && tokens[i - 1].GetLocation() is { } exportLocation)
             {
                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ModifierNotAllowed, exportLocation,
-                    "import には export を書けません。取り込んだモジュールの宣言を公開する場合は __exported import と書いてください。"));
+                    SR.Slang_ModuleError_ExportImport));
             }
 
             if (IsExperimentalModule(name) && Semantics.Symbols.SlangTypeSystem.Instance.IsStandardModule(name.Replace('.', '/')) && compilation.IsReportable(tokens[i + 1]) && tokens[i + 1].GetLocation() is { } location)
             {
                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ExperimentalModule, location,
-                    $"{name} は実験中のモジュールです。slangc に -experimental-feature を渡す場合は、設定ファイルの slang: experimental-features を true にしてください。"));
+                    SR.FormatSlang_ModuleError_ExperimentalModule(name)));
             }
         }
     }
@@ -116,7 +116,7 @@ internal sealed class SlangModuleErrorAnalyzer : SemanticRuleAnalyzer
                 }
 
                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.ModuleHasErrors, module.Location,
-                    $"取り込んだモジュール ({Path.GetFileName(resolved)}) に構文の誤りがあるので、取り込めません。"));
+                    SR.FormatSlang_ModuleError_ImportedModuleSyntaxError(Path.GetFileName(resolved))));
             }
         }
     }

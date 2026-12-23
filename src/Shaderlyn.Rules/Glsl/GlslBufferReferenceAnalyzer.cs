@@ -62,41 +62,41 @@ internal sealed class GlslBufferReferenceAnalyzer : SemanticRuleAnalyzer
             {
                 case VariableDeclarationSyntax declaration when references.ContainsKey(declaration.Type.Name) && declaration.HasModifier("const")
                                                               && declaration.ModifierTokens.FirstOrDefault(t => t.Text == "const") is { } constant:
-                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, constant, "参照の型の変数には const を書けません。");
+                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, constant, SR.GlslA_BufRef_NoConst);
                     break;
 
                 // ステージの入力と出力は、参照の型にできない (glslang の「cannot contain any structs with buffer_reference」)。uint64_t か uvec2 に変えて渡す。
                 case VariableDeclarationSyntax io when io.Parent is CompilationUnitSyntax && references.ContainsKey(io.Type.Name)
                                                     && io.ModifierTokens.FirstOrDefault(t => t.Text is "in" or "out") is { } storage:
-                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, storage, $"入力と出力 ({storage.Text}) は、バッファの参照の型 ({io.Type.Name}) にできません。uint64_t か uvec2 に変えて渡してください。");
+                    requirement.Report(GlslRuleDescriptors.QualifierNotAllowed, storage, SR.FormatGlslA_BufRef_NoStageIo(storage.Text, io.Type.Name));
                     break;
 
                 // 別の参照の型の値での初期化。
                 case VariableDeclarationSyntax initialized when references.ContainsKey(initialized.Type.Name)
                                                               && initialized.Variables.FirstOrDefault(v => v.Initializer is { } value && ReferenceOf(binder, references, value) is { } source && source != initialized.Type.Name) is { Initializer: { } other } variable:
                     requirement.Report(GlslRuleDescriptors.WrongOperandTypes, variable.NameToken,
-                        $"参照の型 {ReferenceOf(binder, references, other)} の値で、別の参照の型 {initialized.Type.Name} の変数を初期化できません。{initialized.Type.Name}(…) と書いて変えてください。");
+                        SR.FormatGlslA_BufRef_InitDifferentType(ReferenceOf(binder, references, other), initialized.Type.Name));
                     break;
 
                 // 参照の型の値 (変数とメンバー。buffer_reference のブロックのインスタンスそのものは除く) の先のブロックの大きさの決まっていない配列には length() を使えない (glslang の「array must be declared with a size before using this method」)。
                 case InvocationExpressionSyntax { Target: MemberAccessExpressionSyntax { Name: "length", Target: MemberAccessExpressionSyntax { Target: var holder } array } method }
                     when (holder is MemberAccessExpressionSyntax || holder is IdentifierExpressionSyntax local && binder.ResolveName(local).Candidates is [{ Declarator: VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax } }])
                          && ReferenceOf(binder, references, holder) is { } referenced && references[referenced] && IsUnsizedMember(program, referenced, array.Name):
-                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, method.NameToken, array.Name, $"length() で長さを求められません (参照 {referenced} の先のブロックの配列です)");
+                    requirement.Report(GlslRuleDescriptors.UnsizedArrayUse, method.NameToken, array.Name, SR.FormatGlslA_BufRef_UnsizedLength(referenced));
                     break;
 
                 // GL_NV_explicit_typecast の型の変換 ((T) x)。構造体へは変換できず、uvec2 から参照への変換には GL_EXT_buffer_reference_uvec2 が要る。
                 case CastExpressionSyntax functionCast when !compilation.GetFunctionDeclarations(functionCast.Type.Name, program).IsEmpty
                                                             && !program.Structs.Any(t => t.Name == functionCast.Type.Name):
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, functionCast.OpenParen, $"'{functionCast.Type.Name}' は関数の名前で、型ではありません。型の変換 ((T) x) には型を書いてください。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, functionCast.OpenParen, SR.FormatGlslA_BufRef_CastFunctionName(functionCast.Type.Name));
                     break;
 
                 case CastExpressionSyntax cast when program.Structs.Any(t => t.Name == cast.Type.Name && t.Keyword.Text == "struct"):
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, cast.OpenParen, $"型の変換 ((T) x) は、スカラー・ベクトル・行列・バッファの参照にだけ書けます (構造体 {cast.Type.Name} には書けません)。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, cast.OpenParen, SR.FormatGlslA_BufRef_CastStruct(cast.Type.Name));
                     break;
 
                 case CastExpressionSyntax cast when references.ContainsKey(cast.Type.Name) && binder.GetTypesByConfiguration(cast.Operand) is [{ Type: "uvec2" }]:
-                    requirement.RequireExtensions(cast.OpenParen, ["GL_EXT_buffer_reference_uvec2"], "uvec2 から参照の型への変換");
+                    requirement.RequireExtensions(cast.OpenParen, ["GL_EXT_buffer_reference_uvec2"], SR.GlslA_BufRef_CastFromUvec2);
                     break;
 
                 case BinaryExpressionSyntax binary:
@@ -106,18 +106,18 @@ internal sealed class GlslBufferReferenceAnalyzer : SemanticRuleAnalyzer
                 // 別の参照の型への代入 (参照の型は変換しない。値の作成 T(x) で変える)。
                 case AssignmentExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.EqualsToken } assignment
                     when ReferenceOf(binder, references, assignment.Left) is { } target && ReferenceOf(binder, references, assignment.Right) is { } source && target != source:
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, assignment.OperatorToken, $"参照の型 {source} を、別の参照の型 {target} に代入できません。{target}({source} の値) と書いて変えてください。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, assignment.OperatorToken, SR.FormatGlslA_BufRef_AssignDifferentType(source, target));
                     break;
 
                 // 参照の添字 (GL_EXT_buffer_reference2。大きさの決まっていない配列を含むブロックの参照は引けない)。
                 case ElementAccessExpressionSyntax element when ReferenceOf(binder, references, element.Target) is { } indexed:
                     if (references[indexed])
                     {
-                        requirement.Report(GlslRuleDescriptors.WrongOperandTypes, element.OpenBracket, $"大きさの決まっていない配列を含むブロックの参照 ({indexed}) には、[ ] を書けません。");
+                        requirement.Report(GlslRuleDescriptors.WrongOperandTypes, element.OpenBracket, SR.FormatGlslA_BufRef_IndexUnsizedBlock(indexed));
                     }
                     else
                     {
-                        requirement.RequireExtensions(element.OpenBracket, ["GL_EXT_buffer_reference2"], "参照の [ ]");
+                        requirement.RequireExtensions(element.OpenBracket, ["GL_EXT_buffer_reference2"], SR.GlslA_BufRef_Indexing);
                     }
 
                     break;
@@ -155,7 +155,7 @@ internal sealed class GlslBufferReferenceAnalyzer : SemanticRuleAnalyzer
         switch (op.Kind)
         {
             case ShaderSyntaxKind.EqualsEqualsToken or ShaderSyntaxKind.ExclamationEqualsToken:
-                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, op, $"参照の型には演算子 '{text}' を使用できません。");
+                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, op, SR.FormatGlslA_BufRef_OperatorNotAllowed(text));
                 return;
 
             case ShaderSyntaxKind.PlusToken or ShaderSyntaxKind.MinusToken or ShaderSyntaxKind.PlusEqualsToken or ShaderSyntaxKind.MinusEqualsToken:
@@ -164,15 +164,15 @@ internal sealed class GlslBufferReferenceAnalyzer : SemanticRuleAnalyzer
                 // 参照どうしは、引き算 (差は int64_t) だけが書ける。
                 if (left is not null && right is not null && (compound || op.Kind != ShaderSyntaxKind.MinusToken))
                 {
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, op, $"参照の型どうしに演算子 '{text}' は使用できません。参照に足し引きできるのは整数です。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, op, SR.FormatGlslA_BufRef_BinaryRefRef(text));
                 }
                 else if (left is null && op.Kind == ShaderSyntaxKind.MinusToken && !compound)
                 {
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, op, "整数から参照を取得できません。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, op, SR.GlslA_BufRef_IntMinusRef);
                 }
                 else if (references[reference])
                 {
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, op, $"大きさの決まっていない配列を含むブロックの参照 ({reference}) は足し引きできません。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, op, SR.FormatGlslA_BufRef_ArithmeticUnsizedBlock(reference));
                 }
 
                 return;

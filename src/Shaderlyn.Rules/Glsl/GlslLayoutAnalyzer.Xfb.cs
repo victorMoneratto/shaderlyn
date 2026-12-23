@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using Shaderlyn.CFamily.Syntax;
 using Shaderlyn.Semantics.Symbols;
 
@@ -52,7 +51,7 @@ internal sealed partial class GlslLayoutAnalyzer
             // 大きさを書かない配列は、変換フィードバックのバッファに置けない (glslang の「unsized array in buffer N」)。
             if (layout.Has("xfb_offset") && declarator.ArrayRankTokens is [{ Kind: ShaderSyntaxKind.OpenBracketToken }, { Kind: ShaderSyntaxKind.CloseBracketToken }, ..])
             {
-                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"大きさを書かない配列 '{declarator.Name}' は、変換フィードバックのバッファ {buffer} に置けません (xfb_offset)。");
+                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_XfbUnsizedArray(declarator.Name, buffer));
             }
 
             if (layout.Get("xfb_offset") is { } offset && ValueOf(offset) is { } start && XfbSize(typeName, declarator) is { } size)
@@ -90,13 +89,13 @@ internal sealed partial class GlslLayoutAnalyzer
                     if (memberLayout.Has("xfb_buffer") && memberBuffer != buffer)
                     {
                         Invalid(GlslRuleDescriptors.InvalidLayoutValue, firstMember.NameToken,
-                            $"メンバーの xfb_buffer {memberBuffer.ToString(CultureInfo.InvariantCulture)} は、ブロックの xfb_buffer {buffer.ToString(CultureInfo.InvariantCulture)} と違います。");
+                            SR.FormatGlslB_XfbMemberBufferMismatch(memberBuffer, buffer));
                     }
 
                     if (memberLayout.Get("stream") is { } ownStream && ValueOf(ownStream) is { } memberStream && memberStream != stream)
                     {
                         Invalid(GlslRuleDescriptors.InvalidLayoutValue, firstMember.NameToken,
-                            $"メンバーの stream {memberStream.ToString(CultureInfo.InvariantCulture)} は、ブロックの stream {stream.ToString(CultureInfo.InvariantCulture)} と違います。");
+                            SR.FormatGlslB_XfbMemberStreamMismatch(memberStream, stream));
                     }
                 }
 
@@ -148,8 +147,9 @@ internal sealed partial class GlslLayoutAnalyzer
             if (alignment >= 4 && offset % alignment != 0)
             {
                 Invalid(GlslRuleDescriptors.InvalidLayoutValue, at,
-                    $"xfb_offset {offset.ToString(CultureInfo.InvariantCulture)} は {alignment.ToString(CultureInfo.InvariantCulture)} の倍数でなければなりません"
-                    + (alignment == 8 ? " (double か 64 ビットの整数を含む型)。" : " (型の最初の成分の大きさ)。"));
+                    alignment == 8
+                        ? SR.FormatGlslB_XfbOffsetAlignment64(offset, alignment)
+                        : SR.FormatGlslB_XfbOffsetAlignmentComponent(offset, alignment));
             }
         }
 
@@ -161,7 +161,7 @@ internal sealed partial class GlslLayoutAnalyzer
                 if (previous != stride)
                 {
                     Invalid(GlslRuleDescriptors.InvalidLayoutValue, at,
-                        $"xfb_buffer {buffer.ToString(CultureInfo.InvariantCulture)} の xfb_stride は、前の宣言の {previous.ToString(CultureInfo.InvariantCulture)} と同じにしてください。");
+                        SR.FormatGlslB_XfbStrideConflict(buffer, previous));
                 }
 
                 return;
@@ -190,7 +190,7 @@ internal sealed partial class GlslLayoutAnalyzer
                 if (start <= otherEnd && otherStart <= end)
                 {
                     Invalid(GlslRuleDescriptors.InvalidLayoutValue, at,
-                        $"xfb_buffer {buffer.ToString(CultureInfo.InvariantCulture)} の xfb_offset {Math.Max(start, otherStart).ToString(CultureInfo.InvariantCulture)} は、ほかの宣言の範囲と重なります。");
+                        SR.FormatGlslB_XfbOffsetOverlap(buffer, Math.Max(start, otherStart)));
                     return;
                 }
             }

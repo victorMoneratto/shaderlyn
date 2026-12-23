@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using Shaderlyn.CFamily.Syntax;
 using Shaderlyn.Core.Analysis;
 using Shaderlyn.Core.Diagnostics;
@@ -213,11 +212,11 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
             else if (!CheckName(entry.Name, id) && Stage is not null)
             {
                 Invalid(GlslRuleDescriptors.UnknownLayoutIdentifier, entry.Name,
-                    $"'{entry.Name.Text}' は layout の名前にありません ({StageName}で値を取らない名前として)。綴りを確認するか、値を取る名前の場合は '{entry.Name.Text} = 値' と書いてください。");
+                    SR.FormatGlslB_LayoutUnknownNoValue(entry.Name.Text, StageName));
             }
         }
 
-        private string StageName => Stage is { } stage ? GlslRequirements.DescribeStage(stage) : "このステージ";
+        private string StageName => Stage is { } stage ? GlslRequirements.DescribeStage(stage) : SR.GlslB_LayoutThisStage;
 
         private void Invalid(DiagnosticDescriptor descriptor, ShaderSyntaxToken at, string message) => _r.Report(descriptor, at, message);
 
@@ -243,7 +242,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                 case "scalar":
                     _r.RequireVulkan(at, "scalar");
-                    _r.RequireExtensions(at, ["GL_EXT_scalar_block_layout"], "scalar のブロックのレイアウト");
+                    _r.RequireExtensions(at, ["GL_EXT_scalar_block_layout"], SR.GlslB_FeatureScalarBlockLayout);
                     return true;
 
                 case "descriptor_heap":
@@ -327,11 +326,11 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
             {
                 if (id is "derivative_group_quadsnv" or "derivative_group_linearnv")
                 {
-                    _r.RequireExtensions(at, ["GL_NV_compute_shader_derivatives"], "コンピュートシェーダーの微分");
+                    _r.RequireExtensions(at, ["GL_NV_compute_shader_derivatives"], SR.GlslB_FeatureComputeDerivatives);
 
                     if (Stage != GlslShaderStage.Compute)
                     {
-                        Invalid(GlslRuleDescriptors.UnknownLayoutIdentifier, at, $"'{at.Text}' はコンピュートシェーダーにだけ書けます。");
+                        Invalid(GlslRuleDescriptors.UnknownLayoutIdentifier, at, SR.FormatGlslB_LayoutComputeOnly(at.Text));
                     }
 
                     return true;
@@ -339,7 +338,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                 if (id is "derivative_group_quadskhr" or "derivative_group_linearkhr")
                 {
-                    _r.RequireExtensions(at, ["GL_KHR_compute_shader_derivatives"], "コンピュートシェーダーの微分");
+                    _r.RequireExtensions(at, ["GL_KHR_compute_shader_derivatives"], SR.GlslB_FeatureComputeDerivatives);
                     return true;
                 }
             }
@@ -384,11 +383,11 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
             if (!esFormat)
             {
-                _r.RequireProfile(at, GlslProfileMask.None | GlslProfileMask.Core | GlslProfileMask.Compatibility, $"イメージの形式 '{id}'");
+                _r.RequireProfile(at, GlslProfileMask.None | GlslProfileMask.Core | GlslProfileMask.Compatibility, SR.FormatGlslB_FeatureImageFormat(id));
             }
 
-            _r.ProfileRequires(at, GlslProfileMask.None | GlslProfileMask.Core | GlslProfileMask.Compatibility, 420, ["GL_ARB_shader_image_load_store"], "イメージの読み書き");
-            _r.ProfileRequires(at, GlslProfileMask.Es, 310, ["GL_ARB_shader_image_load_store"], "イメージの読み書き");
+            _r.ProfileRequires(at, GlslProfileMask.None | GlslProfileMask.Core | GlslProfileMask.Compatibility, 420, ["GL_ARB_shader_image_load_store"], SR.GlslB_FeatureImageLoadStore);
+            _r.ProfileRequires(at, GlslProfileMask.Es, 310, ["GL_ARB_shader_image_load_store"], SR.GlslB_FeatureImageLoadStore);
             return true;
         }
 
@@ -416,7 +415,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                     if (id == "passthrough")
                     {
-                        _r.RequireExtensions(at, ["GL_NV_geometry_shader_passthrough"], "ジオメトリシェーダーの passthrough");
+                        _r.RequireExtensions(at, ["GL_NV_geometry_shader_passthrough"], SR.GlslB_FeatureGeometryPassthrough);
                         return true;
                     }
                 }
@@ -462,21 +461,21 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
                     return true;
 
                 case "depth_any" or "depth_greater" or "depth_less" or "depth_unchanged":
-                    _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility | GlslProfileMask.Es, "深度の layout 修飾子");
-                    _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 420, ["GL_ARB_conservative_depth"], "深度の layout 修飾子");
-                    _r.ProfileRequires(at, GlslProfileMask.Es, 0, ["GL_EXT_conservative_depth"], "深度の layout 修飾子");
+                    _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility | GlslProfileMask.Es, SR.GlslB_FeatureDepthLayoutQualifier);
+                    _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 420, ["GL_ARB_conservative_depth"], SR.GlslB_FeatureDepthLayoutQualifier);
+                    _r.ProfileRequires(at, GlslProfileMask.Es, 0, ["GL_EXT_conservative_depth"], SR.GlslB_FeatureDepthLayoutQualifier);
                     return true;
 
                 case "stencil_ref_unchanged_front_amd" or "stencil_ref_greater_front_amd" or "stencil_ref_less_front_amd"
                     or "stencil_ref_unchanged_back_amd" or "stencil_ref_greater_back_amd" or "stencil_ref_less_back_amd":
-                    _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, "ステンシルの layout 修飾子");
-                    _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 420, [], "ステンシルの layout 修飾子");
+                    _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, SR.GlslB_FeatureStencilLayoutQualifier);
+                    _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 420, [], SR.GlslB_FeatureStencilLayoutQualifier);
                     return true;
 
                 case "pixel_interlock_ordered" or "pixel_interlock_unordered" or "sample_interlock_ordered" or "sample_interlock_unordered"
                     or "shading_rate_interlock_ordered" or "shading_rate_interlock_unordered":
-                    _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, "フラグメントシェーダーのインターロックの layout 修飾子");
-                    _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 450, [], "フラグメントシェーダーのインターロックの layout 修飾子");
+                    _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, SR.GlslB_FeatureFragmentInterlockLayoutQualifier);
+                    _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 450, [], SR.GlslB_FeatureFragmentInterlockLayoutQualifier);
                     _r.RequireExtensions(at, ["GL_ARB_fragment_shader_interlock"], $"'{id}'");
 
                     if (id.StartsWith("shading_rate", StringComparison.Ordinal))
@@ -506,12 +505,12 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
             {
                 if (BlendEquations.Contains(id))
                 {
-                    _r.ProfileRequires(at, GlslProfileMask.Es, 320, ["GL_KHR_blend_equation_advanced"], "ブレンドの式");
-                    _r.ProfileRequires(at, GlslProfileMask.NotEs, 0, ["GL_KHR_blend_equation_advanced"], "ブレンドの式");
+                    _r.ProfileRequires(at, GlslProfileMask.Es, 320, ["GL_KHR_blend_equation_advanced"], SR.GlslB_FeatureBlendEquation);
+                    _r.ProfileRequires(at, GlslProfileMask.NotEs, 0, ["GL_KHR_blend_equation_advanced"], SR.GlslB_FeatureBlendEquation);
                 }
                 else
                 {
-                    Invalid(GlslRuleDescriptors.UnknownLayoutIdentifier, at, $"'{at.Text}' というブレンドの式はありません。");
+                    Invalid(GlslRuleDescriptors.UnknownLayoutIdentifier, at, SR.FormatGlslB_LayoutUnknownBlendEquation(at.Text));
                 }
 
                 return true;
@@ -532,7 +531,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
             if (entry.Value.FirstOrDefault(IsUndeclared) is { } undeclared)
             {
                 nonLiteral = true;
-                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"'{name}' の値の '{undeclared.Text}' は宣言されていません。");
+                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutValueUndeclared(name, undeclared.Text));
             }
             else if (entry.Value.Any(t => t.Kind == ShaderSyntaxKind.IdentifierToken && _specializationConstants.Contains(t.Text)))
             {
@@ -543,7 +542,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
             {
                 if (c.Kind is GlslConstantKind.Float or GlslConstantKind.Bool)
                 {
-                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"'{name}' の値は整数でなければなりません。");
+                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutValueMustBeInteger(name));
                 }
 
                 // 32 ビットの整数として読む (4294967295 は -1。glslang の layout-id の値は int)。
@@ -551,7 +550,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                 if (!c.IsLiteral)
                 {
-                    const string feature = "リテラルでない layout の値";
+                    string feature = SR.GlslB_FeatureNonLiteralLayoutValue;
                     _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, feature);
                     _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 440, ["GL_ARB_enhanced_layouts"], feature);
                 }
@@ -562,7 +561,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                 if (id != "heap_offset")
                 {
-                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"'{name}' の値は定数の式でなければなりません。");
+                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutValueMustBeConstant(name));
                 }
             }
             else
@@ -574,7 +573,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
             if (value < 0)
             {
-                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"'{name}' の値は負にできません。");
+                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutValueCannotBeNegative(name));
                 return;
             }
 
@@ -590,7 +589,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
             {
                 if (nonLiteral)
                 {
-                    Value($"'{name}' の値は整数のリテラルでなければなりません。");
+                    Value(SR.FormatGlslB_LayoutValueMustBeIntegerLiteral(name));
                 }
             }
 
@@ -612,13 +611,13 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
                 case "align":
                     if (_r.SpirvVersion == 0)
                     {
-                        _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, "ブロックのメンバーの align");
-                        _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 440, ["GL_ARB_enhanced_layouts"], "ブロックのメンバーの align");
+                        _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, SR.GlslB_FeatureBlockMemberAlign);
+                        _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 440, ["GL_ARB_enhanced_layouts"], SR.GlslB_FeatureBlockMemberAlign);
                     }
 
                     if (value is { } align && !IsPow2(align))
                     {
-                        Value($"'{name}' の値は 2 のべき乗でなければなりません。");
+                        Value(SR.FormatGlslB_LayoutValueMustBePowerOfTwo(name));
                     }
 
                     Literal();
@@ -630,7 +629,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                     if (value >= LayoutLocationEnd)
                     {
-                        Value($"'{name}' の値が大きすぎます ({LayoutLocationEnd - 1} まで)。");
+                        Value(SR.FormatGlslB_LayoutValueTooLargeMax(name, LayoutLocationEnd - 1));
                     }
 
                     Literal();
@@ -639,7 +638,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
                 case "set":
                     if (value >= LayoutSetEnd)
                     {
-                        Value($"'{name}' の値が大きすぎます ({LayoutSetEnd - 1} まで)。");
+                        Value(SR.FormatGlslB_LayoutValueTooLargeMax(name, LayoutSetEnd - 1));
                     }
 
                     if (value is not 0)
@@ -656,7 +655,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                     if (value >= LayoutBindingEnd)
                     {
-                        Value($"'{name}' の値が大きすぎます ({LayoutBindingEnd - 1} まで)。");
+                        Value(SR.FormatGlslB_LayoutValueTooLargeMax(name, LayoutBindingEnd - 1));
                     }
 
                     Literal();
@@ -667,7 +666,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                     if (value is { } constantId && !_constantIds.Add(constantId))
                     {
-                        Value($"特殊化の定数の id {constantId.ToString(CultureInfo.InvariantCulture)} は、もう使用されています。");
+                        Value(SR.FormatGlslB_LayoutConstantIdDuplicate(constantId));
                     }
 
                     Literal();
@@ -679,37 +678,37 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                     if (value >= LayoutComponentEnd)
                     {
-                        Value($"'{name}' の値が大きすぎます ({LayoutComponentEnd - 1} まで)。");
+                        Value(SR.FormatGlslB_LayoutValueTooLargeMax(name, LayoutComponentEnd - 1));
                     }
 
                     Literal();
                     return;
 
                 case "xfb_buffer" or "xfb_offset" or "xfb_stride":
-                    const string xfb = "変換フィードバックの修飾子";
+                    string xfb = SR.GlslB_FeatureTransformFeedbackQualifiers;
                     _r.RequireStage(at, [GlslShaderStage.Vertex, GlslShaderStage.Geometry, GlslShaderStage.TessellationControl, GlslShaderStage.TessellationEvaluation], xfb);
                     _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, xfb);
                     _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 440, ["GL_ARB_enhanced_layouts"], xfb);
 
                     if (id == "xfb_buffer" && value >= MaxTransformFeedbackBuffers)
                     {
-                        Value($"'{name}' の値が大きすぎます (gl_MaxTransformFeedbackBuffers は {MaxTransformFeedbackBuffers})。");
+                        Value(SR.FormatGlslB_LayoutValueTooLargeLimit(name, "gl_MaxTransformFeedbackBuffers", MaxTransformFeedbackBuffers));
                     }
                     else if (id == "xfb_buffer" && value >= LayoutXfbBufferEnd)
                     {
-                        Value($"'{name}' の値が大きすぎます ({LayoutXfbBufferEnd - 1} まで)。");
+                        Value(SR.FormatGlslB_LayoutValueTooLargeMax(name, LayoutXfbBufferEnd - 1));
                     }
                     else if (id == "xfb_offset" && value >= LayoutXfbOffsetEnd)
                     {
-                        Value($"'{name}' の値が大きすぎます ({LayoutXfbOffsetEnd - 1} まで)。");
+                        Value(SR.FormatGlslB_LayoutValueTooLargeMax(name, LayoutXfbOffsetEnd - 1));
                     }
                     else if (id == "xfb_stride" && value > 4 * MaxTransformFeedbackInterleavedComponents)
                     {
-                        Value($"'{name}' の値の 1/4 が大きすぎます (gl_MaxTransformFeedbackInterleavedComponents は {MaxTransformFeedbackInterleavedComponents})。");
+                        Value(SR.FormatGlslB_LayoutXfbStrideTooLarge(name, MaxTransformFeedbackInterleavedComponents));
                     }
                     else if (id == "xfb_stride" && value >= LayoutXfbStrideEnd)
                     {
-                        Value($"'{name}' の値が大きすぎます ({LayoutXfbStrideEnd - 1} まで)。");
+                        Value(SR.FormatGlslB_LayoutValueTooLargeMax(name, LayoutXfbStrideEnd - 1));
                     }
 
                     Literal();
@@ -730,7 +729,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                     if (value is { } referenceAlign && !IsPow2(referenceAlign))
                     {
-                        Value($"'{name}' の値は 2 のべき乗でなければなりません。");
+                        Value(SR.FormatGlslB_LayoutValueMustBePowerOfTwo(name));
                     }
 
                     Literal();
@@ -745,7 +744,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
                     }
                     else if (value >= LayoutBankEnd)
                     {
-                        Value($"'{name}' の値が範囲の外です ({LayoutBankEnd - 1} まで)。");
+                        Value(SR.FormatGlslB_LayoutValueOutOfRangeMax(name, LayoutBankEnd - 1));
                     }
 
                     return;
@@ -761,7 +760,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                     if (value is { } stride && !IsPow2(stride))
                     {
-                        Value($"'{name}' の値は 2 のべき乗でなければなりません。");
+                        Value(SR.FormatGlslB_LayoutValueMustBePowerOfTwo(name));
                     }
 
                     return;
@@ -786,7 +785,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
             if (id == "secondary_view_offset"
                 && IsStage(GlslShaderStage.Vertex, GlslShaderStage.TessellationControl, GlslShaderStage.TessellationEvaluation, GlslShaderStage.Geometry))
             {
-                _r.RequireExtensions(at, ["GL_NV_stereo_view_rendering"], "ステレオの描画");
+                _r.RequireExtensions(at, ["GL_NV_stereo_view_rendering"], SR.GlslB_FeatureStereoViewRendering);
                 Literal();
                 return;
             }
@@ -801,7 +800,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
                 return;
             }
 
-            Invalid(GlslRuleDescriptors.UnknownLayoutIdentifier, at, $"'{name}' は{StageName}の layout で値を取る名前ではありません。");
+            Invalid(GlslRuleDescriptors.UnknownLayoutIdentifier, at, SR.FormatGlslB_LayoutUnknownWithValue(name, StageName));
         }
 
         /// <summary>ステージごとの、値を取る名前。知っている名前なら <see langword="true"/>。</summary>
@@ -812,7 +811,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
                 case GlslShaderStage.TessellationControl when id == "vertices":
                     if (value == 0)
                     {
-                        report($"'{name}' の値は 0 より大きくなければなりません。");
+                        report(SR.FormatGlslB_LayoutValueMustBePositive(name));
                     }
 
                     literal();
@@ -823,7 +822,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                     if (value == 0)
                     {
-                        report($"'{name}' の値は 1 以上でなければなりません。");
+                        report(SR.FormatGlslB_LayoutValueMustBeAtLeastOne(name));
                     }
 
                     literal();
@@ -832,26 +831,26 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
                 case GlslShaderStage.Geometry when id == "max_vertices":
                     if (value > MaxGeometryOutputVertices)
                     {
-                        report($"'{name}' の値が大きすぎます (gl_MaxGeometryOutputVertices は {MaxGeometryOutputVertices})。");
+                        report(SR.FormatGlslB_LayoutValueTooLargeLimit(name, "gl_MaxGeometryOutputVertices", MaxGeometryOutputVertices));
                     }
 
                     literal();
                     return true;
 
                 case GlslShaderStage.Geometry when id == "stream":
-                    _r.RequireProfile(at, GlslProfileMask.NotEs, "出力のストリームの選択");
+                    _r.RequireProfile(at, GlslProfileMask.NotEs, SR.GlslB_FeatureOutputStreamSelection);
                     literal();
                     return true;
 
                 case GlslShaderStage.Fragment when id == "index":
-                    const string feature = "フラグメントシェーダーの出力の index";
+                    string feature = SR.GlslB_FeatureFragmentOutputIndex;
                     _r.RequireProfile(at, GlslProfileMask.Compatibility | GlslProfileMask.Core | GlslProfileMask.Es, feature);
                     _r.ProfileRequires(at, GlslProfileMask.Compatibility | GlslProfileMask.Core, 330, ExplicitLocation, feature);
                     _r.ProfileRequires(at, GlslProfileMask.Es, 310, ["GL_EXT_blend_func_extended"], feature);
 
                     if (value is < 0 or > 1)
                     {
-                        report($"'{name}' の値は 0 か 1 でなければなりません。");
+                        report(SR.FormatGlslB_LayoutValueMustBeZeroOrOne(name));
                     }
 
                     literal();
@@ -865,7 +864,7 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
                     if (value > max)
                     {
                         string limit = id == "max_vertices" ? "gl_MaxMeshOutputVertices" : "gl_MaxMeshOutputPrimitives";
-                        report($"'{name}' の値が大きすぎます ({limit}{(ext ? "EXT" : "NV")} は {max})。");
+                        report(SR.FormatGlslB_LayoutValueTooLargeLimit(name, $"{limit}{(ext ? "EXT" : "NV")}", max));
                     }
 
                     literal();
@@ -896,12 +895,12 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                 if (nonLiteral)
                 {
-                    report("'local_size' の値は整数のリテラルでなければなりません。");
+                    report(SR.FormatGlslB_LayoutValueMustBeIntegerLiteral("local_size"));
                 }
 
                 if (id.Length == 12 && value == 0)
                 {
-                    report($"'{name}' の値は 1 以上でなければなりません。");
+                    report(SR.FormatGlslB_LayoutValueMustBeAtLeastOne(name));
                     return true;
                 }
 
@@ -922,16 +921,16 @@ internal sealed partial class GlslLayoutAnalyzer : SemanticRuleAnalyzer
 
                 if (nonLiteral)
                 {
-                    report("'shading_rate_*QCOM' の値は整数のリテラルでなければなりません。");
+                    report(SR.FormatGlslB_LayoutValueMustBeIntegerLiteral("shading_rate_*QCOM"));
                 }
 
                 if (value == 0)
                 {
-                    report($"'{name}' の値は 1 以上でなければなりません。");
+                    report(SR.FormatGlslB_LayoutValueMustBeAtLeastOne(name));
                 }
                 else if (id != "shading_rate_zqcom" && value is { } rate && (rate & (rate - 1)) != 0)
                 {
-                    report($"'{name}' の値は 2 のべき乗でなければなりません。");
+                    report(SR.FormatGlslB_LayoutValueMustBePowerOfTwo(name));
                 }
 
                 return true;

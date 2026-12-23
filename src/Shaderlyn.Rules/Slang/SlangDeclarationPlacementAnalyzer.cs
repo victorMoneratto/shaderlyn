@@ -93,7 +93,7 @@ internal sealed class SlangDeclarationPlacementAnalyzer : SemanticRuleAnalyzer
                         && tokens[i + 1].Kind == ShaderSyntaxKind.IdentifierToken && tokens[i + 2].Kind == ShaderSyntaxKind.OpenParenToken
                         && Current() is Container.Global or Container.Struct)
                     {
-                        report(tokens[i + 1], "関数の戻り値の型に構造体を定義することはできません。構造体を先に宣言してから、その名前を書いてください。");
+                        report(tokens[i + 1], SR.Slang_DeclPlace_StructInReturnType);
                     }
 
                     statementStart = i + 1;
@@ -116,7 +116,7 @@ internal sealed class SlangDeclarationPlacementAnalyzer : SemanticRuleAnalyzer
                 && (tokens[i + 1].Kind == ShaderSyntaxKind.OpenBraceToken
                     || (tokens[i + 1].Kind == ShaderSyntaxKind.IdentifierToken && i + 2 < tokens.Length && tokens[i + 2].Kind is ShaderSyntaxKind.OpenBraceToken or ShaderSyntaxKind.ColonToken)))
             {
-                report(token, "型を書く位置に構造体を定義することはできません。構造体を先に宣言してから、その名前を書いてください。");
+                report(token, SR.Slang_DeclPlace_StructInTypePos);
                 continue;
             }
 
@@ -142,7 +142,7 @@ internal sealed class SlangDeclarationPlacementAnalyzer : SemanticRuleAnalyzer
 
                     if (depth == 1 && tokens[j].Kind == ShaderSyntaxKind.EqualsToken && tokens[j - 1].Kind == ShaderSyntaxKind.IdentifierToken)
                     {
-                        report(tokens[j], $"{token.Text} のジェネリックの仮引数には既定値を書けません (仮引数は、拡張する型から決まります)。");
+                        report(tokens[j], SR.FormatSlang_DeclPlace_ExtensionGenericDefault(token.Text));
                     }
                 }
             }
@@ -153,7 +153,7 @@ internal sealed class SlangDeclarationPlacementAnalyzer : SemanticRuleAnalyzer
                 && i + 2 < tokens.Length
                 && !(tokens[i + 1].Kind == ShaderSyntaxKind.OpenParenToken && tokens[i + 2].Kind == ShaderSyntaxKind.CloseParenToken))
             {
-                report(token, $"演算子 operator{tokens[i + 1].Text} は、extension の中に書けません。関数の外に書いてください。");
+                report(token, SR.FormatSlang_DeclPlace_OperatorInExtension(tokens[i + 1].Text));
             }
 
             if (!atStatementStart)
@@ -169,13 +169,13 @@ internal sealed class SlangDeclarationPlacementAnalyzer : SemanticRuleAnalyzer
                 (Container.Interface, "enum" or "struct" or "class") => token.Text,
                 (Container.Global or Container.Namespace, "__init" or "associatedtype") => token.Text,
                 // extension の中の仮引数の無い __init (既定の初期化と重なる。E30851)。仮引数のある __init は書ける。
-                (Container.Extension, "__init") when i + 2 < tokens.Length && tokens[i + 1].Kind == ShaderSyntaxKind.OpenParenToken && tokens[i + 2].Kind == ShaderSyntaxKind.CloseParenToken => "仮引数が存在しない __init",
+                (Container.Extension, "__init") when i + 2 < tokens.Length && tokens[i + 1].Kind == ShaderSyntaxKind.OpenParenToken && tokens[i + 2].Kind == ShaderSyntaxKind.CloseParenToken => SR.Slang_DeclPlace_ZeroArgInit,
                 _ => null,
             };
 
             if (what is not null)
             {
-                report(token, $"{Describe(container)}の中に {what} は書けません。");
+                report(token, SR.FormatSlang_DeclPlace_NotAllowedInContainer(Describe(container), what));
                 continue;
             }
 
@@ -189,7 +189,9 @@ internal sealed class SlangDeclarationPlacementAnalyzer : SemanticRuleAnalyzer
                 && token.Text is not ("return" or "typedef" or "using" or "static" or "const")
                 && !tokens[statementStart..i].Any(t => t.Text is "static" or "typedef"))
             {
-                report(tokens[i + 1], $"{Describe(container)}の中に、static でないフィールド '{tokens[i + 1].Text}' は書けません。{(container == Container.Interface ? "値の要件は static const で書いてください。" : "extension で足せるのは、メソッド・static のメンバー・型だけです。")}");
+                report(tokens[i + 1], container == Container.Interface
+                    ? SR.FormatSlang_DeclPlace_NonStaticFieldInInterface(tokens[i + 1].Text)
+                    : SR.FormatSlang_DeclPlace_NonStaticFieldInExtension(tokens[i + 1].Text));
                 continue;
             }
 
@@ -200,7 +202,7 @@ internal sealed class SlangDeclarationPlacementAnalyzer : SemanticRuleAnalyzer
                 && MatchingParen(tokens, i + 2) is { } close
                 && close + 1 < tokens.Length && tokens[close + 1].Kind == ShaderSyntaxKind.OpenBraceToken)
             {
-                report(tokens[i + 1], $"関数の中に関数 '{tokens[i + 1].Text}' を定義することはできません。");
+                report(tokens[i + 1], SR.FormatSlang_DeclPlace_NestedFunction(tokens[i + 1].Text));
             }
         }
     }
@@ -347,10 +349,10 @@ internal sealed class SlangDeclarationPlacementAnalyzer : SemanticRuleAnalyzer
 
     private static string Describe(Container container) => container switch
     {
-        Container.Struct => "構造体",
-        Container.Interface => "インターフェイス",
-        Container.Extension => "extension ",
-        Container.Namespace => "namespace ",
-        _ => "ファイルの直下",
+        Container.Struct => SR.Slang_DeclPlace_ContainerStruct,
+        Container.Interface => SR.Slang_DeclPlace_ContainerInterface,
+        Container.Extension => SR.Slang_DeclPlace_ContainerExtension,
+        Container.Namespace => SR.Slang_DeclPlace_ContainerNamespace,
+        _ => SR.Slang_DeclPlace_ContainerGlobal,
     };
 }

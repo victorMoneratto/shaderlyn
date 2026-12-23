@@ -280,7 +280,7 @@ internal sealed class SystemValueSemanticAnalyzer : SemanticRuleAnalyzer
                         HlslRuleDescriptors.SystemValueSemanticNotAllowed,
                         location,
                         message,
-                        string.Join("・", rejecting.Select(NameOf))));
+                        string.Join(SR.Hlsl_CompilerListSeparator, rejecting.Select(NameOf))));
                 }
             }
         }
@@ -306,7 +306,9 @@ internal sealed class SystemValueSemanticAnalyzer : SemanticRuleAnalyzer
             }
 
             string allowed = string.Join(" / ", SystemValueSemantics.AllowedTypes(rejecting[0], stage, shape, semantic).Order(StringComparer.Ordinal));
-            string message = $"'{semantic}' は {type} の値に付けられません{(allowed.Length > 0 ? $"。受け取れる型は {allowed} です" : string.Empty)}";
+            string message = allowed.Length > 0
+                ? SR.FormatHlsl_SysVal_InvalidTypeWithAllowed(semantic, type, allowed)
+                : SR.FormatHlsl_SysVal_InvalidType(semantic, type);
             Location location = name.GetLocation();
 
             if (reported.Add((location.FilePath, location.Span.Start, message)))
@@ -315,7 +317,7 @@ internal sealed class SystemValueSemanticAnalyzer : SemanticRuleAnalyzer
                     HlslRuleDescriptors.SystemValueSemanticNotAllowed,
                     location,
                     message,
-                    string.Join("・", rejecting.Select(NameOf))));
+                    string.Join(SR.Hlsl_CompilerListSeparator, rejecting.Select(NameOf))));
             }
         }
 
@@ -354,7 +356,7 @@ internal sealed class SystemValueSemanticAnalyzer : SemanticRuleAnalyzer
                 return;
             }
 
-            string message = $"ピクセルシェーダーの深度の出力は 1 つだけです。'{semantic}' が、先の '{_depth}' と重なっています";
+            string message = SR.FormatHlsl_SysVal_DuplicateDepth(semantic, _depth);
             Location location = name.GetLocation();
 
             if (reported.Add((location.FilePath, location.Span.Start, message)))
@@ -363,7 +365,7 @@ internal sealed class SystemValueSemanticAnalyzer : SemanticRuleAnalyzer
                     HlslRuleDescriptors.SystemValueSemanticNotAllowed,
                     location,
                     message,
-                    string.Join("・", rejecting.Select(NameOf))));
+                    string.Join(SR.Hlsl_CompilerListSeparator, rejecting.Select(NameOf))));
             }
         }
 
@@ -371,16 +373,15 @@ internal sealed class SystemValueSemanticAnalyzer : SemanticRuleAnalyzer
         {
             if (rejecting.All(c => !SystemValueSemantics.IsKnown(c, semantic)))
             {
-                return $"'{semantic}' はこのコンパイラでは使用できません。シェーダーモデル 6 以降のセマンティクスです";
+                return SR.FormatHlsl_SysVal_RequiresSm6(semantic);
             }
 
-            string where = ShapeName(shape);
-            string text = $"'{semantic}' は{StageName(stage)}の{where}{(where.EndsWith(')') ? " " : string.Empty)}には使用できません";
+            string text = SR.FormatHlsl_SysVal_NotAllowedInStage(semantic, StageName(stage), ShapeName(shape));
 
             // プリミティブごとの値を頂点やインデックスの出力に書いている (slangc の E30703)。
             if (shape is SystemValueShape.OutVertices or SystemValueShape.OutIndices && rejecting.All(c => IsPerPrimitive(c, semantic)))
             {
-                text += "。プリミティブごとの値なので、out primitives の構造体に置いてください";
+                text = SR.FormatHlsl_SysVal_PerPrimitiveHint(text);
             }
 
             return text;
@@ -393,30 +394,30 @@ internal sealed class SystemValueSemanticAnalyzer : SemanticRuleAnalyzer
 
         private static string StageName(HlslShaderStage stage) => stage switch
         {
-            HlslShaderStage.Vertex => "頂点シェーダー",
-            HlslShaderStage.Pixel => "ピクセルシェーダー",
-            HlslShaderStage.Compute => "コンピュートシェーダー",
-            HlslShaderStage.Geometry => "ジオメトリシェーダー",
-            HlslShaderStage.Hull => "ハルシェーダー",
-            HlslShaderStage.Domain => "ドメインシェーダー",
-            HlslShaderStage.Mesh => "メッシュシェーダー",
-            HlslShaderStage.Amplification => "増幅シェーダー",
+            HlslShaderStage.Vertex => SR.Hlsl_Stage_Vertex,
+            HlslShaderStage.Pixel => SR.Hlsl_Stage_Pixel,
+            HlslShaderStage.Compute => SR.Hlsl_Stage_Compute,
+            HlslShaderStage.Geometry => SR.Hlsl_Stage_Geometry,
+            HlslShaderStage.Hull => SR.Hlsl_Stage_Hull,
+            HlslShaderStage.Domain => SR.Hlsl_Stage_Domain,
+            HlslShaderStage.Mesh => SR.Hlsl_Stage_Mesh,
+            HlslShaderStage.Amplification => SR.Hlsl_Stage_Amplification,
             _ => stage.ToString(),
         };
 
         private static string ShapeName(SystemValueShape shape) => shape switch
         {
-            SystemValueShape.In => "入力",
-            SystemValueShape.Out => "出力",
-            SystemValueShape.InArray => "頂点の入力",
-            SystemValueShape.OutStream => "ストリームへの出力",
-            SystemValueShape.InPatch => "制御点の入力",
-            SystemValueShape.OutControlPoint => "制御点の出力",
-            SystemValueShape.OutPatchConstant => "パッチ定数の出力",
-            SystemValueShape.InPatchConstant => "パッチ定数の入力",
-            SystemValueShape.OutVertices => "頂点の出力 (out vertices)",
-            SystemValueShape.OutPrimitives => "プリミティブの出力 (out primitives)",
-            SystemValueShape.OutIndices => "インデックスの出力 (out indices)",
+            SystemValueShape.In => SR.Hlsl_SysVal_Shape_In,
+            SystemValueShape.Out => SR.Hlsl_SysVal_Shape_Out,
+            SystemValueShape.InArray => SR.Hlsl_SysVal_Shape_InArray,
+            SystemValueShape.OutStream => SR.Hlsl_SysVal_Shape_OutStream,
+            SystemValueShape.InPatch => SR.Hlsl_SysVal_Shape_InPatch,
+            SystemValueShape.OutControlPoint => SR.Hlsl_SysVal_Shape_OutControlPoint,
+            SystemValueShape.OutPatchConstant => SR.Hlsl_SysVal_Shape_OutPatchConstant,
+            SystemValueShape.InPatchConstant => SR.Hlsl_SysVal_Shape_InPatchConstant,
+            SystemValueShape.OutVertices => SR.Hlsl_SysVal_Shape_OutVertices,
+            SystemValueShape.OutPrimitives => SR.Hlsl_SysVal_Shape_OutPrimitives,
+            SystemValueShape.OutIndices => SR.Hlsl_SysVal_Shape_OutIndices,
             _ => shape.ToString(),
         };
 

@@ -88,17 +88,17 @@ internal sealed class GlslSmallFloatAnalyzer : SemanticRuleAnalyzer
 
         if (declaration.Parent is CompilationUnitSyntax && declaration.ModifierTokens.Any(t => t.Text is "in" or "out"))
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, $"16 ビットより小さい浮動小数の型 ({type}) とそれを含む構造体は、入力と出力にできません。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, SR.FormatGlslB_SmallFloatNotAllowedIo(type));
         }
 
         if (subByte && declaration.ModifierTokens.Any(t => t.Text == "shared"))
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, $"8 ビットより小さい型 ({type}) とそれを含む構造体は、shared の変数にできません。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, SR.FormatGlslB_SubByteNotAllowedShared(type));
         }
 
         if (subByte && declaration.Parent is InterfaceBlockDeclarationSyntax or StructDeclarationSyntax { Keyword.Text: not "struct" })
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, $"ブロックのメンバーは、8 ビットより小さい型 ({type}) とそれを含む構造体にできません。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, first.NameToken, first.Name, SR.FormatGlslB_SubByteNotAllowedBlockMember(type));
         }
     }
 
@@ -151,7 +151,7 @@ internal sealed class GlslSmallFloatAnalyzer : SemanticRuleAnalyzer
             && new GlslConstantEvaluator(binder).Evaluate(argument) is null
             && !IsConstant(binder, argument))
         {
-            requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, callee.Identifier, $"{name} の値の作成の実引数 (特殊化でない定数)");
+            requirement.Report(GlslRuleDescriptors.ConstantArgumentRequired, callee.Identifier, SR.FormatGlslB_SmallFloatCtorConstArg(name));
             return;
         }
 

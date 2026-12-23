@@ -49,15 +49,15 @@ internal sealed partial class GlslExpressionRequirementAnalyzer : SemanticRuleAn
                 // GLSL には :: (スコープの演算子) が無い (glslang の「'::' : not supported」)。
                 if (token.Kind == ShaderSyntaxKind.ColonColonToken && compilation.IsReportable(token))
                 {
-                    fileRequirement.Report(GlslRuleDescriptors.NotAvailable, token, "GLSL には :: (スコープの演算子) がありません。");
+                    fileRequirement.Report(GlslRuleDescriptors.NotAvailable, token, SR.GlslA_ExprReq_NoScopeOperator);
                 }
 
                 // 文字列のリテラルの中の行の継続は、字句の中に残る (#define QUOTE "ab\ の次の行に cd")。
                 if (token.TrailingTrivia.Concat(token.LeadingTrivia).Any(t => t.Kind == ShaderSyntaxKind.LineContinuationTrivia)
                     || token.Kind == ShaderSyntaxKind.StringLiteralToken && (token.Text.Contains("\\\n", StringComparison.Ordinal) || token.Text.Contains("\\\r\n", StringComparison.Ordinal)))
                 {
-                    fileRequirement.ProfileRequires(token, GlslProfileMask.Es, 300, [], "行の継続 (行末の \\)");
-                    fileRequirement.ProfileRequires(token, GlslProfileMask.NotEs, 420, ["GL_ARB_shading_language_420pack"], "行の継続 (行末の \\)");
+                    fileRequirement.ProfileRequires(token, GlslProfileMask.Es, 300, [], SR.GlslA_ExprReq_LineContinuation);
+                    fileRequirement.ProfileRequires(token, GlslProfileMask.NotEs, 420, ["GL_ARB_shading_language_420pack"], SR.GlslA_ExprReq_LineContinuation);
                 }
             }
 
@@ -189,7 +189,7 @@ internal sealed partial class GlslExpressionRequirementAnalyzer : SemanticRuleAn
                 return;
             }
 
-            requirement.Report(GlslRuleDescriptors.LiteralOutOfRange, token, token.Text, "GLSL には 1.#INF のような書き方がありません (行の途中に # を書けません)");
+            requirement.Report(GlslRuleDescriptors.LiteralOutOfRange, token, token.Text, SR.GlslA_ExprReq_NoMsvcHashFloat);
             return;
         }
 
@@ -205,19 +205,19 @@ internal sealed partial class GlslExpressionRequirementAnalyzer : SemanticRuleAn
 
         if (digits.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
         {
-            problem = digits.Length == 2 ? "16 進数のリテラルに桁がありません"
-                : digits[2..].TrimStart('0').Length > 8 ? "16 進数のリテラルが 32 ビットに収まりません"
+            problem = digits.Length == 2 ? SR.GlslA_ExprReq_HexNoDigits
+                : digits[2..].TrimStart('0').Length > 8 ? SR.GlslA_ExprReq_HexOverflow32
                 : null;
         }
         else if (digits.Length > 1 && digits[0] == '0')
         {
-            problem = digits.Any(c => c is '8' or '9') ? "8 進数のリテラルに 8 と 9 は書けません"
-                : !Fits(digits, 8) ? "8 進数のリテラルが 32 ビットに収まりません"
+            problem = digits.Any(c => c is '8' or '9') ? SR.GlslA_ExprReq_OctalInvalidDigit
+                : !Fits(digits, 8) ? SR.GlslA_ExprReq_OctalOverflow32
                 : null;
         }
         else
         {
-            problem = !Fits(digits, 10) ? "数のリテラルが 32 ビットに収まりません" : null;
+            problem = !Fits(digits, 10) ? SR.GlslA_ExprReq_DecOverflow32 : null;
         }
 
         if (problem is not null)
@@ -348,7 +348,7 @@ internal sealed partial class GlslExpressionRequirementAnalyzer : SemanticRuleAn
         {
             if (OpaqueType().IsMatch(candidate.Type.TypeName) && requirement.Version >= 130)
             {
-                const string feature = "サンプラーの配列を定数でない添字で参照すること";
+                string feature = SR.GlslA_ExprReq_DynamicIndexSamplerArray;
                 requirement.RequireProfile(at, GlslProfileMask.Es | GlslProfileMask.Core | GlslProfileMask.Compatibility, feature);
                 requirement.ProfileRequires(at, GlslProfileMask.Es, 320, ["GL_EXT_gpu_shader5", "GL_OES_gpu_shader5"], feature);
                 requirement.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 400, ["GL_ARB_gpu_shader5", "GL_NV_gpu_shader5"], feature);
@@ -358,7 +358,7 @@ internal sealed partial class GlslExpressionRequirementAnalyzer : SemanticRuleAn
                      && candidate.Declarator is VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: CompilationUnitSyntax } declaration }
                      && declaration.HasModifier("out"))
             {
-                requirement.RequireProfile(at, GlslProfileMask.NotEs, "フラグメントシェーダーの出力の配列を定数でない添字で参照すること");
+                requirement.RequireProfile(at, GlslProfileMask.NotEs, SR.GlslA_ExprReq_DynamicIndexFragOutArray);
             }
 
             return;
@@ -381,11 +381,11 @@ internal sealed partial class GlslExpressionRequirementAnalyzer : SemanticRuleAn
             switch (block.Keyword.Text)
             {
                 case "buffer":
-                    requirement.RequireProfile(at, GlslProfileMask.NotEs, "buffer のブロックの配列を定数でない添字で参照すること");
+                    requirement.RequireProfile(at, GlslProfileMask.NotEs, SR.GlslA_ExprReq_DynamicIndexBufferBlockArray);
                     break;
 
                 case "uniform":
-                    const string feature = "uniform のブロックの配列を定数でない添字で参照すること";
+                    string feature = SR.GlslA_ExprReq_DynamicIndexUniformBlockArray;
                     requirement.ProfileRequires(at, GlslProfileMask.Es, 320, ["GL_EXT_gpu_shader5", "GL_OES_gpu_shader5"], feature);
                     requirement.ProfileRequires(at, GlslProfileMask.Core, 400, ["GL_ARB_gpu_shader5", "GL_NV_gpu_shader5"], feature);
                     break;

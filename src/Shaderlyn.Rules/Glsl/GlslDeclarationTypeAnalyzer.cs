@@ -58,12 +58,12 @@ internal sealed partial class GlslDeclarationTypeAnalyzer : SemanticRuleAnalyzer
             switch (node)
             {
                 case ParameterSyntax { Type.Name: "void", NameToken: { IsMissing: false, Text.Length: > 0 } name }:
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, name, name.Text, "void の仮引数には名前を付けられません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, name, name.Text, SR.GlslA_DeclType_VoidParamNamed);
                     break;
 
                 // void はほかの仮引数と並べられない (glslang の「cannot be an argument type except for '(void)'」)。
                 case ParameterSyntax { Type.Name: "void", Parent: FunctionDeclarationSyntax function } parameter when function.ParameterList.Count() > 1:
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, parameter.Type.NameToken, "void", "void は、仮引数が存在しないことを示す (void) の形でしか書けません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, parameter.Type.NameToken, "void", SR.GlslA_DeclType_VoidParamOnlyAlone);
                     break;
 
                 // サンプラー・イメージ・atomic_uint は、out / inout の仮引数にできない (glslang の parameterTypeCheck)。
@@ -71,11 +71,11 @@ internal sealed partial class GlslDeclarationTypeAnalyzer : SemanticRuleAnalyzer
                     when parameter.ModifierTokens.Concat(parameter.Type.ModifierTokens).Any(t => t.Text is "out" or "inout")
                          && (IsOpaque(parameter.Type.Name) || parameter.Type.Name == "atomic_uint")
                          && !requirement.IsOn("GL_ARB_bindless_texture", parameter.Type.NameToken):
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, parameter.Type.NameToken, parameter.Name, "サンプラー・イメージ・atomic_uint は、out / inout の仮引数にできません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, parameter.Type.NameToken, parameter.Name, SR.GlslA_DeclType_OpaqueParamOutInout);
                     break;
 
                 case VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Type.Name: "void" } } variable:
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, variable.NameToken, variable.Name, "void の変数は宣言できません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, variable.NameToken, variable.Name, SR.GlslA_DeclType_VoidVariable);
                     break;
 
                 case VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Parent: CompilationUnitSyntax or LocalDeclarationStatementSyntax } declaration } variable:
@@ -87,7 +87,7 @@ internal sealed partial class GlslDeclarationTypeAnalyzer : SemanticRuleAnalyzer
                         && declaration.ModifierTokens.Concat(declaration.Type.ModifierTokens).Any(t => t.Text is "highp" or "mediump" or "lowp")
                         && declaration.Variables.FirstOrDefault() == variable)
                     {
-                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, declaration.Type.NameToken, declaration.Type.Name, "bool の型には精度の修飾子を書けません。");
+                        requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, declaration.Type.NameToken, declaration.Type.Name, SR.GlslA_DeclType_BoolNoPrecision);
                     }
 
                     CheckPatchInput(requirement, declaration.ModifierTokens, variable.ArrayRankTokens, variable.NameToken);
@@ -117,13 +117,13 @@ internal sealed partial class GlslDeclarationTypeAnalyzer : SemanticRuleAnalyzer
                          && inline.Fields.Any(f => IsOpaque(f.Type.Name))
                          && !inline.Modifiers.Any(t => t.Text == "uniform")
                          && !requirement.IsOn("GL_ARB_bindless_texture", inlineVariable.NameToken):
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, inlineVariable.NameToken, inlineVariable.Name, "サンプラーかイメージを含む構造体の変数は、uniform でなければなりません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, inlineVariable.NameToken, inlineVariable.Name, SR.GlslA_DeclType_OpaqueStructMustBeUniform);
                     break;
 
                 // 構造体とブロックの中の構造体の定義 (glslang の nestedStructCheck)。
                 case StructDeclarationSyntax { Keyword.Text: "struct" } nested
                     when nested.Ancestors().Any(a => a is StructDeclarationSyntax or InterfaceBlockDeclarationSyntax):
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, nested.Keyword, nested.Name.Length > 0 ? nested.Name : "struct", "構造体とブロックの中では、構造体を定義できません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, nested.Keyword, nested.Name.Length > 0 ? nested.Name : "struct", SR.GlslA_DeclType_NoNestedStruct);
                     break;
 
                 // ブロックのメンバーのサンプラー・イメージ・atomic_uint (それを含む構造体を含む)。
@@ -133,13 +133,13 @@ internal sealed partial class GlslDeclarationTypeAnalyzer : SemanticRuleAnalyzer
 
                 // atomic_uint の精度は highp だけ (glslang の checkPrecisionQualifier)。
                 case IncompleteDeclarationSyntax { Tokens: [{ Text: "precision" }, { Text: "mediump" or "lowp" }, { Text: "atomic_uint" } atomic, ..] }:
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, atomic, atomic.Text, "atomic_uint の精度には highp しか書けません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, atomic, atomic.Text, SR.GlslA_DeclType_AtomicUintHighpOnly);
                     break;
 
                 // precision mediump float;
                 case IncompleteDeclarationSyntax { Tokens: [{ Text: "precision" }, { Text: "highp" or "mediump" or "lowp" }, { Kind: ShaderSyntaxKind.IdentifierToken } type, .. var rest] }
                     when !IsPrecisionType(type.Text) || rest is [{ Kind: ShaderSyntaxKind.OpenBracketToken }, ..]:
-                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, type, type.Text, "精度の文には float・int・サンプラーとイメージの型・atomic_uint (配列でないもの) しか書けません。");
+                    requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, type, type.Text, SR.GlslA_DeclType_PrecisionValidTypes);
                     break;
 
                 default:
@@ -164,7 +164,7 @@ internal sealed partial class GlslDeclarationTypeAnalyzer : SemanticRuleAnalyzer
 
         if (opaque && !(sampler && requirement.IsOn("GL_ARB_bindless_texture", variable.NameToken)))
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, variable.NameToken, variable.Name, "ブロックのメンバーは、サンプラー・イメージ・atomic_uint とそれを含む構造体にできません。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, variable.NameToken, variable.Name, SR.GlslA_DeclType_BlockMemberNoOpaque);
         }
     }
 
@@ -186,12 +186,12 @@ internal sealed partial class GlslDeclarationTypeAnalyzer : SemanticRuleAnalyzer
         // atomic_uint・加速構造・テンソルも uniform の変数と仮引数にしか使えない (glslang の atomicUintCheck、accStructCheck、samplerCheck)。
         if (IsOpaque(type) || type is "atomic_uint" or "accelerationStructureEXT" or "accelerationStructureNV" or "tensorARM")
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, variable.NameToken, variable.Name, $"{type} は uniform の変数と仮引数にしか使用できません。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, variable.NameToken, variable.Name, SR.FormatGlslA_DeclType_OpaqueUniformOrParamOnly(type));
         }
         else if (program.Structs.FirstOrDefault(s => s.Name == type && s.Keyword.Text == "struct") is { } structure
                  && structure.Fields.Any(f => IsOpaque(f.Type.Name)))
         {
-            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, variable.NameToken, variable.Name, $"サンプラーかイメージを含む構造体 {type} は uniform の変数にしか使用できません。");
+            requirement.Report(GlslRuleDescriptors.TypeNotAllowedHere, variable.NameToken, variable.Name, SR.FormatGlslA_DeclType_StructOpaqueUniformOnly(type));
         }
     }
 
@@ -235,11 +235,12 @@ internal sealed partial class GlslDeclarationTypeAnalyzer : SemanticRuleAnalyzer
 
         if (arrayed && !modifiers.Any(m => m.Text == "passthrough"))
         {
+            string stageName = GlslRequirements.DescribeStage(requirement.Stage!.Value);
             requirement.Report(
                 GlslRuleDescriptors.TypeNotAllowedHere,
                 at,
                 name,
-                $"{GlslRequirements.DescribeStage(requirement.Stage!.Value)}の{(input ? "入力" : "出力")}は配列でなければなりません。");
+                input ? SR.FormatGlslA_DeclType_StageInputMustBeArray(stageName) : SR.FormatGlslA_DeclType_StageOutputMustBeArray(stageName));
         }
     }
 

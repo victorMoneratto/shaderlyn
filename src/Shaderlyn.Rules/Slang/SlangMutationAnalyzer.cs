@@ -135,7 +135,7 @@ internal sealed class SlangMutationAnalyzer : SemanticRuleAnalyzer
                         }
 
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.NotWritable, location,
-                            $"メソッド '{method.Name}' は [mutating] でないので、フィールド '{name}' を書き換えられません。書き換える場合は、メソッドに [mutating] を付けてください。"));
+                            SR.FormatSlang_Mutation_FieldInNonMutatingMethod(method.Name, name)));
                     }
                 }
             }
@@ -171,15 +171,15 @@ internal sealed class SlangMutationAnalyzer : SemanticRuleAnalyzer
         {
             IEnumerable<(ShaderSyntaxToken At, ExpressionSyntax Target, string How)> targets = node switch
             {
-                AssignmentExpressionSyntax assignment => [(assignment.OperatorToken, assignment.Left, "書き込めません")],
-                PrefixUnaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.PlusPlusToken or ShaderSyntaxKind.MinusMinusToken } prefix => [(prefix.OperatorToken, prefix.Operand, "書き込めません")],
-                PostfixUnaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.PlusPlusToken or ShaderSyntaxKind.MinusMinusToken } postfix => [(postfix.OperatorToken, postfix.Operand, "書き込めません")],
-                PrefixUnaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.AmpersandToken } address => [(address.OperatorToken, address.Operand, "アドレスを取れません")],
+                AssignmentExpressionSyntax assignment => [(assignment.OperatorToken, assignment.Left, SR.Slang_Mutation_HowWrite)],
+                PrefixUnaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.PlusPlusToken or ShaderSyntaxKind.MinusMinusToken } prefix => [(prefix.OperatorToken, prefix.Operand, SR.Slang_Mutation_HowWrite)],
+                PostfixUnaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.PlusPlusToken or ShaderSyntaxKind.MinusMinusToken } postfix => [(postfix.OperatorToken, postfix.Operand, SR.Slang_Mutation_HowWrite)],
+                PrefixUnaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.AmpersandToken } address => [(address.OperatorToken, address.Operand, SR.Slang_Mutation_HowAddress)],
                 InvocationExpressionSyntax { TargetName: { } name } call when name.StartsWith("Interlocked", StringComparison.Ordinal) && call.ArgumentExpressions.FirstOrDefault() is { } destination
-                    => [(destination.FirstToken!, destination, "Interlocked の関数で書き込めません")],
+                    => [(destination.FirstToken!, destination, SR.Slang_Mutation_HowInterlocked)],
                 InvocationExpressionSyntax { TargetName: { } name } call
                     when writes.TryGetValue((name, call.ArgumentExpressions.Count()), out bool[]? flags)
-                    => call.ArgumentExpressions.Select((argument, i) => (argument, i)).Where(a => flags[a.i]).Select(a => (a.argument.FirstToken!, a.argument, $"'{name}' の out / inout の実引数に渡せません")),
+                    => call.ArgumentExpressions.Select((argument, i) => (argument, i)).Where(a => flags[a.i]).Select(a => (a.argument.FirstToken!, a.argument, SR.FormatSlang_Mutation_HowOutInoutArg(name))),
                 _ => [],
             };
 
@@ -191,7 +191,7 @@ internal sealed class SlangMutationAnalyzer : SemanticRuleAnalyzer
                 }
 
                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.NotWritable, location,
-                    $"'{resource.Name}' は読み取り専用の資源 ({resource.Type}) なので、その要素には{how}。書き込む場合は RW{resource.Type} にしてください。"));
+                    SR.FormatSlang_Mutation_ReadOnlyResource(resource.Name, resource.Type, how)));
             }
         }
     }

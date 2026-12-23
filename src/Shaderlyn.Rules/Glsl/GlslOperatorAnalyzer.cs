@@ -99,11 +99,11 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
             {
                 // 文字列 (GL_EXT_debug_printf の書式) には、どの演算子も使えない。
                 case BinaryExpressionSyntax binary when IsString(binary.Left) || IsString(binary.Right):
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, binary.OperatorToken, $"文字列に演算子 '{binary.OperatorToken.Text}' は使用できません。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, binary.OperatorToken, SR.FormatGlslB_OpNotAllowedOnString(binary.OperatorToken.Text));
                     break;
 
                 case ConditionalExpressionSyntax conditional when IsString(conditional.WhenTrue) || IsString(conditional.WhenFalse):
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, conditional.ColonToken, "文字列に演算子 '?:' は使用できません。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, conditional.ColonToken, SR.FormatGlslB_OpNotAllowedOnString("?:"));
                     break;
 
                 case BinaryExpressionSyntax binary when Classify(binary.OperatorToken.Kind) is { } op:
@@ -117,7 +117,7 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
                 // サンプラーなどと、それを含む構造体は代入できない (glslang の「can't use with samplers or structs containing samplers」)。
                 case AssignmentExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.EqualsToken } assignment
                     when KnownType(assignment.Left) is { } target && (IsSamplerOrImage(target) || StructContainsOpaque(target, depth: 0)):
-                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, assignment.OperatorToken, $"サンプラー・イメージと、それを含む構造体 ({target}) には代入できません。");
+                    requirement.Report(GlslRuleDescriptors.WrongOperandTypes, assignment.OperatorToken, SR.FormatGlslB_OpCannotAssignOpaque(target));
                     break;
 
                 case PrefixUnaryExpressionSyntax prefix:
@@ -151,16 +151,16 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
                     break;
 
                 case ElementAccessExpressionSyntax element:
-                    CheckInteger(element.OpenBracket, element.Index, "添字", allowSmall: true);
+                    CheckInteger(element.OpenBracket, element.Index, SR.GlslB_IntPlaceSubscript, allowSmall: true);
                     break;
 
                 // switch の条件は int か uint だけ (glslang の addSwitch)。
                 case SwitchStatementSyntax statement:
-                    CheckInteger(statement.SwitchKeyword, statement.Expression, "switch の条件", allowSmall: false);
+                    CheckInteger(statement.SwitchKeyword, statement.Expression, SR.GlslB_IntPlaceSwitchCondition, allowSmall: false);
                     break;
 
                 case SwitchLabelStatementSyntax { Value: { } value } label:
-                    CheckInteger(label.Keyword, value, "case のラベル", allowSmall: true);
+                    CheckInteger(label.Keyword, value, SR.GlslB_IntPlaceCaseLabel, allowSmall: true);
                     break;
 
                 default:
@@ -197,21 +197,21 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
             // 配列そのものに使えるのは == と != と = だけ (glslang の handleBinaryMath)。
             if (op != Op.Equality && (IsCertainlyArray(leftExpression) || IsCertainlyArray(rightExpression)))
             {
-                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, $"演算子 '{at.Text}' は配列に使用できません。");
+                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, SR.FormatGlslB_OpNotAllowedOnArray(at.Text));
                 return;
             }
 
             // サンプラー・イメージ・atomic_uint などの不透明な型と void は、どの演算子にも使えない。
             if ((OpaqueTypeOf(leftExpression) ?? OpaqueTypeOf(rightExpression)) is { } opaque)
             {
-                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, $"演算子 '{at.Text}' は {opaque} に使用できません。");
+                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, SR.FormatGlslB_OpNotAllowedOnType(at.Text, opaque));
                 return;
             }
 
             // サンプラーなどを含む構造体は、== と != で比べられない。
             if (op == Op.Equality && KnownType(leftExpression) is { } structure && StructContainsOpaque(structure, depth: 0))
             {
-                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, $"演算子 '{at.Text}' は、サンプラー・イメージを含む構造体 ({structure}) に使用できません。");
+                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, SR.FormatGlslB_OpNotAllowedOnOpaqueStruct(at.Text, structure));
                 return;
             }
 
@@ -225,7 +225,7 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
                 requirement.Report(
                     GlslRuleDescriptors.WrongOperandTypes,
                     at,
-                    $"演算子 '{at.Text}' は、左が {left.Name}、右が {right.Name} の組に使用できません。");
+                    SR.FormatGlslB_OpWrongBinaryTypes(at.Text, left.Name, right.Name));
             }
         }
 
@@ -240,13 +240,13 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
             // 配列そのものには、単項の演算子を使えない (glslang の handleUnaryMath)。
             if (IsCertainlyArray(operandExpression))
             {
-                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, $"演算子 '{at.Text}' は配列に使用できません。");
+                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, SR.FormatGlslB_OpNotAllowedOnArray(at.Text));
                 return;
             }
 
             if (OpaqueTypeOf(operandExpression) is { } opaque)
             {
-                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, $"演算子 '{at.Text}' は {opaque} に使用できません。");
+                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, SR.FormatGlslB_OpNotAllowedOnType(at.Text, opaque));
                 return;
             }
 
@@ -264,7 +264,7 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
 
             if (!allowed)
             {
-                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, $"演算子 '{at.Text}' は {operand.Name} に使用できません。");
+                requirement.Report(GlslRuleDescriptors.WrongOperandTypes, at, SR.FormatGlslB_OpNotAllowedOnType(at.Text, operand.Name));
             }
         }
 
@@ -474,7 +474,7 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
             if (expression is IdentifierExpressionSyntax identifier
                 && binder.ResolveName(identifier).Candidates is { IsEmpty: false } candidates && candidates.All(c => c.Type.IsArray))
             {
-                requirement.Report(GlslRuleDescriptors.IntegerScalarRequired, at, place, "配列");
+                requirement.Report(GlslRuleDescriptors.IntegerScalarRequired, at, place, SR.GlslB_TypeArray);
                 return;
             }
 
@@ -523,7 +523,7 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
                 requirement.Report(
                     GlslRuleDescriptors.WrongOperandTypes,
                     conditional.ColonToken,
-                    $"?: の 2 つの枝の型 ({(trueOpaque == "void" ? "void" : other)} と {(trueOpaque == "void" ? other : "void")}) がそろいません。");
+                    SR.FormatGlslB_OpSelectionBranchMismatch(trueOpaque == "void" ? "void" : other, trueOpaque == "void" ? other : "void"));
                 return;
             }
 
@@ -544,7 +544,7 @@ internal sealed class GlslOperatorAnalyzer : SemanticRuleAnalyzer
             requirement.Report(
                 GlslRuleDescriptors.WrongOperandTypes,
                 conditional.ColonToken,
-                $"?: の 2 つの枝の型 ({whenTrue.Name} と {whenFalse.Name}) がそろいません。");
+                SR.FormatGlslB_OpSelectionBranchMismatch(whenTrue.Name, whenFalse.Name));
         }
 
         /// <summary>

@@ -60,8 +60,7 @@ internal sealed partial class SlangDifferentialTypeAnalyzer
                 foreach (VariableDeclaratorSyntax variable in field.Variables)
                 {
                     report(variable.NameToken,
-                        $"フィールド '{variable.Name}' は extension の制約では微分しますが、{type.Name} の定義の側では微分しないので、slangc が合成する dzero・dadd に入りません。"
-                        + "extension に dzero と dadd を書くか、フィールドに no_diff を書いてください。");
+                        SR.FormatSlang_DiffType_ExtensionSynthesisField(variable.Name, type.Name));
                 }
             }
         }

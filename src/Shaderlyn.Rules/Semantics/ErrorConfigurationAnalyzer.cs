@@ -111,7 +111,7 @@ internal sealed class ErrorConfigurationAnalyzer : SemanticRuleAnalyzer
 
             yield return new ErrorConfigurationReport(
                 condition,
-                condition.IsAlways ? string.Empty : $"構成：{condition} は ",
+                condition.IsAlways ? string.Empty : SR.FormatSem_ErrorConfig_VariantPrefix(condition),
                 Path.GetFileName(error.FilePath),
                 error.LineSpan.Start.Line + 1,
                 location);

@@ -47,7 +47,7 @@ internal sealed class SymbolNameDeclarationAnalyzer : SemanticRuleAnalyzer
                 ShaderDescriptors.RecoverableSyntaxError,
                 location,
                 name.Text,
-                when => [$"シンボル '{name.Text}' は、有効な構成では 1 に置き換わるため、宣言の名前に使用できません (構成：{when} のとき)。"]);
+                when => [SR.FormatHlsl_SymbolName_ReplacedByOne(name.Text, when)]);
         }
 
         foreach (Diagnostic diagnostic in reported.BuildConditional())

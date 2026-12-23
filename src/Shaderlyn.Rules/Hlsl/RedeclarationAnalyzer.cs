@@ -507,7 +507,7 @@ internal sealed class RedeclarationAnalyzer : SemanticRuleAnalyzer
                     later.Name,
                     string.Equals(earlier.Location.FilePath, later.Location.FilePath, StringComparison.Ordinal)
                         ? line.ToString(CultureInfo.InvariantCulture)
-                        : $"{Path.GetFileName(earlier.Location.FilePath)} の {line}"));
+                        : SR.FormatHlsl_Redecl_OtherFileLine(Path.GetFileName(earlier.Location.FilePath), line)));
 
                 break;
             }

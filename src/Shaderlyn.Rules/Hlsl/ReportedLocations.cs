@@ -69,7 +69,7 @@ internal sealed class ReportedLocations
     {
         if (_conditional is null)
         {
-            throw new InvalidOperationException("構成の条件が付く報告は、セマンティックモデルを渡して作ったときだけ集められる。");
+            throw new InvalidOperationException(SR.Hlsl_ReportedLocations_RequiresCompilation);
         }
 
         if (Contains(location) && !_conditionalLocations.Contains(Key(location)))

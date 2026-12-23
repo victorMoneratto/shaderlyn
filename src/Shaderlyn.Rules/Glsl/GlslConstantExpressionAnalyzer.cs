@@ -104,7 +104,7 @@ internal sealed class GlslConstantExpressionAnalyzer : SemanticRuleAnalyzer
 
                 // case のラベル (glslang の「constant expression required」)。
                 case SwitchLabelStatementSyntax { Value: { } value } label when evaluator.IsCertainlyNotConstant(value):
-                    requirement.Report(GlslRuleDescriptors.ConstantExpressionRequired, label.Keyword, "case のラベル");
+                    requirement.Report(GlslRuleDescriptors.ConstantExpressionRequired, label.Keyword, SR.GlslA_ConstExpr_CaseLabel);
                     break;
 
                 default:
@@ -131,7 +131,7 @@ internal sealed class GlslConstantExpressionAnalyzer : SemanticRuleAnalyzer
             {
                 if (evaluator.IsCertainlyNotConstant(initializer) || UsesSpecializationConstant(initializer))
                 {
-                    requirement.Report(GlslRuleDescriptors.ConstantExpressionRequired, at, "uniform の変数の初期値");
+                    requirement.Report(GlslRuleDescriptors.ConstantExpressionRequired, at, SR.GlslA_ConstExpr_UniformInit);
                 }
 
                 return;
@@ -146,11 +146,11 @@ internal sealed class GlslConstantExpressionAnalyzer : SemanticRuleAnalyzer
             {
                 if (global)
                 {
-                    requirement.Report(GlslRuleDescriptors.ConstantExpressionRequired, at, "関数の外の const の変数の初期値");
+                    requirement.Report(GlslRuleDescriptors.ConstantExpressionRequired, at, SR.GlslA_ConstExpr_GlobalConstInit);
                     return;
                 }
 
-                const string feature = "const の変数を定数でない式で初期化すること";
+                string feature = SR.GlslA_ConstExpr_NonConstConstInit;
                 requirement.RequireProfile(at, GlslProfileMask.NotEs, feature);
                 requirement.ProfileRequires(at, GlslProfileMask.NotEs, 420, ["GL_ARB_shading_language_420pack"], feature);
             }
@@ -161,7 +161,7 @@ internal sealed class GlslConstantExpressionAnalyzer : SemanticRuleAnalyzer
                     GlslProfileMask.Es,
                     0,
                     ["GL_EXT_shader_non_constant_global_initializers"],
-                    "関数の外の変数を定数でない式で初期化すること");
+                    SR.GlslA_ConstExpr_NonConstGlobalInit);
             }
         }
 
@@ -222,7 +222,7 @@ internal sealed class GlslConstantExpressionAnalyzer : SemanticRuleAnalyzer
                 }
             }
 
-            void Report(ShaderSyntaxToken at) => requirement.Report(GlslRuleDescriptors.ConstantExpressionRequired, at, "配列の大きさ");
+            void Report(ShaderSyntaxToken at) => requirement.Report(GlslRuleDescriptors.ConstantExpressionRequired, at, SR.GlslA_ConstExpr_ArraySize);
         }
 
         /// <summary>配列の大きさに書いた名前が、定数でない変数を指すと言い切れるか。</summary>

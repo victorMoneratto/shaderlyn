@@ -42,13 +42,14 @@ internal sealed class VectorLogicalOperatorAnalyzer : SemanticRuleAnalyzer
                 BinaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.AmpersandAmpersandToken or ShaderSyntaxKind.BarBarToken } binary
                     => (binary.OperatorToken,
                         [binary.Left, binary.Right],
-                        $"HLSL 2021 では '{binary.OperatorToken.Text}' はベクトルには使用できません。成分ごとに計算する場合は "
-                        + $"{(binary.OperatorToken.Kind == ShaderSyntaxKind.AmpersandAmpersandToken ? "and" : "or")}() を使用してください。",
+                        SR.FormatHlsl_VecLogic_BinaryNotAllowed(
+                            binary.OperatorToken.Text,
+                            binary.OperatorToken.Kind == ShaderSyntaxKind.AmpersandAmpersandToken ? "and" : "or"),
                         () => CallFix(binary.OperatorToken.Kind == ShaderSyntaxKind.AmpersandAmpersandToken ? "and" : "or", [binary.Left, binary.Right], [binary.OperatorToken])),
                 ConditionalExpressionSyntax conditional
                     => (conditional.QuestionToken,
                         [conditional.Condition],
-                        "HLSL 2021 では条件演算子 (?:) の条件はベクトルには使用できません。成分ごとに選ぶ場合は select() を使用してください。",
+                        SR.Hlsl_VecLogic_ConditionalNotAllowed,
                         () => CallFix("select", [conditional.Condition, conditional.WhenTrue, conditional.WhenFalse], [conditional.QuestionToken, conditional.ColonToken])),
                 _ => null,
             };
@@ -210,7 +211,7 @@ internal sealed class VectorLogicalOperatorAnalyzer : SemanticRuleAnalyzer
         }
 
         replacements.Add(new TextReplacement(new TextSpan(last.Span.End, 0), ")"));
-        return new DiagnosticFix($"{function}() に書き換える", replacements.ToImmutable(), IsPreferred: true);
+        return new DiagnosticFix(SR.FormatHlsl_VecLogic_RewriteFixTitle(function), replacements.ToImmutable(), IsPreferred: true);
     }
 
     /// <summary>値の型がベクトルか行列か。</summary>

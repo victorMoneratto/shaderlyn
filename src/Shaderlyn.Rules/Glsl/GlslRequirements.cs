@@ -144,20 +144,18 @@ internal sealed partial class GlslRequirements
             return;
         }
 
-        List<string> ways = [];
-
-        if (minVersion > 0)
+        string version = DescribeVersion();
+        string minVer = $"{minVersion}{(IsEs ? " es" : string.Empty)}";
+        string message = (minVersion > 0, extensions.Count) switch
         {
-            ways.Add($"#version {minVersion}{(IsEs ? " es" : string.Empty)} 以降にする");
-        }
-
-        if (extensions.Count > 0)
-        {
-            ways.Add($"拡張 {string.Join("・", extensions)} {(extensions.Count > 1 ? "のどれかを" : "を")}有効にする");
-        }
-
-        string hint = ways.Count > 0 ? $"{string.Join("か、", ways)}と使用できます。" : string.Empty;
-        Report(GlslRuleDescriptors.NotAvailable, at, $"{feature} は {DescribeVersion()} では使用できません。{hint}");
+            (true, 0) => SR.FormatGlslB_ReqNotAvailableVersionMin(feature, version, minVer),
+            (false, 1) => SR.FormatGlslB_ReqNotAvailableVersionExt(feature, version, extensions[0]),
+            (false, > 1) => SR.FormatGlslB_ReqNotAvailableVersionExts(feature, version, string.Join(SR.GlslB_ListSeparator, extensions)),
+            (true, 1) => SR.FormatGlslB_ReqNotAvailableVersionMinOrExt(feature, version, minVer, extensions[0]),
+            (true, > 1) => SR.FormatGlslB_ReqNotAvailableVersionMinOrExts(feature, version, minVer, string.Join(SR.GlslB_ListSeparator, extensions)),
+            _ => SR.FormatGlslB_ReqNotAvailableVersion(feature, version),
+        };
+        Report(GlslRuleDescriptors.NotAvailable, at, message);
     }
 
     /// <summary>そのプロファイルでなければならない (glslang の <c>requireProfile</c>)。</summary>
@@ -168,7 +166,7 @@ internal sealed partial class GlslRequirements
     {
         if ((Profile & profiles) == 0)
         {
-            Report(GlslRuleDescriptors.NotAvailable, at, $"{feature} は {DescribeProfile()} では使用できません。");
+            Report(GlslRuleDescriptors.NotAvailable, at, SR.FormatGlslB_ReqNotAvailableProfile(feature, DescribeProfile()));
         }
     }
 
@@ -185,8 +183,8 @@ internal sealed partial class GlslRequirements
         }
 
         string message = extensions.Count == 1
-            ? $"{feature} を使用するには、拡張 {extensions[0]} を有効にしてください (#extension {extensions[0]} : enable)。"
-            : $"{feature} を使用するには、拡張 {string.Join("・", extensions)} のどれかを有効にしてください。";
+            ? SR.FormatGlslB_ReqExtensionSingle(feature, extensions[0])
+            : SR.FormatGlslB_ReqExtensionMultiple(feature, string.Join(SR.GlslB_ListSeparator, extensions));
         ReportWithFix(GlslRuleDescriptors.NotAvailable, at, extensions.Count == 1 ? EnableExtensionFix(at, extensions[0]) : null, message);
         return false;
     }
@@ -215,7 +213,7 @@ internal sealed partial class GlslRequirements
             Report(
                 GlslRuleDescriptors.NotAvailable,
                 at,
-                $"{feature} は SPIR-V {DescribeSpirv(minimum)} 以降が必要です (今は {DescribeSpirv(current)})。設定ファイルの glsl: target か glsl: spirv で SPIR-V のバージョンを上げてください。");
+                SR.FormatGlslB_ReqSpirvVersion(feature, DescribeSpirv(minimum), DescribeSpirv(current)));
         }
     }
 
@@ -251,7 +249,7 @@ internal sealed partial class GlslRequirements
                 ? (version.Index + version.Length, directive + newLine)
                 : (version.Index + version.Length, newLine + directive);
 
-        return DiagnosticFix.Insert($"'{directive}' を追加する", position, line);
+        return DiagnosticFix.Insert(SR.FormatGlslB_FixAddExtensionDirective(directive), position, line);
     }
 
     /// <summary>報告する。同じ位置の同じ文は 1 度だけ。報告できない位置 (利用者のファイルでない) なら報告しない。</summary>
@@ -297,9 +295,9 @@ internal sealed partial class GlslRequirements
     private string DescribeProfile() => Profile switch
     {
         GlslProfileMask.Es => "ES",
-        GlslProfileMask.Core => "コアプロファイル",
-        GlslProfileMask.Compatibility => "互換プロファイル",
-        _ => $"プロファイルが存在しない #version {Version}",
+        GlslProfileMask.Core => SR.GlslB_ProfileCore,
+        GlslProfileMask.Compatibility => SR.GlslB_ProfileCompatibility,
+        _ => SR.FormatGlslB_ProfileNoneVersion(Version),
     };
 
     /// <summary>SPIR-V のバージョンを <c>1.3</c> の形にする。</summary>
@@ -309,19 +307,19 @@ internal sealed partial class GlslRequirements
     /// <summary>文に入れる、ステージの名前。</summary>
     public static string DescribeStage(GlslShaderStage stage) => stage switch
     {
-        GlslShaderStage.Vertex => "頂点シェーダー",
-        GlslShaderStage.TessellationControl => "テッセレーションの制御シェーダー",
-        GlslShaderStage.TessellationEvaluation => "テッセレーションの評価シェーダー",
-        GlslShaderStage.Geometry => "ジオメトリシェーダー",
-        GlslShaderStage.Fragment => "フラグメントシェーダー",
-        GlslShaderStage.Compute => "コンピュートシェーダー",
-        GlslShaderStage.Task => "タスクシェーダー",
-        GlslShaderStage.Mesh => "メッシュシェーダー",
-        GlslShaderStage.RayGeneration => "レイの生成のシェーダー",
-        GlslShaderStage.Intersection => "交差のシェーダー",
-        GlslShaderStage.AnyHit => "任意のヒットのシェーダー",
-        GlslShaderStage.ClosestHit => "最も近いヒットのシェーダー",
-        GlslShaderStage.Miss => "ミスのシェーダー",
-        _ => "呼び出し可能シェーダー",
+        GlslShaderStage.Vertex => SR.GlslB_StageVertex,
+        GlslShaderStage.TessellationControl => SR.GlslB_StageTessControl,
+        GlslShaderStage.TessellationEvaluation => SR.GlslB_StageTessEval,
+        GlslShaderStage.Geometry => SR.GlslB_StageGeometry,
+        GlslShaderStage.Fragment => SR.GlslB_StageFragment,
+        GlslShaderStage.Compute => SR.GlslB_StageCompute,
+        GlslShaderStage.Task => SR.GlslB_StageTask,
+        GlslShaderStage.Mesh => SR.GlslB_StageMesh,
+        GlslShaderStage.RayGeneration => SR.GlslB_StageRayGen,
+        GlslShaderStage.Intersection => SR.GlslB_StageIntersection,
+        GlslShaderStage.AnyHit => SR.GlslB_StageAnyHit,
+        GlslShaderStage.ClosestHit => SR.GlslB_StageClosestHit,
+        GlslShaderStage.Miss => SR.GlslB_StageMiss,
+        _ => SR.GlslB_StageCallable,
     };
 }

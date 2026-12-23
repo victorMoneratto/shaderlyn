@@ -1,0 +1,945 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GlslB_LayoutUnknownNoValue" xml:space="preserve">
+    <value>'{0}' is not a valid layout qualifier name (as a value-less qualifier in {1}). Check the spelling, or write '{0} = value' if it takes a value.</value>
+  </data>
+  <data name="GlslB_LayoutThisStage" xml:space="preserve">
+    <value>this stage</value>
+  </data>
+  <data name="GlslB_FeatureScalarBlockLayout" xml:space="preserve">
+    <value>Scalar block layout</value>
+  </data>
+  <data name="GlslB_FeatureComputeDerivatives" xml:space="preserve">
+    <value>Compute shader derivatives</value>
+  </data>
+  <data name="GlslB_LayoutComputeOnly" xml:space="preserve">
+    <value>'{0}' can only be used in a compute shader.</value>
+  </data>
+  <data name="GlslB_FeatureImageFormat" xml:space="preserve">
+    <value>Image format '{0}'</value>
+  </data>
+  <data name="GlslB_FeatureImageLoadStore" xml:space="preserve">
+    <value>Image load/store</value>
+  </data>
+  <data name="GlslB_FeatureGeometryPassthrough" xml:space="preserve">
+    <value>Geometry shader passthrough</value>
+  </data>
+  <data name="GlslB_FeatureDepthLayoutQualifier" xml:space="preserve">
+    <value>Depth layout qualifiers</value>
+  </data>
+  <data name="GlslB_FeatureStencilLayoutQualifier" xml:space="preserve">
+    <value>Stencil layout qualifiers</value>
+  </data>
+  <data name="GlslB_FeatureFragmentInterlockLayoutQualifier" xml:space="preserve">
+    <value>Fragment shader interlock layout qualifiers</value>
+  </data>
+  <data name="GlslB_FeatureBlendEquation" xml:space="preserve">
+    <value>Advanced blend equations</value>
+  </data>
+  <data name="GlslB_LayoutUnknownBlendEquation" xml:space="preserve">
+    <value>Unknown blend equation '{0}'.</value>
+  </data>
+  <data name="GlslB_LayoutValueUndeclared" xml:space="preserve">
+    <value>Identifier '{1}' in the value of '{0}' is not declared.</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeInteger" xml:space="preserve">
+    <value>Value of '{0}' must be an integer.</value>
+  </data>
+  <data name="GlslB_FeatureNonLiteralLayoutValue" xml:space="preserve">
+    <value>Non-literal layout qualifier values</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeConstant" xml:space="preserve">
+    <value>Value of '{0}' must be a constant expression.</value>
+  </data>
+  <data name="GlslB_LayoutValueCannotBeNegative" xml:space="preserve">
+    <value>Value of '{0}' cannot be negative.</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeIntegerLiteral" xml:space="preserve">
+    <value>Value of '{0}' must be an integer literal.</value>
+  </data>
+  <data name="GlslB_FeatureBlockMemberAlign" xml:space="preserve">
+    <value>Block member 'align'</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBePowerOfTwo" xml:space="preserve">
+    <value>Value of '{0}' must be a power of 2.</value>
+  </data>
+  <data name="GlslB_LayoutValueTooLargeMax" xml:space="preserve">
+    <value>Value of '{0}' is too large (maximum is {1}).</value>
+  </data>
+  <data name="GlslB_LayoutConstantIdDuplicate" xml:space="preserve">
+    <value>Specialization constant id {0} is already in use.</value>
+  </data>
+  <data name="GlslB_FeatureTransformFeedbackQualifiers" xml:space="preserve">
+    <value>Transform feedback qualifiers</value>
+  </data>
+  <data name="GlslB_LayoutValueTooLargeLimit" xml:space="preserve">
+    <value>Value of '{0}' is too large ({1} is {2}).</value>
+  </data>
+  <data name="GlslB_LayoutXfbStrideTooLarge" xml:space="preserve">
+    <value>One quarter of '{0}' is too large (gl_MaxTransformFeedbackInterleavedComponents is {1}).</value>
+  </data>
+  <data name="GlslB_LayoutValueOutOfRangeMax" xml:space="preserve">
+    <value>Value of '{0}' is out of range (maximum is {1}).</value>
+  </data>
+  <data name="GlslB_FeatureStereoViewRendering" xml:space="preserve">
+    <value>Stereo view rendering</value>
+  </data>
+  <data name="GlslB_LayoutUnknownWithValue" xml:space="preserve">
+    <value>'{0}' is not a layout qualifier taking a value in {1}.</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBePositive" xml:space="preserve">
+    <value>Value of '{0}' must be greater than 0.</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeAtLeastOne" xml:space="preserve">
+    <value>Value of '{0}' must be at least 1.</value>
+  </data>
+  <data name="GlslB_FeatureOutputStreamSelection" xml:space="preserve">
+    <value>Output stream selection</value>
+  </data>
+  <data name="GlslB_FeatureFragmentOutputIndex" xml:space="preserve">
+    <value>Fragment shader output 'index'</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeZeroOrOne" xml:space="preserve">
+    <value>Value of '{0}' must be 0 or 1.</value>
+  </data>
+  <data name="GlslB_LayoutComponentNotAllowedOnAggregate" xml:space="preserve">
+    <value>'component' cannot be used on matrices, structs, or blocks.</value>
+  </data>
+  <data name="GlslB_LayoutLocationStorageOnly" xml:space="preserve">
+    <value>'location' can only be used on uniform, buffer, in, or out declarations.</value>
+  </data>
+  <data name="GlslB_LayoutAtomicBindingTooLarge" xml:space="preserve">
+    <value>'binding' for atomic_uint is too large (gl_MaxAtomicCounterBindings is {0}).</value>
+  </data>
+  <data name="GlslB_LayoutOnlyOutWithValue" xml:space="preserve">
+    <value>'{0}' can only be used on an 'out' declaration (layout({0} = ...) out;).</value>
+  </data>
+  <data name="GlslB_LayoutOnlyIn" xml:space="preserve">
+    <value>'{0}' can only be used on an 'in' declaration.</value>
+  </data>
+  <data name="GlslB_LayoutOnlyOut" xml:space="preserve">
+    <value>'{0}' can only be used on an 'out' declaration.</value>
+  </data>
+  <data name="GlslB_LayoutSettingSpacing" xml:space="preserve">
+    <value>Vertex spacing '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutSettingOrder" xml:space="preserve">
+    <value>Vertex ordering '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutSettingInterlock" xml:space="preserve">
+    <value>Interlock ordering '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutPrimitiveCullingWithStorage" xml:space="preserve">
+    <value>'primitive_culling' cannot be combined with a storage qualifier (such as in or out).</value>
+  </data>
+  <data name="GlslB_LayoutDerivativeGroupConflict" xml:space="preserve">
+    <value>derivative_group_quads* and derivative_group_linear* cannot be used together.</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNonDefaultQualifier" xml:space="preserve">
+    <value>Auxiliary, memory, interpolation, or precision qualifier ('{0}') cannot be used on a standalone layout declaration.</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneOffsetAlign" xml:space="preserve">
+    <value>'offset' and 'align' cannot be used on a standalone layout declaration. Apply them to a block or block member.</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneStorageRequired" xml:space="preserve">
+    <value>A standalone layout declaration requires one of the storage qualifiers uniform, buffer, in, out, or shared.</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNotAllowedTypeOrVar" xml:space="preserve">
+    <value>'{0}' cannot be used on a standalone layout declaration. Apply it to a type or variable declaration.</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNotAllowedVar" xml:space="preserve">
+    <value>'{0}' cannot be used on a standalone layout declaration. Apply it to a variable declaration.</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNotAllowedBlock" xml:space="preserve">
+    <value>'{0}' cannot be used on a standalone layout declaration. It can only be used on a block.</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNotAllowedConstScalar" xml:space="preserve">
+    <value>'{0}' cannot be used on a standalone layout declaration. It can only be used on a scalar const variable.</value>
+  </data>
+  <data name="GlslB_LayoutSettingConflictValue" xml:space="preserve">
+    <value>'{0}' has a different value from a previous declaration. Use a single value throughout the shader.</value>
+  </data>
+  <data name="GlslB_LayoutSettingConflictName" xml:space="preserve">
+    <value>{0} conflicts with the previous declaration ('{1}'). Use a single value throughout the shader.</value>
+  </data>
+  <data name="GlslB_LayoutNotAllowedOnInput" xml:space="preserve">
+    <value>'{0}' cannot be used on an input (in) declaration.</value>
+  </data>
+  <data name="GlslB_LayoutSettingInputPrimitive" xml:space="preserve">
+    <value>Input primitive '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutNotAllowedOnOutput" xml:space="preserve">
+    <value>'{0}' cannot be used on an output (out) declaration.</value>
+  </data>
+  <data name="GlslB_LayoutSettingOutputPrimitive" xml:space="preserve">
+    <value>Output primitive '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutOnlyInOrOut" xml:space="preserve">
+    <value>'{0}' can only be used on an 'in' or 'out' declaration.</value>
+  </data>
+  <data name="GlslB_LayoutOnlyStandaloneWithValue" xml:space="preserve">
+    <value>'{0}' can only be used on a standalone layout declaration (such as layout({0} = ...) in;).</value>
+  </data>
+  <data name="GlslB_LayoutOnlyStandaloneNoValue" xml:space="preserve">
+    <value>'{0}' can only be used on a standalone layout declaration (such as layout({0}) in;).</value>
+  </data>
+  <data name="GlslB_LayoutPrimitiveCullingStandaloneOnly" xml:space="preserve">
+    <value>'primitive_culling' can only be used on a standalone layout declaration (layout(primitive_culling);).</value>
+  </data>
+  <data name="GlslB_FeatureSharedMemoryBlock" xml:space="preserve">
+    <value>Shared memory blocks</value>
+  </data>
+  <data name="GlslB_LayoutQualifierRequiresAnother" xml:space="preserve">
+    <value>'{0}' also requires '{1}'.</value>
+  </data>
+  <data name="GlslB_LayoutOnlyOutput" xml:space="preserve">
+    <value>'{0}' can only be used on outputs (out).</value>
+  </data>
+  <data name="GlslB_LayoutBindingUniformOrBufferDecl" xml:space="preserve">
+    <value>'binding' can only be used on uniform or buffer declarations.</value>
+  </data>
+  <data name="GlslB_LayoutXfbOnlyOutput" xml:space="preserve">
+    <value>Transform feedback qualifiers (xfb_*) can only be used on outputs (out).</value>
+  </data>
+  <data name="GlslB_LayoutMatrixPackingUniformOrBuffer" xml:space="preserve">
+    <value>Matrix layout (such as row_major) and packing (such as std140) qualifiers can only be used on uniform or buffer declarations.</value>
+  </data>
+  <data name="GlslB_LayoutOffsetAlignUniformOrBuffer" xml:space="preserve">
+    <value>'offset' and 'align' can only be used on uniform or buffer declarations.</value>
+  </data>
+  <data name="GlslB_LayoutOnlyUniform" xml:space="preserve">
+    <value>'{0}' can only be used on 'uniform' declarations.</value>
+  </data>
+  <data name="GlslB_LayoutCannotCombineWith" xml:space="preserve">
+    <value>'{0}' cannot be used together with '{1}'.</value>
+  </data>
+  <data name="GlslB_LayoutOnlyBuffer" xml:space="preserve">
+    <value>'{0}' can only be used on 'buffer' declarations.</value>
+  </data>
+  <data name="GlslB_LayoutOnlyUniformOrBuffer" xml:space="preserve">
+    <value>'{0}' can only be used on 'uniform' or 'buffer' declarations.</value>
+  </data>
+  <data name="GlslB_LayoutOnlyWith" xml:space="preserve">
+    <value>'{0}' can only be used together with '{1}'.</value>
+  </data>
+  <data name="GlslB_FeatureInputLocation" xml:space="preserve">
+    <value>Input 'location'</value>
+  </data>
+  <data name="GlslB_FeatureOutputLocation" xml:space="preserve">
+    <value>Output 'location'</value>
+  </data>
+  <data name="GlslB_FeatureUniformBufferLocation" xml:space="preserve">
+    <value>Uniform and buffer 'location'</value>
+  </data>
+  <data name="GlslB_LayoutOnlyOnTarget" xml:space="preserve">
+    <value>'{0}' can only be applied to {1}.</value>
+  </data>
+  <data name="GlslB_LayoutAtomicOffsetOverlap" xml:space="preserve">
+    <value>atomic_uint offset {0} overlaps with another counter in the same binding.</value>
+  </data>
+  <data name="GlslB_LayoutDescriptorHeapCombinedSampler" xml:space="preserve">
+    <value>Combined sampler type ({0}) cannot be used with descriptor_heap.</value>
+  </data>
+  <data name="GlslB_LayoutDescriptorHeapMustBeArray" xml:space="preserve">
+    <value>A variable with descriptor_heap must be an array.</value>
+  </data>
+  <data name="GlslB_LayoutTileImageNoSet" xml:space="preserve">
+    <value>'set' cannot be used on a tileImageEXT variable.</value>
+  </data>
+  <data name="GlslB_LayoutBindingUniformBufferVarOrBlock" xml:space="preserve">
+    <value>'binding' can only be used on uniform or buffer variables and blocks.</value>
+  </data>
+  <data name="GlslB_LayoutInputAttachmentSubpassOnlyTile" xml:space="preserve">
+    <value>'input_attachment_index' can only be used on subpass inputs (subpassInput).</value>
+  </data>
+  <data name="GlslB_LayoutTileImageRequiresLocation" xml:space="preserve">
+    <value>A tileImageEXT variable requires a 'location' qualifier.</value>
+  </data>
+  <data name="GlslB_LayoutFragmentOutputLocationTooLarge" xml:space="preserve">
+    <value>'location' is too large for a fragment shader output (gl_MaxDrawBuffers is {0}).</value>
+  </data>
+  <data name="GlslB_LayoutComponentExceedsFour" xml:space="preserve">
+    <value>Type components starting at 'component' exceed 4 components.</value>
+  </data>
+  <data name="GlslB_LayoutDoubleOddComponent" xml:space="preserve">
+    <value>double cannot start at an odd component (component = 1 or 3).</value>
+  </data>
+  <data name="GlslB_FeatureIoBlockLocation" xml:space="preserve">
+    <value>Input/output block 'location'</value>
+  </data>
+  <data name="GlslB_LayoutLocationNotOnUniformBufferBlock" xml:space="preserve">
+    <value>'location' cannot be used on uniform or buffer blocks.</value>
+  </data>
+  <data name="GlslB_LayoutBindingOpaqueOrBlockOnly" xml:space="preserve">
+    <value>'binding' can only be used on blocks, samplers, images, or atomic counters.</value>
+  </data>
+  <data name="GlslB_LayoutSamplerBindingTooLarge" xml:space="preserve">
+    <value>Sampler 'binding' is too large (gl_MaxCombinedTextureImageUnits is {0}).</value>
+  </data>
+  <data name="GlslB_LayoutAtomicBindingRequired" xml:space="preserve">
+    <value>atomic_uint requires layout(binding = ...).</value>
+  </data>
+  <data name="GlslB_LayoutSpirvBlockBindingRequired" xml:space="preserve">
+    <value>When targeting SPIR-V, uniform and buffer blocks require layout(binding = ...).</value>
+  </data>
+  <data name="GlslB_LayoutVulkanSamplerBindingRequired" xml:space="preserve">
+    <value>When targeting Vulkan, samplers, textures, and images require layout(binding = ...).</value>
+  </data>
+  <data name="GlslB_LayoutOffsetBlockMemberOnly" xml:space="preserve">
+    <value>'offset' can only be used on block members, not on the block itself.</value>
+  </data>
+  <data name="GlslB_LayoutBlockOnly" xml:space="preserve">
+    <value>'{0}' can only be used on a block.</value>
+  </data>
+  <data name="GlslB_LayoutPushConstantNoArray" xml:space="preserve">
+    <value>A 'push_constant' block cannot be an array.</value>
+  </data>
+  <data name="GlslB_LayoutSubpassDisallowedWithTileImage" xml:space="preserve">
+    <value>'{0}' cannot be used when GL_EXT_shader_tile_image is enabled.</value>
+  </data>
+  <data name="GlslB_LayoutSubpassIndexRequired" xml:space="preserve">
+    <value>'{0}' requires layout(input_attachment_index = ...).</value>
+  </data>
+  <data name="GlslB_LayoutInputAttachmentSubpassOnly" xml:space="preserve">
+    <value>'input_attachment_index' can only be used on subpass inputs (subpassInput).</value>
+  </data>
+  <data name="GlslB_LayoutConstantIdConstScalarOnly" xml:space="preserve">
+    <value>'constant_id' can only be used on a scalar const variable.</value>
+  </data>
+  <data name="GlslB_LayoutConstantIdScalarOnly" xml:space="preserve">
+    <value>'constant_id' can only be used on a scalar type.</value>
+  </data>
+  <data name="GlslB_LayoutSpirvIoLocationRequired" xml:space="preserve">
+    <value>When targeting SPIR-V, user inputs and outputs require layout(location = ...).</value>
+  </data>
+  <data name="GlslB_LayoutOpenGlSpirvUniformLocationRequired" xml:space="preserve">
+    <value>When targeting OpenGL SPIR-V, non-block uniform variables require layout(location = ...).</value>
+  </data>
+  <data name="GlslB_LayoutMatrixOrderNotOnVariable" xml:space="preserve">
+    <value>Matrix layout qualifiers (such as row_major) cannot be used on variable declarations. Apply them to a block or block member.</value>
+  </data>
+  <data name="GlslB_LayoutPackingNotOnVariable" xml:space="preserve">
+    <value>Packing qualifiers (such as std140) cannot be used on variable declarations. Apply them to a block.</value>
+  </data>
+  <data name="GlslB_LayoutOffsetNotOnVariable" xml:space="preserve">
+    <value>'offset' cannot be used on variable declarations. Apply it to a block member.</value>
+  </data>
+  <data name="GlslB_LayoutAlignNotOnVariable" xml:space="preserve">
+    <value>'align' cannot be used on variable declarations. Apply it to a block or block member.</value>
+  </data>
+  <data name="GlslB_LayoutPushConstantUniformBlockOnly" xml:space="preserve">
+    <value>'push_constant' can only be used on a uniform block.</value>
+  </data>
+  <data name="GlslB_LayoutLocationNotOnAtomic" xml:space="preserve">
+    <value>'location' cannot be used on atomic counters.</value>
+  </data>
+  <data name="GlslB_StorageIn" xml:space="preserve">
+    <value>Input (in)</value>
+  </data>
+  <data name="GlslB_StorageOut" xml:space="preserve">
+    <value>Output (out)</value>
+  </data>
+  <data name="GlslB_IoCannotBeBool" xml:space="preserve">
+    <value>{0} cannot be of type bool.</value>
+  </data>
+  <data name="GlslB_IoCannotContainBool" xml:space="preserve">
+    <value>{0} cannot contain bool.</value>
+  </data>
+  <data name="GlslB_LayoutImageFormatOnlyOnImage" xml:space="preserve">
+    <value>Image format '{0}' can only be used on image variables.</value>
+  </data>
+  <data name="GlslB_LayoutImageFormatMismatchFloat" xml:space="preserve">
+    <value>Image format '{0}' cannot be used with a floating-point image.</value>
+  </data>
+  <data name="GlslB_LayoutImageFormatMismatchSignedInt" xml:space="preserve">
+    <value>Image format '{0}' cannot be used with a signed integer image.</value>
+  </data>
+  <data name="GlslB_LayoutImageFormatMismatchUnsignedInt" xml:space="preserve">
+    <value>Image format '{0}' cannot be used with an unsigned integer image.</value>
+  </data>
+  <data name="GlslB_LayoutEsImageFormatReadonlyOrWriteonly" xml:space="preserve">
+    <value>In GLSL ES, image format '{0}' requires either readonly or writeonly.</value>
+  </data>
+  <data name="GlslB_FeatureUnformattedReadableImage" xml:space="preserve">
+    <value>Image without 'writeonly' or a format qualifier (such as layout(rgba8))</value>
+  </data>
+  <data name="GlslB_FeatureUniformBlockStd430" xml:space="preserve">
+    <value>'std430' on a uniform block</value>
+  </data>
+  <data name="GlslB_LayoutAlignStandardPackingOnly" xml:space="preserve">
+    <value>'align' can only be used on blocks with std140, std430, or scalar packing.</value>
+  </data>
+  <data name="GlslB_LayoutPackingNotOnBlockMember" xml:space="preserve">
+    <value>Packing qualifier ('{0}') cannot be used on block members.</value>
+  </data>
+  <data name="GlslB_FeatureBlockMemberLocation" xml:space="preserve">
+    <value>Block member 'location'</value>
+  </data>
+  <data name="GlslB_LayoutMemberLocationIoBlockOnly" xml:space="preserve">
+    <value>Block member 'location' can only be used on 'in' or 'out' blocks.</value>
+  </data>
+  <data name="GlslB_FeatureBlockMemberOffset" xml:space="preserve">
+    <value>Block member 'offset'</value>
+  </data>
+  <data name="GlslB_LayoutMemberOffsetAlignStandardPackingOnly" xml:space="preserve">
+    <value>'offset' and 'align' can only be used on members of blocks with std140, std430, or scalar packing.</value>
+  </data>
+  <data name="GlslB_LayoutArrayBlockMemberLocation" xml:space="preserve">
+    <value>Because each element of an arrayed block requires its own location, 'location' cannot be placed on members. Place it on the block instead.</value>
+  </data>
+  <data name="GlslB_LayoutSpirvIoBlockLocationRequired" xml:space="preserve">
+    <value>When targeting SPIR-V, user input and output blocks require layout(location = ...).</value>
+  </data>
+  <data name="GlslB_IoBlockCannotContainBool" xml:space="preserve">
+    <value>{0} block cannot contain bool.</value>
+  </data>
+  <data name="GlslB_LayoutLocationOverlap" xml:space="preserve">
+    <value>location {0} overlaps with another declaration's location.</value>
+  </data>
+  <data name="GlslB_LayoutLocationAliasMismatch" xml:space="preserve">
+    <value>Declarations sharing location {0} must have compatible types and identical interpolation qualifiers.</value>
+  </data>
+  <data name="GlslB_LayoutBlockMemberLocationsAllOrNone" xml:space="preserve">
+    <value>When a block has no location qualifier, either all members or no members must specify a location.</value>
+  </data>
+  <data name="GlslB_LayoutOffsetNotAligned" xml:space="preserve">
+    <value>offset {0} must be a multiple of the member alignment {1}.</value>
+  </data>
+  <data name="GlslB_LayoutOffsetOverlap" xml:space="preserve">
+    <value>offset {0} overlaps with the previous member (before byte {1}).</value>
+  </data>
+  <data name="GlslB_XfbUnsizedArray" xml:space="preserve">
+    <value>Unsized array '{0}' cannot be placed in transform feedback buffer {1} (xfb_offset).</value>
+  </data>
+  <data name="GlslB_XfbMemberBufferMismatch" xml:space="preserve">
+    <value>Member xfb_buffer {0} does not match the block's xfb_buffer {1}.</value>
+  </data>
+  <data name="GlslB_XfbMemberStreamMismatch" xml:space="preserve">
+    <value>Member stream {0} does not match the block's stream {1}.</value>
+  </data>
+  <data name="GlslB_XfbOffsetAlignment64" xml:space="preserve">
+    <value>xfb_offset {0} must be a multiple of {1} (type contains double or 64-bit integer).</value>
+  </data>
+  <data name="GlslB_XfbOffsetAlignmentComponent" xml:space="preserve">
+    <value>xfb_offset {0} must be a multiple of {1} (size of the type's first component).</value>
+  </data>
+  <data name="GlslB_XfbStrideConflict" xml:space="preserve">
+    <value>xfb_stride for xfb_buffer {0} must match the previous declaration ({1}).</value>
+  </data>
+  <data name="GlslB_XfbOffsetOverlap" xml:space="preserve">
+    <value>xfb_offset {1} in xfb_buffer {0} overlaps with another declaration.</value>
+  </data>
+  <data name="GlslB_LongVectorIndexRange" xml:space="preserve">
+    <value>elements of vector&lt;{0}, {1}&gt; are 0 to {2}</value>
+  </data>
+  <data name="GlslB_MainNoParameters" xml:space="preserve">
+    <value>main cannot take any parameters.</value>
+  </data>
+  <data name="GlslB_MainMustReturnVoid" xml:space="preserve">
+    <value>main must return void (got {0}).</value>
+  </data>
+  <data name="GlslB_OpNotAllowedOnString" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to a string.</value>
+  </data>
+  <data name="GlslB_OpCannotAssignOpaque" xml:space="preserve">
+    <value>Cannot assign to samplers, images, or structs containing them ({0}).</value>
+  </data>
+  <data name="GlslB_IntPlaceSubscript" xml:space="preserve">
+    <value>Subscript index</value>
+  </data>
+  <data name="GlslB_IntPlaceSwitchCondition" xml:space="preserve">
+    <value>switch condition</value>
+  </data>
+  <data name="GlslB_IntPlaceCaseLabel" xml:space="preserve">
+    <value>case label</value>
+  </data>
+  <data name="GlslB_OpNotAllowedOnArray" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to arrays.</value>
+  </data>
+  <data name="GlslB_OpNotAllowedOnType" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to {1}.</value>
+  </data>
+  <data name="GlslB_OpNotAllowedOnOpaqueStruct" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to a struct containing a sampler or image ({1}).</value>
+  </data>
+  <data name="GlslB_OpWrongBinaryTypes" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to operands of types {1} and {2}.</value>
+  </data>
+  <data name="GlslB_TypeArray" xml:space="preserve">
+    <value>array</value>
+  </data>
+  <data name="GlslB_OpSelectionBranchMismatch" xml:space="preserve">
+    <value>The two branches of ?: have incompatible types ({0} and {1}).</value>
+  </data>
+  <data name="GlslB_PpEsUndefinedMacro" xml:space="preserve">
+    <value>In GLSL ES, undefined macro '{0}' is not allowed in #if / #elif expressions.</value>
+  </data>
+  <data name="GlslB_PpVersionMustBeFirst" xml:space="preserve">
+    <value>#version can only appear once, at the very beginning of the file.</value>
+  </data>
+  <data name="GlslB_PpEs300NothingBeforeVersion" xml:space="preserve">
+    <value>Starting in GLSL ES 3.00, no comments or blank lines are allowed before #version.</value>
+  </data>
+  <data name="GlslB_PpIncludeExtensionRequired" xml:space="preserve">
+    <value>GL_GOOGLE_include_directive or GL_ARB_shading_language_include must be enabled before #include.</value>
+  </data>
+  <data name="GlslB_PpErrorDirectiveReached" xml:space="preserve">
+    <value>#error directive reached: {0}</value>
+  </data>
+  <data name="GlslB_PpPragmaOnOffInvalid" xml:space="preserve">
+    <value>Invalid #pragma {0} syntax. Write #pragma {0}(on) or #pragma {0}(off).</value>
+  </data>
+  <data name="GlslB_PpPragmaStdglInvalid" xml:space="preserve">
+    <value>Invalid #pragma STDGL syntax. When targeting SPIR-V, only #pragma STDGL invariant(all) is allowed.</value>
+  </data>
+  <data name="GlslB_PpVersionUnknown" xml:space="preserve">
+    <value>Unknown GLSL version: #version {0}.</value>
+  </data>
+  <data name="GlslB_PpSpirvEsMinVersion" xml:space="preserve">
+    <value>When targeting SPIR-V, GLSL ES shaders require #version 310 es or later.</value>
+  </data>
+  <data name="GlslB_PpSpirvNoCompatibility" xml:space="preserve">
+    <value>The compatibility profile cannot be used when targeting SPIR-V.</value>
+  </data>
+  <data name="GlslB_PpVulkanSpirvDesktopMinVersion" xml:space="preserve">
+    <value>When targeting Vulkan SPIR-V, desktop shaders require #version 140 or later.</value>
+  </data>
+  <data name="GlslB_PpOpenGlSpirvDesktopMinVersion" xml:space="preserve">
+    <value>When targeting OpenGL SPIR-V, desktop shaders require #version 330 or later.</value>
+  </data>
+  <data name="GlslB_PpNumericLiteralTooLong" xml:space="preserve">
+    <value>Numeric literal is too long ({0} characters; maximum is {1}).</value>
+  </data>
+  <data name="GlslB_PpIdentifierTooLong" xml:space="preserve">
+    <value>Identifier is too long ({0} characters; maximum is {1}).</value>
+  </data>
+  <data name="GlslB_PpReservedGlPrefix" xml:space="preserve">
+    <value>Identifier '{0}' starting with GL_ cannot be used with #{1}.</value>
+  </data>
+  <data name="GlslB_PpReservedDefined" xml:space="preserve">
+    <value>'defined' cannot be used with #{0}.</value>
+  </data>
+  <data name="GlslB_PpReservedDoubleUnderscoreEs" xml:space="preserve">
+    <value>Before GLSL ES 3.00, identifier '{0}' containing '__' cannot be used with #{1}.</value>
+  </data>
+  <data name="GlslB_PpReservedPredefinedMacro" xml:space="preserve">
+    <value>Predefined macro '{0}' cannot be used with #{1}.</value>
+  </data>
+  <data name="GlslB_PpExtensionNameRequired" xml:space="preserve">
+    <value>An extension name is required after #extension.</value>
+  </data>
+  <data name="GlslB_PpExtensionColonRequired" xml:space="preserve">
+    <value>':' is required after extension name '{0}' in #extension.</value>
+  </data>
+  <data name="GlslB_PpExtensionBehaviorNone" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="GlslB_PpExtensionInvalidBehavior" xml:space="preserve">
+    <value>Invalid #extension behavior {0}. Use one of require, enable, warn, or disable.</value>
+  </data>
+  <data name="GlslB_PpExtensionAllInvalidBehavior" xml:space="preserve">
+    <value>'#extension all' does not allow '{0}'. Use warn or disable.</value>
+  </data>
+  <data name="GlslB_PpExtensionNotSupported" xml:space="preserve">
+    <value>Extension '{0}' is not supported by glslang 16.6.0 and cannot be set to require.</value>
+  </data>
+  <data name="GlslB_PpExtensionExtraTokens" xml:space="preserve">
+    <value>Unexpected extra tokens after #extension directive: '{0}'.</value>
+  </data>
+  <data name="GlslB_RtMicromapSpecConstForm" xml:space="preserve">
+    <value>To declare it as a specialization constant, omit the type and initializer: layout(constant_id = N) gl_EnableOpacityMicromapEXT;</value>
+  </data>
+  <data name="GlslB_RtMicromapValidForms" xml:space="preserve">
+    <value>It can only be redeclared as 'const bool gl_EnableOpacityMicromapEXT = true;' (or false) or 'layout(constant_id = N) gl_EnableOpacityMicromapEXT;'.</value>
+  </data>
+  <data name="GlslB_RtRayQueryNoInitializer" xml:space="preserve">
+    <value>A rayQueryEXT variable cannot have an initializer. Initialize it with rayQueryInitializeEXT.</value>
+  </data>
+  <data name="GlslB_RtStructContainingHitObject" xml:space="preserve">
+    <value>Cannot declare a variable of a struct containing {0}.</value>
+  </data>
+  <data name="GlslB_RtHitObjectNoStorageQualifier" xml:space="preserve">
+    <value>{0} can only be declared on a variable without a storage qualifier.</value>
+  </data>
+  <data name="GlslB_RtLocationArgMustBeDeclared" xml:space="preserve">
+    <value>must be the location of a declared {0} (no declaration at location {1})</value>
+  </data>
+  <data name="GlslB_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersion" xml:space="preserve">
+    <value>{0} is not available in {1}.</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionMin" xml:space="preserve">
+    <value>{0} is not available in {1}. Use #version {2} or later.</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionExt" xml:space="preserve">
+    <value>{0} is not available in {1}. Enable extension {2}.</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionExts" xml:space="preserve">
+    <value>{0} is not available in {1}. Enable one of the extensions: {2}.</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionMinOrExt" xml:space="preserve">
+    <value>{0} is not available in {1}. Use #version {2} or later, or enable extension {3}.</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionMinOrExts" xml:space="preserve">
+    <value>{0} is not available in {1}. Use #version {2} or later, or enable one of the extensions: {3}.</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableProfile" xml:space="preserve">
+    <value>{0} is not available in {1}.</value>
+  </data>
+  <data name="GlslB_ReqExtensionSingle" xml:space="preserve">
+    <value>{0} requires enabling extension {1} (#extension {1} : enable).</value>
+  </data>
+  <data name="GlslB_ReqExtensionMultiple" xml:space="preserve">
+    <value>{0} requires enabling one of the extensions: {1}.</value>
+  </data>
+  <data name="GlslB_ReqSpirvVersion" xml:space="preserve">
+    <value>{0} requires SPIR-V {1} or later (currently {2}). Update glsl: target or glsl: spirv in your configuration file.</value>
+  </data>
+  <data name="GlslB_FixAddExtensionDirective" xml:space="preserve">
+    <value>Add '{0}'</value>
+  </data>
+  <data name="GlslB_ProfileCore" xml:space="preserve">
+    <value>the core profile</value>
+  </data>
+  <data name="GlslB_ProfileCompatibility" xml:space="preserve">
+    <value>the compatibility profile</value>
+  </data>
+  <data name="GlslB_ProfileNoneVersion" xml:space="preserve">
+    <value>#version {0} (no profile)</value>
+  </data>
+  <data name="GlslB_StageVertex" xml:space="preserve">
+    <value>vertex shader</value>
+  </data>
+  <data name="GlslB_StageTessControl" xml:space="preserve">
+    <value>tessellation control shader</value>
+  </data>
+  <data name="GlslB_StageTessEval" xml:space="preserve">
+    <value>tessellation evaluation shader</value>
+  </data>
+  <data name="GlslB_StageGeometry" xml:space="preserve">
+    <value>geometry shader</value>
+  </data>
+  <data name="GlslB_StageFragment" xml:space="preserve">
+    <value>fragment shader</value>
+  </data>
+  <data name="GlslB_StageCompute" xml:space="preserve">
+    <value>compute shader</value>
+  </data>
+  <data name="GlslB_StageTask" xml:space="preserve">
+    <value>task shader</value>
+  </data>
+  <data name="GlslB_StageMesh" xml:space="preserve">
+    <value>mesh shader</value>
+  </data>
+  <data name="GlslB_StageRayGen" xml:space="preserve">
+    <value>ray generation shader</value>
+  </data>
+  <data name="GlslB_StageIntersection" xml:space="preserve">
+    <value>intersection shader</value>
+  </data>
+  <data name="GlslB_StageAnyHit" xml:space="preserve">
+    <value>any-hit shader</value>
+  </data>
+  <data name="GlslB_StageClosestHit" xml:space="preserve">
+    <value>closest-hit shader</value>
+  </data>
+  <data name="GlslB_StageMiss" xml:space="preserve">
+    <value>miss shader</value>
+  </data>
+  <data name="GlslB_StageCallable" xml:space="preserve">
+    <value>callable shader</value>
+  </data>
+  <data name="GlslB_KwSubroutineUnimplemented" xml:space="preserve">
+    <value>'subroutine' is not yet implemented in glslang and causes a compilation error.</value>
+  </data>
+  <data name="GlslB_KwGlobalScopeOnly" xml:space="preserve">
+    <value>'{0}' is not allowed inside a function. It can only be applied to global declarations.</value>
+  </data>
+  <data name="GlslB_KwRemovedInVersion" xml:space="preserve">
+    <value>'{0}' was removed in #version {2} of {1}.</value>
+  </data>
+  <data name="GlslB_KwSpvRemoved" xml:space="preserve">
+    <value>'{0}' cannot be used when targeting SPIR-V.</value>
+  </data>
+  <data name="GlslB_KwVulkanRemoved" xml:space="preserve">
+    <value>'{0}' cannot be used in Vulkan GLSL.</value>
+  </data>
+  <data name="GlslB_KwVulkanRequired" xml:space="preserve">
+    <value>'{0}' is only available in Vulkan GLSL. Check that glsl: target is set to Vulkan in your configuration file.</value>
+  </data>
+  <data name="GlslB_KwSpvRequired" xml:space="preserve">
+    <value>'{0}' is only available when targeting SPIR-V.</value>
+  </data>
+  <data name="GlslB_FeatureArraysOfArrays" xml:space="preserve">
+    <value>Arrays of arrays</value>
+  </data>
+  <data name="GlslB_ReservedKeyword" xml:space="preserve">
+    <value>It is a keyword in this GLSL version and extension set and cannot be used as an identifier.</value>
+  </data>
+  <data name="GlslB_ReservedGlPrefix" xml:space="preserve">
+    <value>Identifiers starting with 'gl_' cannot be declared.</value>
+  </data>
+  <data name="GlslB_ReservedDoubleUnderscoreEs" xml:space="preserve">
+    <value>Identifiers containing '__' cannot be declared before GLSL ES 3.00.</value>
+  </data>
+  <data name="GlslB_FeatureSamplerSingleArgCtor" xml:space="preserve">
+    <value>Single-argument constructor for '{0}'</value>
+  </data>
+  <data name="GlslB_SamplerCtorTooManyArgs" xml:space="preserve">
+    <value>is not allowed; expected 2 arguments (texture and sampler)</value>
+  </data>
+  <data name="GlslB_SamplerCtorNonArrayTextureRequired" xml:space="preserve">
+    <value>must be a non-array texture of type {0} (got {1})</value>
+  </data>
+  <data name="GlslB_SamplerCtorMatchingTextureRequired" xml:space="preserve">
+    <value>must be a texture matching the dimensionality and value type of {0} ({1}, got {2})</value>
+  </data>
+  <data name="GlslB_SamplerCtorNonArraySamplerGotArray" xml:space="preserve">
+    <value>must be a non-array sampler or samplerShadow (got an array)</value>
+  </data>
+  <data name="GlslB_SamplerCtorNonArraySamplerRequired" xml:space="preserve">
+    <value>must be a non-array sampler or samplerShadow (got {0})</value>
+  </data>
+  <data name="GlslB_SmallFloatNotAllowedIo" xml:space="preserve">
+    <value>Floating-point types smaller than 16 bits ({0}) and structs containing them cannot be inputs or outputs.</value>
+  </data>
+  <data name="GlslB_SubByteNotAllowedShared" xml:space="preserve">
+    <value>Sub-byte types ({0}) and structs containing them cannot be shared variables.</value>
+  </data>
+  <data name="GlslB_SubByteNotAllowedBlockMember" xml:space="preserve">
+    <value>Block members cannot be sub-byte types ({0}) or structs containing them.</value>
+  </data>
+  <data name="GlslB_SmallFloatCtorConstArg" xml:space="preserve">
+    <value>Constructor argument of {0} (non-specialization constant)</value>
+  </data>
+  <data name="GlslB_SmallTypeFloat16" xml:space="preserve">
+    <value>{0}: float16 type ({1})</value>
+  </data>
+  <data name="GlslB_SmallTypeInt16" xml:space="preserve">
+    <value>{0}: (u)int16 type ({1})</value>
+  </data>
+  <data name="GlslB_SmallTypeInt8" xml:space="preserve">
+    <value>{0}: (u)int8 type ({1})</value>
+  </data>
+  <data name="GlslB_TypeString" xml:space="preserve">
+    <value>string</value>
+  </data>
+  <data name="GlslB_StringFirstArgLiteralRequired" xml:space="preserve">
+    <value>must be a string literal (parenthesized expressions and const variables are not allowed)</value>
+  </data>
+  <data name="GlslB_AbortArgNotString" xml:space="preserve">
+    <value>cannot be a string; only the first argument can be a string</value>
+  </data>
+  <data name="GlslB_AbortArgNotOpaque" xml:space="preserve">
+    <value>cannot have an opaque type ({0})</value>
+  </data>
+  <data name="GlslB_AbortArgNotUnsizedArray" xml:space="preserve">
+    <value>cannot be an unsized array</value>
+  </data>
+  <data name="GlslB_AbortArgNotBoolAggregate" xml:space="preserve">
+    <value>cannot be a bool array or a struct containing bool</value>
+  </data>
+  <data name="GlslB_StringEscapeHexRequired" xml:space="preserve">
+    <value>\x must be followed by a hexadecimal digit</value>
+  </data>
+  <data name="GlslB_StringEscapeUnknown" xml:space="preserve">
+    <value>unknown escape sequence (\{0})</value>
+  </data>
+  <data name="GlslB_SwitchLabelNested" xml:space="preserve">
+    <value>'{0}' must appear directly inside the switch block, not nested inside another block or control flow statement.</value>
+  </data>
+  <data name="GlslB_SwitchLabelOutside" xml:space="preserve">
+    <value>'{0}' cannot appear outside a switch statement.</value>
+  </data>
+  <data name="GlslB_BreakOnlyInLoopOrSwitch" xml:space="preserve">
+    <value>'break' can only be used inside a loop or switch statement.</value>
+  </data>
+  <data name="GlslB_ContinueOnlyInLoop" xml:space="preserve">
+    <value>'continue' can only be used inside a loop.</value>
+  </data>
+  <data name="GlslB_FeatureStatementAttributes" xml:space="preserve">
+    <value>Statement attributes ([[...]])</value>
+  </data>
+  <data name="GlslB_SwitchDependencyLengthValue" xml:space="preserve">
+    <value>dependency_length value</value>
+  </data>
+  <data name="GlslB_SwitchPositiveNumber" xml:space="preserve">
+    <value>a positive integer</value>
+  </data>
+  <data name="GlslB_SwitchStatementBeforeLabel" xml:space="preserve">
+    <value>Statements cannot appear before the first case or default label in a switch statement.</value>
+  </data>
+  <data name="GlslB_SwitchDuplicateDefault" xml:space="preserve">
+    <value>A switch statement can only have one default label.</value>
+  </data>
+  <data name="GlslB_SwitchDuplicateCase" xml:space="preserve">
+    <value>Duplicate case value {0}.</value>
+  </data>
+  <data name="GlslB_SwitchNoStatementAfterLastLabel" xml:space="preserve">
+    <value>The last case or default label in a switch statement must be followed by a statement.</value>
+  </data>
+  <data name="GlslB_TensorSizeDimArg" xml:space="preserve">
+    <value>Dimension argument of tensorSizeARM</value>
+  </data>
+  <data name="GlslB_TensorSizeDimRange" xml:space="preserve">
+    <value>between 0 and {0} (less than the tensor rank)</value>
+  </data>
+  <data name="GlslB_TensorArgDroppedQualifier" xml:space="preserve">
+    <value>must be a tensor without the '{0}' qualifier</value>
+  </data>
+  <data name="GlslB_TensorArgCoordCount" xml:space="preserve">
+    <value>must be a coordinate array with {0} elements matching the tensor rank (got {1})</value>
+  </data>
+  <data name="GlslB_TensorArgElementType" xml:space="preserve">
+    <value>must match the tensor element type ({0}, got {1})</value>
+  </data>
+  <data name="GlslB_TensorOperandsConstArg" xml:space="preserve">
+    <value>Tensor operands argument (argument 4) of {0}</value>
+  </data>
+  <data name="GlslB_TensorWriteNoOutOfBounds" xml:space="preserve">
+    <value>cannot specify gl_TensorOperandsOutOfBoundsValueARM; out-of-bounds values are only allowed in tensorReadARM</value>
+  </data>
+  <data name="GlslB_TensorReadOutOfBoundsMissing" xml:space="preserve">
+    <value>must specify the out-of-bounds value following gl_TensorOperandsOutOfBoundsValueARM</value>
+  </data>
+  <data name="GlslB_TensorReadOutOfBoundsConstArg" xml:space="preserve">
+    <value>Out-of-bounds value argument of tensorReadARM</value>
+  </data>
+  <data name="GlslB_TensorParamMismatchReason" xml:space="preserve">
+    <value>A tensorARM parameter specifying an element type or rank only accepts a tensor with the exact same element type and rank.</value>
+  </data>
+  <data name="GlslB_TypeParamTensorRequired" xml:space="preserve">
+    <value>tensorARM requires type parameters (element type and rank).</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatNoShared" xml:space="preserve">
+    <value>Cooperative matrices cannot be declared as shared variables.</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatNoBlockMember" xml:space="preserve">
+    <value>Block members cannot be cooperative matrices.</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatRequired" xml:space="preserve">
+    <value>coopmat requires type parameters (element type, scope, rows, columns, and use).</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatCount" xml:space="preserve">
+    <value>coopmat requires 5 type parameters (element type, scope, rows, columns, and use), got {0}.</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatElement" xml:space="preserve">
+    <value>coopmat element type must be an 8-, 16-, or 32-bit integer or a 16- or 32-bit floating-point type (got {0}).</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatNvCount" xml:space="preserve">
+    <value>{0} requires 4 type parameters (bit width, scope, rows, and columns), got {1}.</value>
+  </data>
+  <data name="GlslB_TypeParamFcoopmatNvBits" xml:space="preserve">
+    <value>Bit width of fcoopmatNV must be 16, 32, or 64.</value>
+  </data>
+  <data name="GlslB_TypeParamIcoopmatNvBits" xml:space="preserve">
+    <value>Bit width of {0} must be 8, 16, or 32.</value>
+  </data>
+  <data name="GlslB_TypeParamVectorCount" xml:space="preserve">
+    <value>{0} requires 2 type parameters (element type and component count), got {1}.</value>
+  </data>
+  <data name="GlslB_TypeParamVectorElement" xml:space="preserve">
+    <value>Element type of {0} must be a non-void type (got {1}).</value>
+  </data>
+  <data name="GlslB_TypeParamVectorPositiveCount" xml:space="preserve">
+    <value>Component count of {0} must be positive.</value>
+  </data>
+  <data name="GlslB_TypeParamTensorCount" xml:space="preserve">
+    <value>tensorARM requires 2 type parameters (element type and rank), got {0}.</value>
+  </data>
+  <data name="GlslB_TypeParamTensorElement" xml:space="preserve">
+    <value>Element type of tensorARM must be bool, an integer type, or a floating-point type (got {0}).</value>
+  </data>
+  <data name="GlslB_TypeParamTensorMinRank" xml:space="preserve">
+    <value>Rank of tensorARM must be at least 1.</value>
+  </data>
+  <data name="GlslB_TypeParamTensorLayoutNvMax" xml:space="preserve">
+    <value>tensorLayoutNV takes at most 2 type parameters (got {0}).</value>
+  </data>
+  <data name="GlslB_TypeParamTensorViewNvMax" xml:space="preserve">
+    <value>tensorViewNV takes at most 7 type parameters (got {0}).</value>
+  </data>
+  <data name="GlslB_TypeParamNotAllowedOnType" xml:space="preserve">
+    <value>Type '{0}' does not accept type parameters.</value>
+  </data>
+  <data name="GlslB_TypeParamMustBeConstInt" xml:space="preserve">
+    <value>Type parameter must be a constant integer expression ('{0}' is not constant).</value>
+  </data>
+  <data name="GlslB_FeatureNonuniformUnsizedIndexing" xml:space="preserve">
+    <value>Indexing an unsized array with a non-constant expression</value>
+  </data>
+  <data name="GlslB_UnsizedCannotNonConstIndex" xml:space="preserve">
+    <value>cannot be indexed with a non-constant expression</value>
+  </data>
+  <data name="GlslB_UnsizedCannotCallLength" xml:space="preserve">
+    <value>cannot have its length queried with length()</value>
+  </data>
+  <data name="GlslB_UnsizedIoCannotCallLength" xml:space="preserve">
+    <value>cannot have its length queried with length(); size it first with {0}</value>
+  </data>
+  <data name="GlslB_UnsizedIoCannotNonConstIndex" xml:space="preserve">
+    <value>cannot be indexed with a non-constant expression; size it first with {0}</value>
+  </data>
+  <data name="GlslB_UnsizedSizingGeometry" xml:space="preserve">
+    <value>an input primitive layout such as layout(triangles) in;</value>
+  </data>
+  <data name="GlslB_VarArgInterpolantRequired" xml:space="preserve">
+    <value>must be an input (in) variable, array element, or block member</value>
+  </data>
+  <data name="GlslB_VarArgMemoryVarRequired" xml:space="preserve">
+    <value>must be a buffer block or shared variable (or an element/member of one)</value>
+  </data>
+  <data name="GlslB_VarArgImageFormatIntRequired" xml:space="preserve">
+    <value>must be an image with layout(r32i) or layout(r32ui)</value>
+  </data>
+  <data name="GlslB_VarArgImageFormatFloatRequired" xml:space="preserve">
+    <value>must be an image with layout(r32f)</value>
+  </data>
+  <data name="GlslB_WorkGroupSizeBeforeRead" xml:space="preserve">
+    <value>Declare the workgroup size (layout(local_size_x = ...) in;) before reading gl_WorkGroupSize.</value>
+  </data>
+  <data name="GlslB_PostDepthCoverageNeedsEarlyTests" xml:space="preserve">
+    <value>When post_depth_coverage is declared, layout(early_fragment_tests) in; must also be declared.</value>
+  </data>
+  <data name="GlslB_SharedBlockAndVarMixed" xml:space="preserve">
+    <value>Shared variables cannot be mixed inside and outside shared blocks.</value>
+  </data>
+  <data name="GlslB_WorkGroupInputPrimitiveVertices" xml:space="preserve">
+    <value>the input primitive vertex count</value>
+  </data>
+  <data name="GlslB_WorkGroupOutputPatchVertices" xml:space="preserve">
+    <value>the output patch vertex count (vertices)</value>
+  </data>
+  <data name="GlslB_WorkGroupArraySizeMismatch" xml:space="preserve">
+    <value>Array size of '{0}' ({1}) does not match {2} ({3}).</value>
+  </data>
+  <data name="GlslB_StageLayoutTessControlVerticesRequired" xml:space="preserve">
+    <value>Tessellation control shader requires an output patch vertex count (layout(vertices = ...) out;).</value>
+  </data>
+  <data name="GlslB_StageLayoutTessEvalPrimitiveRequired" xml:space="preserve">
+    <value>Tessellation evaluation shader requires an input primitive layout (such as layout(triangles) in;).</value>
+  </data>
+  <data name="GlslB_StageLayoutGeometryInputPrimitiveRequired" xml:space="preserve">
+    <value>Geometry shader requires an input primitive layout (such as layout(triangles) in;).</value>
+  </data>
+  <data name="GlslB_StageLayoutGeometryOutputPrimitiveRequired" xml:space="preserve">
+    <value>Geometry shader requires an output primitive layout (such as layout(triangle_strip) out;).</value>
+  </data>
+  <data name="GlslB_StageLayoutGeometryMaxVerticesRequired" xml:space="preserve">
+    <value>Geometry shader requires layout(max_vertices = ...) out;.</value>
+  </data>
+</root>

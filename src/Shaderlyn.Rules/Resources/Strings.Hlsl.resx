@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Shared HLSL rule fragments -->
+  <data name="Hlsl_CompilerListSeparator" xml:space="preserve">
+    <value>・</value>
+  </data>
+  <data name="Hlsl_ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="Hlsl_VariantParenSuffix" xml:space="preserve">
+    <value> (構成：{0} のとき)</value>
+  </data>
+  <data name="Hlsl_TypeOfVariable" xml:space="preserve">
+    <value>{0} の '{1}'</value>
+  </data>
+
+  <!-- Shader stage names -->
+  <data name="Hlsl_Stage_Vertex" xml:space="preserve">
+    <value>頂点シェーダー</value>
+  </data>
+  <data name="Hlsl_Stage_Pixel" xml:space="preserve">
+    <value>ピクセルシェーダー</value>
+  </data>
+  <data name="Hlsl_Stage_Compute" xml:space="preserve">
+    <value>コンピュートシェーダー</value>
+  </data>
+  <data name="Hlsl_Stage_Geometry" xml:space="preserve">
+    <value>ジオメトリシェーダー</value>
+  </data>
+  <data name="Hlsl_Stage_Hull" xml:space="preserve">
+    <value>ハルシェーダー</value>
+  </data>
+  <data name="Hlsl_Stage_Domain" xml:space="preserve">
+    <value>ドメインシェーダー</value>
+  </data>
+  <data name="Hlsl_Stage_Mesh" xml:space="preserve">
+    <value>メッシュシェーダー</value>
+  </data>
+  <data name="Hlsl_Stage_Amplification" xml:space="preserve">
+    <value>増幅シェーダー</value>
+  </data>
+  <data name="Hlsl_Stage_Other" xml:space="preserve">
+    <value>{0} シェーダー</value>
+  </data>
+
+  <!-- AttributeAtVertexAnalyzer -->
+  <data name="Hlsl_AttrAtVertex_SlangMessage" xml:space="preserve">
+    <value>GetAttributeAtVertex には、nointerpolation か pervertex を付けたエントリポイントの入力を直接渡してください ({0})。</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_HlslMessage" xml:space="preserve">
+    <value>GetAttributeAtVertex には、nointerpolation を付けたエントリポイントの入力を直接渡してください ({0}。DXC がコンパイルの誤りにします)。</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_LocalVariable" xml:space="preserve">
+    <value>局所変数 '{0}' を渡しています</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_GlobalVariable" xml:space="preserve">
+    <value>グローバル変数 '{0}' を渡しています</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_InputComponent" xml:space="preserve">
+    <value>入力 '{0}' の成分 '{1}' を渡しています</value>
+  </data>
+  <data name="Hlsl_AttrAtVertex_MissingNoInterpolation" xml:space="preserve">
+    <value>入力 '{0}' に nointerpolation がありません</value>
+  </data>
+
+  <!-- CallSignatureAnalyzer -->
+  <data name="Hlsl_Call_ArgCountSingle" xml:space="preserve">
+    <value>{0} 個</value>
+  </data>
+  <data name="Hlsl_Call_ArgCountAtLeast" xml:space="preserve">
+    <value>{0} 個以上</value>
+  </data>
+  <data name="Hlsl_Call_ArgCountRange" xml:space="preserve">
+    <value>{0}〜{1} 個</value>
+  </data>
+  <data name="Hlsl_Call_ExpectedArgs" xml:space="preserve">
+    <value>必要な引数は {0}です</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionMismatch" xml:space="preserve">
+    <value>template の関数 '{0}' の型引数を推論できません。第 {1} 引数 ({2}) は仮引数 {3} の形と一致しません。仮引数の形に合う値を渡してください。</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionConflictReason" xml:space="preserve">
+    <value>第 {0} 引数 ({1}) と第 {2} 引数 ({3}) で {4} の型が一致しません。</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionFixGeneral" xml:space="preserve">
+    <value>実引数の型を揃えるか、{0}&lt;{1}&gt;(...) のように型引数を書いてください。</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionFixFloatLiteral" xml:space="preserve">
+    <value>{0} のように f の付かない小数は、float とは別の型として推論されます。{0}f と書くか、{1}&lt;{2}&gt;(...) のように型引数を書いてください。</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionFixIntLiteral" xml:space="preserve">
+    <value>{0} のように接尾辞の付かない整数は、int とは別の型として推論されます。{1}&lt;{2}&gt;(...) のように型引数を書いてください。</value>
+  </data>
+  <data name="Hlsl_Call_TemplateDeductionConflict" xml:space="preserve">
+    <value>template の関数 '{0}' の型引数 {1} を推論できません。{2}{3}</value>
+  </data>
+  <data name="Hlsl_Call_PassingValue" xml:space="preserve">
+    <value>{0} を渡しています</value>
+  </data>
+  <data name="Hlsl_Call_PassingNonArray" xml:space="preserve">
+    <value>配列ではない値を渡しています</value>
+  </data>
+  <data name="Hlsl_Call_PassingUnsizedArray" xml:space="preserve">
+    <value>大きさの決まっていない配列を渡しています</value>
+  </data>
+  <data name="Hlsl_Call_ArrayOfType" xml:space="preserve">
+    <value>{0} の配列</value>
+  </data>
+
+  <!-- CompileTargetAnalyzer -->
+  <data name="Hlsl_Target_Dx9Intrinsic" xml:space="preserve">
+    <value>DX9 の組み込み関数 {0}</value>
+  </data>
+  <data name="Hlsl_Target_EntryUniformParam" xml:space="preserve">
+    <value>エントリ関数 {0} の uniform 引数 {1}</value>
+  </data>
+  <data name="Hlsl_Target_GlobalInterfaceVar" xml:space="preserve">
+    <value>interface 型 {0} のグローバル変数</value>
+  </data>
+  <data name="Hlsl_Target_Dx9Type" xml:space="preserve">
+    <value>DX9 の型 {0}</value>
+  </data>
+  <data name="Hlsl_Target_Type" xml:space="preserve">
+    <value>型 {0}</value>
+  </data>
+
+  <!-- DeclarationSyntaxAnalyzer -->
+  <data name="Hlsl_Decl_Slang2026VectorCtorRemoved" xml:space="preserve">
+    <value>{0} の作成で、ベクトルを含んで成分が不足している形 (成分は {1} 個で、{2} 個が必要です) は、言語のバージョン 2026 で取り除かれています。不足している成分を書いてください。</value>
+  </data>
+  <data name="Hlsl_Decl_Literal" xml:space="preserve">
+    <value>リテラル</value>
+  </data>
+  <data name="Hlsl_Decl_CtorArgTypesInVariant" xml:space="preserve">
+    <value>構成：{0} のとき、引数の型は {1} です。</value>
+  </data>
+
+  <!-- EntryPointAnalyzer -->
+  <data name="Hlsl_Entry_UnnamedConstantBuffer" xml:space="preserve">
+    <value>(名前なし)</value>
+  </data>
+  <data name="Hlsl_Entry_WhenMissingSuffix" xml:space="preserve">
+    <value> ({0} のとき)</value>
+  </data>
+
+  <!-- FunctionDefinitionAnalyzer -->
+  <data name="Hlsl_FuncDef_AnyVariant" xml:space="preserve">
+    <value>どの構成でも</value>
+  </data>
+  <data name="Hlsl_FuncDef_InVariant" xml:space="preserve">
+    <value> 構成：{0} で</value>
+  </data>
+
+  <!-- IncludePathAnalyzer -->
+  <data name="Hlsl_Include_OutsideBoundary" xml:space="preserve">
+    <value>読み込んでよい範囲の外にあるため読み込みません。読み込む場合は --include-path (設定ファイルは include-paths) に加えてください。</value>
+  </data>
+  <data name="Hlsl_Include_FixUnrealVirtualPath" xml:space="preserve">
+    <value>Unreal の仮想パスを参照しています。設定ファイルの unreal: に、エンジンの場所 (engine) とプロジェクト・プラグインのフォルダー (project / virtual-paths) を書いてください。</value>
+  </data>
+  <data name="Hlsl_Include_FixUnityProject" xml:space="preserve">
+    <value>Unity プロジェクトとして解析する場合は --unity-project でプロジェクトのルートを指定してください (指定済みの場合は、Unity でプロジェクトを 1 度開いて Library/PackageCache を作ってください)。</value>
+  </data>
+  <data name="Hlsl_Include_FixUnityEditorHeader" xml:space="preserve">
+    <value>{0} は Unity Editor 同梱のヘッダです。Unity Editor が見つかりません。--unity-editor で場所を指定してください。</value>
+  </data>
+  <data name="Hlsl_Include_FixGeneral" xml:space="preserve">
+    <value>ヘッダの場所を --include-path (設定ファイルは include-paths) に加えてください。</value>
+  </data>
+
+  <!-- MemberAccessAnalyzer -->
+  <data name="Hlsl_Member_ComponentSetPosition" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="Hlsl_Member_ComponentSetColor" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="Hlsl_Member_ComponentSetTexcoord" xml:space="preserve">
+    <value>テクスチャ座標</value>
+  </data>
+  <data name="Hlsl_Member_MatrixFormHint" xml:space="preserve">
+    <value>行列の成分は _m00 形式か _11 形式で書きます。混ぜて書くことはできません。</value>
+  </data>
+  <data name="Hlsl_Member_EnumeratorName" xml:space="preserve">
+    <value>列挙子 '{0}' </value>
+  </data>
+  <data name="Hlsl_Member_KindEnumerator" xml:space="preserve">
+    <value>列挙子</value>
+  </data>
+  <data name="Hlsl_Member_TargetArray" xml:space="preserve">
+    <value>配列</value>
+  </data>
+  <data name="Hlsl_Member_MemberLength" xml:space="preserve">
+    <value>メンバー 'length' </value>
+  </data>
+  <data name="Hlsl_Member_CallLengthWithParens" xml:space="preserve">
+    <value>length() と括弧を付けて呼んでください。</value>
+  </data>
+  <data name="Hlsl_Member_MemberName" xml:space="preserve">
+    <value>メンバー '{0}' </value>
+  </data>
+  <data name="Hlsl_Member_ArrayHasNoMembers" xml:space="preserve">
+    <value>配列には成分もメンバーもありません。要素を [ ] で参照してから選んでください。</value>
+  </data>
+  <data name="Hlsl_Member_OpaqueHasNoMembers" xml:space="preserve">
+    <value>サンプラーとイメージには、メンバーも成分もありません。</value>
+  </data>
+  <data name="Hlsl_Member_TargetStruct" xml:space="preserve">
+    <value>構造体 '{0}'</value>
+  </data>
+  <data name="Hlsl_Member_KindMember" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="Hlsl_Member_MissingAnyVariant" xml:space="preserve">
+    <value>どの構成でも</value>
+  </data>
+  <data name="Hlsl_Member_MissingInVariant" xml:space="preserve">
+    <value>構成：{0} のとき</value>
+  </data>
+  <data name="Hlsl_Member_MethodName" xml:space="preserve">
+    <value>メソッド '{0}()' </value>
+  </data>
+  <data name="Hlsl_Member_GlslOnlyLengthMethod" xml:space="preserve">
+    <value>GLSL の変数のメソッドは length() だけです。</value>
+  </data>
+  <data name="Hlsl_Member_TargetArrayVectorMatrix" xml:space="preserve">
+    <value>配列・ベクトル・行列</value>
+  </data>
+  <data name="Hlsl_Member_LengthWithArgs" xml:space="preserve">
+    <value>実引数を取る 'length(…)' </value>
+  </data>
+  <data name="Hlsl_Member_LengthTakesNoArgs" xml:space="preserve">
+    <value>length() には実引数を書けません。</value>
+  </data>
+  <data name="Hlsl_Member_MethodLength" xml:space="preserve">
+    <value>メソッド 'length()' </value>
+  </data>
+  <data name="Hlsl_Member_LengthOnlyForAggregate" xml:space="preserve">
+    <value>length() は配列・ベクトル・行列にだけ使用できます。</value>
+  </data>
+  <data name="Hlsl_Member_SwizzleAssumptionNote" xml:space="preserve">
+    <value>構成：{0} のとき、この式は {1} です。</value>
+  </data>
+  <data name="Hlsl_Member_ComponentName" xml:space="preserve">
+    <value>成分 {0} </value>
+  </data>
+  <data name="Hlsl_Member_MaxSwizzleLength" xml:space="preserve">
+    <value>一度に取り出せるのは {0} 成分までです。</value>
+  </data>
+  <data name="Hlsl_Member_MatrixDimensions" xml:space="preserve">
+    <value>この行列は {0} 行 {1} 列です。</value>
+  </data>
+  <data name="Hlsl_Member_ComponentSetJoinSeparator" xml:space="preserve">
+    <value> と </value>
+  </data>
+  <data name="Hlsl_Member_CannotMixComponentSets" xml:space="preserve">
+    <value>{0} は混ぜられません。</value>
+  </data>
+  <data name="Hlsl_Member_AvailableComponents" xml:space="preserve">
+    <value>使用できる成分は {0} です。</value>
+  </data>
+  <data name="Hlsl_Member_AvailableCandidates" xml:space="preserve">
+    <value>存在する{0}は {1} です。</value>
+  </data>
+
+  <!-- MeshShaderSignatureAnalyzer -->
+  <data name="Hlsl_Mesh_MissingOutputTopology" xml:space="preserve">
+    <value>メッシュシェーダー '{0}' に [outputtopology("triangle")] などの属性がありません</value>
+  </data>
+  <data name="Hlsl_Mesh_OutputMustBeArray" xml:space="preserve">
+    <value>'{0}' (out {1}) は配列にしてください ({0}[3] など)</value>
+  </data>
+  <data name="Hlsl_Mesh_OutputMissingArraySize" xml:space="preserve">
+    <value>'{0}' (out {1}) の配列の大きさを書いてください</value>
+  </data>
+  <data name="Hlsl_Mesh_MissingVerticesOrIndices" xml:space="preserve">
+    <value>メッシュシェーダー '{0}' には、頂点の出力 (out vertices / OutputVertices) とインデックスの出力 (out indices / OutputIndices) の両方が必要です</value>
+  </data>
+
+  <!-- RedeclarationAnalyzer -->
+  <data name="Hlsl_Redecl_OtherFileLine" xml:space="preserve">
+    <value>{0} の {1}</value>
+  </data>
+
+  <!-- ReportedLocations -->
+  <data name="Hlsl_ReportedLocations_RequiresCompilation" xml:space="preserve">
+    <value>構成の条件が付く報告は、セマンティックモデルを渡して作ったときだけ集められる。</value>
+  </data>
+
+  <!-- StageRestrictedFeatureAnalyzer -->
+  <data name="Hlsl_Stage_SlangRequireViolation" xml:space="preserve">
+    <value>{0}のエントリポイント '{1}' から、[require({2})] の関数 '{3}' に届きます ({4}でしか使用できません)。</value>
+  </data>
+  <data name="Hlsl_Stage_DiscardOnlyPixel" xml:space="preserve">
+    <value>{0} はピクセルシェーダーでしか使用できません</value>
+  </data>
+  <data name="Hlsl_Stage_DerivativeNotAllowed" xml:space="preserve">
+    <value>{0} (微分) は{1}では使用できません</value>
+  </data>
+  <data name="Hlsl_Stage_ImplicitLodNotAllowed" xml:space="preserve">
+    <value>{0} (LOD を指定しないサンプリング) は{1}では使用できません</value>
+  </data>
+  <data name="Hlsl_Stage_FixTexLod" xml:space="preserve">
+    <value>LOD を指定する {0}lod を使用してください。</value>
+  </data>
+  <data name="Hlsl_Stage_FixSampleCmpLevelZero" xml:space="preserve">
+    <value>SampleCmpLevelZero を使用してください。</value>
+  </data>
+  <data name="Hlsl_Stage_FixSampleLevel" xml:space="preserve">
+    <value>LOD を指定する SampleLevel を使用してください。</value>
+  </data>
+  <data name="Hlsl_Stage_HlslMessage" xml:space="preserve">
+    <value>{0}。{1}のエントリポイント '{2}' から届きます ({3} がコンパイルの誤りにします)。</value>
+  </data>
+  <data name="Hlsl_Stage_HlslMessageWithFix" xml:space="preserve">
+    <value>{0}。{1}のエントリポイント '{2}' から届きます ({3} がコンパイルの誤りにします)。{4}</value>
+  </data>
+  <data name="Hlsl_Stage_SlangLineHere" xml:space="preserve">
+    <value>{0} 行目</value>
+  </data>
+  <data name="Hlsl_Stage_SlangLineInFunction" xml:space="preserve">
+    <value>'{0}' の {1} 行目</value>
+  </data>
+  <data name="Hlsl_Stage_SlangDiscardMessage" xml:space="preserve">
+    <value>{0}のエントリポイント '{1}' から、フラグメントシェーダーでしか使用できない {2} ({3}) に届きます。</value>
+  </data>
+  <data name="Hlsl_Stage_SlangDerivativeMessage" xml:space="preserve">
+    <value>{0}のエントリポイント '{1}' から、{0}では使用できない微分の {2} ({3}) に届きます。</value>
+  </data>
+
+  <!-- StructOperatorAnalyzer -->
+  <data name="Hlsl_StructOp_CannotOverload" xml:space="preserve">
+    <value>operator{0} は多重定義できません。</value>
+  </data>
+  <data name="Hlsl_StructOp_MemberOnly" xml:space="preserve">
+    <value>operator{0} は構造体の中でだけ定義できます。構造体の外の演算子は使用できません。</value>
+  </data>
+  <data name="Hlsl_StructOp_NotAvailable" xml:space="preserve">
+    <value>構造体 '{0}' の値に演算子 '{1}' は使用できません。{2}</value>
+  </data>
+  <data name="Hlsl_StructOp_LeftOperandMustBeStruct" xml:space="preserve">
+    <value>構造体 '{0}' の値に演算子 '{1}' は使用できません。構造体の中で定義した演算子は、左辺が構造体のときだけ使用されます ({0} を左に書いてください)。</value>
+  </data>
+  <data name="Hlsl_StructOp_ConditionalNotAllowed" xml:space="preserve">
+    <value>条件演算子 (?:) で構造体 '{0}' の値は選べません。数値型の値しか選べないので、if 文で書いてください。</value>
+  </data>
+  <data name="Hlsl_StructOp_GlslAllowed" xml:space="preserve">
+    <value>GLSL の構造体に使用できる演算子は =、==、!=、?: とメンバーの選択 (.) だけです。</value>
+  </data>
+  <data name="Hlsl_StructOp_NotAvailableInTargets" xml:space="preserve">
+    <value>構造体 '{0}' の値に演算子 '{1}' は {2} では使用できません。{3}</value>
+  </data>
+  <data name="Hlsl_StructOp_FxcIncrementIgnored" xml:space="preserve">
+    <value>構造体 '{0}' の値への '{1}' は、FXC ではエラーになりませんが無視されます。</value>
+  </data>
+  <data name="Hlsl_StructOp_HintNotOverloadable" xml:space="preserve">
+    <value>'{0}' はオーバーロードできないので、メンバーごとに計算してください。</value>
+  </data>
+  <data name="Hlsl_StructOp_HintOverloadInHlsl2021" xml:space="preserve">
+    <value>HLSL 2021 以降の場合は演算子オーバーロードを行ってください。</value>
+  </data>
+
+  <!-- SymbolNameDeclarationAnalyzer -->
+  <data name="Hlsl_SymbolName_ReplacedByOne" xml:space="preserve">
+    <value>シンボル '{0}' は、有効な構成では 1 に置き換わるため、宣言の名前に使用できません (構成：{1} のとき)。</value>
+  </data>
+
+  <!-- SystemValueSemanticAnalyzer -->
+  <data name="Hlsl_SysVal_InvalidType" xml:space="preserve">
+    <value>'{0}' は {1} の値に付けられません</value>
+  </data>
+  <data name="Hlsl_SysVal_InvalidTypeWithAllowed" xml:space="preserve">
+    <value>'{0}' は {1} の値に付けられません。受け取れる型は {2} です</value>
+  </data>
+  <data name="Hlsl_SysVal_DuplicateDepth" xml:space="preserve">
+    <value>ピクセルシェーダーの深度の出力は 1 つだけです。'{0}' が、先の '{1}' と重なっています</value>
+  </data>
+  <data name="Hlsl_SysVal_RequiresSm6" xml:space="preserve">
+    <value>'{0}' はこのコンパイラでは使用できません。シェーダーモデル 6 以降のセマンティクスです</value>
+  </data>
+  <data name="Hlsl_SysVal_NotAllowedInStage" xml:space="preserve">
+    <value>'{0}' は{1}の{2}には使用できません</value>
+  </data>
+  <data name="Hlsl_SysVal_PerPrimitiveHint" xml:space="preserve">
+    <value>{0}。プリミティブごとの値なので、out primitives の構造体に置いてください</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_In" xml:space="preserve">
+    <value>入力</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_Out" xml:space="preserve">
+    <value>出力</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_InArray" xml:space="preserve">
+    <value>頂点の入力</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutStream" xml:space="preserve">
+    <value>ストリームへの出力</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_InPatch" xml:space="preserve">
+    <value>制御点の入力</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutControlPoint" xml:space="preserve">
+    <value>制御点の出力</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutPatchConstant" xml:space="preserve">
+    <value>パッチ定数の出力</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_InPatchConstant" xml:space="preserve">
+    <value>パッチ定数の入力</value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutVertices" xml:space="preserve">
+    <value>頂点の出力 (out vertices) </value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutPrimitives" xml:space="preserve">
+    <value>プリミティブの出力 (out primitives) </value>
+  </data>
+  <data name="Hlsl_SysVal_Shape_OutIndices" xml:space="preserve">
+    <value>インデックスの出力 (out indices) </value>
+  </data>
+
+  <!-- UndeclaredIdentifierAnalyzer -->
+  <data name="Hlsl_Undecl_NotTypeInVersion" xml:space="preserve">
+    <value>このバージョンと拡張では型として</value>
+  </data>
+  <data name="Hlsl_Undecl_Anywhere" xml:space="preserve">
+    <value>どこにも</value>
+  </data>
+  <data name="Hlsl_Undecl_BeforeHere" xml:space="preserve">
+    <value>この位置より前に</value>
+  </data>
+  <data name="Hlsl_Undecl_InVariant" xml:space="preserve">
+    <value> 構成：{0} のとき</value>
+  </data>
+
+  <!-- UserTypeConversionAnalyzer -->
+  <data name="Hlsl_UserConv_ReturnOfFunction" xml:space="preserve">
+    <value>関数 '{0}' の戻り値</value>
+  </data>
+  <data name="Hlsl_UserConv_FunctionArgument" xml:space="preserve">
+    <value>関数 '{0}' の第 {1} 引数</value>
+  </data>
+  <data name="Hlsl_UserConv_CannotPass" xml:space="preserve">
+    <value>{0} に {1} は指定できません</value>
+  </data>
+  <data name="Hlsl_UserConv_CannotReturn" xml:space="preserve">
+    <value>{0} に {1} は返せません</value>
+  </data>
+  <data name="Hlsl_UserConv_CannotAssign" xml:space="preserve">
+    <value>{0} に {1} は代入できません</value>
+  </data>
+  <data name="Hlsl_UserConv_ValueOfType" xml:space="preserve">
+    <value>{0} の値</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumTargetRequired" xml:space="preserve">
+    <value>{0}。型変換 (({1}) x) を書いてください。</value>
+  </data>
+  <data name="Hlsl_UserConv_SlangEnumImplicitBase" xml:space="preserve">
+    <value>{0}。Slang の enum の値は、基になる型 ({1}) にだけ暗黙に変換されます。型変換 ({2}(x)) を書いてください。</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumClassNoImplicit" xml:space="preserve">
+    <value>{0}。enum class の値は数へ暗黙に変換されません。型変換 (({1}) x) を書いてください。</value>
+  </data>
+  <data name="Hlsl_UserConv_StructMismatch" xml:space="preserve">
+    <value>構造体へは同じ構造体か、そこから派生した構造体の値しか入りません。型変換 (({0}) x) を書いてください。</value>
+  </data>
+  <data name="Hlsl_UserConv_NumericToStruct" xml:space="preserve">
+    <value>数は構造体へ暗黙に変換されません。型変換 (({0}) x) を書くか、メンバーごとに入れてください。</value>
+  </data>
+  <data name="Hlsl_UserConv_StructToNumeric" xml:space="preserve">
+    <value>構造体は数へ暗黙に変換されません。メンバーを取り出してください。</value>
+  </data>
+  <data name="Hlsl_UserConv_BufferElementMismatch" xml:space="preserve">
+    <value>要素の構造体が違うバッファーは別の型で、暗黙には変換されません。要素を {0} にした変数を渡してください。</value>
+  </data>
+  <data name="Hlsl_UserConv_NoOverloadAccepts" xml:space="preserve">
+    <value>どの多重定義もこの位置で {0} を受け取りません ({1})</value>
+  </data>
+  <data name="Hlsl_UserConv_NoGenericOverloadAccepts" xml:space="preserve">
+    <value>どの多重定義も、この呼び出しの実引数を受け取りません (ジェネリックの多重定義は、型の仮引数の制約を満たしません)</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumOpNotAllowed" xml:space="preserve">
+    <value>{0} の値に '{1}' は使用できません。</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumClassCompareMismatch" xml:space="preserve">
+    <value>{0} の値と {1} の値は比較できません。同じ enum の値どうしでだけ比較できます。</value>
+  </data>
+  <data name="Hlsl_UserConv_EnumClassOpNotAllowed" xml:space="preserve">
+    <value>{0} の値に '{1}' は使用できません。数として使用する場合は型変換 ((int) x) を書いてください。</value>
+  </data>
+  <data name="Hlsl_UserConv_ReturningValueOfType" xml:space="preserve">
+    <value>{0} の値を返しています</value>
+  </data>
+
+  <!-- ValueConversionAnalyzer -->
+  <data name="Hlsl_ValConv_NoReturningStatement" xml:space="preserve">
+    <value>値を返す return がありません</value>
+  </data>
+  <data name="Hlsl_ValConv_InitElementOf" xml:space="preserve">
+    <value>{0} の要素</value>
+  </data>
+  <data name="Hlsl_ValConv_InitColumnOf" xml:space="preserve">
+    <value>{0} の列</value>
+  </data>
+  <data name="Hlsl_ValConv_InitColumnComponentOf" xml:space="preserve">
+    <value>{0} の列の成分</value>
+  </data>
+  <data name="Hlsl_ValConv_InitComponentOf" xml:space="preserve">
+    <value>{0} の成分</value>
+  </data>
+  <data name="Hlsl_ValConv_InitMemberOf" xml:space="preserve">
+    <value>{0} のメンバー</value>
+  </data>
+  <data name="Hlsl_ValConv_InitNamedMemberOf" xml:space="preserve">
+    <value>{0} のメンバー '{1}'</value>
+  </data>
+  <data name="Hlsl_ValConv_AssignTargetInVariant" xml:space="preserve">
+    <value>構成：{0} のとき、代入先は {1} です。</value>
+  </data>
+  <data name="Hlsl_ValConv_AssignTarget" xml:space="preserve">
+    <value>代入先の {0}</value>
+  </data>
+  <data name="Hlsl_ValConv_AnyVariant" xml:space="preserve">
+    <value>どの構成でも</value>
+  </data>
+  <data name="Hlsl_ValConv_InVariant" xml:space="preserve">
+    <value>構成：{0} のとき</value>
+  </data>
+  <data name="Hlsl_ValConv_ThisValue" xml:space="preserve">
+    <value>この値</value>
+  </data>
+  <data name="Hlsl_ValConv_ExprTypeInVariant" xml:space="preserve">
+    <value>構成：{0} のとき、この式は {1} です。</value>
+  </data>
+  <data name="Hlsl_ValConv_ReturningNoValue" xml:space="preserve">
+    <value>値を返していません</value>
+  </data>
+  <data name="Hlsl_ValConv_ReturningAValue" xml:space="preserve">
+    <value>値を返しています</value>
+  </data>
+  <data name="Hlsl_ValConv_ReturningType" xml:space="preserve">
+    <value>{0} を返しています</value>
+  </data>
+  <data name="Hlsl_ValConv_ReturnTarget" xml:space="preserve">
+    <value>戻り値の {0}</value>
+  </data>
+
+  <!-- VariableDeclarationPresenceAnalyzer -->
+  <data name="Hlsl_VarDecl_InVariantLeading" xml:space="preserve">
+    <value>構成：{0} のとき、</value>
+  </data>
+  <data name="Hlsl_VarDecl_AnyVariantTrailing" xml:space="preserve">
+    <value>どの構成でも</value>
+  </data>
+
+  <!-- VectorLogicalOperatorAnalyzer -->
+  <data name="Hlsl_VecLogic_BinaryNotAllowed" xml:space="preserve">
+    <value>HLSL 2021 では '{0}' はベクトルには使用できません。成分ごとに計算する場合は {1}() を使用してください。</value>
+  </data>
+  <data name="Hlsl_VecLogic_ConditionalNotAllowed" xml:space="preserve">
+    <value>HLSL 2021 では条件演算子 (?:) の条件はベクトルには使用できません。成分ごとに選ぶ場合は select() を使用してください。</value>
+  </data>
+  <data name="Hlsl_VecLogic_RewriteFixTitle" xml:space="preserve">
+    <value>{0}() に書き換える</value>
+  </data>
+
+  <!-- ErrorConfigurationAnalyzer -->
+  <data name="Sem_ErrorConfig_VariantPrefix" xml:space="preserve">
+    <value>構成：{0} は </value>
+  </data>
+
+  <!-- SkippedCheckAnalyzer (SemanticRuleAnalyzers) -->
+  <data name="Sem_Skipped_PropertyUniformCheck" xml:space="preserve">
+    <value>プロパティと uniform の対応検査</value>
+  </data>
+  <data name="Sem_Skipped_MissingDeclInBrokenFunctions" xml:space="preserve">
+    <value>構文の誤りから、その誤りを含む関数の終わりまでの位置で、宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など)</value>
+  </data>
+  <data name="Sem_Skipped_MissingDeclAfterFirstBreak" xml:space="preserve">
+    <value>{0} の {1} より後ろの位置で、宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など)</value>
+  </data>
+  <data name="Sem_Skipped_MissingDeclGeneral" xml:space="preserve">
+    <value>宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など)</value>
+  </data>
+  <data name="Sem_Skipped_ReasonGlslFragment" xml:space="preserve">
+    <value>ステージを表す拡張子でないファイル (.glsl) は、ほかのファイルに取り込まれる断片として解析するため、取り込む側で宣言した名前を特定できません。取り込む側のファイル (.vert / .frag など) を解析すると、断片の中も検査されます。単体のシェーダーの場合は、ステージの拡張子 (.vert / .frag、.vert.glsl など) にすると検査されます。</value>
+  </data>
+  <data name="Sem_Skipped_MoreCount" xml:space="preserve">
+    <value> ほか {0} 件</value>
+  </data>
+  <data name="Sem_Skipped_ReasonGeneratedIncludes" xml:space="preserve">
+    <value>ビルドのときにエンジンが生成するファイルの中身が不明なため、宣言の一覧が不完全です。生成されるファイル: {0}{1}</value>
+  </data>
+  <data name="Sem_Skipped_ReasonUnresolvedIncludes" xml:space="preserve">
+    <value>include を解決できないため、uniform の一覧が不完全です。解決できなかった include: {0}{1}</value>
+  </data>
+  <data name="Sem_Skipped_ReasonParseErrorBeforeBreak" xml:space="preserve">
+    <value>このファイルの {0} を解析できませんでした。{1} を修正すると、ファイル全体が検査されるようになります。</value>
+  </data>
+  <data name="Sem_Skipped_ReasonParseErrorBrokenFunctions" xml:space="preserve">
+    <value>このファイルの {0} を解析できませんでした。{1} の {2} を修正すると、ファイル全体が検査されるようになります。</value>
+  </data>
+  <data name="Sem_Skipped_ReasonParseErrorGeneral" xml:space="preserve">
+    <value>このファイルの {0} を解析できませんでした。{1} の {2} を修正すると検査されるようになります。</value>
+  </data>
+  <data name="Sem_Skipped_ReasonUnknown" xml:space="preserve">
+    <value>原因を特定できませんでした。</value>
+  </data>
+  <data name="Sem_Skipped_ReasonIncludeParseError" xml:space="preserve">
+    <value>include したファイルの {0} を解析できませんでした。</value>
+  </data>
+  <data name="Sem_Skipped_LanguageGodot" xml:space="preserve">
+    <value>Godot シェーダー言語</value>
+  </data>
+
+  <!-- UnexploredSymbolAnalyzer -->
+  <data name="Sem_Unexplored_SymbolJoinSeparator" xml:space="preserve">
+    <value> と </value>
+  </data>
+  <data name="Sem_Unexplored_Simultaneously" xml:space="preserve">
+    <value>同時に</value>
+  </data>
+</root>

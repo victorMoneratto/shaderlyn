@@ -103,7 +103,9 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                                               && !IsHandle(type.TemplateArguments)
                                               && ContainsResource(structs, element.Text, 0):
                         Report(SlangRuleDescriptors.ResourceInContainer, type.NameToken,
-                            $"{type.NameToken.Text} に資源の型 ({element.Text}{(IsResource(element.Text) ? "" : " が資源を含む")}) は包めません。");
+                            IsResource(element.Text)
+                                ? SR.FormatSlang_Decl_ResourceInContainerDirect(type.NameToken.Text, element.Text)
+                                : SR.FormatSlang_Decl_ResourceInContainerIndirect(type.NameToken.Text, element.Text));
                         break;
 
                     // Texture2D<float4x4>・RWBuffer<Sampler1D>・Texture2D<S> (E38029)。テクスチャと型付きバッファーの要素は ITexelElement (bool でないスカラーとベクトル) に限る。
@@ -112,7 +114,7 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                                               && (arguments.Length == 1 || arguments[1].Kind == ShaderSyntaxKind.CommaToken)
                                               && DescribeNonTexel(compilation, program, structs, texel.Text) is { } what:
                         Report(SlangRuleDescriptors.InvalidTexelType, texel,
-                            $"{type.NameToken.Text} の要素にできるのは、bool でないスカラーとベクトルだけです ({texel.Text} は{what})。");
+                            SR.FormatSlang_Decl_InvalidTexelType(type.NameToken.Text, texel.Text, what));
                         break;
 
                     // 同じ属性を 2 度 ([numthreads] など)。
@@ -126,7 +128,7 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                             && function.OperatorTokens is not [{ Kind: ShaderSyntaxKind.OpenParenToken }, { Kind: ShaderSyntaxKind.CloseParenToken }])
                         {
                             Report(SlangRuleDescriptors.DeclarationNotAllowed, function.NameToken,
-                                $"演算子 operator{string.Concat(function.OperatorTokens.Select(t => t.Text))} は、型 ({owner.Name}) の中に書けません。関数の外に、仮引数を 2 つ (単項の場合は 1 つ) にして書いてください。");
+                                SR.FormatSlang_Decl_OperatorInType(string.Concat(function.OperatorTokens.Select(t => t.Text)), owner.Name));
                         }
 
                         break;
@@ -248,7 +250,7 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                         && FindNonConstant(binder, userFunctions, program.Tree.PreprocessResult.Tokens, initializer) is { } what)
                     {
                         Report(SlangRuleDescriptors.StaticConstNotConstant, declarator.NameToken,
-                            $"static const の '{declarator.Name}' の初期値には定数式が必要ですが、{what}を使用しています。");
+                            SR.FormatSlang_Decl_StaticConstNotConstant(declarator.Name, what));
                     }
 
                     if (global)
@@ -263,18 +265,18 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                     {
                         // slangc と同じく class の宣言の位置で伝える。
                         Report(SlangRuleDescriptors.DeclarationNotAllowed, classType.NameToken,
-                            $"class の型 ({classType.Name}) の値は、シェーダーの仮引数 (関数の外の static でない変数 '{declarator.Name}') にできません。struct にしてください。");
+                            SR.FormatSlang_Decl_ClassShaderParam(classType.Name, declarator.Name));
                     }
 
                     if (declarator.IsArray && (global || field || local) && NonAddressable(structs, declaration.Type, declarator, 0) is { } reason)
                     {
-                        Report(SlangRuleDescriptors.ArrayOfNonAddressable, declarator.NameToken, $"'{declarator.Name}' は配列にできません ({reason})。");
+                        Report(SlangRuleDescriptors.ArrayOfNonAddressable, declarator.NameToken, SR.FormatSlang_Decl_ArrayOfNonAddressable(declarator.Name, reason));
                     }
                 }
 
                 if (local && !isStatic && modifiers.FirstOrDefault(t => t.Text == "groupshared") is { } groupshared)
                 {
-                    Report(SlangRuleDescriptors.ModifierNotAllowed, groupshared, "局所変数に groupshared は書けません。関数の外に宣言してください。");
+                    Report(SlangRuleDescriptors.ModifierNotAllowed, groupshared, SR.Slang_Decl_LocalGroupshared);
                 }
 
                 // 参照の型 (Ref<T>・RefParam<T>・BorrowInParam<T>・OutParam<T>・BorrowInOutParam<T>) は、構造体のフィールドにできない (E30030)。
@@ -283,12 +285,12 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                     && !structs.ContainsKey(declaration.Type.NameToken.Text))
                 {
                     Report(SlangRuleDescriptors.ReferenceField, declaration.Type.NameToken,
-                        $"参照の型 {declaration.Type.NameToken.Text}<…> は、構造体のフィールドにできません。値を持たせる場合は、型引数の型をそのまま書いてください。");
+                        SR.FormatSlang_Decl_ReferenceField(declaration.Type.NameToken.Text));
                 }
 
                 if (field && modifiers.FirstOrDefault(t => t.Text is "__ref" or "__constref") is { } reference)
                 {
-                    Report(SlangRuleDescriptors.ModifierNotAllowed, reference, $"構造体のフィールドに {reference.Text} は書けません。");
+                    Report(SlangRuleDescriptors.ModifierNotAllowed, reference, SR.FormatSlang_Decl_RefModifierOnField(reference.Text));
                 }
             }
         }
@@ -384,7 +386,7 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                 {
                     // 「'x' は lib.slang の 3 行目にも宣言されています。」
                     context.ReportDiagnostic(Diagnostic.Create(HlslRuleDescriptors.Redeclaration, useLocation, use.Name,
-                        $"{Path.GetFileName(declared.FilePath)} の {(declared.LineSpan.Start.Line + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)}"));
+                        SR.FormatSlang_Decl_RedeclarationFileLine(Path.GetFileName(declared.FilePath), (declared.LineSpan.Start.Line + 1).ToString(System.Globalization.CultureInfo.InvariantCulture))));
                 }
             }
         }
@@ -462,12 +464,12 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
             if (stage == "intersection" && writes)
             {
                 report(SlangRuleDescriptors.ModifierNotAllowed, parameter.NameToken,
-                    $"intersection のエントリポイントの仮引数 '{parameter.Name}' は out・inout にできません。交差の属性は ReportHit で渡してください。");
+                    SR.FormatSlang_Decl_IntersectionOutInoutParam(parameter.Name));
             }
             else if (stage is "miss" or "callable" && !modifiers.Contains("inout") && !modifiers.Contains("out"))
             {
                 report(SlangRuleDescriptors.ModifierNotAllowed, parameter.NameToken,
-                    $"{stage} のエントリポイントの仮引数 '{parameter.Name}' は inout にしてください (in の仮引数は受け取れません)。");
+                    SR.FormatSlang_Decl_RayTracingPayloadInout(stage, parameter.Name));
             }
         }
     }
@@ -551,17 +553,17 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
 
         if (compilation.TypeSystem.TryDescribeNumeric(name, out Semantics.Symbols.ShaderNumericShape shape))
         {
-            return shape.Kind == Semantics.Symbols.ShaderNumericKind.Matrix ? "行列"
-                : shape.BaseName == "bool" ? "真偽値"
+            return shape.Kind == Semantics.Symbols.ShaderNumericKind.Matrix ? SR.Slang_Decl_TexelKindMatrix
+                : shape.BaseName == "bool" ? SR.Slang_Decl_TexelKindBool
                 : null;
         }
 
         if (IsResource(name))
         {
-            return "資源の型";
+            return SR.Slang_Decl_TexelKindResource;
         }
 
-        return structs.TryGetValue(name, out StructDeclarationSyntax? structure) && structure.Keyword.Text is "struct" or "class" ? "構造体" : null;
+        return structs.TryGetValue(name, out StructDeclarationSyntax? structure) && structure.Keyword.Text is "struct" or "class" ? SR.Slang_Decl_TexelKindStruct : null;
     }
 
     /// <summary>資源の型 (テクスチャ・サンプラー・バッファー・ParameterBlock・ConstantBuffer)。</summary>
@@ -593,7 +595,7 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
         {
             if (SingletonAttributes.Contains(attribute.NameToken.Text) && !seen.Add(attribute.NameToken.Text))
             {
-                report(SlangRuleDescriptors.ModifierNotAllowed, attribute.NameToken, $"[{attribute.NameToken.Text}] は 1 つしか書けません。");
+                report(SlangRuleDescriptors.ModifierNotAllowed, attribute.NameToken, SR.FormatSlang_Decl_DuplicateSingletonAttr(attribute.NameToken.Text));
             }
         }
 
@@ -601,7 +603,7 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
 
         if (visibility.Length > 1)
         {
-            report(SlangRuleDescriptors.ModifierNotAllowed, visibility[1], $"可視性は 1 つしか書けません ({string.Join("・", visibility.Select(v => v.Text))})。");
+            report(SlangRuleDescriptors.ModifierNotAllowed, visibility[1], SR.FormatSlang_Decl_DuplicateVisibility(string.Join(SR.Slang_ListSeparator, visibility.Select(v => v.Text))));
         }
     }
 
@@ -624,17 +626,17 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
 
         if (!isStatic && !declaration.Type.IsPointer && modifiers.FirstOrDefault(t => t.Text == "constexpr") is { } constexpr)
         {
-            report(SlangRuleDescriptors.ModifierNotAllowed, constexpr, $"関数の外の constexpr の '{declarator.Name}' には static が必要です (static constexpr と書きます)。",
-                TokenFixes.InsertBefore(constexpr, "static ", "static を付ける"));
+            report(SlangRuleDescriptors.ModifierNotAllowed, constexpr, SR.FormatSlang_Decl_GlobalConstexprNeedsStatic(declarator.Name),
+                TokenFixes.InsertBefore(constexpr, "static ", SR.Slang_Decl_FixAddStatic));
         }
         else if (!isStatic && declarator.Initializer is not null && modifiers.FirstOrDefault(t => t.Text == "const") is { } constant)
         {
-            report(SlangRuleDescriptors.ModifierNotAllowed, constant, $"関数の外の const の '{declarator.Name}' には static が必要です (static const と書きます)。static が存在しない const は uniform になり、初期値を持てません。",
-                TokenFixes.InsertBefore(constant, "static ", "static を付ける"));
+            report(SlangRuleDescriptors.ModifierNotAllowed, constant, SR.FormatSlang_Decl_GlobalConstNeedsStatic(declarator.Name),
+                TokenFixes.InsertBefore(constant, "static ", SR.Slang_Decl_FixAddStatic));
         }
         else if (declarator.Initializer is not null && modifiers.FirstOrDefault(t => t.Text == "uniform") is { } uniform)
         {
-            report(SlangRuleDescriptors.ModifierNotAllowed, uniform, $"uniform の '{declarator.Name}' に初期値は書けません。値はアプリケーションから入ります。", null);
+            report(SlangRuleDescriptors.ModifierNotAllowed, uniform, SR.FormatSlang_Decl_UniformWithInitializer(declarator.Name), null);
         }
     }
 
@@ -648,10 +650,10 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                 // 型の static のメソッド (float.getPi()) は定数を返す。値のメソッド (h.get()) は定数でない。
                 case InvocationExpressionSyntax { Target: MemberAccessExpressionSyntax member }
                     when !(member.Target is IdentifierExpressionSyntax receiver && binder.TypeSystem.IsBuiltInTypeName(receiver.Name)):
-                    return $"メソッド '{member.Name}' の呼び出し";
+                    return SR.FormatSlang_Decl_NonConstMethodCall(member.Name);
 
                 case InvocationExpressionSyntax { TargetName: { } name } when userFunctions.Contains(name):
-                    return $"関数 '{name}' の呼び出し";
+                    return SR.FormatSlang_Decl_NonConstFunctionCall(name);
 
                 case IdentifierExpressionSyntax identifier
                     when !(identifier.Parent is InvocationExpressionSyntax call && ReferenceEquals(call.Target, identifier))
@@ -660,7 +662,7 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                              || (variable.Parent is CompilationUnitSyntax or NamespaceDeclarationSyntax
                                  && !(variable.ModifierTokens.Any(t => t.Text == "static") && variable.ModifierTokens.Any(t => t.Text is "const" or "constexpr"))
                                  && !IsSpecializationConstant(tokens, variable))):
-                    return $"定数でない '{identifier.Name}' の値";
+                    return SR.FormatSlang_Decl_NonConstVariable(identifier.Name);
             }
         }
 
@@ -690,7 +692,7 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
                 && char.ToLowerInvariant(slot.Text[0]) is var given && given != kind
                 && given is 't' or 'u' or 's' or 'b')
             {
-                report(SlangRuleDescriptors.RegisterMismatch, slot, $"{type} のレジスタは {kind} ですが、{slot.Text} を書いています。");
+                report(SlangRuleDescriptors.RegisterMismatch, slot, SR.FormatSlang_Decl_RegisterKindMismatch(type, kind, slot.Text));
             }
         }
     }
@@ -705,13 +707,13 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
 
         if (type.NameToken.Text == "ParameterBlock")
         {
-            return "ParameterBlock はアドレスを持たない";
+            return SR.Slang_Decl_NonAddrParameterBlock;
         }
 
         // int a[3][] (大きさを決めない配列の配列)。最初の [] の後ろに、大きさを決めない [] がある。
         if (declarator is not null && UnboundedInnerRank(declarator.ArrayRankTokens))
         {
-            return "大きさを決めない配列の配列になる";
+            return SR.Slang_Decl_NonAddrUnsizedOfUnsized;
         }
 
         if (!structs.TryGetValue(type.Name, out StructDeclarationSyntax? structure))
@@ -725,12 +727,12 @@ internal sealed class SlangDeclarationAnalyzer : SemanticRuleAnalyzer
             {
                 if (member.Type.NameToken.Text == "ParameterBlock" || IsUnbounded(field.ArrayRankTokens))
                 {
-                    return $"構造体 {structure.Name} が ParameterBlock か大きさを決めない配列を含む";
+                    return SR.FormatSlang_Decl_NonAddrStructContainsPBOrUnsized(structure.Name);
                 }
 
                 if (NonAddressable(structs, member.Type, null, depth + 1) is not null)
                 {
-                    return $"構造体 {structure.Name} が配列にできない型を含む";
+                    return SR.FormatSlang_Decl_NonAddrStructContainsNonArrayable(structure.Name);
                 }
             }
         }

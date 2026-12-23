@@ -1,0 +1,945 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GlslB_LayoutUnknownNoValue" xml:space="preserve">
+    <value>'{0}' は layout の名前にありません ({1}で値を取らない名前として)。綴りを確認するか、値を取る名前の場合は '{0} = 値' と書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutThisStage" xml:space="preserve">
+    <value>このステージ</value>
+  </data>
+  <data name="GlslB_FeatureScalarBlockLayout" xml:space="preserve">
+    <value>scalar のブロックのレイアウト</value>
+  </data>
+  <data name="GlslB_FeatureComputeDerivatives" xml:space="preserve">
+    <value>コンピュートシェーダーの微分</value>
+  </data>
+  <data name="GlslB_LayoutComputeOnly" xml:space="preserve">
+    <value>'{0}' はコンピュートシェーダーにだけ書けます。</value>
+  </data>
+  <data name="GlslB_FeatureImageFormat" xml:space="preserve">
+    <value>イメージの形式 '{0}'</value>
+  </data>
+  <data name="GlslB_FeatureImageLoadStore" xml:space="preserve">
+    <value>イメージの読み書き</value>
+  </data>
+  <data name="GlslB_FeatureGeometryPassthrough" xml:space="preserve">
+    <value>ジオメトリシェーダーの passthrough</value>
+  </data>
+  <data name="GlslB_FeatureDepthLayoutQualifier" xml:space="preserve">
+    <value>深度の layout 修飾子</value>
+  </data>
+  <data name="GlslB_FeatureStencilLayoutQualifier" xml:space="preserve">
+    <value>ステンシルの layout 修飾子</value>
+  </data>
+  <data name="GlslB_FeatureFragmentInterlockLayoutQualifier" xml:space="preserve">
+    <value>フラグメントシェーダーのインターロックの layout 修飾子</value>
+  </data>
+  <data name="GlslB_FeatureBlendEquation" xml:space="preserve">
+    <value>ブレンドの式</value>
+  </data>
+  <data name="GlslB_LayoutUnknownBlendEquation" xml:space="preserve">
+    <value>'{0}' というブレンドの式はありません。</value>
+  </data>
+  <data name="GlslB_LayoutValueUndeclared" xml:space="preserve">
+    <value>'{0}' の値の '{1}' は宣言されていません。</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeInteger" xml:space="preserve">
+    <value>'{0}' の値は整数でなければなりません。</value>
+  </data>
+  <data name="GlslB_FeatureNonLiteralLayoutValue" xml:space="preserve">
+    <value>リテラルでない layout の値</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeConstant" xml:space="preserve">
+    <value>'{0}' の値は定数の式でなければなりません。</value>
+  </data>
+  <data name="GlslB_LayoutValueCannotBeNegative" xml:space="preserve">
+    <value>'{0}' の値は負にできません。</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeIntegerLiteral" xml:space="preserve">
+    <value>'{0}' の値は整数のリテラルでなければなりません。</value>
+  </data>
+  <data name="GlslB_FeatureBlockMemberAlign" xml:space="preserve">
+    <value>ブロックのメンバーの align</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBePowerOfTwo" xml:space="preserve">
+    <value>'{0}' の値は 2 のべき乗でなければなりません。</value>
+  </data>
+  <data name="GlslB_LayoutValueTooLargeMax" xml:space="preserve">
+    <value>'{0}' の値が大きすぎます ({1} まで)。</value>
+  </data>
+  <data name="GlslB_LayoutConstantIdDuplicate" xml:space="preserve">
+    <value>特殊化の定数の id {0} は、もう使用されています。</value>
+  </data>
+  <data name="GlslB_FeatureTransformFeedbackQualifiers" xml:space="preserve">
+    <value>変換フィードバックの修飾子</value>
+  </data>
+  <data name="GlslB_LayoutValueTooLargeLimit" xml:space="preserve">
+    <value>'{0}' の値が大きすぎます ({1} は {2})。</value>
+  </data>
+  <data name="GlslB_LayoutXfbStrideTooLarge" xml:space="preserve">
+    <value>'{0}' の値の 1/4 が大きすぎます (gl_MaxTransformFeedbackInterleavedComponents は {1})。</value>
+  </data>
+  <data name="GlslB_LayoutValueOutOfRangeMax" xml:space="preserve">
+    <value>'{0}' の値が範囲の外です ({1} まで)。</value>
+  </data>
+  <data name="GlslB_FeatureStereoViewRendering" xml:space="preserve">
+    <value>ステレオの描画</value>
+  </data>
+  <data name="GlslB_LayoutUnknownWithValue" xml:space="preserve">
+    <value>'{0}' は{1}の layout で値を取る名前ではありません。</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBePositive" xml:space="preserve">
+    <value>'{0}' の値は 0 より大きくなければなりません。</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeAtLeastOne" xml:space="preserve">
+    <value>'{0}' の値は 1 以上でなければなりません。</value>
+  </data>
+  <data name="GlslB_FeatureOutputStreamSelection" xml:space="preserve">
+    <value>出力のストリームの選択</value>
+  </data>
+  <data name="GlslB_FeatureFragmentOutputIndex" xml:space="preserve">
+    <value>フラグメントシェーダーの出力の index</value>
+  </data>
+  <data name="GlslB_LayoutValueMustBeZeroOrOne" xml:space="preserve">
+    <value>'{0}' の値は 0 か 1 でなければなりません。</value>
+  </data>
+  <data name="GlslB_LayoutComponentNotAllowedOnAggregate" xml:space="preserve">
+    <value>'component' は行列・構造体・ブロックに書けません。</value>
+  </data>
+  <data name="GlslB_LayoutLocationStorageOnly" xml:space="preserve">
+    <value>'location' は uniform / buffer / in / out の宣言にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutAtomicBindingTooLarge" xml:space="preserve">
+    <value>atomic_uint の 'binding' が大きすぎます (gl_MaxAtomicCounterBindings は {0})。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyOutWithValue" xml:space="preserve">
+    <value>'{0}' は out の宣言 (layout({0} = …) out;) にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyIn" xml:space="preserve">
+    <value>'{0}' は in の宣言にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyOut" xml:space="preserve">
+    <value>'{0}' は out の宣言にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutSettingSpacing" xml:space="preserve">
+    <value>頂点の間隔 '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutSettingOrder" xml:space="preserve">
+    <value>頂点の順序 '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutSettingInterlock" xml:space="preserve">
+    <value>インターロックの順序 '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutPrimitiveCullingWithStorage" xml:space="preserve">
+    <value>'primitive_culling' は記憶域の修飾子 (in / out など) と一緒に書けません。</value>
+  </data>
+  <data name="GlslB_LayoutDerivativeGroupConflict" xml:space="preserve">
+    <value>derivative_group_quads* と derivative_group_linear* は一緒に書けません。</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNonDefaultQualifier" xml:space="preserve">
+    <value>型が存在しない宣言には、補助・メモリ・補間・精度の修飾子 ('{0}') を書けません。</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneOffsetAlign" xml:space="preserve">
+    <value>型が存在しない宣言には、offset と align を書けません。ブロックかメンバーに書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneStorageRequired" xml:space="preserve">
+    <value>型が存在しない宣言には、記憶域の修飾子 uniform / buffer / in / out / shared のどれかが必要です。</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNotAllowedTypeOrVar" xml:space="preserve">
+    <value>'{0}' は型が存在しない宣言に書けません。型か変数まで書いた宣言に書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNotAllowedVar" xml:space="preserve">
+    <value>'{0}' は型が存在しない宣言に書けません。変数まで書いた宣言に書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNotAllowedBlock" xml:space="preserve">
+    <value>'{0}' は型が存在しない宣言に書けません。ブロックにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutStandaloneNotAllowedConstScalar" xml:space="preserve">
+    <value>'{0}' は型が存在しない宣言に書けません。スカラーの const の変数にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutSettingConflictValue" xml:space="preserve">
+    <value>'{0}' は前の宣言と違う値です。シェーダーの中で 1 つの値にしてください。</value>
+  </data>
+  <data name="GlslB_LayoutSettingConflictName" xml:space="preserve">
+    <value>{0} は前の宣言 ('{1}') と違います。シェーダーの中で 1 つにしてください。</value>
+  </data>
+  <data name="GlslB_LayoutNotAllowedOnInput" xml:space="preserve">
+    <value>'{0}' は入力 (in) に書けません。</value>
+  </data>
+  <data name="GlslB_LayoutSettingInputPrimitive" xml:space="preserve">
+    <value>入力のプリミティブ '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutNotAllowedOnOutput" xml:space="preserve">
+    <value>'{0}' は出力 (out) に書けません。</value>
+  </data>
+  <data name="GlslB_LayoutSettingOutputPrimitive" xml:space="preserve">
+    <value>出力のプリミティブ '{0}'</value>
+  </data>
+  <data name="GlslB_LayoutOnlyInOrOut" xml:space="preserve">
+    <value>'{0}' は in か out の宣言にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyStandaloneWithValue" xml:space="preserve">
+    <value>'{0}' は、型が存在しない宣言 (layout({0} = …) in; など) にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyStandaloneNoValue" xml:space="preserve">
+    <value>'{0}' は、型が存在しない宣言 (layout({0}) in; など) にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutPrimitiveCullingStandaloneOnly" xml:space="preserve">
+    <value>'primitive_culling' は、型が存在しない宣言 (layout(primitive_culling);) にだけ書けます。</value>
+  </data>
+  <data name="GlslB_FeatureSharedMemoryBlock" xml:space="preserve">
+    <value>shared のブロック</value>
+  </data>
+  <data name="GlslB_LayoutQualifierRequiresAnother" xml:space="preserve">
+    <value>'{0}' を書くには '{1}' も必要です。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyOutput" xml:space="preserve">
+    <value>'{0}' は出力 (out) にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutBindingUniformOrBufferDecl" xml:space="preserve">
+    <value>'binding' は uniform か buffer の宣言にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutXfbOnlyOutput" xml:space="preserve">
+    <value>変換フィードバックの修飾子 (xfb_*) は出力 (out) にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutMatrixPackingUniformOrBuffer" xml:space="preserve">
+    <value>行列の並び (row_major など) とパッキング (std140 など) は、uniform か buffer にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutOffsetAlignUniformOrBuffer" xml:space="preserve">
+    <value>'offset' と 'align' は、uniform か buffer にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyUniform" xml:space="preserve">
+    <value>'{0}' は uniform にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutCannotCombineWith" xml:space="preserve">
+    <value>'{0}' は '{1}' と一緒に書けません。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyBuffer" xml:space="preserve">
+    <value>'{0}' は buffer にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyUniformOrBuffer" xml:space="preserve">
+    <value>'{0}' は uniform か buffer にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutOnlyWith" xml:space="preserve">
+    <value>'{0}' は '{1}' と一緒にだけ書けます。</value>
+  </data>
+  <data name="GlslB_FeatureInputLocation" xml:space="preserve">
+    <value>入力の location</value>
+  </data>
+  <data name="GlslB_FeatureOutputLocation" xml:space="preserve">
+    <value>出力の location</value>
+  </data>
+  <data name="GlslB_FeatureUniformBufferLocation" xml:space="preserve">
+    <value>uniform と buffer の location</value>
+  </data>
+  <data name="GlslB_LayoutOnlyOnTarget" xml:space="preserve">
+    <value>'{0}' は {1} にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutAtomicOffsetOverlap" xml:space="preserve">
+    <value>atomic_uint の offset {0} は、同じ binding のほかのカウンターと重なります。</value>
+  </data>
+  <data name="GlslB_LayoutDescriptorHeapCombinedSampler" xml:space="preserve">
+    <value>descriptor_heap には、組み合わせたサンプラー ({0}) を書けません。</value>
+  </data>
+  <data name="GlslB_LayoutDescriptorHeapMustBeArray" xml:space="preserve">
+    <value>descriptor_heap を書いた変数は、配列でなければなりません。</value>
+  </data>
+  <data name="GlslB_LayoutTileImageNoSet" xml:space="preserve">
+    <value>tileImageEXT の変数には 'set' を書けません。</value>
+  </data>
+  <data name="GlslB_LayoutBindingUniformBufferVarOrBlock" xml:space="preserve">
+    <value>'binding' は uniform と buffer の変数とブロックにしか書けません。</value>
+  </data>
+  <data name="GlslB_LayoutInputAttachmentSubpassOnlyTile" xml:space="preserve">
+    <value>'input_attachment_index' はサブパスの入力 (subpassInput) にしか書けません。</value>
+  </data>
+  <data name="GlslB_LayoutTileImageRequiresLocation" xml:space="preserve">
+    <value>tileImageEXT の変数には 'location' を書かなければなりません。</value>
+  </data>
+  <data name="GlslB_LayoutFragmentOutputLocationTooLarge" xml:space="preserve">
+    <value>'location' の値がフラグメントシェーダーの出力には大きすぎます (gl_MaxDrawBuffers は {0})。</value>
+  </data>
+  <data name="GlslB_LayoutComponentExceedsFour" xml:space="preserve">
+    <value>'component' から型の成分が 4 つを越えます。</value>
+  </data>
+  <data name="GlslB_LayoutDoubleOddComponent" xml:space="preserve">
+    <value>double は奇数番目の成分 (component = 1 か 3) から始められません。</value>
+  </data>
+  <data name="GlslB_FeatureIoBlockLocation" xml:space="preserve">
+    <value>in / out のブロックの location</value>
+  </data>
+  <data name="GlslB_LayoutLocationNotOnUniformBufferBlock" xml:space="preserve">
+    <value>'location' は uniform と buffer のブロックに書けません。</value>
+  </data>
+  <data name="GlslB_LayoutBindingOpaqueOrBlockOnly" xml:space="preserve">
+    <value>'binding' はブロック・サンプラー・イメージ・アトミックカウンターにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutSamplerBindingTooLarge" xml:space="preserve">
+    <value>サンプラーの 'binding' が大きすぎます (gl_MaxCombinedTextureImageUnits は {0})。</value>
+  </data>
+  <data name="GlslB_LayoutAtomicBindingRequired" xml:space="preserve">
+    <value>atomic_uint には layout(binding = …) が必要です。</value>
+  </data>
+  <data name="GlslB_LayoutSpirvBlockBindingRequired" xml:space="preserve">
+    <value>SPIR-V を作るとき、uniform と buffer のブロックには layout(binding = …) が必要です。</value>
+  </data>
+  <data name="GlslB_LayoutVulkanSamplerBindingRequired" xml:space="preserve">
+    <value>Vulkan 向けでは、サンプラー・テクスチャ・イメージに layout(binding = …) が必要です。</value>
+  </data>
+  <data name="GlslB_LayoutOffsetBlockMemberOnly" xml:space="preserve">
+    <value>'offset' はブロックのメンバーにだけ書けます。ブロックそのものには書けません。</value>
+  </data>
+  <data name="GlslB_LayoutBlockOnly" xml:space="preserve">
+    <value>'{0}' はブロックにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutPushConstantNoArray" xml:space="preserve">
+    <value>'push_constant' のブロックは配列にできません。</value>
+  </data>
+  <data name="GlslB_LayoutSubpassDisallowedWithTileImage" xml:space="preserve">
+    <value>'{0}' は GL_EXT_shader_tile_image を有効にしていると使用できません。</value>
+  </data>
+  <data name="GlslB_LayoutSubpassIndexRequired" xml:space="preserve">
+    <value>'{0}' には layout(input_attachment_index = …) が必要です。</value>
+  </data>
+  <data name="GlslB_LayoutInputAttachmentSubpassOnly" xml:space="preserve">
+    <value>'input_attachment_index' はサブパスの入力 (subpassInput) にだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutConstantIdConstScalarOnly" xml:space="preserve">
+    <value>'constant_id' は const のスカラーにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutConstantIdScalarOnly" xml:space="preserve">
+    <value>'constant_id' はスカラーにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutSpirvIoLocationRequired" xml:space="preserve">
+    <value>SPIR-V を作るとき、利用者の入力と出力には layout(location = …) が必要です。</value>
+  </data>
+  <data name="GlslB_LayoutOpenGlSpirvUniformLocationRequired" xml:space="preserve">
+    <value>OpenGL 向けの SPIR-V を作るとき、ブロックの外の uniform の変数には layout(location = …) が必要です。</value>
+  </data>
+  <data name="GlslB_LayoutMatrixOrderNotOnVariable" xml:space="preserve">
+    <value>行列の並び (row_major など) は変数の宣言に書けません。ブロックかそのメンバーに書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutPackingNotOnVariable" xml:space="preserve">
+    <value>パッキング (std140 など) は変数の宣言に書けません。ブロックに書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutOffsetNotOnVariable" xml:space="preserve">
+    <value>'offset' は変数の宣言に書けません。ブロックのメンバーに書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutAlignNotOnVariable" xml:space="preserve">
+    <value>'align' は変数の宣言に書けません。ブロックかそのメンバーに書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutPushConstantUniformBlockOnly" xml:space="preserve">
+    <value>'push_constant' は uniform のブロックにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutLocationNotOnAtomic" xml:space="preserve">
+    <value>'location' はアトミックカウンターに書けません。</value>
+  </data>
+  <data name="GlslB_StorageIn" xml:space="preserve">
+    <value>入力 (in)</value>
+  </data>
+  <data name="GlslB_StorageOut" xml:space="preserve">
+    <value>出力 (out)</value>
+  </data>
+  <data name="GlslB_IoCannotBeBool" xml:space="preserve">
+    <value>{0} は bool にできません。</value>
+  </data>
+  <data name="GlslB_IoCannotContainBool" xml:space="preserve">
+    <value>{0} は bool を含められません。</value>
+  </data>
+  <data name="GlslB_LayoutImageFormatOnlyOnImage" xml:space="preserve">
+    <value>イメージの形式 '{0}' はイメージにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutImageFormatMismatchFloat" xml:space="preserve">
+    <value>イメージの形式 '{0}' は浮動小数点数のイメージに使用できません。</value>
+  </data>
+  <data name="GlslB_LayoutImageFormatMismatchSignedInt" xml:space="preserve">
+    <value>イメージの形式 '{0}' は符号付きの整数のイメージに使用できません。</value>
+  </data>
+  <data name="GlslB_LayoutImageFormatMismatchUnsignedInt" xml:space="preserve">
+    <value>イメージの形式 '{0}' は符号無しの整数のイメージに使用できません。</value>
+  </data>
+  <data name="GlslB_LayoutEsImageFormatReadonlyOrWriteonly" xml:space="preserve">
+    <value>ES では、イメージの形式 '{0}' には readonly か writeonly が必要です。</value>
+  </data>
+  <data name="GlslB_FeatureUnformattedReadableImage" xml:space="preserve">
+    <value>writeonly でも形式 (layout(rgba8) など) の指定も存在しないイメージ</value>
+  </data>
+  <data name="GlslB_FeatureUniformBlockStd430" xml:space="preserve">
+    <value>uniform のブロックの std430</value>
+  </data>
+  <data name="GlslB_LayoutAlignStandardPackingOnly" xml:space="preserve">
+    <value>'align' は、パッキングが std140 / std430 / scalar のブロックにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutPackingNotOnBlockMember" xml:space="preserve">
+    <value>ブロックのメンバーにはパッキング ('{0}') を書けません。</value>
+  </data>
+  <data name="GlslB_FeatureBlockMemberLocation" xml:space="preserve">
+    <value>ブロックのメンバーの location</value>
+  </data>
+  <data name="GlslB_LayoutMemberLocationIoBlockOnly" xml:space="preserve">
+    <value>ブロックのメンバーの 'location' は、in か out のブロックにだけ書けます。</value>
+  </data>
+  <data name="GlslB_FeatureBlockMemberOffset" xml:space="preserve">
+    <value>ブロックのメンバーの offset</value>
+  </data>
+  <data name="GlslB_LayoutMemberOffsetAlignStandardPackingOnly" xml:space="preserve">
+    <value>'offset' と 'align' は、パッキングが std140 / std430 / scalar のブロックのメンバーにだけ書けます。</value>
+  </data>
+  <data name="GlslB_LayoutArrayBlockMemberLocation" xml:space="preserve">
+    <value>配列のブロックの要素ごとに location が必要なので、メンバーには location を書けません。ブロックに書いてください。</value>
+  </data>
+  <data name="GlslB_LayoutSpirvIoBlockLocationRequired" xml:space="preserve">
+    <value>SPIR-V を作るとき、利用者の入力と出力のブロックには layout(location = …) が必要です。</value>
+  </data>
+  <data name="GlslB_IoBlockCannotContainBool" xml:space="preserve">
+    <value>{0} のブロックは bool を含められません。</value>
+  </data>
+  <data name="GlslB_LayoutLocationOverlap" xml:space="preserve">
+    <value>location {0} は、ほかの宣言の location と重なります。</value>
+  </data>
+  <data name="GlslB_LayoutLocationAliasMismatch" xml:space="preserve">
+    <value>location {0} を分け合う宣言は、型と補間の修飾子を同じにしなければなりません。</value>
+  </data>
+  <data name="GlslB_LayoutBlockMemberLocationsAllOrNone" xml:space="preserve">
+    <value>ブロックに location が存在しない場合は、メンバーの location は、すべてに書くか、どれにも書かないかにしてください。</value>
+  </data>
+  <data name="GlslB_LayoutOffsetNotAligned" xml:space="preserve">
+    <value>offset {0} は、メンバーの揃え {1} の倍数でなければなりません。</value>
+  </data>
+  <data name="GlslB_LayoutOffsetOverlap" xml:space="preserve">
+    <value>offset {0} は、前のメンバーの範囲 ({1} より前) に重なります。</value>
+  </data>
+  <data name="GlslB_XfbUnsizedArray" xml:space="preserve">
+    <value>大きさを書かない配列 '{0}' は、変換フィードバックのバッファ {1} に置けません (xfb_offset)。</value>
+  </data>
+  <data name="GlslB_XfbMemberBufferMismatch" xml:space="preserve">
+    <value>メンバーの xfb_buffer {0} は、ブロックの xfb_buffer {1} と違います。</value>
+  </data>
+  <data name="GlslB_XfbMemberStreamMismatch" xml:space="preserve">
+    <value>メンバーの stream {0} は、ブロックの stream {1} と違います。</value>
+  </data>
+  <data name="GlslB_XfbOffsetAlignment64" xml:space="preserve">
+    <value>xfb_offset {0} は {1} の倍数でなければなりません (double か 64 ビットの整数を含む型)。</value>
+  </data>
+  <data name="GlslB_XfbOffsetAlignmentComponent" xml:space="preserve">
+    <value>xfb_offset {0} は {1} の倍数でなければなりません (型の最初の成分の大きさ)。</value>
+  </data>
+  <data name="GlslB_XfbStrideConflict" xml:space="preserve">
+    <value>xfb_buffer {0} の xfb_stride は、前の宣言の {1} と同じにしてください。</value>
+  </data>
+  <data name="GlslB_XfbOffsetOverlap" xml:space="preserve">
+    <value>xfb_buffer {0} の xfb_offset {1} は、ほかの宣言の範囲と重なります。</value>
+  </data>
+  <data name="GlslB_LongVectorIndexRange" xml:space="preserve">
+    <value>vector&lt;{0}, {1}&gt; の要素は 0 から {2}</value>
+  </data>
+  <data name="GlslB_MainNoParameters" xml:space="preserve">
+    <value>main は仮引数を取れません。</value>
+  </data>
+  <data name="GlslB_MainMustReturnVoid" xml:space="preserve">
+    <value>main の戻り値は void でなければなりません (今は {0})。</value>
+  </data>
+  <data name="GlslB_OpNotAllowedOnString" xml:space="preserve">
+    <value>文字列に演算子 '{0}' は使用できません。</value>
+  </data>
+  <data name="GlslB_OpCannotAssignOpaque" xml:space="preserve">
+    <value>サンプラー・イメージと、それを含む構造体 ({0}) には代入できません。</value>
+  </data>
+  <data name="GlslB_IntPlaceSubscript" xml:space="preserve">
+    <value>添字</value>
+  </data>
+  <data name="GlslB_IntPlaceSwitchCondition" xml:space="preserve">
+    <value>switch の条件</value>
+  </data>
+  <data name="GlslB_IntPlaceCaseLabel" xml:space="preserve">
+    <value>case のラベル</value>
+  </data>
+  <data name="GlslB_OpNotAllowedOnArray" xml:space="preserve">
+    <value>演算子 '{0}' は配列に使用できません。</value>
+  </data>
+  <data name="GlslB_OpNotAllowedOnType" xml:space="preserve">
+    <value>演算子 '{0}' は {1} に使用できません。</value>
+  </data>
+  <data name="GlslB_OpNotAllowedOnOpaqueStruct" xml:space="preserve">
+    <value>演算子 '{0}' は、サンプラー・イメージを含む構造体 ({1}) に使用できません。</value>
+  </data>
+  <data name="GlslB_OpWrongBinaryTypes" xml:space="preserve">
+    <value>演算子 '{0}' は、左が {1}、右が {2} の組に使用できません。</value>
+  </data>
+  <data name="GlslB_TypeArray" xml:space="preserve">
+    <value>配列</value>
+  </data>
+  <data name="GlslB_OpSelectionBranchMismatch" xml:space="preserve">
+    <value>?: の 2 つの枝の型 ({0} と {1}) がそろいません。</value>
+  </data>
+  <data name="GlslB_PpEsUndefinedMacro" xml:space="preserve">
+    <value>ES では、#if / #elif の式に定義されていないマクロ '{0}' を書けません。</value>
+  </data>
+  <data name="GlslB_PpVersionMustBeFirst" xml:space="preserve">
+    <value>#version はファイルの最初に 1 つだけ書けます。</value>
+  </data>
+  <data name="GlslB_PpEs300NothingBeforeVersion" xml:space="preserve">
+    <value>ES の 3.00 からは、#version の前にコメントや空の行も書けません。</value>
+  </data>
+  <data name="GlslB_PpIncludeExtensionRequired" xml:space="preserve">
+    <value>#include の前に、GL_GOOGLE_include_directive か GL_ARB_shading_language_include を有効にする必要があります。</value>
+  </data>
+  <data name="GlslB_PpErrorDirectiveReached" xml:space="preserve">
+    <value>#error に到達しました: {0}</value>
+  </data>
+  <data name="GlslB_PpPragmaOnOffInvalid" xml:space="preserve">
+    <value>#pragma {0} の形が誤っています。#pragma {0}(on) か #pragma {0}(off) と書いてください。</value>
+  </data>
+  <data name="GlslB_PpPragmaStdglInvalid" xml:space="preserve">
+    <value>#pragma STDGL の形が誤っています。SPIR-V を作るときは #pragma STDGL invariant(all) だけを書けます。</value>
+  </data>
+  <data name="GlslB_PpVersionUnknown" xml:space="preserve">
+    <value>#version {0} というバージョンはありません。</value>
+  </data>
+  <data name="GlslB_PpSpirvEsMinVersion" xml:space="preserve">
+    <value>SPIR-V を作るとき、ES のシェーダーは #version 310 es 以上でなければなりません。</value>
+  </data>
+  <data name="GlslB_PpSpirvNoCompatibility" xml:space="preserve">
+    <value>SPIR-V を作るとき、互換のプロファイル (compatibility) は使用できません。</value>
+  </data>
+  <data name="GlslB_PpVulkanSpirvDesktopMinVersion" xml:space="preserve">
+    <value>Vulkan 向けの SPIR-V を作るとき、デスクトップのシェーダーは #version 140 以上でなければなりません。</value>
+  </data>
+  <data name="GlslB_PpOpenGlSpirvDesktopMinVersion" xml:space="preserve">
+    <value>OpenGL 向けの SPIR-V を作るとき、デスクトップのシェーダーは #version 330 以上でなければなりません。</value>
+  </data>
+  <data name="GlslB_PpNumericLiteralTooLong" xml:space="preserve">
+    <value>数のリテラルが長すぎます ({0} 文字。{1} 文字まで)。</value>
+  </data>
+  <data name="GlslB_PpIdentifierTooLong" xml:space="preserve">
+    <value>名前が長すぎます ({0} 文字。{1} 文字まで)。</value>
+  </data>
+  <data name="GlslB_PpReservedGlPrefix" xml:space="preserve">
+    <value>GL_ で始まる名前 '{0}' は #{1} できません。</value>
+  </data>
+  <data name="GlslB_PpReservedDefined" xml:space="preserve">
+    <value>'defined' は #{0} できません。</value>
+  </data>
+  <data name="GlslB_PpReservedDoubleUnderscoreEs" xml:space="preserve">
+    <value>ES の 3.00 より前では、__ を含む名前 '{0}' は #{1} できません。</value>
+  </data>
+  <data name="GlslB_PpReservedPredefinedMacro" xml:space="preserve">
+    <value>あらかじめ定義された名前 '{0}' は #{1} できません。</value>
+  </data>
+  <data name="GlslB_PpExtensionNameRequired" xml:space="preserve">
+    <value>#extension の後には拡張の名前が必要です。</value>
+  </data>
+  <data name="GlslB_PpExtensionColonRequired" xml:space="preserve">
+    <value>#extension の拡張の名前 '{0}' の後には ':' が必要です。</value>
+  </data>
+  <data name="GlslB_PpExtensionBehaviorNone" xml:space="preserve">
+    <value>(無し)</value>
+  </data>
+  <data name="GlslB_PpExtensionInvalidBehavior" xml:space="preserve">
+    <value>#extension の振る舞い {0} は書けません。require・enable・warn・disable のどれかを書いてください。</value>
+  </data>
+  <data name="GlslB_PpExtensionAllInvalidBehavior" xml:space="preserve">
+    <value>#extension all には '{0}' を書けません。warn か disable を書いてください。</value>
+  </data>
+  <data name="GlslB_PpExtensionNotSupported" xml:space="preserve">
+    <value>拡張 '{0}' は glslang 16.6.0 が対応していないので、require にできません。</value>
+  </data>
+  <data name="GlslB_PpExtensionExtraTokens" xml:space="preserve">
+    <value>#extension の後ろに余分な記述があります: '{0}'</value>
+  </data>
+  <data name="GlslB_RtMicromapSpecConstForm" xml:space="preserve">
+    <value>特殊化の定数にするときは、型と値を書かずに layout(constant_id = N) gl_EnableOpacityMicromapEXT; と書いてください。</value>
+  </data>
+  <data name="GlslB_RtMicromapValidForms" xml:space="preserve">
+    <value>const bool gl_EnableOpacityMicromapEXT = true; (か false) か、layout(constant_id = N) gl_EnableOpacityMicromapEXT; にだけ再宣言できます。</value>
+  </data>
+  <data name="GlslB_RtRayQueryNoInitializer" xml:space="preserve">
+    <value>レイクエリ (rayQueryEXT) の変数には初期値を書けません。rayQueryInitializeEXT で初期化してください。</value>
+  </data>
+  <data name="GlslB_RtStructContainingHitObject" xml:space="preserve">
+    <value>{0} を含む構造体の変数は宣言できません。</value>
+  </data>
+  <data name="GlslB_RtHitObjectNoStorageQualifier" xml:space="preserve">
+    <value>{0} は、記憶域の修飾子が存在しない変数にしかできません。</value>
+  </data>
+  <data name="GlslB_RtLocationArgMustBeDeclared" xml:space="preserve">
+    <value>宣言した {0} の location でなければなりません (location {1} の宣言がありません)</value>
+  </data>
+  <data name="GlslB_ListSeparator" xml:space="preserve">
+    <value>・</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersion" xml:space="preserve">
+    <value>{0} は {1} では使用できません。</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionMin" xml:space="preserve">
+    <value>{0} は {1} では使用できません。#version {2} 以降にすると使用できます。</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionExt" xml:space="preserve">
+    <value>{0} は {1} では使用できません。拡張 {2} を有効にすると使用できます。</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionExts" xml:space="preserve">
+    <value>{0} は {1} では使用できません。拡張 {2} のどれかを有効にすると使用できます。</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionMinOrExt" xml:space="preserve">
+    <value>{0} は {1} では使用できません。#version {2} 以降にするか、拡張 {3} を有効にすると使用できます。</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableVersionMinOrExts" xml:space="preserve">
+    <value>{0} は {1} では使用できません。#version {2} 以降にするか、拡張 {3} のどれかを有効にすると使用できます。</value>
+  </data>
+  <data name="GlslB_ReqNotAvailableProfile" xml:space="preserve">
+    <value>{0} は {1} では使用できません。</value>
+  </data>
+  <data name="GlslB_ReqExtensionSingle" xml:space="preserve">
+    <value>{0} を使用するには、拡張 {1} を有効にしてください (#extension {1} : enable)。</value>
+  </data>
+  <data name="GlslB_ReqExtensionMultiple" xml:space="preserve">
+    <value>{0} を使用するには、拡張 {1} のどれかを有効にしてください。</value>
+  </data>
+  <data name="GlslB_ReqSpirvVersion" xml:space="preserve">
+    <value>{0} は SPIR-V {1} 以降が必要です (今は {2})。設定ファイルの glsl: target か glsl: spirv で SPIR-V のバージョンを上げてください。</value>
+  </data>
+  <data name="GlslB_FixAddExtensionDirective" xml:space="preserve">
+    <value>'{0}' を追加する</value>
+  </data>
+  <data name="GlslB_ProfileCore" xml:space="preserve">
+    <value>コアプロファイル</value>
+  </data>
+  <data name="GlslB_ProfileCompatibility" xml:space="preserve">
+    <value>互換プロファイル</value>
+  </data>
+  <data name="GlslB_ProfileNoneVersion" xml:space="preserve">
+    <value>プロファイルが存在しない #version {0}</value>
+  </data>
+  <data name="GlslB_StageVertex" xml:space="preserve">
+    <value>頂点シェーダー</value>
+  </data>
+  <data name="GlslB_StageTessControl" xml:space="preserve">
+    <value>テッセレーションの制御シェーダー</value>
+  </data>
+  <data name="GlslB_StageTessEval" xml:space="preserve">
+    <value>テッセレーションの評価シェーダー</value>
+  </data>
+  <data name="GlslB_StageGeometry" xml:space="preserve">
+    <value>ジオメトリシェーダー</value>
+  </data>
+  <data name="GlslB_StageFragment" xml:space="preserve">
+    <value>フラグメントシェーダー</value>
+  </data>
+  <data name="GlslB_StageCompute" xml:space="preserve">
+    <value>コンピュートシェーダー</value>
+  </data>
+  <data name="GlslB_StageTask" xml:space="preserve">
+    <value>タスクシェーダー</value>
+  </data>
+  <data name="GlslB_StageMesh" xml:space="preserve">
+    <value>メッシュシェーダー</value>
+  </data>
+  <data name="GlslB_StageRayGen" xml:space="preserve">
+    <value>レイの生成のシェーダー</value>
+  </data>
+  <data name="GlslB_StageIntersection" xml:space="preserve">
+    <value>交差のシェーダー</value>
+  </data>
+  <data name="GlslB_StageAnyHit" xml:space="preserve">
+    <value>任意のヒットのシェーダー</value>
+  </data>
+  <data name="GlslB_StageClosestHit" xml:space="preserve">
+    <value>最も近いヒットのシェーダー</value>
+  </data>
+  <data name="GlslB_StageMiss" xml:space="preserve">
+    <value>ミスのシェーダー</value>
+  </data>
+  <data name="GlslB_StageCallable" xml:space="preserve">
+    <value>呼び出し可能シェーダー</value>
+  </data>
+  <data name="GlslB_KwSubroutineUnimplemented" xml:space="preserve">
+    <value>'subroutine' は glslang がまだ実装していないので、コンパイルの誤りになります。</value>
+  </data>
+  <data name="GlslB_KwGlobalScopeOnly" xml:space="preserve">
+    <value>'{0}' は関数の中に書けません。関数の外の宣言にだけ付けられます。</value>
+  </data>
+  <data name="GlslB_KwRemovedInVersion" xml:space="preserve">
+    <value>'{0}' は {1} の #version {2} で取り除かれました。</value>
+  </data>
+  <data name="GlslB_KwSpvRemoved" xml:space="preserve">
+    <value>'{0}' は SPIR-V を作るときには使用できません。</value>
+  </data>
+  <data name="GlslB_KwVulkanRemoved" xml:space="preserve">
+    <value>'{0}' は Vulkan 向けの GLSL では使用できません。</value>
+  </data>
+  <data name="GlslB_KwVulkanRequired" xml:space="preserve">
+    <value>'{0}' は Vulkan 向けの GLSL でだけ使用できます。設定ファイルの glsl: target が Vulkan か確認してください。</value>
+  </data>
+  <data name="GlslB_KwSpvRequired" xml:space="preserve">
+    <value>'{0}' は SPIR-V を作るときにだけ使用できます。</value>
+  </data>
+  <data name="GlslB_FeatureArraysOfArrays" xml:space="preserve">
+    <value>配列の配列</value>
+  </data>
+  <data name="GlslB_ReservedKeyword" xml:space="preserve">
+    <value>このバージョンと拡張ではキーワードなので、名前に使用できません。</value>
+  </data>
+  <data name="GlslB_ReservedGlPrefix" xml:space="preserve">
+    <value>gl_ で始まる名前は宣言できません。</value>
+  </data>
+  <data name="GlslB_ReservedDoubleUnderscoreEs" xml:space="preserve">
+    <value>__ を含む名前は、ES の 3.00 より前では宣言できません。</value>
+  </data>
+  <data name="GlslB_FeatureSamplerSingleArgCtor" xml:space="preserve">
+    <value>'{0}' の作成に実引数を 1 つ渡す書き方</value>
+  </data>
+  <data name="GlslB_SamplerCtorTooManyArgs" xml:space="preserve">
+    <value>書けません。実引数はテクスチャとサンプラーの 2 つです</value>
+  </data>
+  <data name="GlslB_SamplerCtorNonArrayTextureRequired" xml:space="preserve">
+    <value>配列でないテクスチャの型 ({0}) でなければなりません (今は {1})</value>
+  </data>
+  <data name="GlslB_SamplerCtorMatchingTextureRequired" xml:space="preserve">
+    <value>{0} と次元と値の型が同じテクスチャ ({1}) でなければなりません (今は {2})</value>
+  </data>
+  <data name="GlslB_SamplerCtorNonArraySamplerGotArray" xml:space="preserve">
+    <value>配列でない sampler か samplerShadow でなければなりません (今は配列)</value>
+  </data>
+  <data name="GlslB_SamplerCtorNonArraySamplerRequired" xml:space="preserve">
+    <value>配列でない sampler か samplerShadow でなければなりません (今は {0})</value>
+  </data>
+  <data name="GlslB_SmallFloatNotAllowedIo" xml:space="preserve">
+    <value>16 ビットより小さい浮動小数の型 ({0}) とそれを含む構造体は、入力と出力にできません。</value>
+  </data>
+  <data name="GlslB_SubByteNotAllowedShared" xml:space="preserve">
+    <value>8 ビットより小さい型 ({0}) とそれを含む構造体は、shared の変数にできません。</value>
+  </data>
+  <data name="GlslB_SubByteNotAllowedBlockMember" xml:space="preserve">
+    <value>ブロックのメンバーは、8 ビットより小さい型 ({0}) とそれを含む構造体にできません。</value>
+  </data>
+  <data name="GlslB_SmallFloatCtorConstArg" xml:space="preserve">
+    <value>{0} の値の作成の実引数 (特殊化でない定数)</value>
+  </data>
+  <data name="GlslB_SmallTypeFloat16" xml:space="preserve">
+    <value>{0}: float16 の型 ({1})</value>
+  </data>
+  <data name="GlslB_SmallTypeInt16" xml:space="preserve">
+    <value>{0}: (u)int16 の型 ({1})</value>
+  </data>
+  <data name="GlslB_SmallTypeInt8" xml:space="preserve">
+    <value>{0}: (u)int8 の型 ({1})</value>
+  </data>
+  <data name="GlslB_TypeString" xml:space="preserve">
+    <value>文字列</value>
+  </data>
+  <data name="GlslB_StringFirstArgLiteralRequired" xml:space="preserve">
+    <value>文字列のリテラルでなければなりません (括弧で囲んだものと、定数の変数は書けません)</value>
+  </data>
+  <data name="GlslB_AbortArgNotString" xml:space="preserve">
+    <value>文字列にできません。文字列は 1 つ目の実引数にだけ書けます</value>
+  </data>
+  <data name="GlslB_AbortArgNotOpaque" xml:space="preserve">
+    <value>不透明な型 ({0}) にできません</value>
+  </data>
+  <data name="GlslB_AbortArgNotUnsizedArray" xml:space="preserve">
+    <value>大きさの決まっていない配列にできません</value>
+  </data>
+  <data name="GlslB_AbortArgNotBoolAggregate" xml:space="preserve">
+    <value>bool を含む構造体と配列にできません</value>
+  </data>
+  <data name="GlslB_StringEscapeHexRequired" xml:space="preserve">
+    <value>\x の後には 16 進数の桁が必要です</value>
+  </data>
+  <data name="GlslB_StringEscapeUnknown" xml:space="preserve">
+    <value>知らないエスケープ (\{0}) です</value>
+  </data>
+  <data name="GlslB_SwitchLabelNested" xml:space="preserve">
+    <value>'{0}' は switch の波括弧の中にそのまま書かなければなりません。波括弧や if などの中には書けません。</value>
+  </data>
+  <data name="GlslB_SwitchLabelOutside" xml:space="preserve">
+    <value>'{0}' は switch の外には書けません。</value>
+  </data>
+  <data name="GlslB_BreakOnlyInLoopOrSwitch" xml:space="preserve">
+    <value>break はループか switch の中にだけ書けます。</value>
+  </data>
+  <data name="GlslB_ContinueOnlyInLoop" xml:space="preserve">
+    <value>continue はループの中にだけ書けます。</value>
+  </data>
+  <data name="GlslB_FeatureStatementAttributes" xml:space="preserve">
+    <value>文の属性 ([[…]])</value>
+  </data>
+  <data name="GlslB_SwitchDependencyLengthValue" xml:space="preserve">
+    <value>dependency_length の値</value>
+  </data>
+  <data name="GlslB_SwitchPositiveNumber" xml:space="preserve">
+    <value>正の数</value>
+  </data>
+  <data name="GlslB_SwitchStatementBeforeLabel" xml:space="preserve">
+    <value>switch の最初の case / default より前に文は書けません。</value>
+  </data>
+  <data name="GlslB_SwitchDuplicateDefault" xml:space="preserve">
+    <value>1 つの switch に default は 1 つしか書けません。</value>
+  </data>
+  <data name="GlslB_SwitchDuplicateCase" xml:space="preserve">
+    <value>case の値 {0} が重なっています。</value>
+  </data>
+  <data name="GlslB_SwitchNoStatementAfterLastLabel" xml:space="preserve">
+    <value>switch の最後の case / default の後に文がありません。</value>
+  </data>
+  <data name="GlslB_TensorSizeDimArg" xml:space="preserve">
+    <value>tensorSizeARM の次元の実引数</value>
+  </data>
+  <data name="GlslB_TensorSizeDimRange" xml:space="preserve">
+    <value>0 から {0} (テンソルの階数より小さい数)</value>
+  </data>
+  <data name="GlslB_TensorArgDroppedQualifier" xml:space="preserve">
+    <value>{0} でないテンソルでなければなりません</value>
+  </data>
+  <data name="GlslB_TensorArgCoordCount" xml:space="preserve">
+    <value>テンソルの階数と同じ {0} 個の要素の座標の配列でなければなりません (今は {1} 個)</value>
+  </data>
+  <data name="GlslB_TensorArgElementType" xml:space="preserve">
+    <value>テンソルの要素と同じ型 ({0}) でなければなりません (今は {1})</value>
+  </data>
+  <data name="GlslB_TensorOperandsConstArg" xml:space="preserve">
+    <value>{0} のテンソルの演算子の指定 (4 つ目の実引数)</value>
+  </data>
+  <data name="GlslB_TensorWriteNoOutOfBounds" xml:space="preserve">
+    <value>範囲の外の値 (gl_TensorOperandsOutOfBoundsValueARM) を書けません。範囲の外の値は tensorReadARM にだけ書けます</value>
+  </data>
+  <data name="GlslB_TensorReadOutOfBoundsMissing" xml:space="preserve">
+    <value>範囲の外の値でなければなりません (gl_TensorOperandsOutOfBoundsValueARM の後ろに書きます)</value>
+  </data>
+  <data name="GlslB_TensorReadOutOfBoundsConstArg" xml:space="preserve">
+    <value>tensorReadARM の範囲の外の値</value>
+  </data>
+  <data name="GlslB_TensorParamMismatchReason" xml:space="preserve">
+    <value>要素の型か階数を書いた tensorARM の仮引数は、同じ要素の型と階数のテンソルしか受け取れません。</value>
+  </data>
+  <data name="GlslB_TypeParamTensorRequired" xml:space="preserve">
+    <value>tensorARM には型の引数 (要素の型・階数) が必要です。</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatNoShared" xml:space="preserve">
+    <value>協調行列は shared の変数にできません。</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatNoBlockMember" xml:space="preserve">
+    <value>ブロックのメンバーは協調行列にできません。</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatRequired" xml:space="preserve">
+    <value>coopmat には型の引数 (要素の型・スコープ・行の数・列の数・用途) が必要です。</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatCount" xml:space="preserve">
+    <value>coopmat の型の引数は 5 つ (要素の型・スコープ・行の数・列の数・用途) です (今は {0} つ)。</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatElement" xml:space="preserve">
+    <value>coopmat の要素の型には、8・16・32 ビットの整数か、16・32 ビットの浮動小数の型しか書けません (今は {0})。</value>
+  </data>
+  <data name="GlslB_TypeParamCoopmatNvCount" xml:space="preserve">
+    <value>{0} の型の引数は 4 つ (ビットの数・スコープ・行の数・列の数) です (今は {1} つ)。</value>
+  </data>
+  <data name="GlslB_TypeParamFcoopmatNvBits" xml:space="preserve">
+    <value>fcoopmatNV のビットの数は 16・32・64 のどれかです。</value>
+  </data>
+  <data name="GlslB_TypeParamIcoopmatNvBits" xml:space="preserve">
+    <value>{0} のビットの数は 8・16・32 のどれかです。</value>
+  </data>
+  <data name="GlslB_TypeParamVectorCount" xml:space="preserve">
+    <value>{0} の型の引数は 2 つ (要素の型・要素の数) です (今は {1} つ)。</value>
+  </data>
+  <data name="GlslB_TypeParamVectorElement" xml:space="preserve">
+    <value>{0} の要素の型には、void でない型を書かなければなりません (今は {1})。</value>
+  </data>
+  <data name="GlslB_TypeParamVectorPositiveCount" xml:space="preserve">
+    <value>{0} の要素の数は正の数でなければなりません。</value>
+  </data>
+  <data name="GlslB_TypeParamTensorCount" xml:space="preserve">
+    <value>tensorARM の型の引数は 2 つ (要素の型・階数) です (今は {0} つ)。</value>
+  </data>
+  <data name="GlslB_TypeParamTensorElement" xml:space="preserve">
+    <value>tensorARM の要素の型には、bool・整数・浮動小数の型しか書けません (今は {0})。</value>
+  </data>
+  <data name="GlslB_TypeParamTensorMinRank" xml:space="preserve">
+    <value>tensorARM の階数は 1 以上でなければなりません。</value>
+  </data>
+  <data name="GlslB_TypeParamTensorLayoutNvMax" xml:space="preserve">
+    <value>tensorLayoutNV の型の引数は 2 つまでです (今は {0} つ)。</value>
+  </data>
+  <data name="GlslB_TypeParamTensorViewNvMax" xml:space="preserve">
+    <value>tensorViewNV の型の引数は 7 つまでです (今は {0} つ)。</value>
+  </data>
+  <data name="GlslB_TypeParamNotAllowedOnType" xml:space="preserve">
+    <value>型 '{0}' には型の引数を書けません。</value>
+  </data>
+  <data name="GlslB_TypeParamMustBeConstInt" xml:space="preserve">
+    <value>型の引数は定数の整数の式でなければなりません ('{0}' は定数ではありません)。</value>
+  </data>
+  <data name="GlslB_FeatureNonuniformUnsizedIndexing" xml:space="preserve">
+    <value>大きさの決まっていない配列を定数でない添字で参照すること</value>
+  </data>
+  <data name="GlslB_UnsizedCannotNonConstIndex" xml:space="preserve">
+    <value>定数でない添字で参照できません</value>
+  </data>
+  <data name="GlslB_UnsizedCannotCallLength" xml:space="preserve">
+    <value>length() で長さを求められません</value>
+  </data>
+  <data name="GlslB_UnsizedIoCannotCallLength" xml:space="preserve">
+    <value>length() で長さを求められません。{0} で大きさを決めてから使用してください</value>
+  </data>
+  <data name="GlslB_UnsizedIoCannotNonConstIndex" xml:space="preserve">
+    <value>定数でない添字で参照できません。{0} で大きさを決めてから参照してください</value>
+  </data>
+  <data name="GlslB_UnsizedSizingGeometry" xml:space="preserve">
+    <value>layout(triangles) in; など</value>
+  </data>
+  <data name="GlslB_VarArgInterpolantRequired" xml:space="preserve">
+    <value>、入力の変数 (in) か、その配列の要素・ブロックのメンバーでなければなりません</value>
+  </data>
+  <data name="GlslB_VarArgMemoryVarRequired" xml:space="preserve">
+    <value>、buffer のブロックか shared の変数 (とその要素・メンバー) でなければなりません</value>
+  </data>
+  <data name="GlslB_VarArgImageFormatIntRequired" xml:space="preserve">
+    <value>、layout(r32i) か layout(r32ui) のイメージでなければなりません</value>
+  </data>
+  <data name="GlslB_VarArgImageFormatFloatRequired" xml:space="preserve">
+    <value>、layout(r32f) のイメージでなければなりません</value>
+  </data>
+  <data name="GlslB_WorkGroupSizeBeforeRead" xml:space="preserve">
+    <value>gl_WorkGroupSize を読み取る前に、ワークグループの大きさ (layout(local_size_x = …) in;) を宣言してください。</value>
+  </data>
+  <data name="GlslB_PostDepthCoverageNeedsEarlyTests" xml:space="preserve">
+    <value>post_depth_coverage を書いたら、layout(early_fragment_tests) in; も書いてください。</value>
+  </data>
+  <data name="GlslB_SharedBlockAndVarMixed" xml:space="preserve">
+    <value>shared の変数は、ブロックの中と外に混ぜられません。</value>
+  </data>
+  <data name="GlslB_WorkGroupInputPrimitiveVertices" xml:space="preserve">
+    <value>入力のプリミティブの頂点の数</value>
+  </data>
+  <data name="GlslB_WorkGroupOutputPatchVertices" xml:space="preserve">
+    <value>出力のパッチの頂点の数 (vertices)</value>
+  </data>
+  <data name="GlslB_WorkGroupArraySizeMismatch" xml:space="preserve">
+    <value>'{0}' の配列の大きさ ({1}) が、{2} ({3}) と違います。</value>
+  </data>
+  <data name="GlslB_StageLayoutTessControlVerticesRequired" xml:space="preserve">
+    <value>テッセレーションの制御シェーダーには、出力のパッチの頂点の数 (layout(vertices = …) out;) が必要です。</value>
+  </data>
+  <data name="GlslB_StageLayoutTessEvalPrimitiveRequired" xml:space="preserve">
+    <value>テッセレーションの評価シェーダーには、入力のプリミティブ (layout(triangles) in; など) が必要です。</value>
+  </data>
+  <data name="GlslB_StageLayoutGeometryInputPrimitiveRequired" xml:space="preserve">
+    <value>ジオメトリシェーダーには、入力のプリミティブ (layout(triangles) in; など) が必要です。</value>
+  </data>
+  <data name="GlslB_StageLayoutGeometryOutputPrimitiveRequired" xml:space="preserve">
+    <value>ジオメトリシェーダーには、出力のプリミティブ (layout(triangle_strip) out; など) が必要です。</value>
+  </data>
+  <data name="GlslB_StageLayoutGeometryMaxVerticesRequired" xml:space="preserve">
+    <value>ジオメトリシェーダーには、layout(max_vertices = …) out; が必要です。</value>
+  </data>
+</root>

@@ -68,11 +68,11 @@ internal sealed class GlslSamplerConstructorAnalyzer : SemanticRuleAnalyzer
                     continue;
 
                 case 1:
-                    requirement.RequireExtensions(at, ["GL_ARB_bindless_texture"], $"'{name}' の作成に実引数を 1 つ渡す書き方");
+                    requirement.RequireExtensions(at, ["GL_ARB_bindless_texture"], SR.FormatGlslB_FeatureSamplerSingleArgCtor(name));
                     continue;
 
                 case > 2:
-                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 3, "書けません。実引数はテクスチャとサンプラーの 2 つです");
+                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 3, SR.GlslB_SamplerCtorTooManyArgs);
                     continue;
             }
 
@@ -82,24 +82,24 @@ internal sealed class GlslSamplerConstructorAnalyzer : SemanticRuleAnalyzer
 
                 if (!IsTexture(texture) || IsArrayValue(binder, arguments[0]))
                 {
-                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 1, $"配列でないテクスチャの型 ({expected}) でなければなりません (今は {texture})");
+                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 1, SR.FormatGlslB_SamplerCtorNonArrayTextureRequired(expected, texture));
                     continue;
                 }
 
                 if (texture != expected)
                 {
-                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 1, $"{name} と次元と値の型が同じテクスチャ ({expected}) でなければなりません (今は {texture})");
+                    requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 1, SR.FormatGlslB_SamplerCtorMatchingTextureRequired(name, expected, texture));
                     continue;
                 }
             }
 
             if (IsArrayValue(binder, arguments[1]))
             {
-                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 2, "配列でない sampler か samplerShadow でなければなりません (今は配列)");
+                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 2, SR.GlslB_SamplerCtorNonArraySamplerGotArray);
             }
             else if (TypeOf(binder, arguments[1]) is { } sampler && sampler is not ("sampler" or "samplerShadow"))
             {
-                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 2, $"配列でない sampler か samplerShadow でなければなりません (今は {sampler})");
+                requirement.Report(GlslRuleDescriptors.VariableArgumentRequired, at, name, 2, SR.FormatGlslB_SamplerCtorNonArraySamplerRequired(sampler));
             }
         }
     }

@@ -166,21 +166,21 @@ internal sealed class SlangErrorHandlingAnalyzer : SemanticRuleAnalyzer
 
                 case Scope.Defer:
                     Report(token, isThrow
-                        ? "defer の中の throw は、defer の中の catch で受けなければなりません (defer から誤りを外へ投げられません)。"
-                        : "defer の中の try は、defer の中の catch で受けなければなりません (defer から誤りを外へ投げられません)。");
+                        ? SR.Slang_ErrorHandling_ThrowInDefer
+                        : SR.Slang_ErrorHandling_TryInDefer);
                     break;
 
                 case Scope.Plain when !throws:
                     Report(token, isThrow
-                        ? "throws を書いていない関数で、catch で受けない throw を書いています。関数に throws を書くか、do { … } catch で受けてください。"
-                        : "throws を書いていない関数で、catch で受けない try を書いています。関数に throws を書くか、do { … } catch で受けてください。");
+                        ? SR.Slang_ErrorHandling_UncaughtThrow
+                        : SR.Slang_ErrorHandling_UncaughtTry);
                     break;
 
                 case Scope.Plain when isThrow && thrown is not null && enums.Contains(thrown)
                                       && i + 2 < end && tokens[i + 1].Kind == ShaderSyntaxKind.IdentifierToken
                                       && tokens[i + 2].Kind is ShaderSyntaxKind.DotToken or ShaderSyntaxKind.ColonColonToken
                                       && enums.Contains(tokens[i + 1].Text) && tokens[i + 1].Text != thrown:
-                    Report(token, $"関数は {thrown} を投げると書いていますが、{tokens[i + 1].Text} の値を投げています。");
+                    Report(token, SR.FormatSlang_ErrorHandling_WrongThrownType(thrown, tokens[i + 1].Text));
                     break;
             }
         }

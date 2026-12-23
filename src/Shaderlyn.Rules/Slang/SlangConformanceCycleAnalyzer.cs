@@ -82,7 +82,7 @@ internal sealed class SlangConformanceCycleAnalyzer : SemanticRuleAnalyzer
                 if (bases.Any(cyclic.Contains) && reached[name].Any(i => cyclic.Contains(i) && bases.Any(b => b == i || Reaches(edges, i, b))))
                 {
                     cyclicStructs.Add(name);
-                    Report(structs[name].NameToken!, $"構造体 '{name}' のフィールドが、適合するインターフェイス ({string.Join("・", bases.Where(cyclic.Contains))}) へ循環して戻ります。");
+                    Report(structs[name].NameToken!, SR.FormatSlang_ConformanceCycle_Struct(name, string.Join(SR.Slang_ListSeparator, bases.Where(cyclic.Contains))));
                 }
             }
 
@@ -93,7 +93,7 @@ internal sealed class SlangConformanceCycleAnalyzer : SemanticRuleAnalyzer
 
                 if (implementations.Length > 0 && implementations.All(cyclicStructs.Contains))
                 {
-                    Report(interfaces[name].NameToken!, $"インターフェイス '{name}' に適合する型のフィールドをたどると、どれも '{name}' に戻ります。値の大きさが決まりません。");
+                    Report(interfaces[name].NameToken!, SR.FormatSlang_ConformanceCycle_Interface(name));
                 }
             }
         }

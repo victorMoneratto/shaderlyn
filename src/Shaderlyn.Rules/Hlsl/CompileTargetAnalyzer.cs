@@ -71,7 +71,7 @@ internal sealed class CompileTargetAnalyzer : SemanticRuleAnalyzer
             if (token.GetLocation() is { } location)
             {
                 context.ReportDiagnostic(Diagnostic.Create(
-                    ShaderDescriptors.UnsupportedDeclaration, location, name, string.Join("・", subjects)));
+                    ShaderDescriptors.UnsupportedDeclaration, location, name, string.Join(SR.Hlsl_CompilerListSeparator, subjects)));
             }
         }
     }
@@ -86,7 +86,7 @@ internal sealed class CompileTargetAnalyzer : SemanticRuleAnalyzer
         TypeSyntax type => DescribeType(type),
         VariableDeclarationSyntax variable => DescribeInterfaceVariable(variable, program),
         InvocationExpressionSyntax { Target: IdentifierExpressionSyntax { Name: var name } target } when LegacyTextureIntrinsics.Contains(name)
-            => new Construct(target.Identifier, $"DX9 の組み込み関数 {name}", static d => d.AcceptsLegacySamplerSyntax) { CheckWithoutTargets = true },
+            => new Construct(target.Identifier, SR.FormatHlsl_Target_Dx9Intrinsic(name), static d => d.AcceptsLegacySamplerSyntax) { CheckWithoutTargets = true },
         ParameterSyntax parameter => DescribeUniformParameter(parameter, program),
         _ => null,
     };
@@ -118,7 +118,7 @@ internal sealed class CompileTargetAnalyzer : SemanticRuleAnalyzer
 
         return new Construct(
             parameter.ModifierTokens.First(t => t.Text == "uniform"),
-            $"エントリ関数 {function.Name} の uniform 引数 {parameter.Name}",
+            SR.FormatHlsl_Target_EntryUniformParam(function.Name, parameter.Name),
             static d => d.Compiler == HlslCompiler.Fxc)
         {
             CheckWithoutTargets = true,
@@ -152,7 +152,7 @@ internal sealed class CompileTargetAnalyzer : SemanticRuleAnalyzer
 
         return new Construct(
             variable.Type.NameToken,
-            $"interface 型 {variable.Type.NameToken.Text} のグローバル変数",
+            SR.FormatHlsl_Target_GlobalInterfaceVar(variable.Type.NameToken.Text),
             d => d.Compiler == HlslCompiler.Fxc && (shaderModel is null || shaderModel >= 50))
         {
             CheckWithoutTargets = true,
@@ -209,14 +209,14 @@ internal sealed class CompileTargetAnalyzer : SemanticRuleAnalyzer
         // sampler1D / sampler2D / sampler3D / samplerCUBE は DX9 の書き方。単体の DXC は知らない (unknown type name)。
         if (written is "sampler1D" or "sampler2D" or "sampler3D" or "samplerCUBE")
         {
-            return new Construct(token, $"DX9 の型 {written}", static d => d.AcceptsLegacySamplerSyntax) { CheckWithoutTargets = true };
+            return new Construct(token, SR.FormatHlsl_Target_Dx9Type(written), static d => d.AcceptsLegacySamplerSyntax) { CheckWithoutTargets = true };
         }
 
         return scalar switch
         {
-            "int64_t" or "uint64_t" => new Construct(token, $"型 {written}", static d => d.Features.Int64Types),
-            "float64_t" or "float32_t" or "int32_t" or "uint32_t" => new Construct(token, $"型 {written}", static d => d.Features.ExplicitWidthTypes),
-            "float16_t" or "int16_t" or "uint16_t" => new Construct(token, $"型 {written}", static d => d.Features.SixteenBitTypes),
+            "int64_t" or "uint64_t" => new Construct(token, SR.FormatHlsl_Target_Type(written), static d => d.Features.Int64Types),
+            "float64_t" or "float32_t" or "int32_t" or "uint32_t" => new Construct(token, SR.FormatHlsl_Target_Type(written), static d => d.Features.ExplicitWidthTypes),
+            "float16_t" or "int16_t" or "uint16_t" => new Construct(token, SR.FormatHlsl_Target_Type(written), static d => d.Features.SixteenBitTypes),
             _ => null,
         };
     }

@@ -101,7 +101,7 @@ internal sealed partial class SlangDifferentialTypeAnalyzer : SemanticRuleAnalyz
                 // 値の微分 (IDifferentiable) とポインターの微分 (IDifferentiablePtrType) の両方には適合できない (E30311)。
                 if (differentiable && Bases(type, tokens, index).Contains("IDifferentiablePtrType") && type.NameToken is { } bothName)
                 {
-                    Report(bothName, $"{type.Name} は、IDifferentiable と IDifferentiablePtrType のどちらか一方にだけ適合させてください。");
+                    Report(bothName, SR.FormatSlang_DiffType_BothValueAndPtr(type.Name));
                 }
 
                 // typealias Differential = D; (型の直下)
@@ -117,7 +117,7 @@ internal sealed partial class SlangDifferentialTypeAnalyzer : SemanticRuleAnalyz
                     && Bases(type, tokens, index).FirstOrDefault(differentiableInterfaces.Contains) is { } baseName
                     && tokens.Skip(index[type.NameToken!]).Take(open - index[type.NameToken!]).FirstOrDefault(t => t.Text == baseName) is { } baseToken)
                 {
-                    Report(baseToken, $"{type.Name} の微分の型 {differentialName} の微分は、{differentialName} 自身でなければなりません ({differentialName} の Differential は {inner} です)。");
+                    Report(baseToken, SR.FormatSlang_DiffType_DifferentialNotSelf(type.Name, differentialName, inner));
                 }
                 HashSet<string>? differentialFields = differential is null || !differential.GenericParameterTokens.IsDefaultOrEmpty
                     ? null
@@ -140,12 +140,12 @@ internal sealed partial class SlangDifferentialTypeAnalyzer : SemanticRuleAnalyz
                     {
                         if (PlainType().IsMatch(typeName))
                         {
-                            Report(attribute.Name, $"[DerivativeMember] を書いたフィールドの型 ({typeName}) は、微分しない型です。");
+                            Report(attribute.Name, SR.FormatSlang_DiffType_DerivativeMemberNonDiffField(typeName));
                         }
                         else if (differentialFields is not null && attribute.Owner is { } owner && (owner.Text == "Differential" || owner.Text == differentialName)
                                  && attribute.Member is { } target && !differentialFields.Contains(target.Text))
                         {
-                            Report(attribute.Name, $"[DerivativeMember] には、微分の型 {differentialName} のフィールドを書いてください ({target.Text} は {differentialName} のフィールドではありません)。");
+                            Report(attribute.Name, SR.FormatSlang_DiffType_DerivativeMemberNotFound(differentialName, target.Text));
                         }
 
                         continue;
@@ -156,7 +156,7 @@ internal sealed partial class SlangDifferentialTypeAnalyzer : SemanticRuleAnalyz
                     {
                         foreach (VariableDeclaratorSyntax variable in field.Variables)
                         {
-                            Report(variable.NameToken, $"微分するフィールド '{variable.Name}' に、微分の型 {differentialName} の当たるフィールドを [DerivativeMember({differentialName}.…)] で書くか、no_diff を付けてください。");
+                            Report(variable.NameToken, SR.FormatSlang_DiffType_FieldNeedsDerivativeMember(variable.Name, differentialName));
                         }
                     }
                 }
@@ -167,7 +167,7 @@ internal sealed partial class SlangDifferentialTypeAnalyzer : SemanticRuleAnalyz
             {
                 if (global.FirstToken is { } first && index.TryGetValue(first, out int start) && DerivativeMemberBefore(tokens, start) is { } attribute)
                 {
-                    Report(attribute.Name, "[DerivativeMember] は、型のフィールドにだけ書けます。");
+                    Report(attribute.Name, SR.Slang_DiffType_DerivativeMemberOnlyOnFields);
                 }
             }
         }

@@ -134,7 +134,7 @@ internal sealed class GlslReservedNameAnalyzer : SemanticRuleAnalyzer
             return false;
         }
 
-        requirement.Report(GlslRuleDescriptors.ReservedName, at, name.Text, "このバージョンと拡張ではキーワードなので、名前に使用できません。");
+        requirement.Report(GlslRuleDescriptors.ReservedName, at, name.Text, SR.GlslB_ReservedKeyword);
         return true;
     }
 
@@ -165,12 +165,12 @@ internal sealed class GlslReservedNameAnalyzer : SemanticRuleAnalyzer
                 return;
             }
 
-            requirement.Report(GlslRuleDescriptors.ReservedName, at, text, "gl_ で始まる名前は宣言できません。");
+            requirement.Report(GlslRuleDescriptors.ReservedName, at, text, SR.GlslB_ReservedGlPrefix);
         }
 
         if (text.Contains("__", StringComparison.Ordinal) && requirement.IsEs && requirement.Version < 300)
         {
-            requirement.Report(GlslRuleDescriptors.ReservedName, at, text, "__ を含む名前は、ES の 3.00 より前では宣言できません。");
+            requirement.Report(GlslRuleDescriptors.ReservedName, at, text, SR.GlslB_ReservedDoubleUnderscoreEs);
         }
     }
 

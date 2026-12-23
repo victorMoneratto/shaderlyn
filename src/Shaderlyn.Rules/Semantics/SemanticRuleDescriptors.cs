@@ -20,18 +20,12 @@ internal static class SemanticRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor IncompleteAnalysis { get; } = new(
         id: "CF0101",
-        title: "一部の検査を行っていません",
-        messageFormat: "{0}を行っていません。{1}",
+        title: () => SR.CF0101_Title,
+        messageFormat: () => SR.CF0101_MessageFormat,
         category: UsageCategory,
         defaultSeverity: DiagnosticSeverity.Info,
-        description: "include を解決できなかった、あるいは HLSL の解析に失敗したため、"
-            + "uniform の一覧が不完全です。この状態で「対応する宣言が存在しない」と報告すると、"
-            + "正しく書かれたシェーダーを誤りとして指摘することになるため、"
-            + "対応検査 (SL1001 / SL1002 / SL1004 / URP0001 / URP0002) は実行していません。"
-            + "include を解決できていない場合は、Unity プロジェクトのパスを --unity-project で"
-            + "指定すると解決できる場合があります。"
-            + "HLSL の解析に失敗している場合は、同じファイルに報告されている構文エラーを修正してください。",
-        helpLinkUri: DocumentationLinks.For("CF0101"));
+        description: () => SR.CF0101_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0101"));
 
     /// <summary>シンボルの経路を調べきれていない。</summary>
     /// <remarks>
@@ -49,33 +43,22 @@ internal static class SemanticRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor UnexploredSymbols { get; } = new(
         id: "CF0102",
-        title: "未解析のシンボル構成が存在します",
-        messageFormat: "シンボル {0} を{1}有効にした構成は未解析です。",
+        title: () => SR.CF0102_Title,
+        messageFormat: () => SR.CF0102_MessageFormat,
         category: UsageCategory,
         defaultSeverity: DiagnosticSeverity.Info,
-        description: "#pragma shader_feature / multi_compile で宣言されたシンボルは、"
-            + "マテリアルからも C# からも切り替えられるため、どの経路もいずれ実行されるコードです。"
-            + "解析はこのシェーダー自身の条件が見ているシンボルを 1 つずつ有効にして展開し、"
-            + "入れ子や論理積の条件でしか実行されない分岐は、シンボルの組を同時に有効にして展開します。"
-            + "ただし展開の件数には上限があります (--max-symbol-variants)。"
-            + "上限を超えた分の経路にあるコードは一度も解析していないため、"
-            + "そこにある構文エラーや、そこでしか使用されていないプロパティは報告されません。"
-            + "上限を上げると調べられますが、解析時間はシンボルの数に比例して伸びます。",
-        helpLinkUri: DocumentationLinks.For("CF0102"));
+        description: () => SR.CF0102_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0102"));
 
     /// <summary>展開が #error に到達した構成。その構成はコンパイルされない。</summary>
     public static DiagnosticDescriptor ErrorConfiguration { get; } = new(
         id: "CF0104",
-        title: "#error に到達する構成があります",
-        messageFormat: "{0}#error ({1} の {2} 行目) に到達するため、コンパイルされません。",
+        title: () => SR.CF0104_Title,
+        messageFormat: () => SR.CF0104_MessageFormat,
         category: UsageCategory,
         defaultSeverity: DiagnosticSeverity.Info,
-        description: "その構成の展開が #error に到達しました。#error に到達する構成はコンパイルできないので、エンジンもその構成をコンパイルしないはずです "
-            + "(Unreal Engine は C++ の ShouldCompilePermutation で除きます)。その構成のコードは、宣言の有無を見る検査 (CF0310 / CF0315 など) で考えません。"
-            + "どの構成でも到達する場合は、解析のマクロの状態 (設定の defines、Unreal の生成したファイル) が実際と違う見込みがあります。"
-            + "Unity では、宣言したキーワードの構成はコンパイルされるので、UN0103 (エラー) が伝えます。"
-            + "GLSL では、どの構成でも到達するものを GL0003 (エラー) が伝えます。",
-        helpLinkUri: DocumentationLinks.For("CF0104"));
+        description: () => SR.CF0104_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0104"));
 
     /// <summary>条件を追えなかった箇所がある。</summary>
     /// <remarks>
@@ -93,15 +76,10 @@ internal static class SemanticRuleDescriptors
     /// </remarks>
     public static DiagnosticDescriptor UnresolvedCondition { get; } = new(
         id: "CF0103",
-        title: "構成によって文の形が変わる箇所があります",
-        messageFormat: "この箇所は構成によって別の種類の文になるため、構成をまたいだ検査をしていません。",
+        title: () => SR.CF0103_Title,
+        messageFormat: () => SR.CF0103_MessageFormat,
         category: UsageCategory,
         defaultSeverity: DiagnosticSeverity.Info,
-        description: "#if が構文の単位をまたいでいるため、"
-            + "構成ごとに組み立てた構文木の対応が取れませんでした。"
-            + "この箇所については、どのシンボルの組み合わせで存在するコードなのかが分かっていません。"
-            + "出現条件を根拠にするルール (CF0311 / CF0313 / CF0401) は、"
-            + "誤った指摘を出さないためにこの箇所では何も報告しません。"
-            + "#if を関数や文の単位で閉じるように書き換えると、条件を追えるようになります。",
-        helpLinkUri: DocumentationLinks.For("CF0103"));
+        description: () => SR.CF0103_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("CF0103"));
 }

@@ -100,30 +100,30 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
         switch (type.Name)
         {
             case "vec2" or "vec3" or "vec4" when arguments is [{ } element] && !WgslTypes.Scalars.Contains(element.Name):
-                report(WgslRuleDescriptors.InvalidTypeArgument, element.First, $"ベクトルの要素はスカラーの型でなければなりませんが、{element} です。");
+                report(WgslRuleDescriptors.InvalidTypeArgument, element.First, SR.FormatWgsl_Type_VectorElementMustBeScalar(element));
                 break;
 
             case ['m', 'a', 't', _, 'x', _] when arguments is [{ } element] && element.Name is not ("f32" or "f16" or "f64"):
-                report(WgslRuleDescriptors.InvalidTypeArgument, element.First, $"行列の要素は浮動小数点数の型 (f32・f16) でなければなりませんが、{element} です。");
+                report(WgslRuleDescriptors.InvalidTypeArgument, element.First, SR.FormatWgsl_Type_MatrixElementMustBeFloat(element));
                 break;
 
             case "atomic" when arguments is [{ } element] && element.Name is not ("i32" or "u32" or "i64" or "u64" or "f32"):
-                report(WgslRuleDescriptors.InvalidTypeArgument, element.First, $"アトミックの型は i32 か u32 でなければなりませんが、{element} です。");
+                report(WgslRuleDescriptors.InvalidTypeArgument, element.First, SR.FormatWgsl_Type_AtomicElementMustBeInt(element));
                 break;
 
             case var name when WgslTypes.SampledTextures.Contains(name) && arguments is [{ } element] && element.Name is not ("f32" or "i32" or "u32"):
-                report(WgslRuleDescriptors.InvalidTypeArgument, element.First, $"{name} の要素の型は f32・i32・u32 のどれかでなければなりませんが、{element} です。");
+                report(WgslRuleDescriptors.InvalidTypeArgument, element.First, SR.FormatWgsl_Type_SampledTextureElementInvalid(name, element));
                 break;
 
             case var name when name.StartsWith("texture_storage_", StringComparison.Ordinal) && arguments.Length >= 1:
                 if (arguments[0] is { Tokens: [{ Kind: ShaderSyntaxKind.IdentifierToken } format] } && !WgslTypes.StorageFormats.Contains(format.Text))
                 {
-                    report(WgslRuleDescriptors.InvalidTypeArgument, format, $"ストレージのテクスチャの形式 '{format.Text}' はありません (rgba8unorm・r32float など)。");
+                    report(WgslRuleDescriptors.InvalidTypeArgument, format, SR.FormatWgsl_Type_UnknownStorageTextureFormat(format.Text));
                 }
 
                 if (arguments.Length >= 2 && arguments[1] is { Tokens: [{ Kind: ShaderSyntaxKind.IdentifierToken } access] } && !AccessModes.Contains(access.Text))
                 {
-                    report(WgslRuleDescriptors.InvalidTypeArgument, access, $"アクセス '{access.Text}' はありません (read・write・read_write)。");
+                    report(WgslRuleDescriptors.InvalidTypeArgument, access, SR.FormatWgsl_Type_UnknownStorageTextureAccess(access.Text));
                 }
 
                 break;
@@ -134,18 +134,18 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
 
                 if (!WgslTypes.IsDataType(element))
                 {
-                    report(WgslRuleDescriptors.InvalidTypeForDeclaration, element.First, $"配列の要素に {element} は使用できません。");
+                    report(WgslRuleDescriptors.InvalidTypeForDeclaration, element.First, SR.FormatWgsl_Type_ArrayElementNotAllowed(element));
                 }
                 else if (types.ContainsRuntimeArray(element))
                 {
-                    report(WgslRuleDescriptors.InvalidTypeForDeclaration, element.First, $"配列の要素に、大きさを決めない配列 (を含む型) {element} は使用できません。");
+                    report(WgslRuleDescriptors.InvalidTypeForDeclaration, element.First, SR.FormatWgsl_Type_ArrayElementRuntimeArray(element));
                 }
 
                 break;
             }
 
             case "binding_array" when arguments.Length >= 1 && arguments[0].Name == "texture_external":
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, arguments[0].First, "binding_array の要素に texture_external は使用できません。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, arguments[0].First, SR.Wgsl_Type_BindingArrayExternalTexture);
                 break;
         }
 
@@ -170,15 +170,15 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
 
             if (!WgslTypes.IsDataType(type))
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"構造体のメンバー '{name}' に {type} は使用できません (データの型だけが使用できます)。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_StructMemberNotDataType(name, type));
             }
             else if (type.IsRuntimeArray && i != members.Length - 1)
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"大きさを決めない配列は、構造体の最後のメンバーにだけ書けます ('{name}')。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_RuntimeArrayMustBeLastMember(name));
             }
             else if (!type.IsRuntimeArray && types.ContainsRuntimeArray(type))
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"大きさを決めない配列を含む構造体 {type} は、構造体のメンバーにできません ('{name}')。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_StructMemberContainsRuntimeArray(type, name));
             }
         }
     }
@@ -200,46 +200,46 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
 
         if (template.Length > 0 && !AddressSpaces.Contains(template[0].Text))
         {
-            report(WgslRuleDescriptors.InvalidTypeArgument, template[0], $"アドレス空間 '{template[0].Text}' はありません (private・workgroup・uniform・storage など)。");
+            report(WgslRuleDescriptors.InvalidTypeArgument, template[0], SR.FormatWgsl_Type_UnknownAddressSpace(template[0].Text));
             return;
         }
 
         if (template.Length > 1 && !AccessModes.Contains(template[1].Text))
         {
-            report(WgslRuleDescriptors.InvalidTypeArgument, template[1], $"アクセス '{template[1].Text}' はありません (read・read_write)。");
+            report(WgslRuleDescriptors.InvalidTypeArgument, template[1], SR.FormatWgsl_Type_UnknownVarAccess(template[1].Text));
         }
 
         if (space is null && declaration.Type.NameToken.Text is not ("var" or "let" or "const" or "override") && !WgslTypes.HandleTypes.Contains(type.Name))
         {
             report(WgslRuleDescriptors.InvalidTypeForDeclaration, at,
-                $"アドレス空間を書かない var には、テクスチャ・サンプラーなどの資源の型だけが使用できます ({type})。var<private> などのアドレス空間を書いてください。");
+                SR.FormatWgsl_Type_GlobalVarRequiresAddressSpace(type));
         }
 
         if (space is "private" or "function" or "workgroup" && type.Name == "binding_array")
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"var<{space}> に binding_array は使用できません。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_BindingArrayAddressSpace(space));
         }
 
         if (space is "storage" or "uniform" && type is { Name: "binding_array", Arguments: [{ } element, ..] } && types.MembersOf(element.Name) is null)
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, element.First, $"var<{space}> の binding_array の要素は構造体でなければなりませんが、{element} です。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, element.First, SR.FormatWgsl_Type_BindingArrayElementMustBeStruct(space, element));
         }
 
         if (space == "immediate" && types.ContainsScalar(type, s => s is "f16" or "i16" or "u16"))
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"var<immediate> に 16 ビットの型 (f16・i16・u16) を含む型 {type} は使用できません。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_Immediate16BitNotAllowed(type));
         }
 
         if (space is "workgroup" or "storage" or "uniform" or "immediate" && declaration.Variables.FirstOrDefault() is { Initializer: { } } declarator
             && declarator.EqualsToken is { } equals)
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, equals, $"var<{space}> の変数に初期値は書けません。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, equals, SR.FormatWgsl_Type_VarInitializerNotAllowed(space));
         }
 
         // 大きさを決めない配列は storage にだけ置ける。
         if (space is not null and not "storage" && types.ContainsRuntimeArray(type))
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"var<{space}> に大きさを決めない配列 (を含む型) {type} は使用できません。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_RuntimeArrayAddressSpace(space, type));
         }
     }
 
@@ -253,15 +253,15 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
 
             if (type is { Name: "ptr", Arguments: [{ Tokens: [{ } space] }, ..] } && space.Text is not ("function" or "private"))
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"関数の仮引数のポインターは function か private のアドレス空間でなければなりませんが、{space.Text} です。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_ParamPointerAddressSpace(space.Text));
             }
             else if (types.ContainsRuntimeArray(type))
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"関数の仮引数 '{parameter.Name}' に、大きさを決めない配列 (を含む型) {type} は使用できません。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_ParamRuntimeArray(parameter.Name, type));
             }
             else if (type is { Name: "ptr", Arguments: [_, { } pointee, ..] } && types.ContainsRuntimeArray(pointee))
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"大きさを決めない配列は storage のアドレス空間にだけ置けます ({type})。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_RuntimeArrayOnlyInStorage(type));
             }
         }
 
@@ -275,7 +275,7 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
 
         if (result.Name == "ptr" || !WgslTypes.IsDataType(result) || types.ContainsAtomic(result) || types.ContainsRuntimeArray(result))
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, function.ReturnType.NameToken, $"関数の戻り値に {result} は使用できません (ポインター・資源・アトミック・大きさを決めない配列を含む型は返せません)。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, function.ReturnType.NameToken, SR.FormatWgsl_Type_ReturnTypeNotAllowed(result));
         }
     }
 
@@ -295,12 +295,12 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
         if (keyword == "var"
             && (type.Name is "ptr" or "binding_array" || WgslTypes.HandleTypes.Contains(type.Name) || types.ContainsAtomic(type) || types.ContainsRuntimeArray(type)))
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"局所の var に {type} は使用できません (ポインター・資源・アトミック・大きさを決めない配列を含む型は置けません)。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_LocalVarTypeNotAllowed(type));
         }
 
         if (keyword is "let" or "const" && OverrideSized(overrides, type))
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, $"override で大きさを決める配列 {type} の値は作れません。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, at, SR.FormatWgsl_Type_CannotConstructOverrideArray(type));
         }
     }
 
@@ -321,15 +321,15 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
 
             if (type.Name == "atomic" || types.ContainsAtomic(type))
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, name, $"アトミックの値 {type} は作れません。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, name, SR.FormatWgsl_Type_CannotConstructAtomic(type));
             }
             else if (type.IsRuntimeArray)
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, name, $"大きさを決めない配列 {type} の値は作れません。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, name, SR.FormatWgsl_Type_CannotConstructRuntimeArray(type));
             }
             else if (OverrideSized(overrides, type))
             {
-                report(WgslRuleDescriptors.InvalidTypeForDeclaration, name, $"override で大きさを決める配列 {type} の値は作れません。");
+                report(WgslRuleDescriptors.InvalidTypeForDeclaration, name, SR.FormatWgsl_Type_CannotConstructOverrideArray(type));
             }
 
             return;
@@ -337,11 +337,11 @@ internal sealed class WgslTypeAnalyzer : SemanticRuleAnalyzer
 
         if (types.MembersOf(name.Text) is { } && (types.ContainsRuntimeArray(new WgslTypeRef(name.Text, [], [name])) || types.ContainsAtomic(new WgslTypeRef(name.Text, [], [name]))))
         {
-            report(WgslRuleDescriptors.InvalidTypeForDeclaration, name, $"大きさを決めない配列かアトミックを含む構造体 {name.Text} の値は作れません。");
+            report(WgslRuleDescriptors.InvalidTypeForDeclaration, name, SR.FormatWgsl_Type_CannotConstructStructWithRuntimeArrayOrAtomic(name.Text));
         }
         else if (count == 0 && Semantics.Symbols.WgslTypeSystem.IsTypeGenerator(name.Text) && name.Text.StartsWith("mat", StringComparison.Ordinal))
         {
-            report(WgslRuleDescriptors.InvalidTypeArgument, name, $"型引数も実引数も存在しない {name.Text}() は、要素の型が決まりません。{name.Text}<f32>() のように型引数を書いてください。");
+            report(WgslRuleDescriptors.InvalidTypeArgument, name, SR.FormatWgsl_Type_MatrixConstructorNeedsTypeArg(name.Text));
         }
     }
 

@@ -164,14 +164,14 @@ internal sealed class SlangPointerAnalyzer : SemanticRuleAnalyzer
                                 && DeclaredType(existential) is { IsPointer: false } existentialType && interfaceNames.Contains(existentialType.NameToken.Text))
                             {
                                 Report(HlslRuleDescriptors.ValueNotConvertible, variable.Initializer, target.ToString(), $"&{existential.Name}",
-                                    $"インターフェイスの型 {existentialType.NameToken.Text} の値のアドレスは、ポインターにできません。");
+                                    SR.FormatSlang_Pointer_AddressOfInterface(existentialType.NameToken.Text));
                                 continue;
                             }
 
                             if (variable.Initializer is { } initializer && !variable.IsArray && OfValue(initializer) is { } source && source != target)
                             {
                                 Report(HlslRuleDescriptors.ValueNotConvertible, initializer, target.ToString(), source.ToString(),
-                                    "要素の型・アクセス・アドレス空間の違うポインターは、暗黙に変換されません。Ptr<…>(p) と書いて変換してください。");
+                                    SR.Slang_Pointer_ImplicitConversion);
                             }
                         }
 
@@ -181,7 +181,7 @@ internal sealed class SlangPointerAnalyzer : SemanticRuleAnalyzer
                     case InvocationExpressionSyntax { TargetName: "__getAddress" } address when address.ArgumentExpressions.ToArray() is [var addressed]:
                         if (ReadOnlyElement(addressed))
                         {
-                            Report(SlangRuleDescriptors.AddressNotTakable, addressed, "読み取り専用の資源の要素のアドレスは取れません。");
+                            Report(SlangRuleDescriptors.AddressNotTakable, addressed, SR.Slang_Pointer_AddressOfReadOnlyResource);
                         }
                         else if (gpu && addressed is IdentifierExpressionSyntax local
                                  && binder.ResolveName(local).Kind == DeclaredNameKind.Local
@@ -189,13 +189,13 @@ internal sealed class SlangPointerAnalyzer : SemanticRuleAnalyzer
                                  && localType.NameToken.Text is not ("ConstantBuffer" or "ParameterBlock")
                                  && !(binder.ResolveName(local).Candidates is [{ Declarator: VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax shared } }] && shared.ModifierTokens.Any(t => t.Text == "groupshared")))
                         {
-                            Report(SlangRuleDescriptors.AddressNotTakable, addressed, $"GPU のコンパイル先では、局所変数と仮引数 ('{local.Name}') のアドレスは取れません。");
+                            Report(SlangRuleDescriptors.AddressNotTakable, addressed, SR.FormatSlang_Pointer_AddressOfLocalOnGpu(local.Name));
                         }
 
                         break;
 
                     case AssignmentExpressionSyntax assignment when ReadOnlyTarget(assignment.Left):
-                        Report(SlangRuleDescriptors.NotWritable, assignment.Left, "Access::Read のポインターの指す先には書き込めません。");
+                        Report(SlangRuleDescriptors.NotWritable, assignment.Left, SR.Slang_Pointer_WriteThroughReadOnly);
                         break;
 
                     case InvocationExpressionSyntax { TargetName: { } name } call
@@ -207,7 +207,7 @@ internal sealed class SlangPointerAnalyzer : SemanticRuleAnalyzer
                         {
                             if (parameters[i].ModifierTokens.Any(m => m.Text is "out" or "inout") && ReadOnlyTarget(arguments[i]))
                             {
-                                Report(SlangRuleDescriptors.NotWritable, arguments[i], $"Access::Read のポインターの指す先は、out / inout の仮引数 ('{parameters[i].Name}') に渡せません。");
+                                Report(SlangRuleDescriptors.NotWritable, arguments[i], SR.FormatSlang_Pointer_ReadOnlyToOutInout(parameters[i].Name));
                             }
                         }
 

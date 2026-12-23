@@ -36,7 +36,7 @@ internal sealed class GlslArrayAssignmentAnalyzer : SemanticRuleAnalyzer
     {
         public override string ToString()
             => IsList
-                ? $"要素が {Dimensions[0]} 個の初期化子"
+                ? SR.FormatGlslA_ArrayAssign_InitializerWithCount(Dimensions[0])
                 : Element + string.Concat(Dimensions.Select(d => d switch { Unsized => "[]", null => "[…]", _ => $"[{d}]" }));
     }
 
@@ -93,7 +93,7 @@ internal sealed class GlslArrayAssignmentAnalyzer : SemanticRuleAnalyzer
     }
 
     private static void Report(GlslRequirements requirement, ShaderSyntaxToken at, ArrayShape target, ArrayShape value)
-        => requirement.Report(HlslRuleDescriptors.ValueNotConvertible, at, target.ToString(), value.ToString(), "配列は大きさまで同じでなければ代入できません。");
+        => requirement.Report(HlslRuleDescriptors.ValueNotConvertible, at, target.ToString(), value.ToString(), SR.GlslA_ArrayAssign_SizeMustMatch);
 
     /// <summary>値の配列の型が、代入先の型と合わないか。分からない次元は比べない。</summary>
     private static bool Mismatches(ArrayShape target, ArrayShape value, bool initializing)

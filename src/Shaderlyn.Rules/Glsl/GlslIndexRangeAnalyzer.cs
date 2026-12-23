@@ -146,7 +146,7 @@ internal sealed class GlslIndexRangeAnalyzer : SemanticRuleAnalyzer
 
             if (value < 0)
             {
-                requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, text, "0 以上でなければなりません");
+                requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, text, SR.GlslA_IndexRange_MustBeNonNegative);
                 return;
             }
 
@@ -159,7 +159,7 @@ internal sealed class GlslIndexRangeAnalyzer : SemanticRuleAnalyzer
             {
                 if (shape.Dimensions[0] is { } length && value >= length)
                 {
-                    requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, text, $"配列の大きさは {length} です");
+                    requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, text, SR.FormatGlslA_IndexRange_ArraySize(length));
                 }
 
                 return;
@@ -173,11 +173,11 @@ internal sealed class GlslIndexRangeAnalyzer : SemanticRuleAnalyzer
             // GLSL の行列は、Rows に列の数を持つ。
             if (numeric.Kind == ShaderNumericKind.Vector && value >= numeric.Columns)
             {
-                requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, text, $"{shape.ElementType} の成分は {numeric.Columns} つです");
+                requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, text, SR.FormatGlslA_IndexRange_VectorComponents(shape.ElementType, numeric.Columns));
             }
             else if (numeric.Kind == ShaderNumericKind.Matrix && value >= numeric.Rows)
             {
-                requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, text, $"{shape.ElementType} の列は {numeric.Rows} つです");
+                requirement.Report(GlslRuleDescriptors.IndexOutOfRange, element.OpenBracket, text, SR.FormatGlslA_IndexRange_MatrixColumns(shape.ElementType, numeric.Rows));
             }
         }
 

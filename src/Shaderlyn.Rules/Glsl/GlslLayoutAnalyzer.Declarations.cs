@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using Shaderlyn.CFamily.Syntax;
 using Shaderlyn.Glsl;
 using Shaderlyn.Glsl.Parsing;
@@ -229,14 +228,14 @@ internal sealed partial class GlslLayoutAnalyzer
                     // 構造体の定義と一緒に宣言した変数 (layout(component = 1) out struct S { … } s;)。
                     if (!structure.Declarators.IsEmpty && structLayout.Has("component"))
                     {
-                        Invalid(GlslRuleDescriptors.QualifierNotAllowed, structure.Declarators.Select(d => d.Node).OfType<VariableDeclaratorSyntax>().First().NameToken, "'component' は行列・構造体・ブロックに書けません。");
+                        Invalid(GlslRuleDescriptors.QualifierNotAllowed, structure.Declarators.Select(d => d.Node).OfType<VariableDeclaratorSyntax>().First().NameToken, SR.GlslB_LayoutComponentNotAllowedOnAggregate);
                     }
 
                     // 記憶域の無い構造体の変数の location (layout(location = 3) struct S { … } s;)。
                     if (!structure.Declarators.IsEmpty && structLayout.HasLocation
                         && !structure.Modifiers.Any(t => t.Text is "in" or "out" or "uniform" or "buffer" or "varying" or "attribute"))
                     {
-                        Invalid(GlslRuleDescriptors.QualifierNotAllowed, structure.Declarators.Select(d => d.Node).OfType<VariableDeclaratorSyntax>().First().NameToken, "'location' は uniform / buffer / in / out の宣言にだけ書けます。");
+                        Invalid(GlslRuleDescriptors.QualifierNotAllowed, structure.Declarators.Select(d => d.Node).OfType<VariableDeclaratorSyntax>().First().NameToken, SR.GlslB_LayoutLocationStorageOnly);
                     }
 
                     break;
@@ -267,7 +266,7 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 if (atomicBinding >= MaxAtomicCounterBindings)
                 {
-                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, defaultBinding.Name, $"atomic_uint の 'binding' が大きすぎます (gl_MaxAtomicCounterBindings は {MaxAtomicCounterBindings})。");
+                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, defaultBinding.Name, SR.FormatGlslB_LayoutAtomicBindingTooLarge(MaxAtomicCounterBindings));
                 }
                 else if (layout.Get("offset") is { } defaultOffset && ValueOf(defaultOffset) is { } atomicOffset)
                 {
@@ -308,7 +307,7 @@ internal sealed partial class GlslLayoutAnalyzer
                 {
                     if (storage != Storage.Out)
                     {
-                        Place($"'{name}' は out の宣言 (layout({name} = …) out;) にだけ書けます。");
+                        Place(SR.FormatGlslB_LayoutOnlyOutWithValue(name));
                     }
 
                     Setting(at, id == "max_primitives" ? "max_primitives" : "vertices", ValueOf(entry), name);
@@ -317,7 +316,7 @@ internal sealed partial class GlslLayoutAnalyzer
                 {
                     if (storage != Storage.In)
                     {
-                        Place("'invocations' は in の宣言にだけ書けます。");
+                        Place(SR.FormatGlslB_LayoutOnlyIn("invocations"));
                     }
 
                     Setting(at, "invocations", ValueOf(entry), name);
@@ -334,15 +333,15 @@ internal sealed partial class GlslLayoutAnalyzer
                 {
                     if (storage != Storage.In)
                     {
-                        Place($"'{name}' は in の宣言にだけ書けます。");
+                        Place(SR.FormatGlslB_LayoutOnlyIn(name));
                     }
                     else if (id is "equal_spacing" or "fractional_even_spacing" or "fractional_odd_spacing")
                     {
-                        Setting(at, "spacing", id, $"頂点の間隔 '{name}'");
+                        Setting(at, "spacing", id, SR.FormatGlslB_LayoutSettingSpacing(name));
                     }
                     else if (id is "cw" or "ccw")
                     {
-                        Setting(at, "order", id, $"頂点の順序 '{name}'");
+                        Setting(at, "order", id, SR.FormatGlslB_LayoutSettingOrder(name));
                     }
                     else if (id.StartsWith("local_size_", StringComparison.Ordinal))
                     {
@@ -351,16 +350,16 @@ internal sealed partial class GlslLayoutAnalyzer
                     else if (id.StartsWith("pixel_interlock", StringComparison.Ordinal) || id.StartsWith("sample_interlock", StringComparison.Ordinal)
                              || id.StartsWith("shading_rate_interlock", StringComparison.Ordinal))
                     {
-                        Setting(at, "interlock", id, $"インターロックの順序 '{name}'");
+                        Setting(at, "interlock", id, SR.FormatGlslB_LayoutSettingInterlock(name));
                     }
                 }
                 else if (Stage == GlslShaderStage.Fragment && BlendEquations.Contains(id) && storage != Storage.Out)
                 {
-                    Place($"'{name}' は out の宣言にだけ書けます。");
+                    Place(SR.FormatGlslB_LayoutOnlyOut(name));
                 }
                 else if (id == "primitive_culling" && storage != Storage.None)
                 {
-                    Place("'primitive_culling' は記憶域の修飾子 (in / out など) と一緒に書けません。");
+                    Place(SR.GlslB_LayoutPrimitiveCullingWithStorage);
                     return;
                 }
             }
@@ -375,21 +374,21 @@ internal sealed partial class GlslLayoutAnalyzer
 
             if (quads && linear)
             {
-                Place("derivative_group_quads* と derivative_group_linear* は一緒に書けません。");
+                Place(SR.GlslB_LayoutDerivativeGroupConflict);
             }
             else if ((quads || linear) && storage != Storage.In)
             {
-                Place($"'{(quads ? "derivative_group_quads" : "derivative_group_linear")}' は in の宣言にだけ書けます。");
+                Place(SR.FormatGlslB_LayoutOnlyIn(quads ? "derivative_group_quads" : "derivative_group_linear"));
             }
 
             if (qualifiers.FirstOrDefault(t => NonDefaultQualifiers.Contains(t.Text)) is { } qualifier)
             {
-                Place($"型が存在しない宣言には、補助・メモリ・補間・精度の修飾子 ('{qualifier.Text}') を書けません。");
+                Place(SR.FormatGlslB_LayoutStandaloneNonDefaultQualifier(qualifier.Text));
             }
 
             if (layout.Has("offset") || layout.Has("align"))
             {
-                Place("型が存在しない宣言には、offset と align を書けません。ブロックかメンバーに書いてください。");
+                Place(SR.GlslB_LayoutStandaloneOffsetAlign);
             }
 
             CheckQualifier(at, layout, storage);
@@ -414,29 +413,41 @@ internal sealed partial class GlslLayoutAnalyzer
                     break;
 
                 default:
-                    Place("型が存在しない宣言には、記憶域の修飾子 uniform / buffer / in / out / shared のどれかが必要です。");
+                    Place(SR.GlslB_LayoutStandaloneStorageRequired);
                     return;
             }
 
-            foreach ((string id, string message) in new[]
+            if (layout.Has("binding"))
             {
-                ("binding", "'binding' は型が存在しない宣言に書けません。型か変数まで書いた宣言に書いてください。"),
-                ("location", "'location' は型が存在しない宣言に書けません。変数まで書いた宣言に書いてください。"),
-                ("component", "'component' は型が存在しない宣言に書けません。変数まで書いた宣言に書いてください。"),
-                ("index", "'index' は型が存在しない宣言に書けません。変数まで書いた宣言に書いてください。"),
-                ("xfb_offset", "'xfb_offset' は型が存在しない宣言に書けません。変数まで書いた宣言に書いてください。"),
-                ("push_constant", "'push_constant' は型が存在しない宣言に書けません。ブロックにだけ書けます。"),
-                ("buffer_reference", "'buffer_reference' は型が存在しない宣言に書けません。ブロックにだけ書けます。"),
-                ("buffer_type", "'buffer_type' は型が存在しない宣言に書けません。ブロックにだけ書けます。"),
-                ("constant_id", "'constant_id' は型が存在しない宣言に書けません。スカラーの const の変数にだけ書けます。"),
-                ("shaderrecordnv", "'shaderRecordNV' は型が存在しない宣言に書けません。ブロックにだけ書けます。"),
-                ("shaderrecordext", "'shaderRecordEXT' は型が存在しない宣言に書けません。ブロックにだけ書けます。"),
+                Place(SR.FormatGlslB_LayoutStandaloneNotAllowedTypeOrVar("binding"));
+            }
+
+            foreach (string id in new[] { "location", "component", "index", "xfb_offset" })
+            {
+                if (layout.Has(id))
+                {
+                    Place(SR.FormatGlslB_LayoutStandaloneNotAllowedVar(id));
+                }
+            }
+
+            foreach ((string id, string label) in new[]
+            {
+                ("push_constant", "push_constant"),
+                ("buffer_reference", "buffer_reference"),
+                ("buffer_type", "buffer_type"),
+                ("shaderrecordnv", "shaderRecordNV"),
+                ("shaderrecordext", "shaderRecordEXT"),
             })
             {
                 if (layout.Has(id))
                 {
-                    Place(message);
+                    Place(SR.FormatGlslB_LayoutStandaloneNotAllowedBlock(label));
                 }
+            }
+
+            if (layout.Has("constant_id"))
+            {
+                Place(SR.FormatGlslB_LayoutStandaloneNotAllowedConstScalar("constant_id"));
             }
         }
 
@@ -450,7 +461,7 @@ internal sealed partial class GlslLayoutAnalyzer
 
             if (_shaderSettings.TryGetValue(key, out long previous) && previous != v)
             {
-                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"'{name}' は前の宣言と違う値です。シェーダーの中で 1 つの値にしてください。");
+                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutSettingConflictValue(name));
                 return;
             }
 
@@ -461,7 +472,7 @@ internal sealed partial class GlslLayoutAnalyzer
         {
             if (_settingNames.TryGetValue(key, out string? previous) && previous != value)
             {
-                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"{name} は前の宣言 ('{previous}') と違います。シェーダーの中で 1 つにしてください。");
+                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutSettingConflictName(name, previous));
                 return;
             }
 
@@ -481,36 +492,36 @@ internal sealed partial class GlslLayoutAnalyzer
                 {
                     if (Stage == GlslShaderStage.Mesh)
                     {
-                        Place($"'{name}' は入力 (in) に書けません。");
+                        Place(SR.FormatGlslB_LayoutNotAllowedOnInput(name));
                     }
                     else
                     {
-                        Setting(at, "input primitive", id, $"入力のプリミティブ '{name}'");
+                        Setting(at, "input primitive", id, SR.FormatGlslB_LayoutSettingInputPrimitive(name));
                     }
                 }
                 else
                 {
-                    Place($"'{name}' は入力 (in) に書けません。");
+                    Place(SR.FormatGlslB_LayoutNotAllowedOnInput(name));
                 }
             }
             else if (storage == Storage.Out)
             {
                 if (id is "lines" or "triangles" && Stage != GlslShaderStage.Mesh)
                 {
-                    Place($"'{name}' は出力 (out) に書けません。");
+                    Place(SR.FormatGlslB_LayoutNotAllowedOnOutput(name));
                 }
                 else if (id is "points" or "line_strip" or "triangle_strip" or "lines" or "triangles")
                 {
-                    Setting(at, "output primitive", id, $"出力のプリミティブ '{name}'");
+                    Setting(at, "output primitive", id, SR.FormatGlslB_LayoutSettingOutputPrimitive(name));
                 }
                 else
                 {
-                    Place($"'{name}' は出力 (out) に書けません。");
+                    Place(SR.FormatGlslB_LayoutNotAllowedOnOutput(name));
                 }
             }
             else
             {
-                Place($"'{name}' は in か out の宣言にだけ書けます。");
+                Place(SR.FormatGlslB_LayoutOnlyInOrOut(name));
             }
         }
 
@@ -541,7 +552,7 @@ internal sealed partial class GlslLayoutAnalyzer
 
             if (size > max)
             {
-                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"'{entry.Name.Text}' の値が大きすぎます ({limit} は {max})。");
+                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutValueTooLargeLimit(entry.Name.Text, limit, max));
             }
         }
 
@@ -588,11 +599,13 @@ internal sealed partial class GlslLayoutAnalyzer
                 if (shaderLevel)
                 {
                     Invalid(GlslRuleDescriptors.QualifierNotAllowed, entry.Name,
-                        $"'{entry.Name.Text}' は、型が存在しない宣言 (layout({entry.Name.Text}{(entry.HasValue ? " = …" : string.Empty)}) in; など) にだけ書けます。");
+                        entry.HasValue
+                            ? SR.FormatGlslB_LayoutOnlyStandaloneWithValue(entry.Name.Text)
+                            : SR.FormatGlslB_LayoutOnlyStandaloneNoValue(entry.Name.Text));
                 }
                 else if (id == "primitive_culling")
                 {
-                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, entry.Name, "'primitive_culling' は、型が存在しない宣言 (layout(primitive_culling);) にだけ書けます。");
+                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, entry.Name, SR.GlslB_LayoutPrimitiveCullingStandaloneOnly);
                 }
             }
         }
@@ -612,13 +625,13 @@ internal sealed partial class GlslLayoutAnalyzer
 
             if (storage == Storage.Shared && !layout.IsEmpty)
             {
-                _r.RequireSpirv(at, 104, "shared のブロック");
-                _r.ProfileRequires(at, GlslProfileMask.All, 0, ["GL_EXT_shared_memory_block"], "shared のブロック");
+                _r.RequireSpirv(at, 104, SR.GlslB_FeatureSharedMemoryBlock);
+                _r.ProfileRequires(at, GlslProfileMask.All, 0, ["GL_EXT_shared_memory_block"], SR.GlslB_FeatureSharedMemoryBlock);
             }
 
             if (layout.Has("component") && !layout.HasLocation)
             {
-                Place("'component' を書くには 'location' も必要です。");
+                Place(SR.FormatGlslB_LayoutQualifierRequiresAnother("component", "location"));
             }
 
             if (layout.HasAnyLocation)
@@ -629,12 +642,12 @@ internal sealed partial class GlslLayoutAnalyzer
                 {
                     if (storage != Storage.Out)
                     {
-                        Place("'index' は出力 (out) にだけ書けます。");
+                        Place(SR.FormatGlslB_LayoutOnlyOutput("index"));
                     }
 
                     if (!layout.HasLocation)
                     {
-                        Place("'index' を書くには 'location' も必要です。");
+                        Place(SR.FormatGlslB_LayoutQualifierRequiresAnother("index", "location"));
                     }
                 }
             }
@@ -643,29 +656,29 @@ internal sealed partial class GlslLayoutAnalyzer
 
             if (layout.Has("binding") && !uniformOrBuffer && !layout.Has("tile_attachmentqcom") && storage != Storage.Heap)
             {
-                Place("'binding' は uniform か buffer の宣言にだけ書けます。");
+                Place(SR.GlslB_LayoutBindingUniformOrBufferDecl);
             }
 
             if (layout.Has("stream") && storage != Storage.Out)
             {
-                Place("'stream' は出力 (out) にだけ書けます。");
+                Place(SR.FormatGlslB_LayoutOnlyOutput("stream"));
             }
 
             if (layout.HasXfb && storage != Storage.Out)
             {
-                Place("変換フィードバックの修飾子 (xfb_*) は出力 (out) にだけ書けます。");
+                Place(SR.GlslB_LayoutXfbOnlyOutput);
             }
 
             if (storage is not (Storage.Uniform or Storage.Buffer or Storage.Shared or Storage.Heap))
             {
                 if (layout.HasMatrix || layout.Packing is not null)
                 {
-                    Place("行列の並び (row_major など) とパッキング (std140 など) は、uniform か buffer にだけ書けます。");
+                    Place(SR.GlslB_LayoutMatrixPackingUniformOrBuffer);
                 }
 
                 if (layout.Has("offset") || layout.Has("align"))
                 {
-                    Place("'offset' と 'align' は、uniform か buffer にだけ書けます。");
+                    Place(SR.GlslB_LayoutOffsetAlignUniformOrBuffer);
                 }
             }
 
@@ -673,66 +686,66 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 if (storage != Storage.Uniform)
                 {
-                    Place("'push_constant' は uniform にだけ書けます。");
+                    Place(SR.FormatGlslB_LayoutOnlyUniform("push_constant"));
                 }
 
                 if (layout.Has("set"))
                 {
-                    Place("'set' は 'push_constant' と一緒に書けません。");
+                    Place(SR.FormatGlslB_LayoutCannotCombineWith("set", "push_constant"));
                 }
 
                 if (layout.Has("binding"))
                 {
-                    Place("'binding' は 'push_constant' と一緒に書けません。");
+                    Place(SR.FormatGlslB_LayoutCannotCombineWith("binding", "push_constant"));
                 }
             }
 
             if (layout.Has("buffer_reference") && storage != Storage.Buffer)
             {
-                Place("'buffer_reference' は buffer にだけ書けます。");
+                Place(SR.FormatGlslB_LayoutOnlyBuffer("buffer_reference"));
             }
 
             if (layout.Has("buffer_type") && !uniformOrBuffer)
             {
-                Place("'buffer_type' は uniform か buffer にだけ書けます。");
+                Place(SR.FormatGlslB_LayoutOnlyUniformOrBuffer("buffer_type"));
             }
 
             if (layout.IsShaderRecord)
             {
                 if (storage != Storage.Buffer)
                 {
-                    Place("'shaderRecordEXT' は buffer にだけ書けます。");
+                    Place(SR.FormatGlslB_LayoutOnlyBuffer("shaderRecordEXT"));
                 }
 
                 if (layout.Has("binding"))
                 {
-                    Place("'binding' は 'shaderRecordEXT' と一緒に書けません。");
+                    Place(SR.FormatGlslB_LayoutCannotCombineWith("binding", "shaderRecordEXT"));
                 }
 
                 if (layout.Has("set"))
                 {
-                    Place("'set' は 'shaderRecordEXT' と一緒に書けません。");
+                    Place(SR.FormatGlslB_LayoutCannotCombineWith("set", "shaderRecordEXT"));
                 }
             }
 
             if (layout.Has("bank") && !layout.Has("push_constant"))
             {
-                Place("'bank' は 'push_constant' と一緒にだけ書けます。");
+                Place(SR.FormatGlslB_LayoutOnlyWith("bank", "push_constant"));
             }
 
             if (layout.Has("member_offset") && !layout.Has("push_constant"))
             {
-                Place("'member_offset' は 'push_constant' と一緒にだけ書けます。");
+                Place(SR.FormatGlslB_LayoutOnlyWith("member_offset", "push_constant"));
             }
 
             if (layout.Has("descriptor_stride") && !layout.Has("descriptor_heap"))
             {
-                Place("'descriptor_stride' を書くには 'descriptor_heap' も必要です。");
+                Place(SR.FormatGlslB_LayoutQualifierRequiresAnother("descriptor_stride", "descriptor_heap"));
             }
 
             if (layout.Get("heap_offset") is { } heapOffset && ValueOf(heapOffset) is not 0 && !layout.Has("descriptor_heap") && storage != Storage.Heap)
             {
-                Place("'heap_offset' を書くには 'descriptor_heap' も必要です。");
+                Place(SR.FormatGlslB_LayoutQualifierRequiresAnother("heap_offset", "descriptor_heap"));
             }
         }
 
@@ -745,7 +758,7 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 case Storage.In:
                 {
-                    const string feature = "入力の location";
+                    string feature = SR.GlslB_FeatureInputLocation;
                     _r.RequireStage(at, _r.IsEs && _r.Version < 310 ? [GlslShaderStage.Vertex] : notCompute, feature);
 
                     if (Stage == GlslShaderStage.Vertex)
@@ -764,7 +777,7 @@ internal sealed partial class GlslLayoutAnalyzer
 
                 case Storage.Out:
                 {
-                    const string feature = "出力の location";
+                    string feature = SR.GlslB_FeatureOutputLocation;
                     _r.RequireStage(at, _r.IsEs && _r.Version < 310 ? [GlslShaderStage.Fragment] : notCompute, feature);
 
                     if (Stage == GlslShaderStage.Fragment)
@@ -783,7 +796,7 @@ internal sealed partial class GlslLayoutAnalyzer
 
                 case Storage.Uniform or Storage.Buffer:
                 {
-                    const string feature = "uniform と buffer の location";
+                    string feature = SR.GlslB_FeatureUniformBufferLocation;
                     _r.ProfileRequires(at, GlslProfileMask.NotEs, 330, ["GL_ARB_explicit_attrib_location"], feature);
                     _r.ProfileRequires(at, GlslProfileMask.NotEs, 430, ["GL_ARB_explicit_uniform_location"], feature);
                     _r.ProfileRequires(at, GlslProfileMask.Es, 310, [], feature);
@@ -813,7 +826,7 @@ internal sealed partial class GlslLayoutAnalyzer
 
                 if (target is not null && variable.Variables.Any(v => v.Name != target))
                 {
-                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, entry.Name, $"'{entry.Name.Text}' は {target} にだけ書けます。");
+                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, entry.Name, SR.FormatGlslB_LayoutOnlyOnTarget(entry.Name.Text, target));
                 }
             }
         }
@@ -841,7 +854,7 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 if (offset < end && start < offset + count)
                 {
-                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"atomic_uint の offset {Math.Max(offset, start).ToString(CultureInfo.InvariantCulture)} は、同じ binding のほかのカウンターと重なります。");
+                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutAtomicOffsetOverlap(Math.Max(offset, start)));
                     break;
                 }
             }
@@ -917,11 +930,11 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 if (type.Name.Contains("sampler", StringComparison.Ordinal) && type.Name is not ("sampler" or "samplerShadow"))
                 {
-                    Place("descriptor_heap には、組み合わせたサンプラー (" + type.Name + ") を書けません。");
+                    Place(SR.FormatGlslB_LayoutDescriptorHeapCombinedSampler(type.Name));
                 }
                 else if (!isArray)
                 {
-                    Place("descriptor_heap を書いた変数は、配列でなければなりません。");
+                    Place(SR.GlslB_LayoutDescriptorHeapMustBeArray);
                 }
             }
 
@@ -930,23 +943,23 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 if (layout.Has("set"))
                 {
-                    Place("tileImageEXT の変数には 'set' を書けません。");
+                    Place(SR.GlslB_LayoutTileImageNoSet);
                 }
 
                 if (layout.Has("binding"))
                 {
-                    Place("'binding' は uniform と buffer の変数とブロックにしか書けません。");
+                    Place(SR.GlslB_LayoutBindingUniformBufferVarOrBlock);
                 }
 
                 if (layout.Has("input_attachment_index") && !type.Name.Contains("subpassInput", StringComparison.Ordinal))
                 {
-                    Place("'input_attachment_index' はサブパスの入力 (subpassInput) にしか書けません。");
+                    Place(SR.GlslB_LayoutInputAttachmentSubpassOnlyTile);
                 }
             }
 
             if (storage == Storage.Other && modifiers.Any(t => t.Text == "tileImageEXT") && !layout.HasLocation)
             {
-                Required("tileImageEXT の変数には 'location' を書かなければなりません。");
+                Required(SR.GlslB_LayoutTileImageRequiresLocation);
             }
 
             if (storage == Storage.Other)
@@ -960,24 +973,24 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 if (layout.Get("location") is { } location && storage == Storage.Out && Stage == GlslShaderStage.Fragment && ValueOf(location) >= MaxDrawBuffers)
                 {
-                    Value($"'location' の値がフラグメントシェーダーの出力には大きすぎます (gl_MaxDrawBuffers は {MaxDrawBuffers})。");
+                    Value(SR.FormatGlslB_LayoutFragmentOutputLocationTooLarge(MaxDrawBuffers));
                 }
 
                 if (layout.Get("component") is { } componentEntry && ValueOf(componentEntry) is { } component)
                 {
                     if (type.VectorSize is { } size && component + size * (type.IsDouble ? 2 : 1) > 4)
                     {
-                        Value("'component' から型の成分が 4 つを越えます。");
+                        Value(SR.GlslB_LayoutComponentExceedsFour);
                     }
 
                     if (type.IsMatrix || type.IsBlock || type.IsStruct)
                     {
-                        Place("'component' は行列・構造体・ブロックに書けません。");
+                        Place(SR.GlslB_LayoutComponentNotAllowedOnAggregate);
                     }
 
                     if (type.IsDouble && (component & 1) != 0)
                     {
-                        Value("double は奇数番目の成分 (component = 1 か 3) から始められません。");
+                        Value(SR.GlslB_LayoutDoubleOddComponent);
                     }
                 }
 
@@ -986,7 +999,7 @@ internal sealed partial class GlslLayoutAnalyzer
                     case Storage.In or Storage.Out:
                         if (type.IsBlock)
                         {
-                            _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 440, ["GL_ARB_enhanced_layouts"], "in / out のブロックの location");
+                            _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 440, ["GL_ARB_enhanced_layouts"], SR.GlslB_FeatureIoBlockLocation);
                         }
 
                         break;
@@ -994,7 +1007,7 @@ internal sealed partial class GlslLayoutAnalyzer
                     case Storage.Uniform or Storage.Buffer:
                         if (type.IsBlock)
                         {
-                            Place("'location' は uniform と buffer のブロックに書けません。");
+                            Place(SR.GlslB_LayoutLocationNotOnUniformBufferBlock);
                         }
 
                         break;
@@ -1003,7 +1016,7 @@ internal sealed partial class GlslLayoutAnalyzer
                         break;
 
                     default:
-                        Place("'location' は uniform / buffer / in / out の宣言にだけ書けます。");
+                        Place(SR.GlslB_LayoutLocationStorageOnly);
                         break;
                 }
             }
@@ -1014,7 +1027,7 @@ internal sealed partial class GlslLayoutAnalyzer
 
                 if (!type.IsOpaque && !type.IsBlock && !type.IsUnknown)
                 {
-                    Place("'binding' はブロック・サンプラー・イメージ・アトミックカウンターにだけ書けます。");
+                    Place(SR.GlslB_LayoutBindingOpaqueOrBlockOnly);
                 }
 
                 if (type.IsSampler && _r.Vulkan == false && binding is { } first)
@@ -1023,13 +1036,13 @@ internal sealed partial class GlslLayoutAnalyzer
 
                     if (last >= MaxCombinedTextureImageUnits)
                     {
-                        Value($"サンプラーの 'binding' が大きすぎます (gl_MaxCombinedTextureImageUnits は {MaxCombinedTextureImageUnits})。");
+                        Value(SR.FormatGlslB_LayoutSamplerBindingTooLarge(MaxCombinedTextureImageUnits));
                     }
                 }
 
                 if (type.IsAtomic && binding >= MaxAtomicCounterBindings)
                 {
-                    Value($"atomic_uint の 'binding' が大きすぎます (gl_MaxAtomicCounterBindings は {MaxAtomicCounterBindings})。");
+                    Value(SR.FormatGlslB_LayoutAtomicBindingTooLarge(MaxAtomicCounterBindings));
                     return;
                 }
 
@@ -1042,25 +1055,25 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 if (type.IsAtomic)
                 {
-                    Required("atomic_uint には layout(binding = …) が必要です。");
+                    Required(SR.GlslB_LayoutAtomicBindingRequired);
                 }
 
                 if (_r.SpirvVersion > 0 && uniformOrBuffer(storage) && !_r.IsOn("GL_EXT_descriptor_heap", at))
                 {
                     if (type.IsBlock && !layout.Has("push_constant") && !layout.IsShaderRecord && !layout.Has("input_attachment_index") && !layout.Has("buffer_reference"))
                     {
-                        Required("SPIR-V を作るとき、uniform と buffer のブロックには layout(binding = …) が必要です。");
+                        Required(SR.GlslB_LayoutSpirvBlockBindingRequired);
                     }
                     else if (_r.Vulkan == true && type.IsSampler && !type.IsAttachment)
                     {
-                        Required("Vulkan 向けでは、サンプラー・テクスチャ・イメージに layout(binding = …) が必要です。");
+                        Required(SR.GlslB_LayoutVulkanSamplerBindingRequired);
                     }
                 }
             }
 
             if (layout.Has("offset") && type.IsBlock)
             {
-                Place("'offset' はブロックのメンバーにだけ書けます。ブロックそのものには書けません。");
+                Place(SR.GlslB_LayoutOffsetBlockMemberOnly);
             }
 
             CheckFormat(at, layout, type, modifiers);
@@ -1069,52 +1082,52 @@ internal sealed partial class GlslLayoutAnalyzer
             {
                 if (!type.IsBlock)
                 {
-                    Place("'push_constant' はブロックにだけ書けます。");
+                    Place(SR.FormatGlslB_LayoutBlockOnly("push_constant"));
                 }
 
                 if (isArray)
                 {
-                    Place("'push_constant' のブロックは配列にできません。");
+                    Place(SR.GlslB_LayoutPushConstantNoArray);
                 }
             }
 
             if (layout.Has("buffer_reference") && !type.IsBlock)
             {
-                Place("'buffer_reference' はブロックにだけ書けます。");
+                Place(SR.FormatGlslB_LayoutBlockOnly("buffer_reference"));
             }
 
             if (layout.IsShaderRecord && !type.IsBlock)
             {
-                Place("'shaderRecordEXT' はブロックにだけ書けます。");
+                Place(SR.FormatGlslB_LayoutBlockOnly("shaderRecordEXT"));
             }
 
             if (type.IsSubpass)
             {
                 if (_r.IsOn("GL_EXT_shader_tile_image", at))
                 {
-                    Place($"'{type.Name}' は GL_EXT_shader_tile_image を有効にしていると使用できません。");
+                    Place(SR.FormatGlslB_LayoutSubpassDisallowedWithTileImage(type.Name));
                 }
 
                 if (!layout.Has("input_attachment_index") && (isArray || !_r.IsOn("GL_EXT_optional_input_attachment_index", at)))
                 {
-                    Required($"'{type.Name}' には layout(input_attachment_index = …) が必要です。");
+                    Required(SR.FormatGlslB_LayoutSubpassIndexRequired(type.Name));
                 }
             }
             else if (layout.Has("input_attachment_index"))
             {
-                Place("'input_attachment_index' はサブパスの入力 (subpassInput) にだけ書けます。");
+                Place(SR.GlslB_LayoutInputAttachmentSubpassOnly);
             }
 
             if (layout.Has("constant_id"))
             {
                 if (storage != Storage.Const)
                 {
-                    Place("'constant_id' は const のスカラーにだけ書けます。");
+                    Place(SR.GlslB_LayoutConstantIdConstScalarOnly);
                 }
 
                 if ((!type.IsScalar || isArray) && !type.IsUnknown)
                 {
-                    Place("'constant_id' はスカラーにだけ書けます。");
+                    Place(SR.GlslB_LayoutConstantIdScalarOnly);
                 }
             }
 
@@ -1122,54 +1135,55 @@ internal sealed partial class GlslLayoutAnalyzer
             if (_r.SpirvVersion > 0 && !_r.AutoMapLocations && !builtIn && !layout.HasLocation && storage is Storage.In or Storage.Out && !type.IsBlock
                 && !modifiers.Any(m => m.Text is "spirv_decorate" or "spirv_decorate_id" or "spirv_decorate_string"))
             {
-                Required("SPIR-V を作るとき、利用者の入力と出力には layout(location = …) が必要です。");
+                Required(SR.GlslB_LayoutSpirvIoLocationRequired);
             }
 
             // OpenGL 向けの SPIR-V では、ブロックの外の数の型の uniform にも location が要る (glslang の「non-opaque uniform variables need a layout(location=L)」)。
             if (_r.SpirvVersion > 0 && _r.Vulkan == false && !_r.AutoMapLocations && !builtIn && !layout.HasLocation && storage == Storage.Uniform
                 && !type.IsBlock && !type.IsOpaque && !type.IsUnknown)
             {
-                Required("OpenGL 向けの SPIR-V を作るとき、ブロックの外の uniform の変数には layout(location = …) が必要です。");
+                Required(SR.GlslB_LayoutOpenGlSpirvUniformLocationRequired);
             }
 
             if (uniformOrBuffer(storage) && !type.IsBlock)
             {
                 if (layout.HasMatrix)
                 {
-                    Place("行列の並び (row_major など) は変数の宣言に書けません。ブロックかそのメンバーに書いてください。");
+                    Place(SR.GlslB_LayoutMatrixOrderNotOnVariable);
                 }
 
                 if (layout.Packing is not null)
                 {
-                    Place("パッキング (std140 など) は変数の宣言に書けません。ブロックに書いてください。");
+                    Place(SR.GlslB_LayoutPackingNotOnVariable);
                 }
 
                 if (layout.Has("offset") && !type.IsAtomic)
                 {
-                    Place("'offset' は変数の宣言に書けません。ブロックのメンバーに書いてください。");
+                    Place(SR.GlslB_LayoutOffsetNotOnVariable);
                 }
 
                 if (layout.Has("align"))
                 {
-                    Place("'align' は変数の宣言に書けません。ブロックかそのメンバーに書いてください。");
+                    Place(SR.GlslB_LayoutAlignNotOnVariable);
                 }
 
                 if (layout.Has("push_constant"))
                 {
-                    Place("'push_constant' は uniform のブロックにだけ書けます。");
+                    Place(SR.GlslB_LayoutPushConstantUniformBlockOnly);
                 }
 
                 if (layout.HasLocation && type.IsAtomic)
                 {
-                    Place("'location' はアトミックカウンターに書けません。");
+                    Place(SR.GlslB_LayoutLocationNotOnAtomic);
                 }
             }
 
             if (!builtIn && storage is Storage.In or Storage.Out && (type.ContainsBool || StructContainsBool(type.Name, 0)))
             {
+                string io = storage == Storage.In ? SR.GlslB_StorageIn : SR.GlslB_StorageOut;
                 Place(type.IsBool
-                    ? $"{(storage == Storage.In ? "入力 (in)" : "出力 (out)")} は bool にできません。"
-                    : $"{(storage == Storage.In ? "入力 (in)" : "出力 (out)")} は bool を含められません。");
+                    ? SR.FormatGlslB_IoCannotBeBool(io)
+                    : SR.FormatGlslB_IoCannotContainBool(io));
             }
 
             static bool uniformOrBuffer(Storage s) => s is Storage.Uniform or Storage.Buffer;
@@ -1186,7 +1200,7 @@ internal sealed partial class GlslLayoutAnalyzer
                 {
                     if (!bindless && !type.IsUnknown)
                     {
-                        Invalid(GlslRuleDescriptors.QualifierNotAllowed, at, $"イメージの形式 '{format}' はイメージにだけ書けます。");
+                        Invalid(GlslRuleDescriptors.QualifierNotAllowed, at, SR.FormatGlslB_LayoutImageFormatOnlyOnImage(format));
                     }
 
                     return;
@@ -1195,27 +1209,27 @@ internal sealed partial class GlslLayoutAnalyzer
                 bool floatFormat = EsFloatFormats.Contains(format) || FloatFormats.Contains(format);
                 bool intFormat = EsIntFormats.Contains(format) || IntFormats.Contains(format);
 
-                string? mismatch = type.ImageKind switch
+                string? mismatchMessage = type.ImageKind switch
                 {
-                    'f' when !floatFormat => "浮動小数点数のイメージ",
-                    'i' when !intFormat => "符号付きの整数のイメージ",
-                    'u' when floatFormat || intFormat => "符号無しの整数のイメージ",
+                    'f' when !floatFormat => SR.FormatGlslB_LayoutImageFormatMismatchFloat(format),
+                    'i' when !intFormat => SR.FormatGlslB_LayoutImageFormatMismatchSignedInt(format),
+                    'u' when floatFormat || intFormat => SR.FormatGlslB_LayoutImageFormatMismatchUnsignedInt(format),
                     _ => null,
                 };
 
-                if (mismatch is not null)
+                if (mismatchMessage is not null)
                 {
-                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"イメージの形式 '{format}' は{mismatch}に使用できません。");
+                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, mismatchMessage);
                 }
 
                 if (_r.IsEs && format is not ("r32f" or "r32i" or "r32ui") && !modifiers.Any(m => m.Text is "readonly" or "writeonly"))
                 {
-                    Invalid(GlslRuleDescriptors.LayoutRequired, at, $"ES では、イメージの形式 '{format}' には readonly か writeonly が必要です。");
+                    Invalid(GlslRuleDescriptors.LayoutRequired, at, SR.FormatGlslB_LayoutEsImageFormatReadonlyOrWriteonly(format));
                 }
             }
             else if (type.IsImage && !modifiers.Any(m => m.Text == "writeonly") && !bindless)
             {
-                const string feature = "writeonly でも形式 (layout(rgba8) など) の指定も存在しないイメージ";
+                string feature = SR.GlslB_FeatureUnformattedReadableImage;
                 _r.RequireProfile(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, feature);
                 _r.ProfileRequires(at, GlslProfileMask.Core | GlslProfileMask.Compatibility, 0, ["GL_EXT_shader_image_load_formatted"], feature);
             }
@@ -1247,7 +1261,7 @@ internal sealed partial class GlslLayoutAnalyzer
             // 構造体の変数には component を書けない (layout(location = 33, component = 1) out struct S { int a; } s;)。
             if (name is "struct" && layout.Get("component") is { } structComponent)
             {
-                Invalid(GlslRuleDescriptors.QualifierNotAllowed, structComponent.Name, "'component' は行列・構造体・ブロックに書けません。");
+                Invalid(GlslRuleDescriptors.QualifierNotAllowed, structComponent.Name, SR.GlslB_LayoutComponentNotAllowedOnAggregate);
             }
 
             if (storage == Storage.Other || name is "struct" || name is not null && name.StartsWith("gl_", StringComparison.Ordinal))
@@ -1270,12 +1284,12 @@ internal sealed partial class GlslLayoutAnalyzer
             // uniform のブロックに書いた std430 は GL_EXT_scalar_block_layout が要る (glslang の blockStageIoCheck)。
             if (storage == Storage.Uniform && layout.Packing == "std430" && !layout.Has("push_constant"))
             {
-                _r.RequireExtensions(at, ["GL_EXT_scalar_block_layout"], "uniform のブロックの std430");
+                _r.RequireExtensions(at, ["GL_EXT_scalar_block_layout"], SR.GlslB_FeatureUniformBlockStd430);
             }
 
             if (layout.Get("align") is { } align && packing is not null && !standardPacking)
             {
-                Invalid(GlslRuleDescriptors.QualifierNotAllowed, align.Name, "'align' は、パッキングが std140 / std430 / scalar のブロックにだけ書けます。");
+                Invalid(GlslRuleDescriptors.QualifierNotAllowed, align.Name, SR.GlslB_LayoutAlignStandardPackingOnly);
             }
 
             bool firstMemberHasLocation = false;
@@ -1304,33 +1318,33 @@ internal sealed partial class GlslLayoutAnalyzer
 
                 if (memberLayout.Packing is { } memberPacking && storage != Storage.Heap)
                 {
-                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, $"ブロックのメンバーにはパッキング ('{memberPacking}') を書けません。");
+                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, SR.FormatGlslB_LayoutPackingNotOnBlockMember(memberPacking));
                 }
 
                 if (memberLayout.HasLocation)
                 {
                     if (storage is Storage.In or Storage.Out)
                     {
-                        const string feature = "ブロックのメンバーの location";
+                        string feature = SR.GlslB_FeatureBlockMemberLocation;
                         _r.RequireProfile(memberAt, GlslProfileMask.Core | GlslProfileMask.Compatibility | GlslProfileMask.Es, feature);
                         _r.ProfileRequires(memberAt, GlslProfileMask.Core | GlslProfileMask.Compatibility, 440, ["GL_ARB_enhanced_layouts"], feature);
                         _r.ProfileRequires(memberAt, GlslProfileMask.Es, 320, AepShaderIoBlocks, feature);
                     }
                     else
                     {
-                        Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, "ブロックのメンバーの 'location' は、in か out のブロックにだけ書けます。");
+                        Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, SR.GlslB_LayoutMemberLocationIoBlockOnly);
                     }
                 }
 
                 if (memberLayout.Has("offset") && _r.SpirvVersion == 0)
                 {
-                    _r.ProfileRequires(memberAt, GlslProfileMask.NotEs, 440, ["GL_ARB_enhanced_layouts"], "ブロックのメンバーの offset");
-                    _r.ProfileRequires(memberAt, GlslProfileMask.Es, 300, ["GL_ARB_enhanced_layouts"], "ブロックのメンバーの offset");
+                    _r.ProfileRequires(memberAt, GlslProfileMask.NotEs, 440, ["GL_ARB_enhanced_layouts"], SR.GlslB_FeatureBlockMemberOffset);
+                    _r.ProfileRequires(memberAt, GlslProfileMask.Es, 300, ["GL_ARB_enhanced_layouts"], SR.GlslB_FeatureBlockMemberOffset);
                 }
 
                 if ((memberLayout.Has("align") || memberLayout.Has("offset")) && packing is not null && !standardPacking)
                 {
-                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, "'offset' と 'align' は、パッキングが std140 / std430 / scalar のブロックのメンバーにだけ書けます。");
+                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, SR.GlslB_LayoutMemberOffsetAlignStandardPackingOnly);
                 }
 
                 CheckQualifier(memberAt, memberLayout, storage);
@@ -1338,18 +1352,18 @@ internal sealed partial class GlslLayoutAnalyzer
                 if (memberLayout.Get("component") is { } componentEntry && ValueOf(componentEntry) is { } component
                     && memberType.VectorSize is { } size && component + size * (memberType.IsDouble ? 2 : 1) > 4)
                 {
-                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, memberAt, "'component' から型の成分が 4 つを越えます。");
+                    Invalid(GlslRuleDescriptors.InvalidLayoutValue, memberAt, SR.GlslB_LayoutComponentExceedsFour);
                 }
 
                 if (memberLayout.Has("component") && (memberType.IsMatrix || memberType.IsStruct))
                 {
-                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, "'component' は行列・構造体・ブロックに書けません。");
+                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, SR.GlslB_LayoutComponentNotAllowedOnAggregate);
                 }
 
                 // メンバーの binding (glslang の layoutTypeCheck の「requires block, or sampler/image, or atomic-counter type」)。
                 if (memberLayout.Has("binding") && !memberType.IsOpaque && !memberType.IsUnknown)
                 {
-                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, "'binding' はブロック・サンプラー・イメージ・アトミックカウンターにだけ書けます。");
+                    Invalid(GlslRuleDescriptors.QualifierNotAllowed, memberAt, SR.GlslB_LayoutBindingOpaqueOrBlockOnly);
                 }
             }
 
@@ -1359,7 +1373,7 @@ internal sealed partial class GlslLayoutAnalyzer
                 && members.OfType<VariableDeclarationSyntax>().Any(m => new LayoutSet(m.ModifierTokens).HasLocation)
                 && instance.ArrayRankTokens.Count(t => t.Kind == ShaderSyntaxKind.OpenBracketToken) > (IsArrayedIo(storage, modifiers) ? 1 : 0))
             {
-                Invalid(GlslRuleDescriptors.QualifierNotAllowed, at, "配列のブロックの要素ごとに location が必要なので、メンバーには location を書けません。ブロックに書いてください。");
+                Invalid(GlslRuleDescriptors.QualifierNotAllowed, at, SR.GlslB_LayoutArrayBlockMemberLocation);
             }
 
             if (storage is Storage.Uniform or Storage.Buffer)
@@ -1374,12 +1388,12 @@ internal sealed partial class GlslLayoutAnalyzer
                 && members.OfType<VariableDeclarationSyntax>().Any()
                 && !modifiers.Any(m => m.Text is "spirv_decorate" or "spirv_decorate_id" or "spirv_decorate_string"))
             {
-                Invalid(GlslRuleDescriptors.LayoutRequired, at, "SPIR-V を作るとき、利用者の入力と出力のブロックには layout(location = …) が必要です。");
+                Invalid(GlslRuleDescriptors.LayoutRequired, at, SR.GlslB_LayoutSpirvIoBlockLocationRequired);
             }
 
             if (storage is Storage.In or Storage.Out && containsBool)
             {
-                Invalid(GlslRuleDescriptors.QualifierNotAllowed, at, $"{(storage == Storage.In ? "入力 (in)" : "出力 (out)")} のブロックは bool を含められません。");
+                Invalid(GlslRuleDescriptors.QualifierNotAllowed, at, SR.FormatGlslB_IoBlockCannotContainBool(storage == Storage.In ? SR.GlslB_StorageIn : SR.GlslB_StorageOut));
             }
         }
 

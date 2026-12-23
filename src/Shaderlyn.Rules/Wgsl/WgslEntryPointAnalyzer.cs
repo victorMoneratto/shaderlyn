@@ -167,10 +167,10 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
 
             if (attributes.FirstOrDefault(a => a.Name.Text == "blend_src") is { Name: { } blend })
             {
-                report(WgslRuleDescriptors.InvalidEntryPoint, blend, "@blend_src はエントリポイントの入出力に直接は書けません。構造体のメンバーに書いてください。");
+                report(WgslRuleDescriptors.InvalidEntryPoint, blend, SR.Wgsl_Entry_BlendSrcMustBeOnStructMember);
             }
 
-            CheckBinding(structs, attributes, parameter.Type, parameter.NameToken, $"仮引数 '{parameter.Name}'", stage, report, ref hasPosition);
+            CheckBinding(structs, attributes, parameter.Type, parameter.NameToken, parameter.Name, stage, report, ref hasPosition);
         }
 
         // 戻り値 (-> の後ろの属性は、関数の後ろの修飾にしてある)。
@@ -180,20 +180,20 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
 
             if (attributes.FirstOrDefault(a => a.Name.Text == "blend_src") is { Name: { } blend })
             {
-                report(WgslRuleDescriptors.InvalidEntryPoint, blend, "@blend_src はエントリポイントの入出力に直接は書けません。構造体のメンバーに書いてください。");
+                report(WgslRuleDescriptors.InvalidEntryPoint, blend, SR.Wgsl_Entry_BlendSrcMustBeOnStructMember);
             }
 
             hasPosition = false;
-            CheckBinding(structs, attributes, function.ReturnType, function.ReturnType.NameToken, "戻り値", stage, report, ref hasPosition);
+            CheckBinding(structs, attributes, function.ReturnType, function.ReturnType.NameToken, null, stage, report, ref hasPosition);
 
             if (stage == "vertex" && !hasPosition)
             {
-                report(WgslRuleDescriptors.InvalidEntryPoint, function.NameToken, $"頂点シェーダー '{function.Name}' は @builtin(position) を返さなければなりません。");
+                report(WgslRuleDescriptors.InvalidEntryPoint, function.NameToken, SR.FormatWgsl_Entry_VertexMustReturnPosition(function.Name));
             }
         }
         else if (stage == "vertex")
         {
-            report(WgslRuleDescriptors.InvalidEntryPoint, function.NameToken, $"頂点シェーダー '{function.Name}' は @builtin(position) を返さなければなりません。");
+            report(WgslRuleDescriptors.InvalidEntryPoint, function.NameToken, SR.FormatWgsl_Entry_VertexMustReturnPosition(function.Name));
         }
     }
 
@@ -203,7 +203,7 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
         ImmutableArray<WgslAttribute> attributes,
         TypeSyntax type,
         ShaderSyntaxToken at,
-        string what,
+        string? parameterName,
         string stage,
         Action<DiagnosticDescriptor, ShaderSyntaxToken?, string> report,
         ref bool hasPosition)
@@ -216,7 +216,9 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
 
         if (!structs.TryGetValue(type.Name, out StructDeclarationSyntax? structure))
         {
-            report(WgslRuleDescriptors.InvalidEntryPoint, at, $"エントリポイントの{what}に @location か @builtin がありません。");
+            report(WgslRuleDescriptors.InvalidEntryPoint, at, parameterName is not null
+                ? SR.FormatWgsl_Entry_ParameterMissingBinding(parameterName)
+                : SR.Wgsl_Entry_ReturnMissingBinding);
             return;
         }
 
@@ -227,14 +229,16 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
 
             if (!memberAttributes.Any(a => a.Name.Text is "location" or "builtin"))
             {
-                report(WgslRuleDescriptors.InvalidEntryPoint, name, $"エントリポイントの{what}の構造体 {structure.Name} のメンバー '{name?.Text}' に @location か @builtin がありません。");
+                report(WgslRuleDescriptors.InvalidEntryPoint, name, parameterName is not null
+                    ? SR.FormatWgsl_Entry_ParameterStructMemberMissingBinding(parameterName, structure.Name, name?.Text)
+                    : SR.FormatWgsl_Entry_ReturnStructMemberMissingBinding(structure.Name, name?.Text));
             }
 
             hasPosition |= memberAttributes.Any(a => a.Name.Text == "builtin" && a.Value == "position");
 
             if (stage == "vertex" && memberAttributes.FirstOrDefault(a => a.Name.Text == "blend_src") is { Name: { } blend })
             {
-                report(WgslRuleDescriptors.InvalidEntryPoint, blend, "頂点シェーダーの入出力に @blend_src は使用できません (フラグメントシェーダーの出力だけ)。");
+                report(WgslRuleDescriptors.InvalidEntryPoint, blend, SR.Wgsl_Entry_BlendSrcNotAllowedInVertex);
             }
         }
     }
@@ -260,7 +264,7 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
 
             if (blend.Value is not ("0" or "0u" or "0i" or "1" or "1u" or "1i") || location is not ("0" or "0u" or "0i"))
             {
-                report(WgslRuleDescriptors.InvalidEntryPoint, blend.Name, "@blend_src は @location(0) のメンバーに、0 と 1 だけを書けます。");
+                report(WgslRuleDescriptors.InvalidEntryPoint, blend.Name, SR.Wgsl_Entry_BlendSrcInvalidIndexOrLocation);
                 return;
             }
         }
@@ -269,20 +273,20 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
 
         if (indices.Distinct().Count() != indices.Length)
         {
-            report(WgslRuleDescriptors.InvalidEntryPoint, at, "同じ @blend_src を 2 度書いています。@blend_src(0) と @blend_src(1) を 1 つずつ書いてください。");
+            report(WgslRuleDescriptors.InvalidEntryPoint, at, SR.Wgsl_Entry_BlendSrcDuplicate);
         }
         else if (!(indices.Contains("0") && indices.Contains("1")))
         {
-            report(WgslRuleDescriptors.InvalidEntryPoint, at, "@blend_src を書いた構造体には、@blend_src(0) と @blend_src(1) の 2 つの出力が必要です。");
+            report(WgslRuleDescriptors.InvalidEntryPoint, at, SR.Wgsl_Entry_BlendSrcRequiresBoth);
         }
         else if (sources[0].Member.Type.Name != sources[1].Member.Type.Name)
         {
-            report(WgslRuleDescriptors.InvalidEntryPoint, at, "@blend_src(0) と @blend_src(1) のメンバーは同じ型でなければなりません。");
+            report(WgslRuleDescriptors.InvalidEntryPoint, at, SR.Wgsl_Entry_BlendSrcTypeMismatch);
         }
         else if (members.FirstOrDefault(m => !m.Attributes.Any(a => a.Name.Text == "blend_src") && m.Attributes.Any(a => a.Name.Text == "location")) is { Member: { } other })
         {
             report(WgslRuleDescriptors.InvalidEntryPoint, other.Variables.FirstOrDefault()?.NameToken,
-                "@blend_src を書いた構造体の、ほかのメンバーには @location を書けません。");
+                SR.Wgsl_Entry_BlendSrcNoOtherLocations);
         }
     }
 
@@ -302,7 +306,7 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
 
             if (!valid && member.Type.TemplateArguments is [{ Text: "f32" }, { Kind: ShaderSyntaxKind.CommaToken }, { Kind: ShaderSyntaxKind.NumericLiteralToken }])
             {
-                report(WgslRuleDescriptors.InvalidEntryPoint, member.Type.NameToken, "@builtin(clip_distances) の型は array<f32, N> (N は 8 以下) でなければなりません。");
+                report(WgslRuleDescriptors.InvalidEntryPoint, member.Type.NameToken, SR.Wgsl_Entry_ClipDistancesInvalidType);
             }
         }
     }
@@ -331,7 +335,7 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
                 switch (node)
                 {
                     case JumpStatementSyntax { Keyword.Text: "discard" } discard when stage != "fragment":
-                        report(WgslRuleDescriptors.NotAvailableInStage, discard.Keyword, $"discard はフラグメントシェーダーでだけ使用できます ({Describe(stage, entry)})。");
+                        report(WgslRuleDescriptors.NotAvailableInStage, discard.Keyword, SR.FormatWgsl_Entry_FragmentOnlyOperation("discard", Describe(stage, entry)));
                         break;
 
                     case InvocationExpressionSyntax { TargetName: { } name } call:
@@ -344,11 +348,11 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
                         }
                         else if (stage != "fragment" && FragmentOnly.Contains(name) && call.Target is IdentifierExpressionSyntax fragment)
                         {
-                            report(WgslRuleDescriptors.NotAvailableInStage, fragment.Identifier, $"{name} はフラグメントシェーダーでだけ使用できます ({Describe(stage, entry)})。");
+                            report(WgslRuleDescriptors.NotAvailableInStage, fragment.Identifier, SR.FormatWgsl_Entry_FragmentOnlyOperation(name, Describe(stage, entry)));
                         }
                         else if (stage != "compute" && ComputeOnly.Contains(name) && call.Target is IdentifierExpressionSyntax compute)
                         {
-                            report(WgslRuleDescriptors.NotAvailableInStage, compute.Identifier, $"{name} は計算シェーダーでだけ使用できます ({Describe(stage, entry)})。");
+                            report(WgslRuleDescriptors.NotAvailableInStage, compute.Identifier, SR.FormatWgsl_Entry_ComputeOnlyOperation(name, Describe(stage, entry)));
                         }
 
                         break;
@@ -358,5 +362,7 @@ internal sealed class WgslEntryPointAnalyzer : SemanticRuleAnalyzer
     }
 
     private static string Describe(string stage, FunctionDeclarationSyntax entry)
-        => $"{stage switch { "vertex" => "頂点シェーダー", "compute" => "計算シェーダー", _ => "フラグメントシェーダー" }} '{entry.Name}' から使用しています";
+        => SR.FormatWgsl_Entry_UsedFromEntryPoint(
+            stage switch { "vertex" => SR.Wgsl_Entry_StageVertex, "compute" => SR.Wgsl_Entry_StageCompute, _ => SR.Wgsl_Entry_StageFragment },
+            entry.Name);
 }

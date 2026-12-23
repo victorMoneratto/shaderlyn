@@ -1,0 +1,1227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GL0001_Title" xml:space="preserve">
+    <value>Not available in this version or with these extensions</value>
+  </data>
+  <data name="GL0001_Description" xml:space="preserve">
+    <value>A feature is used that is not available for the language version and profile set by #version, the extensions enabled with #extension, or the target SPIR-V version. glslang rejects this as a compile error. Enable the required extension or raise the version.</value>
+  </data>
+  <data name="GL0002_Title" xml:space="preserve">
+    <value>Not available in this stage</value>
+  </data>
+  <data name="GL0002_MessageFormat" xml:space="preserve">
+    <value>{0} is not available in {1}.</value>
+  </data>
+  <data name="GL0002_Description" xml:space="preserve">
+    <value>A feature is used that is not available in the stage determined by the file extension (such as .vert for vertex shaders or .frag for fragment shaders). glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0003_Title" xml:space="preserve">
+    <value>Invalid GLSL preprocessor directive</value>
+  </data>
+  <data name="GL0003_Description" xml:space="preserve">
+    <value>A GLSL preprocessor directive uses syntax or semantics rejected by glslang. For example, in ES an #if / #elif expression cannot reference an undefined macro, #extension must have the form 'name : behavior', names starting with GL_ cannot be defined with #define, and #version may appear only once at the start of the file. A reached #error also stops compilation.</value>
+  </data>
+  <data name="GL0101_Title" xml:space="preserve">
+    <value>Qualifier not allowed here</value>
+  </data>
+  <data name="GL0101_Description" xml:space="preserve">
+    <value>A qualifier (such as in, out, uniform, or flat) is placed where it is not allowed. For example, storage qualifiers are only allowed on declarations outside functions. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0102_Title" xml:space="preserve">
+    <value>Unknown layout qualifier name</value>
+  </data>
+  <data name="GL0102_Description" xml:space="preserve">
+    <value>layout(...) contains a name that does not exist in GLSL or is not valid for this stage. This also applies when a qualifier that requires a value (such as location) is written without one. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0103_Title" xml:space="preserve">
+    <value>Invalid layout qualifier value</value>
+  </data>
+  <data name="GL0103_Description" xml:space="preserve">
+    <value>A value in layout(...) (such as 2 in location = 2) is negative, too large, not a power of two, or not a constant expression. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0104_Title" xml:space="preserve">
+    <value>Missing required layout qualifier</value>
+  </data>
+  <data name="GL0104_Description" xml:space="preserve">
+    <value>A declaration is missing a required layout qualifier (such as binding on a block or location on user inputs and outputs when compiling to SPIR-V). glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0301_Title" xml:space="preserve">
+    <value>Operator cannot be used on these types</value>
+  </data>
+  <data name="GL0301_Description" xml:space="preserve">
+    <value>An operator is applied to an incompatible pair of types (such as vec3 + vec4, float + bool, mat4 * vec3, or &lt; on vectors). GLSL has no implicit conversions that change component count and no implicit conversion from bool to numbers. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0302_Title" xml:space="preserve">
+    <value>No matching built-in function overload</value>
+  </data>
+  <data name="GL0302_MessageFormat" xml:space="preserve">
+    <value>No matching overload for built-in function '{0}' with argument types ({1}).</value>
+  </data>
+  <data name="GL0302_Description" xml:space="preserve">
+    <value>A built-in function is called with argument types that match none of its overloads (such as passing vec3 to texture with sampler2D). Whether implicit conversions allow a match depends on #version and enabled extensions. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0303_Title" xml:space="preserve">
+    <value>Argument must be a constant expression</value>
+  </data>
+  <data name="GL0303_MessageFormat" xml:space="preserve">
+    <value>{0} must be a constant expression.</value>
+  </data>
+  <data name="GL0303_Description" xml:space="preserve">
+    <value>A non-constant expression referencing a variable or parameter is passed to a built-in function parameter that requires a compile-time constant (such as the offset in textureOffset or a subgroup cluster size). glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0304_Title" xml:space="preserve">
+    <value>Argument value is out of range</value>
+  </data>
+  <data name="GL0304_MessageFormat" xml:space="preserve">
+    <value>{0} must be {1}.</value>
+  </data>
+  <data name="GL0304_Description" xml:space="preserve">
+    <value>An argument value passed to a built-in function is outside the allowed range (such as texel offsets outside -8 to 7 or a textureGather component index outside 0 to 3). glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0305_Title" xml:space="preserve">
+    <value>Built-in function cannot be called here</value>
+  </data>
+  <data name="GL0305_MessageFormat" xml:space="preserve">
+    <value>{0}() {1}.</value>
+  </data>
+  <data name="GL0305_Description" xml:space="preserve">
+    <value>barrier() in a tessellation control shader, as well as beginInvocationInterlockARB() and endInvocationInterlockARB(), must appear in main outside if, loops, switch, and ?:, and before any return. Constructed sampler values such as sampler2D(t, s) must be written directly where used (such as a built-in function argument). glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0306_Title" xml:space="preserve">
+    <value>Invalid value passed as argument</value>
+  </data>
+  <data name="GL0306_MessageFormat" xml:space="preserve">
+    <value>Argument {1} of {0} {2}.</value>
+  </data>
+  <data name="GL0306_Description" xml:space="preserve">
+    <value>The first argument to interpolateAt* must be an input variable, and the first argument to atomic functions or the second argument to cooperative matrix load/store functions must be a buffer block member or shared variable. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0307_Title" xml:space="preserve">
+    <value>Subscript is out of range</value>
+  </data>
+  <data name="GL0307_MessageFormat" xml:space="preserve">
+    <value>Subscript {0} is out of range ({1}).</value>
+  </data>
+  <data name="GL0307_Description" xml:space="preserve">
+    <value>A constant subscript is negative or greater than or equal to the array length, vector component count, or matrix column count. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0308_Title" xml:space="preserve">
+    <value>Invalid use of unsized array</value>
+  </data>
+  <data name="GL0308_MessageFormat" xml:space="preserve">
+    <value>Unsized array '{0}' {1}.</value>
+  </data>
+  <data name="GL0308_Description" xml:space="preserve">
+    <value>An array declared without a size (other than the last member of a buffer block) cannot be indexed with a non-constant subscript and cannot use length(). glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0309_Title" xml:space="preserve">
+    <value>Value is not writable</value>
+  </data>
+  <data name="GL0309_MessageFormat" xml:space="preserve">
+    <value>Cannot write to {0} ({1}).</value>
+  </data>
+  <data name="GL0309_Description" xml:space="preserve">
+    <value>A const variable, uniform, stage input, readonly buffer, or non-lvalue (such as an expression result) is modified by assignment, ++/--, or passing to an out parameter. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0310_Title" xml:space="preserve">
+    <value>Reading from a writeonly value</value>
+  </data>
+  <data name="GL0310_MessageFormat" xml:space="preserve">
+    <value>Cannot read from writeonly '{0}'.</value>
+  </data>
+  <data name="GL0310_Description" xml:space="preserve">
+    <value>A writeonly buffer block (or its member) is read in an expression, right-hand side of an assignment, or initializer. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0311_Title" xml:space="preserve">
+    <value>Condition must be bool</value>
+  </data>
+  <data name="GL0311_MessageFormat" xml:space="preserve">
+    <value>Condition must be a scalar bool (got {0}).</value>
+  </data>
+  <data name="GL0311_Description" xml:space="preserve">
+    <value>The condition of if, while, do, for, or ?: is not a scalar bool (such as int or bvec2). GLSL does not implicitly convert values to bool. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0312_Title" xml:space="preserve">
+    <value>Calling a variable as a function</value>
+  </data>
+  <data name="GL0312_MessageFormat" xml:space="preserve">
+    <value>'{0}' is a variable here. The function with the same name is shadowed and cannot be called.</value>
+  </data>
+  <data name="GL0312_Description" xml:space="preserve">
+    <value>A local variable or parameter shadows a function (including built-in functions) with the same name, making the function uncallable in that scope. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0313_Title" xml:space="preserve">
+    <value>Argument qualifiers do not match parameter</value>
+  </data>
+  <data name="GL0313_MessageFormat" xml:space="preserve">
+    <value>Cannot pass '{0}'. {1}</value>
+  </data>
+  <data name="GL0313_Description" xml:space="preserve">
+    <value>An image with memory qualifiers (such as coherent, readonly, or writeonly) is passed to a parameter missing those qualifiers, or the image format (such as layout(rgba8)) does not match the parameter. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0314_Title" xml:space="preserve">
+    <value>Invalid combination of memory semantics</value>
+  </data>
+  <data name="GL0314_MessageFormat" xml:space="preserve">
+    <value>Invalid memory semantics for {0}(). {1}.</value>
+  </data>
+  <data name="GL0314_Description" xml:space="preserve">
+    <value>The memory semantics (such as gl_SemanticsAcquire) and storage semantics (such as gl_StorageSemanticsBuffer) passed to a GL_KHR_memory_scope_semantics atomic or barrier function do not form a valid combination. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0315_Title" xml:space="preserve">
+    <value>Invalid integer literal</value>
+  </data>
+  <data name="GL0315_MessageFormat" xml:space="preserve">
+    <value>'{0}': {1}.</value>
+  </data>
+  <data name="GL0315_Description" xml:space="preserve">
+    <value>Unsuffixed and u-suffixed integer literals must fit in 32 bits (0xFFFFFFFF). Literals starting with 0 are octal and cannot contain 8 or 9. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0316_Title" xml:space="preserve">
+    <value>Scalar integer expression required</value>
+  </data>
+  <data name="GL0316_MessageFormat" xml:space="preserve">
+    <value>{0} must be a scalar integer (got {1}).</value>
+  </data>
+  <data name="GL0316_Description" xml:space="preserve">
+    <value>An array, vector, or matrix subscript, a switch condition, or a case label is not a scalar integer (such as float, ivec2, or atomic_uint). GLSL does not implicitly convert these to integers. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0317_Title" xml:space="preserve">
+    <value>Constant expression required</value>
+  </data>
+  <data name="GL0317_MessageFormat" xml:space="preserve">
+    <value>{0} must be a constant expression.</value>
+  </data>
+  <data name="GL0317_Description" xml:space="preserve">
+    <value>Array sizes and initializers of global const variables must be constant expressions. Uniforms, non-const variables, const variables initialized from non-constant expressions, and the comma operator are not constant expressions. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0318_Title" xml:space="preserve">
+    <value>const variable must be initialized</value>
+  </data>
+  <data name="GL0318_MessageFormat" xml:space="preserve">
+    <value>const variable '{0}' must be initialized.</value>
+  </data>
+  <data name="GL0318_Description" xml:space="preserve">
+    <value>A variable qualified with const is declared without an initializer. const variables must be initialized at declaration. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0319_Title" xml:space="preserve">
+    <value>Wrong number of arguments in array constructor</value>
+  </data>
+  <data name="GL0319_Description" xml:space="preserve">
+    <value>An array constructor (such as float[3](a, b, c)) must receive one argument per element. Empty array constructors (such as float[]()) are also disallowed. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0320_Title" xml:space="preserve">
+    <value>Ambiguous function overload call</value>
+  </data>
+  <data name="GL0320_MessageFormat" xml:space="preserve">
+    <value>Call to function '{0}' is ambiguous: both {1} and {2} match through implicit conversions.</value>
+  </data>
+  <data name="GL0320_Description" xml:space="preserve">
+    <value>A user function call has no exact type match, and two or more overloads match through implicit conversions with no single best match. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0321_Title" xml:space="preserve">
+    <value>Invalid switch, break, or continue statement</value>
+  </data>
+  <data name="GL0321_Description" xml:space="preserve">
+    <value>Either case/default is not directly inside a switch block, a duplicate case value or second default appears, a statement precedes the first case, the last case has no following statement, break appears outside loops and switch, or continue appears outside loops. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0322_Title" xml:space="preserve">
+    <value>Invalid signature for main</value>
+  </data>
+  <data name="GL0322_Description" xml:space="preserve">
+    <value>main declares parameters or a non-void return type. In GLSL, main takes no parameters and returns void. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0323_Title" xml:space="preserve">
+    <value>Function declarations do not match</value>
+  </data>
+  <data name="GL0323_Description" xml:space="preserve">
+    <value>A function with the same parameter types is declared twice (such as a prototype and definition) with different parameter qualifiers (in, const in, out, inout), precision qualifiers, or return types. Because GLSL distinguishes overloads only by parameter types, these conflict. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0324_Title" xml:space="preserve">
+    <value>Invalid type arguments</value>
+  </data>
+  <data name="GL0324_MessageFormat" xml:space="preserve">
+    <value>Invalid type arguments for {0}. {1}</value>
+  </data>
+  <data name="GL0324_Description" xml:space="preserve">
+    <value>A cooperative matrix (coopmat, fcoopmatNV, etc.), cooperative vector (coopvecNV), long vector (vector), or tensor (tensorARM, etc.) has the wrong number of type arguments, invalid element type, or invalid values, or type arguments were supplied to a type that takes none (such as float&lt;16&gt;). Numeric arguments must be constant integer expressions. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0325_Title" xml:space="preserve">
+    <value>Invalid cooperative matrix usage</value>
+  </data>
+  <data name="GL0325_Description" xml:space="preserve">
+    <value>An unsupported operator, subscript, component selection, or constructor is used on a cooperative matrix (coopmat, fcoopmatNV, etc.). Operations between cooperative matrices require identical types, and scalar operations are limited to * with the same element type. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0401_Title" xml:space="preserve">
+    <value>Reserved name</value>
+  </data>
+  <data name="GL0401_MessageFormat" xml:space="preserve">
+    <value>'{0}' is a reserved name. {1}</value>
+  </data>
+  <data name="GL0401_Description" xml:space="preserve">
+    <value>Names starting with gl_ (except redeclarable built-in variables) and names containing consecutive underscores (__) before ES 3.00 cannot be declared. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0402_Title" xml:space="preserve">
+    <value>Array size is required</value>
+  </data>
+  <data name="GL0402_MessageFormat" xml:space="preserve">
+    <value>Array size is required for {0}.</value>
+  </data>
+  <data name="GL0402_Description" xml:space="preserve">
+    <value>Arrays in function return types, parameters, and struct members, inner dimensions of arrays of arrays, and variable or block arrays in ES (except with initializers and specific exceptions) must specify a size. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0403_Title" xml:space="preserve">
+    <value>Type not allowed in this declaration</value>
+  </data>
+  <data name="GL0403_MessageFormat" xml:space="preserve">
+    <value>Type of '{0}' is not allowed here. {1}</value>
+  </data>
+  <data name="GL0403_Description" xml:space="preserve">
+    <value>Sampler and image types (and structs containing them) can only be used in uniform variables and function parameters. void variables and named void parameters cannot be declared. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0404_Title" xml:space="preserve">
+    <value>Invalid tessellation input array size</value>
+  </data>
+  <data name="GL0404_MessageFormat" xml:space="preserve">
+    <value>Tessellation shader input array size must be gl_MaxPatchVertices ({1}) or omitted (got {0}).</value>
+  </data>
+  <data name="GL0404_Description" xml:space="preserve">
+    <value>Non-patch input arrays (and input block arrays) in tessellation control and evaluation shaders must have size gl_MaxPatchVertices or be unsized. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0405_Title" xml:space="preserve">
+    <value>Built-in function cannot be redeclared</value>
+  </data>
+  <data name="GL0405_MessageFormat" xml:space="preserve">
+    <value>'{0}' is a built-in function name. {1}</value>
+  </data>
+  <data name="GL0405_Description" xml:space="preserve">
+    <value>In ES, functions with the same signature as a built-in function cannot be declared. In ES 3.00 and later, functions and global variables with the same name as a built-in function are also disallowed. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0406_Title" xml:space="preserve">
+    <value>Invalid redeclaration of built-in variable or block</value>
+  </data>
+  <data name="GL0406_MessageFormat" xml:space="preserve">
+    <value>Cannot redeclare '{0}' in this form. {1}</value>
+  </data>
+  <data name="GL0406_Description" xml:space="preserve">
+    <value>When redeclaring built-in variables (such as gl_FragCoord, gl_FragDepth, or gl_ClipDistance) or blocks (gl_PerVertex), the type and storage qualifier cannot change and only specific qualifiers may be altered. Some cannot be redeclared after use. Built-in blocks can be redeclared only once using built-in members, and omitted members become unavailable. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GL0201_Title" xml:space="preserve">
+    <value>Type has no precision qualifier</value>
+  </data>
+  <data name="GL0201_MessageFormat" xml:space="preserve">
+    <value>No default precision is declared for '{0}'. Add highp, mediump, or lowp to the declaration, or declare a default precision such as 'precision mediump {0};' beforehand.</value>
+  </data>
+  <data name="GL0201_Description" xml:space="preserve">
+    <value>In GLSL ES, declarations of types without a default precision (float in fragment shaders, and most sampler and image types) require a precision qualifier. glslang rejects this as a compile error.</value>
+  </data>
+  <data name="GD0001_Title" xml:space="preserve">
+    <value>Not available in this renderer</value>
+  </data>
+  <data name="GD0001_Description" xml:space="preserve">
+    <value>High-end built-in functions (such as textureGather and dFdxFine) are not available in the Compatibility renderer. hint_normal_roughness_texture is only available in Forward+. The renderer is determined by godot: renderer or project.godot. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0002_Title" xml:space="preserve">
+    <value>Not available in this stage</value>
+  </data>
+  <data name="GD0002_Description" xml:space="preserve">
+    <value>A fragment-only built-in function (such as dFdx) or stage-restricted built-in function (such as texture_sdf) is used in vertex or in a function called from vertex. dFdx and similar functions are only available in spatial, canvas_item, and sky shaders. discard is only allowed in spatial and canvas_item outside vertex. A varying can only be written in vertex or fragment, and the function where it is first written determines where it can be used. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0101_Title" xml:space="preserve">
+    <value>Qualifier not allowed here</value>
+  </data>
+  <data name="GD0101_Description" xml:space="preserve">
+    <value>instance uniform is used on a sampler, matrix, or array, or in a shader type other than spatial or canvas_item; or global uniform is an array; or varying is used in particles, sky, or fog shaders; or an integer varying is missing flat. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0102_Title" xml:space="preserve">
+    <value>Invalid render_mode or stencil_mode</value>
+  </data>
+  <data name="GD0102_Description" xml:space="preserve">
+    <value>render_mode or stencil_mode contains a mode that does not exist for this shader type, repeats the same mode, or specifies conflicting options for the same mode (such as blend_mix and blend_add). Only one stencil reference value between 0 and 255 may be specified. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0103_Title" xml:space="preserve">
+    <value>Invalid uniform hint or default value</value>
+  </data>
+  <data name="GD0103_Description" xml:space="preserve">
+    <value>A uniform hint is applied to an incompatible type (such as source_color on float or filter_linear on a non-sampler), duplicated for the same hint category, or used in a shader type where it is disallowed (such as hint_screen_texture in sky). This also covers out-of-range instance_index, too many instance uniforms, and mismatched default value types. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0104_Title" xml:space="preserve">
+    <value>Too many varying declarations</value>
+  </data>
+  <data name="GD0104_Description" xml:space="preserve">
+    <value>The number of varying slots (counting matrix columns and array elements) exceeds the limit of 32. In Forward+ and Mobile renderers, built-in varyings already consume 15 slots in spatial and 9 in canvas_item. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0403_Title" xml:space="preserve">
+    <value>Type not allowed in this declaration</value>
+  </data>
+  <data name="GD0403_Description" xml:space="preserve">
+    <value>A struct or void type is used for a uniform, a sampler, struct, or void type is used for a varying, or a sampler or void type is used for a struct member. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0306_Title" xml:space="preserve">
+    <value>Invalid value passed to out parameter</value>
+  </data>
+  <data name="GD0306_Description" xml:space="preserve">
+    <value>A non-writable value (such as a literal, expression, function call result, const variable, uniform, read-only built-in, or vector subscript) is passed to an out or inout parameter. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0307_Title" xml:space="preserve">
+    <value>Invalid subscript</value>
+  </data>
+  <data name="GD0307_Description" xml:space="preserve">
+    <value>A literal subscript is outside the array length, vector component count, or matrix column count, the subscript is not a scalar int or uint, or a non-indexable value (such as float or struct) is subscripted. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0308_Title" xml:space="preserve">
+    <value>Invalid array size</value>
+  </data>
+  <data name="GD0308_Description" xml:space="preserve">
+    <value>An array size is not a positive integer constant (such as 0, negative, float, or variable), or the size is omitted where required (parameters, return types, uniforms, varyings, or struct members). Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0312_Title" xml:space="preserve">
+    <value>Function used as a value</value>
+  </data>
+  <data name="GD0312_Description" xml:space="preserve">
+    <value>A user or built-in function name is used as a value outside a call (such as float a = f;). Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0317_Title" xml:space="preserve">
+    <value>Constant expression required</value>
+  </data>
+  <data name="GD0317_Description" xml:space="preserve">
+    <value>A const initializer references a non-const variable, uniform, varying, or user function call. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0319_Title" xml:space="preserve">
+    <value>Array size mismatch</value>
+  </data>
+  <data name="GD0319_Description" xml:space="preserve">
+    <value>The element count in an array initializer ({ ... } or float[](...)) does not match the array size, or an array of a different size is assigned or passed as an argument. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0332_Title" xml:space="preserve">
+    <value>Function cannot call itself</value>
+  </data>
+  <data name="GD0332_Description" xml:space="preserve">
+    <value>A function calls itself. Recursion is not allowed in Godot shading language. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0333_Title" xml:space="preserve">
+    <value>Integer vector division by zero</value>
+  </data>
+  <data name="GD0333_Description" xml:space="preserve">
+    <value>A constant integer vector (such as ivec2(4)) is divided by or modulo-ed by a constant with a zero component. Godot folds this at compile time and rejects it as an error.</value>
+  </data>
+  <data name="GD0334_Title" xml:space="preserve">
+    <value>Textures with mismatched settings passed to sampler parameter</value>
+  </data>
+  <data name="GD0334_Description" xml:space="preserve">
+    <value>The same sampler parameter of a user function receives uniform textures with different filter, repeat, or hint settings, mixes a uniform with a built-in texture, or receives different built-in textures. RADIANCE in sky shaders cannot be passed to user functions. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0309_Title" xml:space="preserve">
+    <value>Value is not writable</value>
+  </data>
+  <data name="GD0309_Description" xml:space="preserve">
+    <value>A const variable, uniform, read-only built-in variable in this function (such as TIME or VERTEX in fragment), function call result, or swizzle with repeated components is modified by assignment or ++/--. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0321_Title" xml:space="preserve">
+    <value>Invalid switch, break, or continue statement</value>
+  </data>
+  <data name="GD0321_Description" xml:space="preserve">
+    <value>Either the switch expression is not int/uint, a case value is not an integer constant of the same type, a case value or default is duplicated, case/default appears outside switch, break appears outside loops and switch, or continue appears outside loops (including inside a switch within a loop). Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0405_Title" xml:space="preserve">
+    <value>Built-in name cannot be redeclared</value>
+  </data>
+  <data name="GD0405_Description" xml:space="preserve">
+    <value>A variable, parameter, or function uses the name of a built-in variable or constant (such as TIME, PI, or ALBEDO), or a function uses the name of a built-in function (such as sin). Global declarations, functions, and parameters cannot reuse any built-in name from any function of that shader type. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0322_Title" xml:space="preserve">
+    <value>Invalid stage function signature</value>
+  </data>
+  <data name="GD0322_Description" xml:space="preserve">
+    <value>A stage function (such as vertex, fragment, light, start, process, sky, or fog) declares parameters or a non-void return type. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0301_Title" xml:space="preserve">
+    <value>Operator cannot be used on these types</value>
+  </data>
+  <data name="GD0301_Description" xml:space="preserve">
+    <value>An operator is applied to an incompatible pair of types (such as vec3 + vec4, float + int, -mat4, or &lt; on vectors). Godot shading language has no implicit conversions. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0302_Title" xml:space="preserve">
+    <value>No matching built-in function overload</value>
+  </data>
+  <data name="GD0302_MessageFormat" xml:space="preserve">
+    <value>No matching overload for built-in function '{0}' with argument types ({1}).</value>
+  </data>
+  <data name="GD0302_Description" xml:space="preserve">
+    <value>A built-in function or constructor (such as vec2(...)) is called with argument types that match no overload (such as sin(vec2, float) or vec2(int, float)). Godot shading language has no implicit conversions. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="GD0311_Title" xml:space="preserve">
+    <value>Condition must be bool</value>
+  </data>
+  <data name="GD0311_MessageFormat" xml:space="preserve">
+    <value>Condition must be bool (got {0}).</value>
+  </data>
+  <data name="GD0311_Description" xml:space="preserve">
+    <value>The condition of if, while, do, for, or ?: is not bool (such as int or bvec2). Godot shading language does not implicitly convert values to bool. Godot rejects this as a compile error.</value>
+  </data>
+  <data name="HL0210_Title" xml:space="preserve">
+    <value>Duplicate semantic in struct</value>
+  </data>
+  <data name="HL0210_MessageFormat" xml:space="preserve">
+    <value>Duplicate semantic '{0}' in struct '{1}'.</value>
+  </data>
+  <data name="HL0210_Description" xml:space="preserve">
+    <value>Multiple members of the same struct share the same semantic. Which member receives the value is undefined, and some shader compilers reject it as a compile error. This is most commonly caused by misnumbered TEXCOORD semantics.</value>
+  </data>
+  <data name="CF0301_Title" xml:space="preserve">
+    <value>Entry point not found</value>
+  </data>
+  <data name="CF0301_MessageFormat" xml:space="preserve">
+    <value>Function '{1}' specified by {0} was not found.{2}</value>
+  </data>
+  <data name="CF0301_Description" xml:space="preserve">
+    <value>The function designated as an entry point is not defined (via #pragma vertex / #pragma fragment in Unity, or units entry in a configuration file). This is usually a typo in the function name or a missing include file. This compilation unit cannot compile and the shader becomes unusable.</value>
+  </data>
+  <data name="CF0302_Title" xml:space="preserve">
+    <value>System-value semantic cannot be used in this stage</value>
+  </data>
+  <data name="CF0302_MessageFormat" xml:space="preserve">
+    <value>{0} (rejected by {1})</value>
+  </data>
+  <data name="CF0302_Description" xml:space="preserve">
+    <value>Semantics starting with SV_ (system values) are restricted to specific stages and directions (input or output). For example, SV_Depth is only valid on pixel shader outputs, SV_VertexID on vertex shader inputs, and SV_DispatchThreadID on compute shader inputs. Checks entry point parameters, return values, and fields of structs passed through them.</value>
+  </data>
+  <data name="CF0303_Title" xml:space="preserve">
+    <value>Mesh shader entry point is missing required declarations</value>
+  </data>
+  <data name="CF0303_MessageFormat" xml:space="preserve">
+    <value>{0} (rejected by {1})</value>
+  </data>
+  <data name="CF0303_Description" xml:space="preserve">
+    <value>A mesh shader entry point requires an attribute such as [outputtopology("triangle")], vertex output (out vertices V verts[3] / OutputVertices&lt;V, 3&gt;), and index output (out indices uint3 tris[1] / OutputIndices&lt;uint3, 1&gt;). out vertices and similar parameters must be explicitly sized arrays.</value>
+  </data>
+  <data name="HL0303_Title" xml:space="preserve">
+    <value>Function inside a cbuffer used as an entry point</value>
+  </data>
+  <data name="HL0303_MessageFormat" xml:space="preserve">
+    <value>Function '{1}' specified by {0} is declared inside cbuffer '{2}'. {3} compiles it, but DXC cannot use it as an entry point. Move the function outside the cbuffer.</value>
+  </data>
+  <data name="HL0303_Description" xml:space="preserve">
+    <value>A function declared inside a cbuffer (CBUFFER_START / CBUFFER_END) is designated as an entry point. FXC compiles this, but DXC cannot find the entry point (and Unity's DXC crashes). It will break when switching to DXC on DX12 or other backends, so move the function outside the cbuffer. This can also happen when an #include inside a cbuffer pulls in a function.</value>
+  </data>
+  <data name="HL0304_Title" xml:space="preserve">
+    <value>Function inside a cbuffer cannot be an entry point in DXC</value>
+  </data>
+  <data name="HL0304_MessageFormat" xml:space="preserve">
+    <value>Function '{1}' specified by {0} is declared inside cbuffer '{2}'. DXC cannot find this entry point on {3} and fails to compile (in Unity, the shader compiler crashes). Move the function outside the cbuffer.</value>
+  </data>
+  <data name="HL0304_Description" xml:space="preserve">
+    <value>A function declared inside a cbuffer (CBUFFER_START / CBUFFER_END) is designated as an entry point. DXC fails with 'cannot find entry function'. In Unity, it fails without a line number as 'Lost connection with shader compiler process. Suspected crash in DXC.' (verified on Unity 6.6). Move the function outside the cbuffer.</value>
+  </data>
+  <data name="HL0355_Title" xml:space="preserve">
+    <value>Non-nointerpolation input passed to GetAttributeAtVertex</value>
+  </data>
+  <data name="HL0355_Description" xml:space="preserve">
+    <value>GetAttributeAtVertex reads per-vertex values of a pixel shader input declared with nointerpolation. Passing an input without nointerpolation or a global variable causes a DXC compile error ('Attribute ... must have nointerpolation mode'). Add nointerpolation to the input declaration.</value>
+  </data>
+  <data name="HL0356_Title" xml:space="preserve">
+    <value>Feature not allowed in this stage</value>
+  </data>
+  <data name="HL0356_Description" xml:space="preserve">
+    <value>discard and clip are only allowed in pixel shaders. Derivatives (such as ddx) and implicit-LOD sampling (such as Sample and tex2D) are not allowed in vertex, geometry, hull, or domain shaders (and FXC also rejects them in compute shaders). FXC reports X4532 and DXC reports 'Opcode ... not valid in shader model'. Specify an explicit LOD with SampleLevel or tex2Dlod.</value>
+  </data>
+  <data name="CF0311_Title" xml:space="preserve">
+    <value>Function definition not found</value>
+  </data>
+  <data name="CF0311_MessageFormat" xml:space="preserve">
+    <value>No definition found for function '{0}'{1}.</value>
+  </data>
+  <data name="CF0311_Description" xml:space="preserve">
+    <value>The called function has no definition in that variant. This happens when a prototype is declared unconditionally while the definition is guarded by #ifdef with a condition that does not match the caller. Linking fails in that variant and the shader becomes unusable.</value>
+  </data>
+  <data name="CF0315_Title" xml:space="preserve">
+    <value>Variable is not declared in this variant</value>
+  </data>
+  <data name="CF0315_MessageFormat" xml:space="preserve">
+    <value>{1}Variable '{0}' is not declared{2}.</value>
+  </data>
+  <data name="CF0315_Description" xml:space="preserve">
+    <value>The referenced variable is not declared in that variant. This happens when the declaration is inside an #ifdef while its use appears outside that condition. Compilation fails in that variant and the shader becomes unusable.</value>
+  </data>
+  <data name="CF0316_Title" xml:space="preserve">
+    <value>Parameter without a default value follows one with a default value</value>
+  </data>
+  <data name="CF0316_MessageFormat" xml:space="preserve">
+    <value>Parameter '{0}' has no default value. Because the preceding parameter '{1}' has a default value, all following parameters must also have default values.</value>
+  </data>
+  <data name="CF0316_Description" xml:space="preserve">
+    <value>When a function parameter has a default value (such as = 1.0), all subsequent parameters must also have default values, because calls can only omit trailing arguments. FXC, DXC, and slangc reject this as a compile error.</value>
+  </data>
+  <data name="CF0313_Title" xml:space="preserve">
+    <value>Struct member does not exist in this variant</value>
+  </data>
+  <data name="CF0313_MessageFormat" xml:space="preserve">
+    <value>Member '{1}' of struct '{0}' does not exist {2}.</value>
+  </data>
+  <data name="CF0313_Description" xml:space="preserve">
+    <value>The referenced struct member is not declared in that variant. This happens when a member is guarded by #ifdef but the code referencing it lacks the same guard. Compilation fails in that variant and the shader becomes unusable.</value>
+  </data>
+  <data name="CF0401_Title" xml:space="preserve">
+    <value>Argument cannot be converted to parameter type</value>
+  </data>
+  <data name="CF0401_MessageFormat" xml:space="preserve">
+    <value>Cannot pass {2} as argument {1} of function '{0}' (parameter type is {3}).{4}</value>
+  </data>
+  <data name="CF0401_Description" xml:space="preserve">
+    <value>The passed value has fewer components than the parameter type. HLSL allows implicit truncation to fewer components, but does not allow widening to more components (except scalar broadcast). When calling a function whose parameter type changes under #ifdef, this may fail only in one variant.</value>
+  </data>
+  <data name="CF0402_Title" xml:space="preserve">
+    <value>Wrong number of arguments</value>
+  </data>
+  <data name="CF0402_MessageFormat" xml:space="preserve">
+    <value>Function '{0}' was called with {1} argument(s), but {2}.{3}</value>
+  </data>
+  <data name="CF0402_Description" xml:space="preserve">
+    <value>The number of call arguments matches no declaration available in that variant. Parameters with default values are counted as optional. Compilation fails in that variant.</value>
+  </data>
+  <data name="CF0312_Title" xml:space="preserve">
+    <value>Member does not exist</value>
+  </data>
+  <data name="CF0312_MessageFormat" xml:space="preserve">
+    <value>{1}does not exist on {0}.{2}</value>
+  </data>
+  <data name="CF0312_Description" xml:space="preserve">
+    <value>The referenced member does not exist. This is either a typo in a struct member name or an invalid swizzle (such as .z on float2, or mixing position xyzw and color rgba components). Both cause compile errors.</value>
+  </data>
+  <data name="CF0403_Title" xml:space="preserve">
+    <value>Cannot write back to out argument</value>
+  </data>
+  <data name="CF0403_MessageFormat" xml:space="preserve">
+    <value>Argument {1} of function '{0}' is {2}. Pass a variable for a {2} argument.{3}</value>
+  </data>
+  <data name="CF0403_Description" xml:space="preserve">
+    <value>out and inout parameters write values back to the caller's variable. Expressions without a writable destination, such as literals or function return values, cannot be passed. Compilation fails in that variant.</value>
+  </data>
+  <data name="CF0410_Title" xml:space="preserve">
+    <value>Value cannot be converted to target type</value>
+  </data>
+  <data name="CF0410_MessageFormat" xml:space="preserve">
+    <value>Cannot convert {1} to {0}.{2}</value>
+  </data>
+  <data name="CF0410_Description" xml:space="preserve">
+    <value>In an assignment or initialization, the right-hand side has fewer components than the target type (such as assigning float2 to float3). HLSL only allows widening from a scalar (1 component) by replication; other component mismatches are compile errors.</value>
+  </data>
+  <data name="CF0411_Title" xml:space="preserve">
+    <value>return value does not match return type</value>
+  </data>
+  <data name="CF0411_MessageFormat" xml:space="preserve">
+    <value>Function '{0}' returns {1}, but {2}.{3}</value>
+  </data>
+  <data name="CF0411_Description" xml:space="preserve">
+    <value>The value returned by return does not match the function's return type: either it has too few components, a void function returns a value, or a non-void function returns without a value. All cause compile errors.</value>
+  </data>
+  <data name="CF0413_Title" xml:space="preserve">
+    <value>Components are truncated in some variants</value>
+  </data>
+  <data name="CF0413_MessageFormat" xml:space="preserve">
+    <value>{0}{1} has type {2}. Passing it to {3} truncates components.</value>
+  </data>
+  <data name="CF0413_Description" xml:space="preserve">
+    <value>The same name is declared with different types under different preprocessor conditions, causing component truncation only in some variants. HLSL allows truncation with warning X3206, so compilation succeeds, but values are silently dropped in one variant and cause variant-specific bugs.</value>
+  </data>
+  <data name="CF0501_Title" xml:space="preserve">
+    <value>Not all control paths return a value</value>
+  </data>
+  <data name="CF0501_MessageFormat" xml:space="preserve">
+    <value>Function '{0}' returns {1}, but not all control paths return a value.{2}</value>
+  </data>
+  <data name="CF0501_Description" xml:space="preserve">
+    <value>A function with a non-void return type has a control path that reaches the end of the function without a return statement.</value>
+  </data>
+  <data name="CF0412_Title" xml:space="preserve">
+    <value>Wrong number of elements in initializer</value>
+  </data>
+  <data name="CF0412_MessageFormat" xml:space="preserve">
+    <value>Initializer for {0} has {1} element(s), but {2} are required.{3}</value>
+  </data>
+  <data name="CF0412_Description" xml:space="preserve">
+    <value>The element count in a brace initializer does not match the target type. It must match the component count for vectors and matrices or the element count for arrays, counting flattened components rather than top-level items (for example, float4 v = { float2(1, 2), 3, 4 }; has 3 items and 4 components, so it is valid).</value>
+  </data>
+  <data name="CF0310_Title" xml:space="preserve">
+    <value>Undeclared identifier</value>
+  </data>
+  <data name="CF0310_MessageFormat" xml:space="preserve">
+    <value>'{0}' is not declared{1}.</value>
+  </data>
+  <data name="CF0310_Description" xml:space="preserve">
+    <value>The referenced name is not declared as a variable, parameter, function, struct, macro, or shader symbol. When it is missing only in specific variants, those variants are shown. This is usually a typo or a missing include file. This check is skipped if any shader header could not be resolved.</value>
+  </data>
+  <data name="CF0314_Title" xml:space="preserve">
+    <value>Duplicate symbol declaration</value>
+  </data>
+  <data name="CF0314_MessageFormat" xml:space="preserve">
+    <value>'{0}' is already declared on line {1}.</value>
+  </data>
+  <data name="CF0314_Description" xml:space="preserve">
+    <value>Two declarations with the same name exist in the same scope (FXC X3003). Declarations separated by #ifdef are reported only when a variant exists where both are active. Functions are reported only when both declarations have identical parameter types and bodies. Local variables inside functions are not checked.</value>
+  </data>
+  <data name="CF0404_Title" xml:space="preserve">
+    <value>Wrong number of components in constructor</value>
+  </data>
+  <data name="CF0404_MessageFormat" xml:space="preserve">
+    <value>Constructor for {0} requires {1} component(s) (got {2}).{3}</value>
+  </data>
+  <data name="CF0404_Description" xml:space="preserve">
+    <value>The total component count passed to a numeric type constructor does not match the type. Nested vectors are flattened when counting. Passing a single value is allowed for scalar replication and component truncation.</value>
+  </data>
+  <data name="HL0211_Title" xml:space="preserve">
+    <value>Duplicate register</value>
+  </data>
+  <data name="HL0211_MessageFormat" xml:space="preserve">
+    <value>Register '{0}' is already used by '{1}'.</value>
+  </data>
+  <data name="HL0211_Description" xml:space="preserve">
+    <value>Two or more declarations specify the same register. Which declaration gets bound is undefined and compilation fails. Assign a distinct register number.</value>
+  </data>
+  <data name="CF0510_Title" xml:space="preserve">
+    <value>Array subscript is out of bounds</value>
+  </data>
+  <data name="CF0510_MessageFormat" xml:space="preserve">
+    <value>'{0}' has length {1}, but element {2} is accessed.</value>
+  </data>
+  <data name="CF0510_Description" xml:space="preserve">
+    <value>An array subscript is outside the array's length. Note that subscripts are zero-based.</value>
+  </data>
+  <data name="CF0511_Title" xml:space="preserve">
+    <value>Integer literal does not fit in 32 bits</value>
+  </data>
+  <data name="CF0511_MessageFormat" xml:space="preserve">
+    <value>'{0}' does not fit in 32 bits. Only the lower 32 bits are used.</value>
+  </data>
+  <data name="CF0511_Description" xml:space="preserve">
+    <value>An integer literal exceeds the 32-bit range. The upper bits are discarded, resulting in a different value than written. This applies to hexadecimal, octal, and decimal literals alike.</value>
+  </data>
+  <data name="CF0405_Title" xml:space="preserve">
+    <value>Array argument mismatch</value>
+  </data>
+  <data name="CF0405_MessageFormat" xml:space="preserve">
+    <value>Argument {1} of function '{0}' expects {2}, but {3}.</value>
+  </data>
+  <data name="CF0405_Description" xml:space="preserve">
+    <value>An incompatible argument is passed to an array parameter. Arrays must match in both element type and length, and non-array values cannot be passed.</value>
+  </data>
+  <data name="HL0345_Title" xml:space="preserve">
+    <value>Cannot deduce template type argument from arguments</value>
+  </data>
+  <data name="HL0345_Description" xml:space="preserve">
+    <value>When calling a template function without explicit type arguments, type arguments are deduced from the call arguments. Arguments corresponding to the same type parameter must have identical types; mismatches such as float vs half or float3 vs float prevent deduction. Unsuffixed numeric literals (1.0 / 1) are treated as distinct types from float and int.</value>
+  </data>
+  <data name="CF0406_Title" xml:space="preserve">
+    <value>Operator cannot be used on a struct</value>
+  </data>
+  <data name="CF0406_Description" xml:space="preserve">
+    <value>HLSL operators only apply to numeric types (scalars, vectors, and matrices). In HLSL 2021, defining operator+ or similar inside a struct allows using it with that struct on the left-hand side. The conditional operator (?:) cannot select between struct values, and ++, --, compound assignments (+=, etc.), &lt;&lt;, and &gt;&gt; cannot be overloaded.</value>
+  </data>
+  <data name="HL0354_Title" xml:space="preserve">
+    <value>for loop variable cannot be used outside the loop in HLSL 2021</value>
+  </data>
+  <data name="HL0354_MessageFormat" xml:space="preserve">
+    <value>'{0}' was declared in the for-loop initializer. Using it outside the loop is an error in HLSL 2021.</value>
+  </data>
+  <data name="HL0354_Description" xml:space="preserve">
+    <value>In FXC and pre-2021 DXC, i in for (int i = 0; ...) remains in scope after the loop, but HLSL 2021 scopes it to the loop like C++. Declare the variable before the loop to avoid errors when migrating to HLSL 2021 (including when Unity upgrades DXC to 2021).</value>
+  </data>
+  <data name="HL0349_Title" xml:space="preserve">
+    <value>Operator cannot be used on vectors (HLSL 2021)</value>
+  </data>
+  <data name="HL0349_Description" xml:space="preserve">
+    <value>In HLSL 2021, &amp;&amp;, ||, and ?: use short-circuit evaluation and only accept scalars. Use and(), or(), and select() for component-wise evaluation. FXC and pre-2021 DXC evaluate them component-wise.</value>
+  </data>
+  <data name="HL0348_Title" xml:space="preserve">
+    <value>Increment/decrement on a struct is ignored</value>
+  </data>
+  <data name="HL0348_Description" xml:space="preserve">
+    <value>FXC does not report an error for ++ or -- on a struct value and emits a no-op instead, leaving the value unchanged. DXC rejects it as an error (CF0406). Increment or decrement individual members instead.</value>
+  </data>
+  <data name="HL0347_Title" xml:space="preserve">
+    <value>enum value type mismatch</value>
+  </data>
+  <data name="HL0347_Description" xml:space="preserve">
+    <value>Only values of the same enum type (or values explicitly cast to it) can be assigned to an enum variable or parameter. Numbers and values of other enums require an explicit cast such as (Mode)1. enum class values do not implicitly convert to numbers and only support == and != with the same enum. Plain enum values convert to numbers but do not support ++ or --.</value>
+  </data>
+  <data name="CF0101_Title" xml:space="preserve">
+    <value>Some checks were skipped</value>
+  </data>
+  <data name="CF0101_MessageFormat" xml:space="preserve">
+    <value>{0} skipped. {1}</value>
+  </data>
+  <data name="CF0101_Description" xml:space="preserve">
+    <value>Because an include file could not be resolved or HLSL parsing failed, the list of uniforms is incomplete. Reporting missing declarations in this state would produce false positives on valid shaders, so mapping checks (SL1001, SL1002, SL1004, URP0001, URP0002) were skipped. If an include failed to resolve, passing the Unity project path via --unity-project may resolve it. If HLSL parsing failed, fix the syntax errors reported in the same file.</value>
+  </data>
+  <data name="CF0102_Title" xml:space="preserve">
+    <value>Some symbol variants were not analyzed</value>
+  </data>
+  <data name="CF0102_MessageFormat" xml:space="preserve">
+    <value>Variant with symbol {0} enabled{1} was not analyzed.</value>
+  </data>
+  <data name="CF0102_Description" xml:space="preserve">
+    <value>Symbols declared with #pragma shader_feature or multi_compile can be toggled from materials or C#, so any path may execute at runtime. Analysis expands each symbol referenced by this shader's conditions one at a time, plus combinations needed for nested or AND conditions, up to the configured limit (--max-symbol-variants). Code in unexpanded paths is never analyzed, so syntax errors or properties used only there are not reported. Raising the limit covers more variants, with analysis time scaling with the number of symbols.</value>
+  </data>
+  <data name="CF0104_Title" xml:space="preserve">
+    <value>A variant reaches #error</value>
+  </data>
+  <data name="CF0104_MessageFormat" xml:space="preserve">
+    <value>{0}reaches #error ({1}, line {2}) and is not compiled.</value>
+  </data>
+  <data name="CF0104_Description" xml:space="preserve">
+    <value>Expanding this variant reached #error. Because variants reaching #error cannot compile, the engine is expected to exclude them (Unreal Engine excludes them in C++ ShouldCompilePermutation). Code in that variant is ignored by missing-declaration checks (such as CF0310 and CF0315). If every variant reaches #error, the analysis macro state (configuration defines or Unreal generated files) may not match reality. In Unity, declared keyword variants are compiled and reported as error UN0103. In GLSL, unconditional #error is reported as error GL0003.</value>
+  </data>
+  <data name="CF0103_Title" xml:space="preserve">
+    <value>Statement changes kind across variants</value>
+  </data>
+  <data name="CF0103_MessageFormat" xml:space="preserve">
+    <value>This statement changes kind across variants, so cross-variant checks were skipped here.</value>
+  </data>
+  <data name="CF0103_Description" xml:space="preserve">
+    <value>An #if directive spans across syntactic boundaries, so the syntax trees built for different variants could not be aligned here. The exact symbol combinations under which this code exists are unknown. Rules that rely on presence conditions (CF0311, CF0313, CF0401) skip this location to avoid false positives. Close #if directives at function or statement boundaries so conditions can be tracked.</value>
+  </data>
+  <data name="SG0004_Title" xml:space="preserve">
+    <value>Invalid literal</value>
+  </data>
+  <data name="SG0004_Description" xml:space="preserve">
+    <value>A character or string literal contains an invalid escape sequence (such as \q or an incomplete \u escape), a character literal does not contain exactly one character, or an integer literal does not fit in 64 bits. slangc rejects this as a lexer error (E10001, E10007, E10008, E10009, E10012, E10013).</value>
+  </data>
+  <data name="SG0005_Title" xml:space="preserve">
+    <value>Invalid UTF-8 byte sequence</value>
+  </data>
+  <data name="SG0005_Description" xml:space="preserve">
+    <value>The file contains byte sequences that are not valid UTF-8 (such as files saved as Shift_JIS or Latin-1), including inside comments. slangc requires UTF-8 source files and rejects this as a lexer error (E10006).</value>
+  </data>
+  <data name="SG0101_Title" xml:space="preserve">
+    <value>Declaration not allowed here</value>
+  </data>
+  <data name="SG0101_Description" xml:space="preserve">
+    <value>A struct is defined in a type position (such as parameter, return type, type argument, typealias, or as/is), a declaration appears inside a disallowed container (namespace/extension/interface in a struct, enum/struct in an interface, top-level __init/associatedtype, nested function definition, non-static field in an extension or interface), an extension generic parameter has a default value, an enum class is unnamed, an operator (other than operator()) is declared inside a type or extension, an interface __init or property requirement has a body, or a [COM] interface declares an associatedtype. slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0102_Title" xml:space="preserve">
+    <value>Modifier not allowed here</value>
+  </data>
+  <data name="SG0102_Description" xml:space="preserve">
+    <value>A global const or constexpr variable lacks static, a uniform or groupshared variable has an initializer, groupshared is used on a local variable, __ref or __constref is used on a struct field, the same modifier or single-use attribute (such as [numthreads]) is repeated, multiple visibility modifiers (public, internal, private) are specified, coherent/globallycoherent/constexpr is used on a pointer, volatile is used on a typedef, a specialization constant is marked static or push constant, a stdlib-only modifier (such as __magic_type) is used, [MaybeDifferentiable] is used outside an interface requirement, or [TreatAsDifferentiable] is used on an interface requirement. slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0103_Title" xml:space="preserve">
+    <value>Invalid register syntax or register type mismatch</value>
+  </data>
+  <data name="SG0103_Description" xml:space="preserve">
+    <value>The register(...) kind (t, u, s, b) does not match the resource type: t is for read-only resources (Texture2D, StructuredBuffer, etc.), u for writable resources (RW...), s for samplers, and b for constant buffers. Also reports missing register numbers (register(t)), non-space second arguments (register(s0, s1)), and missing space numbers. slangc rejects this as a compile error (E31222, E39008, E39009, E39010).</value>
+  </data>
+  <data name="SG0301_Title" xml:space="preserve">
+    <value>Operator cannot be used on these types</value>
+  </data>
+  <data name="SG0301_Description" xml:space="preserve">
+    <value>A built-in operator (arithmetic, comparison, bitwise, shift, &amp;&amp;/||) or compound assignment is applied to values with mismatched dimensions (vector lengths or matrix rows/columns). Unlike HLSL, Slang does not implicitly truncate to the shorter type. Also reports bitwise/shift operators (&amp; | ^ ~ &lt;&lt; &gt;&gt;) on floats, built-in operators on structs without overloads, mismatched ?: branch types, -&gt; on non-pointer structs, subscripting a scalar, sizeof on a function name, is/as on unrelated concrete types, an interface on the right of as, is (against an interface) or arithmetic operators on unconstrained generic types, non-layout second argument to sizeof, and bit_cast between differently sized types or to an interface type. slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0309_Title" xml:space="preserve">
+    <value>Value is not writable</value>
+  </data>
+  <data name="SG0309_Description" xml:space="preserve">
+    <value>A field of this is modified by assignment, ++/--, or compound assignment inside a struct (or class) method not marked [mutating]. Slang methods are non-mutating by default, so slangc rejects this as a compile error (E30011, E30047). Also reports writes to elements of read-only resources (StructuredBuffer, Texture2D, etc., including Interlocked destinations, out arguments, and &amp;), writes through Access::Read pointers, and writes to get-only properties.</value>
+  </data>
+  <data name="SG0311_Title" xml:space="preserve">
+    <value>Condition must be a scalar value</value>
+  </data>
+  <data name="SG0311_Description" xml:space="preserve">
+    <value>The condition of if, while, for, or do is a vector, matrix, struct, or resource type, or the condition of ?: or operand of ! is a struct or resource type. Only scalar values (such as bool or int) are allowed. slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0316_Title" xml:space="preserve">
+    <value>static const initializer must be a constant expression</value>
+  </data>
+  <data name="SG0316_Description" xml:space="preserve">
+    <value>A global static const initializer references a uniform, constant buffer member, global variable, or user function/method call. slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0403_Title" xml:space="preserve">
+    <value>Cannot create an array of this type</value>
+  </data>
+  <data name="SG0403_Description" xml:space="preserve">
+    <value>An array of ParameterBlock, an unsized array (x[]), or a struct containing one is declared. These types are not addressable and cannot be array elements. slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0404_Title" xml:space="preserve">
+    <value>This type cannot contain resources</value>
+  </data>
+  <data name="SG0404_Description" xml:space="preserve">
+    <value>A resource type (texture, sampler, buffer, ParameterBlock, ConstantBuffer) or a struct containing one is passed as the type argument to StructuredBuffer (including RW, Append, Consume) or Optional. slangc rejects this as a compile error (E38204, E30902).</value>
+  </data>
+  <data name="SG0406_Title" xml:space="preserve">
+    <value>This type cannot be used as a field</value>
+  </data>
+  <data name="SG0406_Description" xml:space="preserve">
+    <value>A reference type (Ref&lt;T&gt;, RefParam&lt;T&gt;, BorrowInParam&lt;T&gt;, OutParam&lt;T&gt;, BorrowInOutParam&lt;T&gt;) is used as a struct field type. References cannot be stored in fields, so slangc rejects this as a compile error (E30030).</value>
+  </data>
+  <data name="SG0405_Title" xml:space="preserve">
+    <value>Type cannot be used as a texture element</value>
+  </data>
+  <data name="SG0405_Description" xml:space="preserve">
+    <value>A matrix, struct, bool, or resource type is used as the element type of a texture (Texture2D, RWTexture2D, Sampler2D, etc.) or typed buffer (Buffer, RWBuffer). Only non-bool scalars and vectors (ITexelElement) are allowed, so slangc rejects this as a compile error (E38029).</value>
+  </data>
+  <data name="SG0338_Title" xml:space="preserve">
+    <value>Return value of this function must be used</value>
+  </data>
+  <data name="SG0338_Description" xml:space="preserve">
+    <value>The return value of a function or method marked [NoDiscard] is discarded (called as a statement, in a for-loop update, inside parentheses, a ?: branch, or the right-hand side of &amp;&amp;/||). slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0341_Title" xml:space="preserve">
+    <value>Use of a removed declaration</value>
+  </data>
+  <data name="SG0341_Description" xml:space="preserve">
+    <value>A declaration marked with [RemovedSince(version, "reason")] is used in a language version (#language slang 2026, etc.; defaults to 2025) where it has been removed. Also reports constructs removed in Slang 2026 (such as vector constructors/lists with too few components like float4(v.xy, 1)). slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0342_Title" xml:space="preserve">
+    <value>Cyclic interface conformance</value>
+  </data>
+  <data name="SG0342_Description" xml:space="preserve">
+    <value>A struct conforming to an interface has a field whose interface type cycles back to the same interface. Dynamic dispatch cannot determine the value size, so slangc rejects this as a compile error (E41002, E41003).</value>
+  </data>
+  <data name="SG0401_Title" xml:space="preserve">
+    <value>Declaration is not accessible</value>
+  </data>
+  <data name="SG0401_Description" xml:space="preserve">
+    <value>A private struct member (field or method) is accessed from outside the struct, or a non-public declaration (internal by default) from another imported module is used. private members are only accessible within their struct (and nested structs), and internal declarations only within their module. slangc rejects this as a compile error.</value>
+  </data>
+  <data name="SG0402_Title" xml:space="preserve">
+    <value>Invalid visibility modifier</value>
+  </data>
+  <data name="SG0402_Description" xml:space="preserve">
+    <value>private is used on a declaration outside a type (private is only allowed on type members), a member of a non-public struct is marked public, or a public declaration (function, variable, typealias, or public member of a public struct) exposes a non-public type. slangc rejects this as a compile error (E30603, E30601, E30604).</value>
+  </data>
+  <data name="SG0317_Title" xml:space="preserve">
+    <value>Constant initializer depends on itself</value>
+  </data>
+  <data name="SG0317_Description" xml:space="preserve">
+    <value>A static const initializer references itself directly or through other static const declarations, or infinitely recurses through specializations of the same constant on a generic type (such as Loop&lt;x + 1&gt;::value). slangc rejects this as a compile error (E39998, etc.).</value>
+  </data>
+  <data name="SG0321_Title" xml:space="preserve">
+    <value>Invalid switch, break, or continue statement</value>
+  </data>
+  <data name="SG0321_Description" xml:space="preserve">
+    <value>case or default is not directly inside a switch body (outside switch or inside braces in a case), break appears outside loops and switch, continue appears outside loops, default or a case value is duplicated, the switch expression is neither an integer nor an enum, or a case value is a non-constant variable. slangc rejects this as a compile error (E30003, E30004, E30602, E30605, E30607, E39999).</value>
+  </data>
+  <data name="SG0304_Title" xml:space="preserve">
+    <value>Invalid attribute value</value>
+  </data>
+  <data name="SG0304_Description" xml:space="preserve">
+    <value>[numthreads] has a value less than 1, [WaveSize] is not a power of two from 4 to 128, [COM] is not a valid GUID string, [RemovedSince] has a version outside -1 to 9999, or [numthreads] thread counts do not satisfy [DerivativeGroupLinear] / [DerivativeGroupQuad]. slangc rejects this as a compile error (E31102, E31103, E31123, E31209, E31211, E31210).</value>
+  </data>
+  <data name="SG0318_Title" xml:space="preserve">
+    <value>static const must have an initializer</value>
+  </data>
+  <data name="SG0318_Description" xml:space="preserve">
+    <value>A global or struct static const variable is declared without an initializer. slangc rejects this as a compile error (E31225). Interface requirements (static const int N;) and extern variables are excluded.</value>
+  </data>
+  <data name="SG0407_Title" xml:space="preserve">
+    <value>Type not allowed in this declaration</value>
+  </data>
+  <data name="SG0407_Description" xml:space="preserve">
+    <value>A variable has type void, a bitfield has a non-integer type or width exceeding its type, an enum has a non-integer underlying type, a specialization constant is neither scalar nor enum, a struct recursively contains itself by value, a thread ID parameter (such as SV_DispatchThreadID) is not a 1-to-3-component integer, or an entry point input/output uses a disallowed type (Atomic, DifferentialPair, OutputVertices or streams for another stage, matrices of size 5 or larger, etc.). slangc rejects this as a compile error (E30009, E31300, E31301, E32000, E31218, E41001, E38024, E38050).</value>
+  </data>
+  <data name="SG0308_Title" xml:space="preserve">
+    <value>Unsized type cannot be used here</value>
+  </data>
+  <data name="SG0308_Description" xml:space="preserve">
+    <value>An unsized array (int a[]) or a struct ending with one is used in a disallowed place: a non-final struct field, a field of another struct, an uninitialized local variable, a StructuredBuffer element, or a constant buffer member. slangc rejects this as a compile error (E30070, E30071, E30072, E30031, E31215).</value>
+  </data>
+  <data name="SG0344_Title" xml:space="preserve">
+    <value>Non-static member must be accessed through a value</value>
+  </data>
+  <data name="SG0344_Description" xml:space="preserve">
+    <value>this or an unqualified non-static method or field is used inside a static method, or a non-static field is accessed through a type name (such as Color.Red where Color is a struct). static methods and types have no instance value. slangc rejects this as a compile error (E30100, E30120).</value>
+  </data>
+  <data name="SG0345_Title" xml:space="preserve">
+    <value>Invalid throw or try usage</value>
+  </data>
+  <data name="SG0345_Description" xml:space="preserve">
+    <value>An uncaught throw or try appears in a function without throws or inside defer, or the thrown value's enum type does not match the function's throws clause. slangc rejects this as a compile error (E30093, E30113, E30114, E30115, E30116).</value>
+  </data>
+  <data name="SG0346_Title" xml:space="preserve">
+    <value>class values must be created with new</value>
+  </data>
+  <data name="SG0346_Description" xml:space="preserve">
+    <value>A class value is constructed without new (such as MyClass() or (MyClass)4). Because classes are reference types, slangc requires new and rejects this as a compile error (E30066).</value>
+  </data>
+  <data name="SG0347_Title" xml:space="preserve">
+    <value>Invalid inheritance or override</value>
+  </data>
+  <data name="SG0347_Description" xml:space="preserve">
+    <value>A struct inherits from more than one struct, does not list its base struct first, omits override when overriding an interface default method, marks a method override with no matching base method, mixes struct and class inheritance, uses struct inheritance in #language 2026, puts override on an interface requirement, or inherits a [COM] interface from a struct or non-[COM] interface. slangc rejects this as a compile error (E30820, E30853, E30854, E30811, E30814, E30312, E31124, E31126).</value>
+  </data>
+  <data name="SG0348_Title" xml:space="preserve">
+    <value>Invalid property or __subscript declaration</value>
+  </data>
+  <data name="SG0348_Description" xml:space="preserve">
+    <value>__subscript is missing a -&gt; return type, a property get has parameters, set has more than one parameter or a parameter whose type differs from the property, an accessor parameter lacks a type, or an interface property / __subscript provides a default implementation for only one accessor. slangc rejects this as a compile error (E30901, E31112, E31108, E31109, E30621, E30318).</value>
+  </data>
+  <data name="SG0349_Title" xml:space="preserve">
+    <value>Type argument does not satisfy generic constraint</value>
+  </data>
+  <data name="SG0349_Description" xml:space="preserve">
+    <value>A type argument passed to a generic function or type does not conform to the constraint interface (&lt;T : IFoo&gt; or where T : IFoo). Conformance requires naming that interface (or a derived interface) in the inheritance list or an extension (base struct conformances are not inherited). Also reports unsatisfied where T == int, where int(T), associated type constraints (where T.Element : I), __constraint A == This, specializing with an existential interface value, and standard library constraints (such as DescriptorHandle&lt;T : IOpaqueDescriptor&gt;). slangc rejects this as a compile error (E38029, E30440, E33180).</value>
+  </data>
+  <data name="SG0350_Title" xml:space="preserve">
+    <value>Loop trip count cannot be determined</value>
+  </data>
+  <data name="SG0350_Description" xml:space="preserve">
+    <value>A [Differentiable], [ForwardDifferentiable], or [BackwardDifferentiable] function contains a loop whose iteration count cannot be statically determined (while, do, a for loop not comparing a variable against a constant with constant step, or modifying the loop variable in the body) without [MaxIters(n)] or [ForceUnroll]. Differentiation requires a known trip count (E30510). Also reports [ForceUnroll] loops with indeterminate or negative trip counts (such as comparing against a uniform or entry point parameter) (E40020).</value>
+  </data>
+  <data name="SG0351_Title" xml:space="preserve">
+    <value>Initializer list does not match target type</value>
+  </data>
+  <data name="SG0351_Description" xml:space="preserve">
+    <value>An initializer list ({ ... }) does not match the target type. For structs with __init, an initializer list invokes __init and requires a matching overload. Initializer lists cannot be used on structs inheriting from a struct with __init or on resource-typed variables, and resource-typed fields must be explicitly initialized. slangc rejects this as a compile error (E30513, E39999).</value>
+  </data>
+  <data name="SG0352_Title" xml:space="preserve">
+    <value>Argument must be a compile-time constant</value>
+  </data>
+  <data name="SG0352_Description" xml:space="preserve">
+    <value>A non-constant value (constant buffer member, uniform, loop variable, reassigned local variable, or entry point parameter) is passed to a texture Sample/SampleLevel/SampleGrad/Load offset argument or a ByteAddressBuffer LoadAligned/Store alignment argument. Because offsets are encoded into instructions, slangc rejects this as a compile error (E40012). The argument to __floatAsInt must also be a floating-point literal (E30084, E30085).</value>
+  </data>
+  <data name="SG0353_Title" xml:space="preserve">
+    <value>Imported module contains errors</value>
+  </data>
+  <data name="SG0353_Description" xml:space="preserve">
+    <value>An imported module (or a module it transitively imports) contains syntax errors. Because slangc cannot load the module, it also rejects the import line as a compile error (E39999).</value>
+  </data>
+  <data name="SG0354_Title" xml:space="preserve">
+    <value>Cannot use with a potentially empty variadic pack</value>
+  </data>
+  <data name="SG0354_Description" xml:space="preserve">
+    <value>__first or __last is used on a variadic type parameter (each T) without where nonempty(T), a potentially empty pack or empty type argument is passed where nonempty(...) is required, a nonempty constraint is marked optional, a countof(...) constraint has invalid syntax (must use == with countof(...) of this declaration's pack on the left and a constant on the right), or pack counts do not match. Also reports calls where arguments leave a nonempty pack empty. slangc rejects this as a compile error (E30411, E30412, E30415, E30440, E30430 to E30437).</value>
+  </data>
+  <data name="SG0355_Title" xml:space="preserve">
+    <value>Invalid lambda expression</value>
+  </data>
+  <data name="SG0355_Description" xml:space="preserve">
+    <value>A lambda expression without an explicit return type returns values of different types (such as integer and float), or captures a variable of a non-copyable type (such as RayQuery or HitObject). slangc rejects this as a compile error (E30111, E30112).</value>
+  </data>
+  <data name="SG0356_Title" xml:space="preserve">
+    <value>Cannot take address of this value</value>
+  </data>
+  <data name="SG0356_Description" xml:space="preserve">
+    <value>The address of a read-only resource element (such as StructuredBuffer or Texture) is taken with &amp;x or __getAddress(x), or __getAddress is used on a local variable or parameter on a GPU target. slangc rejects this as a compile error (E30079, E31160).</value>
+  </data>
+  <data name="SG0357_Title" xml:space="preserve">
+    <value>Invalid array size</value>
+  </data>
+  <data name="SG0357_Description" xml:space="preserve">
+    <value>An array size expression divides by zero or evaluates to a negative number. slangc rejects this as a compile error (E30002, E30025).</value>
+  </data>
+  <data name="SG0358_Title" xml:space="preserve">
+    <value>Invalid generic parameter declaration or usage</value>
+  </data>
+  <data name="SG0358_Description" xml:space="preserve">
+    <value>A value parameter (let N) omits its type or uses a type other than integer, enum, or bool; a constraint uses a non-interface type (int or struct) or forward-references a later parameter; an extension type parameter does not appear in the extended type; a generic type (such as Buffer or Tuple) omits or mismatches its type arguments; a parameter follows a variadic pack; a default value references a later parameter; the left of where is not a parameter or the right of == is an interface; nonempty(...) does not name a pack of this declaration; an extension targets an interface or unconstrained type parameter; or an entry point declares generic parameters or reaches a file-level type_param (configurable via slang: generic-entry-points). Also reports type arguments on non-generic functions, __trimFirst(...) on the left of where, indivisible pack argument counts, and unresolved default type arguments. slangc rejects this as a compile error (E30624, E30625, E30401, E30117, E30855, E30408, E30441, E30522, E30122, E30402, E30404, E30413, E30416, E30852, E30850, E38014, E38207, E39999, E30075).</value>
+  </data>
+  <data name="SG0359_Title" xml:space="preserve">
+    <value>Interface requirement is not satisfied</value>
+  </data>
+  <data name="SG0359_Description" xml:space="preserve">
+    <value>A type conforming to an interface is missing a required method (one without a default body), mismatches the requirement's [mutating], static, throws, or nonempty constraints, imposes stricter constraints than the requirement, exceeds [anyValueSize(N)], or implements a method using features disallowed by [require(...)]. slangc rejects this as a compile error (E38100, E38105, E41019, E36110).</value>
+  </data>
+  <data name="SG0360_Title" xml:space="preserve">
+    <value>Invalid derivative function or no_diff usage</value>
+  </data>
+  <data name="SG0360_Description" xml:space="preserve">
+    <value>A custom derivative function named by [ForwardDerivative] or [BackwardDerivative] has parameter counts or types that do not match the signature derived from the original function, a non-static method is referenced for a static function's derivative, no_diff is applied to a non-call or used outside a differentiable function, backward differentiation is called inside a differentiable function, a let DifferentialPair is passed to backward differentiation, a differentiable parameter is marked __constref, or a custom derivative is paired with an interface requirement. slangc rejects this as a compile error (E31149, E31150, E31156, E38031, E38033, E38037, E30047, E38034, E38036, E31152, E31153).</value>
+  </data>
+  <data name="SG0361_Title" xml:space="preserve">
+    <value>Invalid differential type or [DerivativeMember] usage</value>
+  </data>
+  <data name="SG0361_Description" xml:space="preserve">
+    <value>An IDifferentiable type whose Differential typealias is not itself has a differentiable field without [DerivativeMember] or no_diff, [DerivativeMember] references a field not on the Differential type, or [DerivativeMember] is placed on a non-differentiable field or a global variable. Also reports non-differentiable fields on a type made IDifferentiable through an extension without dzero and dadd. slangc rejects this as a compile error (E30121, E31130, E30310, E31132, E30125).</value>
+  </data>
+  <data name="SG0362_Title" xml:space="preserve">
+    <value>Experimental features must be enabled to import experimental modules</value>
+  </data>
+  <data name="SG0362_Description" xml:space="preserve">
+    <value>An experimental module (such as slang.neural, slang.numerics, slang.functional, or experimental.workgraph) is imported. slangc refuses to load it without -experimental-feature (E00104). If compiling with -experimental-feature, set slang: experimental-features to true in the configuration file.</value>
+  </data>
+  <data name="SG0363_Title" xml:space="preserve">
+    <value>Cannot deduce generic type argument</value>
+  </data>
+  <data name="SG0363_Description" xml:space="preserve">
+    <value>A generic function is called without explicit type arguments, and a type or value parameter cannot be deduced because it does not appear in the parameter list and has no default, receives conflicting types (such as a struct mismatch) or arrays of different lengths, depends only on pack length as in where countof(T) == N, or receives a function not returning a numeric vector for a vector&lt;..., N&gt; function parameter. slangc rejects this as a compile error (E30439, E30442, E39999). Specify type arguments explicitly, such as f&lt;int&gt;().</value>
+  </data>
+  <data name="SG0364_Title" xml:space="preserve">
+    <value>Invalid argument passed to GetAttributeAtVertex</value>
+  </data>
+  <data name="SG0364_Description" xml:space="preserve">
+    <value>GetAttributeAtVertex must receive a direct fragment shader entry point input. Passing a local variable, global variable, vector component, or a scalar input without nointerpolation (or pervertex) causes a slangc compile error (E39027).</value>
+  </data>
+  <data name="SG0365_Title" xml:space="preserve">
+    <value>Entry point reaches a feature not allowed in this stage</value>
+  </data>
+  <data name="SG0365_Description" xml:space="preserve">
+    <value>discard and clip are only allowed in fragment shaders, and derivatives (such as ddx) are not allowed in vertex, geometry, hull, or domain shaders. Functions annotated with a stage such as [require(fragment)] can only be used in that stage. When an entry point reaches any of these directly or indirectly, slangc rejects it as a compile error (E36107, E36100).</value>
+  </data>
+  <data name="SG0366_Title" xml:space="preserve">
+    <value>Invalid or conflicting #language directive</value>
+  </data>
+  <data name="SG0366_Description" xml:space="preserve">
+    <value>#language accepts a Slang version (2018, 2025, 2026, legacy, or latest). Mixing #language with GLSL #version, or specifying two different #language versions in the same translation unit (including #include files), causes a slangc compile error (E00121, E00126, E15206, E15207, E15208).</value>
+  </data>
+  <data name="SG0343_Title" xml:space="preserve">
+    <value>Assignment cannot be used as a condition</value>
+  </data>
+  <data name="SG0343_Description" xml:space="preserve">
+    <value>An unparenthesized assignment (such as if (a = 0)) is used as the condition of if, while, for, or do. To guard against typos for '==', slangc rejects this as a compile error (E30057). Wrap the assignment in parentheses (if ((a = 0))) if intentional.</value>
+  </data>
+  <data name="WG0001_Title" xml:space="preserve">
+    <value>Feature requires an enable directive</value>
+  </data>
+  <data name="WG0001_MessageFormat" xml:space="preserve">
+    <value>Using {0} requires 'enable {1};' at the top of the file.</value>
+  </data>
+  <data name="WG0001_Description" xml:space="preserve">
+    <value>Features such as f16, i16/u16, binding_array, ray queries and ray tracing, mesh shaders, dual-source blending (@blend_src), and @builtin(clip_distances) can only be used when their extension is enabled with enable. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0309_Title" xml:space="preserve">
+    <value>Value is not writable</value>
+  </data>
+  <data name="WG0309_MessageFormat" xml:space="preserve">
+    <value>Cannot write to {0} ({1}).</value>
+  </data>
+  <data name="WG0309_Description" xml:space="preserve">
+    <value>A let, const, or override value, function parameter, var&lt;uniform&gt;, read-only var&lt;storage&gt; variable, multi-component swizzle, or non-variable value (such as an expression result) is modified by assignment or ++/--. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0003_Title" xml:space="preserve">
+    <value>Unknown extension name</value>
+  </data>
+  <data name="WG0003_Description" xml:space="preserve">
+    <value>enable or requires specifies an extension name that naga does not recognize. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0002_Title" xml:space="preserve">
+    <value>Not available in this stage</value>
+  </data>
+  <data name="WG0002_Description" xml:space="preserve">
+    <value>A fragment-only operation (such as discard, derivatives like dpdx, or implicit-derivative sampling like textureSample) is reached from a vertex or compute entry point, or a compute-only operation (such as workgroupBarrier or workgroupUniformLoad) is reached from a vertex or fragment entry point, including through called functions. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0322_Title" xml:space="preserve">
+    <value>Invalid entry point signature</value>
+  </data>
+  <data name="WG0322_Description" xml:space="preserve">
+    <value>An entry point parameter or return value (or struct member) is missing @location or @builtin, a vertex shader does not return @builtin(position), @blend_src is misused (not on a struct member, not location 0 with blend_src 0 and 1, mismatched types, additional @location members present, or used in a vertex shader), or @builtin(clip_distances) does not have type array&lt;f32, N&gt; (with N &lt;= 8). naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0101_Title" xml:space="preserve">
+    <value>Attribute not allowed here</value>
+  </data>
+  <data name="WG0101_Description" xml:space="preserve">
+    <value>@must_use is placed on a non-function (variable or struct member) or a function returning nothing, the same attribute is specified twice, or an attribute disallowed on struct members is used. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0338_Title" xml:space="preserve">
+    <value>Return value of this function must be used</value>
+  </data>
+  <data name="WG0338_Description" xml:space="preserve">
+    <value>A function marked @must_use is called as a statement without using its return value. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0103_Title" xml:space="preserve">
+    <value>Invalid memory layout attribute</value>
+  </data>
+  <data name="WG0103_Description" xml:space="preserve">
+    <value>@align on a struct member is not a power of two or is smaller than the type's alignment, @size is smaller than the type's size, or the array stride in var&lt;uniform&gt; is not a multiple of 16. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0339_Title" xml:space="preserve">
+    <value>Type is too large</value>
+  </data>
+  <data name="WG0339_Description" xml:space="preserve">
+    <value>An array or struct exceeds 2147483647 bytes (2 GiB minus 1). naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0301_Title" xml:space="preserve">
+    <value>Operator cannot be used on these types</value>
+  </data>
+  <data name="WG0301_Description" xml:space="preserve">
+    <value>&amp;&amp; or || is applied to a non-scalar bool value (such as vec2&lt;bool&gt;). Use &amp; and | for component-wise logical operations on vectors. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0302_Title" xml:space="preserve">
+    <value>No matching overload for argument types</value>
+  </data>
+  <data name="WG0302_Description" xml:space="preserve">
+    <value>A built-in function (such as cross, dot, distance, select, textureSample, or subgroupAnd) or constructor (such as vec2f(...), i32(...), array&lt;i32, 1&gt;(...), or mat2x2&lt;f32&gt;(...)) receives arguments of incompatible types. WGSL does not implicitly convert between i32, u32, and f32. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0303_Title" xml:space="preserve">
+    <value>Argument must be a constant expression</value>
+  </data>
+  <data name="WG0303_Description" xml:space="preserve">
+    <value>A runtime value (such as let, var, or a parameter) is passed as the second argument (invocation ID) of subgroupBroadcast or quadBroadcast. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0307_Title" xml:space="preserve">
+    <value>Invalid subscript</value>
+  </data>
+  <data name="WG0307_Description" xml:space="preserve">
+    <value>A fixed-size array, vector, or matrix is indexed with an out-of-range constant subscript (negative or greater than or equal to the size), or the subscript is not an integer. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0308_Title" xml:space="preserve">
+    <value>Invalid array size</value>
+  </data>
+  <data name="WG0308_Description" xml:space="preserve">
+    <value>N in array&lt;T, N&gt; is less than or equal to 0, or is not a constant integer expression (i32 or u32). naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0311_Title" xml:space="preserve">
+    <value>Condition must be bool</value>
+  </data>
+  <data name="WG0311_Description" xml:space="preserve">
+    <value>The condition of if, while, for, break if, or const_assert, or the third argument of select, is not bool (or vecN&lt;bool&gt; for select). WGSL does not convert numbers to booleans. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0315_Title" xml:space="preserve">
+    <value>Number does not fit in type</value>
+  </data>
+  <data name="WG0315_Description" xml:space="preserve">
+    <value>A numeric literal exceeds the range of its type (such as i32 or u32), or an abstract integer is converted to a type that cannot represent it (such as -1 to u32). naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0317_Title" xml:space="preserve">
+    <value>Constant expression required</value>
+  </data>
+  <data name="WG0317_Description" xml:space="preserve">
+    <value>A let, var, parameter, or override value is used in a const initializer or const_assert condition. const values must be known at shader creation time. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0332_Title" xml:space="preserve">
+    <value>Function cannot call itself</value>
+  </data>
+  <data name="WG0332_Description" xml:space="preserve">
+    <value>A function calls itself directly or indirectly through other functions. Recursion is not allowed in WGSL. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0336_Title" xml:space="preserve">
+    <value>Shift amount or constant arithmetic result is out of range</value>
+  </data>
+  <data name="WG0336_Description" xml:space="preserve">
+    <value>The shift amount on the right of &lt;&lt; or &gt;&gt; is a constant greater than or equal to the bit width of the left operand's type, or constant arithmetic (+, -, *, &lt;&lt;, etc.) overflows the target type. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0337_Title" xml:space="preserve">
+    <value>const_assert condition is false</value>
+  </data>
+  <data name="WG0337_Description" xml:space="preserve">
+    <value>The constant expression in const_assert evaluates to false. naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0324_Title" xml:space="preserve">
+    <value>Invalid type arguments</value>
+  </data>
+  <data name="WG0324_Description" xml:space="preserve">
+    <value>A vector element is not a scalar, a matrix element is not floating-point, a texture element type is not f32/i32/u32, an atomic type is not i32/u32, a storage texture format or access mode is unknown, an address space or access mode is unknown, or a constructor leaves its element type undetermined (such as mat2x2()). naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0403_Title" xml:space="preserve">
+    <value>Type not allowed in this declaration</value>
+  </data>
+  <data name="WG0403_Description" xml:space="preserve">
+    <value>A type not permitted in that position is used for a struct member, array element, local variable, function parameter or return value, module-scope variable, or value constructor (such as a texture struct member, non-final runtime-sized array member, local atomic variable, storage pointer parameter, return type containing an atomic, module-scope numeric var without an address space, f16 in var&lt;immediate&gt;, or constructing a runtime-sized array). naga rejects this as a compile error.</value>
+  </data>
+  <data name="WG0330_Title" xml:space="preserve">
+    <value>Value is not addressable</value>
+  </data>
+  <data name="WG0330_Description" xml:space="preserve">
+    <value>The address of a vector component (such as v.x, v[0], or m[0][0]) is taken with &amp;. WGSL does not allow pointers to vector components. naga rejects this as a compile error.</value>
+  </data>
+</root>

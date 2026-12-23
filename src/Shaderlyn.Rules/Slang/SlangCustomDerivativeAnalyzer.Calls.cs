@@ -69,10 +69,10 @@ internal sealed partial class SlangCustomDerivativeAnalyzer
                     continue;
                 }
 
-                string kind = required == 2 ? "後ろ向き" : "前向き";
                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.CustomDerivative, location,
-                    $"{kind}に微分する関数 '{caller.Name}' の戻り値に、{kind}に微分しない関数 '{callee.Name}' の結果が流れ込みます。"
-                    + $"'{callee.Name}' に [{(required == 2 ? "Differentiable" : "ForwardDifferentiable")}] を書くか、微分しない場合は no_diff {callee.Name}(…) と書いてください。"));
+                    required == 2
+                        ? SR.FormatSlang_CustomDeriv_NonDiffCallBackward(caller.Name, callee.Name)
+                        : SR.FormatSlang_CustomDeriv_NonDiffCallForward(caller.Name, callee.Name)));
             }
         }
     }

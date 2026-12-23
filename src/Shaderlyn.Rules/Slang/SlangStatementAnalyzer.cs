@@ -34,7 +34,7 @@ internal sealed class SlangStatementAnalyzer : SemanticRuleAnalyzer
                 && compilation.IsReportable(label.Keyword) && label.Keyword.GetLocation() is { } location)
             {
                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.SwitchStatement, location,
-                    $"{label.Keyword.Text} は switch の本体の直下にだけ書けます。"));
+                    SR.FormatSlang_Statement_SwitchLabelDirectChild(label.Keyword.Text)));
             }
         }
 
@@ -71,7 +71,7 @@ internal sealed class SlangStatementAnalyzer : SemanticRuleAnalyzer
                 && function.NameToken.GetLocation() is { } declared)
             {
                 context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.DiscardedResult, declared,
-                    $"'{function.Name}' は void を返すので、[NoDiscard] は書けません (捨てる戻り値がありません)。"));
+                    SR.FormatSlang_Statement_NoDiscardOnVoid(function.Name)));
             }
         }
 
@@ -117,7 +117,7 @@ internal sealed class SlangStatementAnalyzer : SemanticRuleAnalyzer
                                                         && OperatorTypes("operator" + binary.OperatorToken.Text).Contains(binder.GetEvaluatorFor(binary.Left).Evaluate(binary.Left) ?? string.Empty)
                                                         && compilation.IsReportable(binary.OperatorToken) && binary.OperatorToken.GetLocation() is { } operatorLocation:
                     context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.DiscardedResult, operatorLocation,
-                        $"演算子 '{binary.OperatorToken.Text}' は [NoDiscard] なので、結果を使用してください。"));
+                        SR.FormatSlang_Statement_NoDiscardOperator(binary.OperatorToken.Text)));
                     break;
 
                 case InvocationExpressionSyntax call:
@@ -132,7 +132,7 @@ internal sealed class SlangStatementAnalyzer : SemanticRuleAnalyzer
                     if (name is not null && marked.Contains(name.Text) && compilation.IsReportable(name) && name.GetLocation() is { } location)
                     {
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.DiscardedResult, location,
-                            $"'{name.Text}' は [NoDiscard] の関数なので、戻り値を使用してください (使用しない場合は、その旨が明確になるように変数に受けてください)。"));
+                            SR.FormatSlang_Statement_NoDiscardFunction(name.Text)));
                     }
 
                     break;
@@ -197,7 +197,7 @@ internal sealed class SlangStatementAnalyzer : SemanticRuleAnalyzer
             }
 
             context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.CyclicConstant, location,
-                $"static const の '{name}' の初期値が、自分自身の値に依っています。"));
+                SR.FormatSlang_Statement_CyclicStaticConst(name)));
         }
     }
 

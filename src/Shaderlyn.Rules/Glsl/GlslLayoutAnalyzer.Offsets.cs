@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using Shaderlyn.CFamily.Syntax;
 using Shaderlyn.Semantics.Symbols;
 
@@ -56,7 +55,7 @@ internal sealed partial class GlslLayoutAnalyzer
                         if (offset % alignment != 0)
                         {
                             Invalid(GlslRuleDescriptors.InvalidLayoutValue, declarator.NameToken,
-                                $"offset {offset.ToString(CultureInfo.InvariantCulture)} は、メンバーの揃え {alignment.ToString(CultureInfo.InvariantCulture)} の倍数でなければなりません。");
+                                SR.FormatGlslB_LayoutOffsetNotAligned(offset, alignment));
                         }
 
                         if (_r.SpirvVersion == 0)
@@ -64,7 +63,7 @@ internal sealed partial class GlslLayoutAnalyzer
                             if (offset < current)
                             {
                                 Invalid(GlslRuleDescriptors.InvalidLayoutValue, declarator.NameToken,
-                                    $"offset {offset.ToString(CultureInfo.InvariantCulture)} は、前のメンバーの範囲 ({current.ToString(CultureInfo.InvariantCulture)} より前) に重なります。");
+                                    SR.FormatGlslB_LayoutOffsetOverlap(offset, current));
                             }
 
                             current = Math.Max(current, offset);

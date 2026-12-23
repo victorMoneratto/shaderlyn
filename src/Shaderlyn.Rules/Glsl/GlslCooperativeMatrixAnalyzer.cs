@@ -29,7 +29,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
     /// <param name="Parameters">要素の型の後ろの型の引数。</param>
     private sealed record CoopType(bool Nv, string Element, string Parameters)
     {
-        public override string ToString() => Nv ? $"協調行列<{Element}, {Parameters}> (NV)" : $"coopmat<{Element}, {Parameters}>";
+        public override string ToString() => Nv ? SR.FormatGlslA_CoopMat_NvTypeName(Element, Parameters) : $"coopmat<{Element}, {Parameters}>";
     }
 
     /// <inheritdoc/>
@@ -100,12 +100,12 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
                 // [ ] は 1 つだけ書ける (glslang の「left of '[' is not of type array, matrix, or vector」)。
                 case ElementAccessExpressionSyntax { Target: ElementAccessExpressionSyntax inner } element when TypeOf(inner.Target) is not null:
-                    requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, element.OpenBracket, "協調行列の要素は [ ] を 1 つだけ書いて引きます。");
+                    requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, element.OpenBracket, SR.GlslA_CoopMat_SingleSubscript);
                     break;
 
                 // 成分の選択は書けない (glslang の「cannot apply to a cooperative matrix type」)。
                 case MemberAccessExpressionSyntax member when member.Parent is not InvocationExpressionSyntax && TypeOf(member.Target) is not null:
-                    requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, member.NameToken, $"協調行列には成分の選択 ('.{member.Name}') を書けません。");
+                    requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, member.NameToken, SR.FormatGlslA_CoopMat_NoSwizzle(member.Name));
                     break;
 
                 case InvocationExpressionSyntax { Target: IdentifierExpressionSyntax { Name: "coopMatTransposeEXT" or "coopMatTransposeNV" or "coopMatReduceEXT" or "coopMatReduceNV" or "coopMatPerElementEXT" or "coopMatPerElementNV" or "coopMatLoadTensorNV" or "coopMatMulAdd" or "coopMatMulAddNV" } callee } call
@@ -120,7 +120,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
                 // 行列の組み込み関数に協調行列を渡したもの (transpose(m))。協調行列は GLSL の行列ではない。
                 case InvocationExpressionSyntax { Target: IdentifierExpressionSyntax { Name: "transpose" or "inverse" or "determinant" or "matrixCompMult" or "outerProduct" } callee } call
                     when call.ArgumentExpressions.Any(a => TypeOf(a) is not null):
-                    requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, callee.Identifier, $"組み込み関数 '{callee.Name}' には協調行列を渡せません。");
+                    requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, callee.Identifier, SR.FormatGlslA_CoopMat_NotAllowedInMatrixBuiltin(callee.Name));
                     break;
 
                 default:
@@ -135,7 +135,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
             {
                 if (source != target)
                 {
-                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, at, target.ToString(), source.ToString(), "協調行列は、同じ型の協調行列にしか変換できません。");
+                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, at, target.ToString(), source.ToString(), SR.GlslA_CoopMat_SameTypeConvertOnly);
                 }
 
                 return;
@@ -143,7 +143,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
             if (KnownNonCoopType(value) is { } other)
             {
-                requirement.Report(HlslRuleDescriptors.ValueNotConvertible, at, target.ToString(), other, "協調行列でない値を、暗黙に協調行列へ変換できません。値の作成 (coopmat<…>(x)) を使用してください。");
+                requirement.Report(HlslRuleDescriptors.ValueNotConvertible, at, target.ToString(), other, SR.GlslA_CoopMat_NoImplicitFromNonCoop);
             }
         }
 
@@ -165,12 +165,12 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
                 // 型の違う協調行列の += など (glslang は代入の変換の誤りにする)。
                 case ShaderSyntaxKind.PlusEqualsToken or ShaderSyntaxKind.MinusEqualsToken or ShaderSyntaxKind.SlashEqualsToken or ShaderSyntaxKind.AsteriskEqualsToken
                     when TypeOf(assignment.Right) is { } right && right != left:
-                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, assignment.OperatorToken, left.ToString(), right.ToString(), "協調行列は、同じ型の協調行列にしか変換できません。");
+                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, assignment.OperatorToken, left.ToString(), right.ToString(), SR.GlslA_CoopMat_SameTypeConvertOnly);
                     break;
 
                 case ShaderSyntaxKind.PlusEqualsToken or ShaderSyntaxKind.MinusEqualsToken or ShaderSyntaxKind.SlashEqualsToken
                     when TypeOf(assignment.Right) is null && KnownNonCoopType(assignment.Right) is { } other:
-                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, assignment.OperatorToken, left.ToString(), other, "協調行列の + - / の相手は、同じ型の協調行列でなければなりません。");
+                    requirement.Report(HlslRuleDescriptors.ValueNotConvertible, assignment.OperatorToken, left.ToString(), other, SR.GlslA_CoopMat_CompoundOpSameType);
                     break;
 
                 case ShaderSyntaxKind.AsteriskEqualsToken:
@@ -205,15 +205,15 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
             {
                 if (left != right)
                 {
-                    Report($"型の違う協調行列 ({left} と {right}) に演算子 '{text}' は使用できません。");
+                    Report(SR.FormatGlslA_CoopMat_BinaryTypeMismatch(left, right, text));
                 }
                 else if (text == "*" && left.Nv)
                 {
-                    Report("NV の協調行列どうしに演算子 '*' は使用できません。");
+                    Report(SR.GlslA_CoopMat_NvNoMatrixMul);
                 }
                 else if (text is not ("+" or "-" or "*" or "/"))
                 {
-                    Report($"協調行列に演算子 '{text}' は使用できません。");
+                    Report(SR.FormatGlslA_CoopMat_OperatorNotAllowed(text));
                 }
 
                 return;
@@ -229,11 +229,11 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
             if (text != "*")
             {
-                Report($"協調行列と協調行列でない値 ({other}) に演算子 '{text}' は使用できません。");
+                Report(SR.FormatGlslA_CoopMat_BinaryNonCoopOp(other, text));
             }
             else if (other != matrix.Element)
             {
-                Report($"協調行列に掛けるスカラーは、要素と同じ型 ({matrix.Element}) でなければなりません (今は {other})。");
+                Report(SR.FormatGlslA_CoopMat_ScalarMulTypeMismatch(matrix.Element, other));
             }
 
             void Report(string message) => requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, op, message);
@@ -244,7 +244,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
             => type.Element is "bfloat16_t" or "floate5m2_t" or "floate4m3_t";
 
         private void ReportLimited(ShaderSyntaxToken op, CoopType type)
-            => requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, op, $"要素が {type.Element} の協調行列には、代入のほかの演算子 ('{op.Text}') を使用できません。");
+            => requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, op, SR.FormatGlslA_CoopMat_LimitedFloatNoOp(type.Element, op.Text));
 
         /// <summary>
         /// 協調行列の組み込み関数 (glslang の ParseHelper.cpp の coopMatTranspose・coopMatReduce・coopMatPerElement の検査)。
@@ -260,7 +260,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
             // coopMatPerElement は仮引数の無い宣言なので、どの実引数でも呼び出せてしまう。
             if (name.StartsWith("coopMatPerElement", StringComparison.Ordinal) && arguments.Length < 3)
             {
-                Report("結果の協調行列、入力の協調行列、要素ごとの関数の 3 つの実引数が必要です。");
+                Report(SR.GlslA_CoopMat_PerElementMinArgs);
                 return;
             }
 
@@ -298,22 +298,22 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
                 {
                     if (s[3] != Accumulator)
                     {
-                        Report("変換元の協調行列の用途は Accumulator でなければなりません。");
+                        Report(SR.GlslA_CoopMat_TransposeSrcAccumulator);
                     }
 
                     if (r[3] == Accumulator)
                     {
-                        Report("結果の協調行列の用途は Accumulator にできません。");
+                        Report(SR.GlslA_CoopMat_TransposeDstNotAccumulator);
                     }
                 }
 
                 if (ScopesDiffer(r[0], s[0]))
                 {
-                    Report("結果と変換元の協調行列のスコープは同じでなければなりません。");
+                    Report(SR.GlslA_CoopMat_TransposeScopeMismatch);
                 }
                 else if (Numbers(r, s) is var (rows, cols, inRows, inCols) && (rows != inCols || cols != inRows))
                 {
-                    Report("結果の協調行列は、変換元の行と列の数を入れ替えた形でなければなりません。");
+                    Report(SR.GlslA_CoopMat_TransposeDimsMismatch);
                 }
 
                 return;
@@ -339,40 +339,40 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
                     if (mask is null && !IsConstantName(arguments[2]))
                     {
-                        Report("reduceMask (3 つ目の実引数) は定数の式でなければなりません。");
+                        Report(SR.GlslA_CoopMat_ReduceMaskConst);
                     }
                     else if (mask is { } value && value is < 1 or > 4)
                     {
-                        Report("reduceMask (3 つ目の実引数) は gl_CooperativeMatrixReduce… の値でなければなりません。");
+                        Report(SR.GlslA_CoopMat_ReduceMaskInvalid);
                     }
                     else if (Numbers(r, s) is var (rows, cols, inRows, inCols))
                     {
                         if (mask == 4 && (rows * 2 != inRows || cols * 2 != inCols))
                         {
-                            Report("2x2 の縮約の結果の行と列の数は、入力の半分でなければなりません。");
+                            Report(SR.GlslA_CoopMat_Reduce2x2Dims);
                         }
                         else if (mask == 1 && rows != inRows)
                         {
-                            Report("行の縮約の結果の行の数は、入力と同じでなければなりません。");
+                            Report(SR.GlslA_CoopMat_ReduceRowDims);
                         }
                         else if (mask == 2 && cols != inCols)
                         {
-                            Report("列の縮約の結果の列の数は、入力と同じでなければなりません。");
+                            Report(SR.GlslA_CoopMat_ReduceColDims);
                         }
                     }
                 }
 
                 if (Canonical(result.Element) != Canonical(input.Element))
                 {
-                    Report("結果と入力の協調行列の要素の型は同じでなければなりません。");
+                    Report(SR.GlslA_CoopMat_ReduceElementMismatch);
                 }
                 else if (ScopesDiffer(r[0], s[0]))
                 {
-                    Report("結果と入力の協調行列のスコープは同じでなければなりません。");
+                    Report(SR.GlslA_CoopMat_ReduceScopeMismatch);
                 }
                 else if (hasUse && (r[3] != Accumulator || s[3] != Accumulator))
                 {
-                    Report("結果と入力の協調行列の用途は Accumulator でなければなりません。");
+                    Report(SR.GlslA_CoopMat_ReduceUseAccumulator);
                 }
 
                 if (arguments.Length >= 4 && Callback(arguments[3]) is { } combine)
@@ -382,11 +382,11 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
                     if (parameters.Any(p => Canonical(p.Type.Name) != Canonical(input.Element)))
                     {
-                        Report($"縮約の関数 '{combine.Name}' の仮引数は、協調行列の要素の型 ({input.Element}) でなければなりません。");
+                        Report(SR.FormatGlslA_CoopMat_ReduceFuncParamType(combine.Name, input.Element));
                     }
                     else if (Canonical(combine.ReturnType.Name) != Canonical(input.Element))
                     {
-                        Report($"縮約の関数 '{combine.Name}' の戻り値は、協調行列の要素の型 ({input.Element}) でなければなりません。");
+                        Report(SR.FormatGlslA_CoopMat_ReduceFuncReturnType(combine.Name, input.Element));
                     }
                 }
 
@@ -396,7 +396,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
             // coopMatPerElement (result, input, func, 追加の実引数…)。
             if (result != input)
             {
-                Report("結果と入力の協調行列の型は同じでなければなりません。");
+                Report(SR.GlslA_CoopMat_PerElementSameType);
             }
 
             if (arguments.Length < 3 || Callback(arguments[2]) is not { } function)
@@ -409,23 +409,23 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
             if (elementParameters.Length != arguments.Length)
             {
-                Report($"要素ごとの関数 '{function.Name}' の仮引数の数は、呼び出しの実引数の数 ({arguments.Length}) と同じでなければなりません。");
+                Report(SR.FormatGlslA_CoopMat_PerElementParamCount(function.Name, arguments.Length));
                 return;
             }
 
             if (elementParameters.Take(2).Any(p => Canonical(p.Type.Name) != "uint"))
             {
-                Report($"要素ごとの関数 '{function.Name}' の行と列の仮引数は uint32_t でなければなりません。");
+                Report(SR.FormatGlslA_CoopMat_PerElementRowColUint(function.Name));
             }
 
             if (Canonical(elementParameters[2].Type.Name) != Canonical(input.Element))
             {
-                Report($"要素ごとの関数 '{function.Name}' の 3 つ目の仮引数は、協調行列の要素の型 ({input.Element}) でなければなりません。");
+                Report(SR.FormatGlslA_CoopMat_PerElementThirdParamType(function.Name, input.Element));
             }
 
             if (Canonical(function.ReturnType.Name) != Canonical(result.Element))
             {
-                Report($"要素ごとの関数 '{function.Name}' の戻り値は、協調行列の要素の型 ({result.Element}) でなければなりません。");
+                Report(SR.FormatGlslA_CoopMat_PerElementReturnType(function.Name, result.Element));
             }
 
             for (int i = 3; i < arguments.Length; i++)
@@ -436,16 +436,16 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
                 {
                     if (extra != input)
                     {
-                        Report("追加の協調行列は、入力の協調行列と同じ型でなければなりません。");
+                        Report(SR.GlslA_CoopMat_PerElementExtraCoopType);
                     }
                     else if (parameter != Canonical(input.Element))
                     {
-                        Report($"協調行列に当たる仮引数は、協調行列の要素の型 ({input.Element}) でなければなりません。");
+                        Report(SR.FormatGlslA_CoopMat_PerElementExtraCoopParam(input.Element));
                     }
                 }
                 else if (KnownNonCoopType(arguments[i]) is { } other && Canonical(other) != parameter)
                 {
-                    Report($"{i + 1} つ目の実引数の型 ({other}) は、要素ごとの関数の仮引数の型と同じでなければなりません。");
+                    Report(SR.FormatGlslA_CoopMat_PerElementExtraArgType(i + 1, other));
                 }
             }
         }
@@ -483,18 +483,18 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
                 if (parameters.Length != 3)
                 {
-                    report($"復号の関数 '{decoder.Name}' の仮引数は 3 つでなければなりません。");
+                    report(SR.FormatGlslA_CoopMat_DecodeParamCount(decoder.Name));
                     continue;
                 }
 
                 if (Shaderlyn.Glsl.Parsing.GlslKeywords.IsBuiltInType(parameters[0].Type.Name))
                 {
-                    report($"復号の関数 '{decoder.Name}' の 1 つ目の仮引数は、バッファの参照の型でなければなりません。");
+                    report(SR.FormatGlslA_CoopMat_DecodeFirstParamRef(decoder.Name));
                 }
 
                 if (parameters.Skip(1).Any(p => Canonical(p.Type.Name) != "uint" || !p.IsArray))
                 {
-                    report($"復号の関数 '{decoder.Name}' の座標の仮引数は、uint32_t の配列でなければなりません。");
+                    report(SR.FormatGlslA_CoopMat_DecodeCoordParam(decoder.Name));
                 }
 
                 string returnType = decoder.ReturnType.Name;
@@ -503,23 +503,23 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
                 {
                     if (Canonical(returnType) != Canonical(matrix.Element))
                     {
-                        report($"復号の関数 '{decoder.Name}' の戻り値は、協調行列の要素の型 ({matrix.Element}) のスカラーでなければなりません。");
+                        report(SR.FormatGlslA_CoopMat_DecodeReturnScalar(decoder.Name, matrix.Element));
                     }
                 }
                 else if (VectorOf(returnType) is not var (component, size))
                 {
                     if (Shaderlyn.Glsl.Parsing.GlslKeywords.IsBuiltInType(returnType) && !returnType.Contains("vector", StringComparison.Ordinal))
                     {
-                        report($"ベクトルの復号の関数 '{decoder.Name}' の戻り値は、協調行列の要素の型のベクトルでなければなりません。");
+                        report(SR.FormatGlslA_CoopMat_VecDecodeReturnVector(decoder.Name));
                     }
                 }
                 else if (Canonical(component) != Canonical(matrix.Element))
                 {
-                    report($"ベクトルの復号の関数 '{decoder.Name}' の戻り値の成分の型は、協調行列の要素の型 ({matrix.Element}) でなければなりません。");
+                    report(SR.FormatGlslA_CoopMat_VecDecodeReturnComponent(decoder.Name, matrix.Element));
                 }
                 else if (size is not (2 or 4 or 8))
                 {
-                    report($"ベクトルの復号の関数 '{decoder.Name}' の戻り値の成分の数は 2・4・8 のどれかでなければなりません。");
+                    report(SR.FormatGlslA_CoopMat_VecDecodeReturnSize(decoder.Name));
                 }
             }
         }
@@ -547,11 +547,11 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
             if (SameSize(x[2], y[1]) == false)
             {
-                report($"掛ける協調行列の形が合いません (A の列 {x[2]} と B の行 {y[1]})。");
+                report(SR.FormatGlslA_CoopMat_MulAddMulShape(x[2], y[1]));
             }
             else if (SameSize(x[1], z[1]) == false || SameSize(y[2], z[2]) == false)
             {
-                report($"足す協調行列の形が合いません (積 {x[1]} x {y[2]} と C の {z[1]} x {z[2]})。");
+                report(SR.FormatGlslA_CoopMat_MulAddAddShape(x[1], y[2], z[1], z[2]));
             }
             else if (x.Length == 4)
             {
@@ -559,7 +559,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
 
                 if (uses.FirstOrDefault(u => u.Use.StartsWith("gl_MatrixUse", StringComparison.Ordinal) && u.Use != u.Expected) is { Name: not null } wrong)
                 {
-                    report($"{wrong.Name} の協調行列の用途は {wrong.Expected} でなければなりません ({wrong.Use} です)。");
+                    report(SR.FormatGlslA_CoopMat_MulAddUse(wrong.Name, wrong.Expected, wrong.Use));
                 }
             }
         }
@@ -626,7 +626,7 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
             if (function.ParameterList.Any(p => !p.ModifierTokens.Concat(p.Type.ModifierTokens).Any(t => t.Text == "const")
                                                 || p.ModifierTokens.Concat(p.Type.ModifierTokens).Any(t => t.Text is "out" or "inout")))
             {
-                report($"渡す関数 '{function.Name}' の仮引数には、どれも const in を書かなければなりません。");
+                report(SR.FormatGlslA_CoopMat_CallbackConstIn(function.Name));
             }
         }
 
@@ -655,16 +655,16 @@ internal sealed class GlslCooperativeMatrixAnalyzer : SemanticRuleAnalyzer
             if (arguments.Length == 1 && TypeOf(arguments[0]) is { } source && ConstructedType(invocation) is { } constructed
                 && source.Nv == constructed.Nv && ShapeDiffers(source, constructed, at))
             {
-                requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, at, $"協調行列の値の作成では、要素の型だけを変えられます。スコープ・行の数・列の数・用途は同じでなければなりません ({source} から {constructed})。");
+                requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, at, SR.FormatGlslA_CoopMat_CtorShapeMismatch(source, constructed));
             }
             else if (arguments.Length > 1)
             {
-                requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, at, "協調行列の値の作成には、実引数を 1 つだけ書けます。");
+                requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, at, SR.GlslA_CoopMat_CtorSingleArg);
             }
             else if (arguments.Length == 1 && TypeOf(arguments[0]) is null && KnownNonCoopType(arguments[0]) is { } other
                      && (!binder.TypeSystem.TryDescribeNumeric(other, out ShaderNumericShape shape) || shape.Kind != ShaderNumericKind.Scalar))
             {
-                requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, at, $"協調行列の値の作成の実引数は、スカラーか協調行列でなければなりません (今は {other})。");
+                requirement.Report(GlslRuleDescriptors.CooperativeMatrixUse, at, SR.FormatGlslA_CoopMat_CtorArgType(other));
             }
         }
 

@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Godot_Access_BuiltinOutArgumentRequiresWritable" xml:space="preserve">
+    <value>Argument {1} of built-in function '{0}' is 'out' and requires a writable variable.</value>
+  </data>
+  <data name="Godot_Access_BuiltinReadOnlyInFunction" xml:space="preserve">
+    <value>Built-in '{0}' cannot be modified in the '{1}' function.</value>
+  </data>
+  <data name="Godot_Access_CallResultReadOnly" xml:space="preserve">
+    <value>Cannot write to the result of a function call.</value>
+  </data>
+  <data name="Godot_Access_ConstantReadOnly" xml:space="preserve">
+    <value>Cannot modify constant '{0}'.</value>
+  </data>
+  <data name="Godot_Access_DuplicateSwizzleWrite" xml:space="preserve">
+    <value>Cannot write to swizzle '{0}' because it selects the same component more than once.</value>
+  </data>
+  <data name="Godot_Access_OutParameterRequiresWritable" xml:space="preserve">
+    <value>A '{0}' parameter requires a writable variable (constants, uniforms, and expressions cannot be passed).</value>
+  </data>
+  <data name="Godot_Access_UniformReadOnly" xml:space="preserve">
+    <value>Cannot write to uniform '{0}'.</value>
+  </data>
+  <data name="Godot_Array_CannotAssignDifferentSize" xml:space="preserve">
+    <value>Cannot assign an array of size {0} to an array of size {1}.</value>
+  </data>
+  <data name="Godot_Array_ElementCountMismatch" xml:space="preserve">
+    <value>Array element count mismatch: expected {0}, got {1}.</value>
+  </data>
+  <data name="Godot_Array_ParameterSizeMismatch" xml:space="preserve">
+    <value>Parameter {1} of function '{0}' expects an array of size {2}, but an array of size {3} was passed.</value>
+  </data>
+  <data name="Godot_Array_SizeMustBePositiveConstant" xml:space="preserve">
+    <value>Array size must be a positive integer constant.</value>
+  </data>
+  <data name="Godot_Array_SizeRequired" xml:space="preserve">
+    <value>Array size cannot be omitted here.</value>
+  </data>
+  <data name="Godot_BuiltinCall_HighEndOnly" xml:space="preserve">
+    <value>Built-in function '{0}' is a high-end function and is not available in the {1} renderer (available in Forward+ and Mobile).</value>
+  </data>
+  <data name="Godot_Decl_ColorConversionDisabledRequiresSourceColor" xml:space="preserve">
+    <value>'color_conversion_disabled' must be preceded by 'source_color'.</value>
+  </data>
+  <data name="Godot_Decl_ColorConversionDisabledType" xml:space="preserve">
+    <value>'color_conversion_disabled' can only be used on 'vec3' or 'vec4' uniforms.</value>
+  </data>
+  <data name="Godot_Decl_ConflictingFilter" xml:space="preserve">
+    <value>Cannot specify filter '{0}' because filter '{1}' is already set.</value>
+  </data>
+  <data name="Godot_Decl_ConflictingHint" xml:space="preserve">
+    <value>Cannot specify hint '{0}' because hint '{1}' is already set.</value>
+  </data>
+  <data name="Godot_Decl_ConflictingRenderMode" xml:space="preserve">
+    <value>Cannot specify render mode '{0}' because '{1}' is already set to '{2}'.</value>
+  </data>
+  <data name="Godot_Decl_ConflictingRepeat" xml:space="preserve">
+    <value>Cannot specify repeat mode '{0}' because '{1}' is already set.</value>
+  </data>
+  <data name="Godot_Decl_ConflictingStencilMode" xml:space="preserve">
+    <value>Cannot specify stencil mode '{0}' because '{1}' is already set to '{2}'.</value>
+  </data>
+  <data name="Godot_Decl_DuplicateFilter" xml:space="preserve">
+    <value>Duplicate filter '{0}'.</value>
+  </data>
+  <data name="Godot_Decl_DuplicateHint" xml:space="preserve">
+    <value>Duplicate hint '{0}'.</value>
+  </data>
+  <data name="Godot_Decl_DuplicateInstanceIndex" xml:space="preserve">
+    <value>'instance_index' can only be specified once.</value>
+  </data>
+  <data name="Godot_Decl_DuplicateRenderMode" xml:space="preserve">
+    <value>Duplicate render mode '{0}'.</value>
+  </data>
+  <data name="Godot_Decl_DuplicateRepeat" xml:space="preserve">
+    <value>Duplicate repeat mode '{0}'.</value>
+  </data>
+  <data name="Godot_Decl_DuplicateStencilMode" xml:space="preserve">
+    <value>Duplicate stencil mode '{0}'.</value>
+  </data>
+  <data name="Godot_Decl_DuplicateStencilReference" xml:space="preserve">
+    <value>Only one stencil reference value can be specified (already set to {0}).</value>
+  </data>
+  <data name="Godot_Decl_HintEnumArgMustBeString" xml:space="preserve">
+    <value>Arguments to 'hint_enum' must be string literals.</value>
+  </data>
+  <data name="Godot_Decl_HintEnumType" xml:space="preserve">
+    <value>'hint_enum' can only be used on 'int' uniforms.</value>
+  </data>
+  <data name="Godot_Decl_HintNotAllowedInShaderType" xml:space="preserve">
+    <value>'{0}' is not allowed in '{1}' shaders.</value>
+  </data>
+  <data name="Godot_Decl_HintRangeArgMustBeConstant" xml:space="preserve">
+    <value>'{0}' is not a constant. Arguments to 'hint_range' must be numbers or constants.</value>
+  </data>
+  <data name="Godot_Decl_HintRangeType" xml:space="preserve">
+    <value>'hint_range' can only be used on 'float' or 'int' uniforms.</value>
+  </data>
+  <data name="Godot_Decl_InstanceIndexOutOfRange" xml:space="preserve">
+    <value>'instance_index' must be between 0 and {0} (got {1}).</value>
+  </data>
+  <data name="Godot_Decl_InstanceUniformMatrixNotAllowed" xml:space="preserve">
+    <value>Matrix types cannot be used for 'instance uniform'.</value>
+  </data>
+  <data name="Godot_Decl_InstanceUniformSamplerNotAllowed" xml:space="preserve">
+    <value>Sampler types cannot be used for 'instance uniform'.</value>
+  </data>
+  <data name="Godot_Decl_InstanceUniformShaderType" xml:space="preserve">
+    <value>'instance uniform' is not allowed in '{0}' shaders (only 'spatial' and 'canvas_item' shaders are supported).</value>
+  </data>
+  <data name="Godot_Decl_NegativeInstanceIndex" xml:space="preserve">
+    <value>'instance_index' cannot be negative.</value>
+  </data>
+  <data name="Godot_Decl_NormalRoughnessTextureForwardPlusOnly" xml:space="preserve">
+    <value>'hint_normal_roughness_texture' is only available in the Forward+ renderer (current renderer: {0}).</value>
+  </data>
+  <data name="Godot_Decl_NotAType" xml:space="preserve">
+    <value>'{0}' is not a type.</value>
+  </data>
+  <data name="Godot_Decl_QualifiedUniformArrayNotAllowed" xml:space="preserve">
+    <value>'{0} uniform' cannot be an array.</value>
+  </data>
+  <data name="Godot_Decl_RenderModeNameExpected" xml:space="preserve">
+    <value>Expected a render mode name.</value>
+  </data>
+  <data name="Godot_Decl_SamplerHintRequiresSampler" xml:space="preserve">
+    <value>Hint '{0}' can only be used on sampler uniforms.</value>
+  </data>
+  <data name="Godot_Decl_SourceColorType" xml:space="preserve">
+    <value>'source_color' can only be used on 'vec3', 'vec4', or sampler uniforms.</value>
+  </data>
+  <data name="Godot_Decl_StencilModeNameExpected" xml:space="preserve">
+    <value>Expected a stencil mode name.</value>
+  </data>
+  <data name="Godot_Decl_StencilReferenceOutOfRange" xml:space="preserve">
+    <value>Stencil reference value must be at most 255 (got {0}).</value>
+  </data>
+  <data name="Godot_Decl_StructMemberTypeNotAllowed" xml:space="preserve">
+    <value>Type '{0}' cannot be used as a struct member.</value>
+  </data>
+  <data name="Godot_Decl_TooManyInstanceUniforms" xml:space="preserve">
+    <value>At most {0} 'instance uniform' declarations are allowed.</value>
+  </data>
+  <data name="Godot_Decl_UniformArrayDefaultNotAllowed" xml:space="preserve">
+    <value>Array uniforms cannot have default values.</value>
+  </data>
+  <data name="Godot_Decl_UniformArrayHintNotAllowed" xml:space="preserve">
+    <value>Hint '{0}' cannot be used on an array uniform.</value>
+  </data>
+  <data name="Godot_Decl_UniformDefaultTypeMismatch" xml:space="preserve">
+    <value>Cannot convert default value of type '{0}' to '{1}'.</value>
+  </data>
+  <data name="Godot_Decl_UniformStructNotAllowed" xml:space="preserve">
+    <value>Struct types cannot be used for uniforms.</value>
+  </data>
+  <data name="Godot_Decl_UniformVoidNotAllowed" xml:space="preserve">
+    <value>Type 'void' cannot be used for uniforms.</value>
+  </data>
+  <data name="Godot_Decl_UnknownRenderMode" xml:space="preserve">
+    <value>'{0}' is not a valid render mode.</value>
+  </data>
+  <data name="Godot_Decl_UnknownRenderModeForShaderType" xml:space="preserve">
+    <value>'{0}' is not a valid render mode for '{1}' shaders.</value>
+  </data>
+  <data name="Godot_Decl_UnknownStencilMode" xml:space="preserve">
+    <value>'{0}' is not a valid stencil mode.</value>
+  </data>
+  <data name="Godot_Decl_UnknownStencilModeForShaderType" xml:space="preserve">
+    <value>'{0}' is not a valid stencil mode for '{1}' shaders.</value>
+  </data>
+  <data name="Godot_Decl_VaryingNotAllowedInShaderType" xml:space="preserve">
+    <value>'varying' is not allowed in '{0}' shaders.</value>
+  </data>
+  <data name="Godot_Decl_VaryingStructNotAllowed" xml:space="preserve">
+    <value>Struct types cannot be used for 'varying'.</value>
+  </data>
+  <data name="Godot_Decl_VaryingTypeNotAllowed" xml:space="preserve">
+    <value>Type '{0}' cannot be used for 'varying'.</value>
+  </data>
+  <data name="Godot_Expr_ConstantInitNonConstant" xml:space="preserve">
+    <value>Non-constant '{0}' cannot be used in a constant initializer.</value>
+  </data>
+  <data name="Godot_Expr_ConstantInitUserFunctionCall" xml:space="preserve">
+    <value>User-defined function '{0}' cannot be called in a constant initializer.</value>
+  </data>
+  <data name="Godot_Expr_FunctionAsValue" xml:space="preserve">
+    <value>Function '{0}' cannot be used outside of a function call.</value>
+  </data>
+  <data name="Godot_Expr_IntVectorDivisionByZero" xml:space="preserve">
+    <value>Integer vector division by a zero component.</value>
+  </data>
+  <data name="Godot_Expr_IntVectorModuloByZero" xml:space="preserve">
+    <value>Integer vector modulo by a zero component.</value>
+  </data>
+  <data name="Godot_Expr_RecursiveCall" xml:space="preserve">
+    <value>Function '{0}' cannot call itself (recursion is not allowed).</value>
+  </data>
+  <data name="Godot_Index_CannotIndexType" xml:space="preserve">
+    <value>Cannot index a value of type '{0}'.</value>
+  </data>
+  <data name="Godot_Index_MustBeIntOrUintScalar" xml:space="preserve">
+    <value>Index must be an 'int' or 'uint' scalar (got '{0}').</value>
+  </data>
+  <data name="Godot_Index_OutOfRange" xml:space="preserve">
+    <value>Index [{0}] is out of range [0..{1}].</value>
+  </data>
+  <data name="Godot_Name_CannotRedefineBuiltin" xml:space="preserve">
+    <value>Cannot redeclare built-in name '{0}'.</value>
+  </data>
+  <data name="Godot_Name_CannotRedefineBuiltinFunction" xml:space="preserve">
+    <value>Cannot declare function '{0}' because it conflicts with a built-in function.</value>
+  </data>
+  <data name="Godot_Op_InvalidBinaryOperands" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to operands of type '{1}' and '{2}'.</value>
+  </data>
+  <data name="Godot_Op_InvalidUnaryOperand" xml:space="preserve">
+    <value>Operator '{0}' cannot be applied to operand of type '{1}'.</value>
+  </data>
+  <data name="Godot_Op_TernaryBranchTypeMismatch" xml:space="preserve">
+    <value>Branches of '?:' have mismatched types ('{0}' and '{1}').</value>
+  </data>
+  <data name="Godot_Sampler_DifferentBuiltins" xml:space="preserve">
+    <value>Sampler parameter {1} of function '{0}' receives different built-in textures.</value>
+  </data>
+  <data name="Godot_Sampler_MismatchedUniformSettings" xml:space="preserve">
+    <value>Sampler parameter {1} of function '{0}' receives textures with different filter, repeat, or hint settings.</value>
+  </data>
+  <data name="Godot_Sampler_MixedBuiltinAndUniform" xml:space="preserve">
+    <value>Sampler parameter {1} of function '{0}' receives both a built-in texture and a uniform texture.</value>
+  </data>
+  <data name="Godot_Sampler_RadianceNotAllowed" xml:space="preserve">
+    <value>'RADIANCE' cannot be passed to a user-defined function. Sample it outside the function and pass the result instead.</value>
+  </data>
+  <data name="Godot_Stage_BoolVaryingFragmentOnlyUse" xml:space="preserve">
+    <value>Varying '{1}' of type '{0}' can only be used in the 'fragment' function.</value>
+  </data>
+  <data name="Godot_Stage_BoolVaryingFragmentOnlyWrite" xml:space="preserve">
+    <value>Varying '{1}' of type '{0}' can only be written in the 'fragment' function.</value>
+  </data>
+  <data name="Godot_Stage_BoolVaryingWriteInFragmentFirst" xml:space="preserve">
+    <value>Varying '{0}' must be written in the 'fragment' function before it is used.</value>
+  </data>
+  <data name="Godot_Stage_BuiltinNotAllowedInShaderType" xml:space="preserve">
+    <value>Built-in function '{0}' is not allowed in '{1}' shaders.</value>
+  </data>
+  <data name="Godot_Stage_DiscardNotAllowedInShaderType" xml:space="preserve">
+    <value>'discard' is not allowed in '{0}' shaders.</value>
+  </data>
+  <data name="Godot_Stage_DiscardNotAllowedInVertex" xml:space="preserve">
+    <value>'discard' cannot be used inside the 'vertex' function.</value>
+  </data>
+  <data name="Godot_Stage_FixAddFlat" xml:space="preserve">
+    <value>Add 'flat'</value>
+  </data>
+  <data name="Godot_Stage_FragmentVaryingReadOnlyInVertexLight" xml:space="preserve">
+    <value>Varying '{0}' written in 'fragment' cannot be modified in 'vertex' or 'light'.</value>
+  </data>
+  <data name="Godot_Stage_FunctionCannotHaveParameters" xml:space="preserve">
+    <value>Stage function '{0}' cannot have parameters.</value>
+  </data>
+  <data name="Godot_Stage_FunctionMustReturnVoid" xml:space="preserve">
+    <value>Stage function '{0}' must return 'void'.</value>
+  </data>
+  <data name="Godot_Stage_IntegerVaryingRequiresFlat" xml:space="preserve">
+    <value>Integer varying '{0}' requires the 'flat' qualifier (unless written in the 'fragment' function).</value>
+  </data>
+  <data name="Godot_Stage_ItemNotAllowedFromVertexCall" xml:space="preserve">
+    <value>'{0}' cannot be used here because function '{1}' is called from 'vertex'.</value>
+  </data>
+  <data name="Godot_Stage_ItemNotAllowedInVertex" xml:space="preserve">
+    <value>'{0}' cannot be used in the 'vertex' function.</value>
+  </data>
+  <data name="Godot_Stage_TooManyVaryings" xml:space="preserve">
+    <value>Too many varyings: total through '{0}' is {1}, which exceeds the limit of {2}.</value>
+  </data>
+  <data name="Godot_Stage_TooManyVaryingsWithBuiltin" xml:space="preserve">
+    <value>Too many varyings: in '{1}' shaders on the {0} renderer, built-in varyings use {2} slots, bringing the total through '{3}' to {4}, which exceeds the limit of {5}.</value>
+  </data>
+  <data name="Godot_Stage_VaryingNotAllowedAsBuiltinOutArg" xml:space="preserve">
+    <value>Varying '{0}' cannot be passed to an 'out' parameter of a built-in function.</value>
+  </data>
+  <data name="Godot_Stage_VaryingNotAllowedAsParameter" xml:space="preserve">
+    <value>Varying '{0}' cannot be passed to a '{1}' parameter here.</value>
+  </data>
+  <data name="Godot_Stage_VaryingWriteNotAllowedInFunction" xml:space="preserve">
+    <value>Varying '{0}' cannot be written in the '{1}' function (only 'vertex' and 'fragment' are allowed).</value>
+  </data>
+  <data name="Godot_Stage_VertexVaryingReadOnlyInFragmentLight" xml:space="preserve">
+    <value>Varying '{0}' written in 'vertex' cannot be modified in 'fragment' or 'light'.</value>
+  </data>
+  <data name="Godot_Stmt_BreakOnlyInLoopOrSwitch" xml:space="preserve">
+    <value>'break' is only allowed inside a loop or 'switch' statement.</value>
+  </data>
+  <data name="Godot_Stmt_CaseValueMustBeIntConstant" xml:space="preserve">
+    <value>'case' value must be an 'int' constant.</value>
+  </data>
+  <data name="Godot_Stmt_CaseValueMustBeUintConstant" xml:space="preserve">
+    <value>'case' value must be a 'uint' constant (for example, '1u').</value>
+  </data>
+  <data name="Godot_Stmt_ContinueOnlyInLoop" xml:space="preserve">
+    <value>'continue' is only allowed inside a loop (not inside a 'switch' statement within a loop).</value>
+  </data>
+  <data name="Godot_Stmt_DuplicateCaseValue" xml:space="preserve">
+    <value>Duplicate 'case' value {0}.</value>
+  </data>
+  <data name="Godot_Stmt_DuplicateDefault" xml:space="preserve">
+    <value>Only one 'default' label is allowed in a 'switch' statement.</value>
+  </data>
+  <data name="Godot_Stmt_SwitchExprMustBeIntOrUint" xml:space="preserve">
+    <value>'switch' expression must be 'int' or 'uint' (got '{0}').</value>
+  </data>
+  <data name="Godot_Stmt_SwitchLabelDirectChild" xml:space="preserve">
+    <value>'{0}' must appear directly inside a 'switch' block.</value>
+  </data>
+  <data name="Wgsl_Assign_CannotAssignSwizzle" xml:space="preserve">
+    <value>WGSL does not allow assigning to a swizzle; assign each component individually</value>
+  </data>
+  <data name="Wgsl_Assign_CannotTakeAddressOfVectorComponent" xml:space="preserve">
+    <value>Cannot take the address of vector component {0}.</value>
+  </data>
+  <data name="Wgsl_Assign_ImmutableDeclaration" xml:space="preserve">
+    <value>'{0}' bindings are immutable; declare with 'var' to mutate</value>
+  </data>
+  <data name="Wgsl_Assign_NotAVariable" xml:space="preserve">
+    <value>not a variable</value>
+  </data>
+  <data name="Wgsl_Assign_ParameterReadOnly" xml:space="preserve">
+    <value>function parameters are immutable</value>
+  </data>
+  <data name="Wgsl_Assign_StorageReadOnly" xml:space="preserve">
+    <value>read-only 'var&lt;storage&gt;' variable; use 'var&lt;storage, read_write&gt;' to write</value>
+  </data>
+  <data name="Wgsl_Assign_UniformReadOnly" xml:space="preserve">
+    <value>'var&lt;uniform&gt;' variables are read-only</value>
+  </data>
+  <data name="Wgsl_Attr_Duplicate" xml:space="preserve">
+    <value>Duplicate attribute '@{0}'.</value>
+  </data>
+  <data name="Wgsl_Attr_MustUseOnVoidFunction" xml:space="preserve">
+    <value>'@must_use' function '{0}' does not return a value. Add a return type or remove '@must_use'.</value>
+  </data>
+  <data name="Wgsl_Attr_MustUseOnlyOnFunctions" xml:space="preserve">
+    <value>'@must_use' can only be applied to functions that return a value.</value>
+  </data>
+  <data name="Wgsl_Attr_MustUseResultIgnored" xml:space="preserve">
+    <value>Function '{0}' is marked '@must_use'; use its return value (assign to '_ = {0}(...);' or bind with 'let').</value>
+  </data>
+  <data name="Wgsl_Attr_NotAllowedOnStructMember" xml:space="preserve">
+    <value>'@{0}' cannot be applied to a struct member.</value>
+  </data>
+  <data name="Wgsl_Call_ArgMustBeFloat" xml:space="preserve">
+    <value>Argument {1} of '{0}' must be a floating-point type, got '{2}'.</value>
+  </data>
+  <data name="Wgsl_Call_ArgTypesMismatch" xml:space="preserve">
+    <value>Incompatible argument types for '{0}' ('{1}' and '{2}').</value>
+  </data>
+  <data name="Wgsl_Call_ArrayElementTypeMismatch" xml:space="preserve">
+    <value>Cannot pass '{1}' as an element of 'array&lt;{0}, ...&gt;' (cannot convert to '{0}').</value>
+  </data>
+  <data name="Wgsl_Call_CrossRequiresFloatVec3" xml:space="preserve">
+    <value>Arguments to 'cross' must be 3-component floating-point vectors (such as 'vec3&lt;f32&gt;').</value>
+  </data>
+  <data name="Wgsl_Call_FirstArgMustBeTexture" xml:space="preserve">
+    <value>The first argument to '{0}' must be a texture, got '{1}'.</value>
+  </data>
+  <data name="Wgsl_Call_LogicalOperatorScalarBoolOnly" xml:space="preserve">
+    <value>Operator '{0}' only accepts scalar 'bool' operands, not '{1}'. Use '{2}' for component-wise logical operations.</value>
+  </data>
+  <data name="Wgsl_Call_MatrixArgInvalidArray" xml:space="preserve">
+    <value>Cannot pass an array as argument {1} of '{0}' (expected a scalar or column vector).</value>
+  </data>
+  <data name="Wgsl_Call_MatrixArgInvalidType" xml:space="preserve">
+    <value>Cannot pass '{2}' as argument {1} of '{0}' (expected a scalar or column vector).</value>
+  </data>
+  <data name="Wgsl_Call_ScalarConstructorRequiresScalar" xml:space="preserve">
+    <value>Cannot convert '{0}' to '{1}' (scalar constructors require a scalar argument).</value>
+  </data>
+  <data name="Wgsl_Call_SelectRequiresScalarOrVector" xml:space="preserve">
+    <value>The first and second arguments to 'select' must be scalars or vectors of scalars (structs, arrays, and pointers are not allowed).</value>
+  </data>
+  <data name="Wgsl_Call_SelectTypeMismatch" xml:space="preserve">
+    <value>The first and second arguments to 'select' have incompatible types ('{0}' and '{1}').</value>
+  </data>
+  <data name="Wgsl_Call_SubgroupBitwiseRequiresInt" xml:space="preserve">
+    <value>Argument to '{0}' must be 'i32' or 'u32' (or a vector of them), got '{1}'.</value>
+  </data>
+  <data name="Wgsl_Call_VectorArgTypeMismatch" xml:space="preserve">
+    <value>Argument {1} of '{0}' must be of type '{2}', got '{3}' (WGSL does not perform implicit conversions).</value>
+  </data>
+  <data name="Wgsl_Call_VectorComponentCountMismatch" xml:space="preserve">
+    <value>Cannot construct '{1}' from '{0}' (component count mismatch).</value>
+  </data>
+  <data name="Wgsl_Const_AbstractInt64" xml:space="preserve">
+    <value>64-bit abstract integer</value>
+  </data>
+  <data name="Wgsl_Const_ArraySizeMustBeInteger" xml:space="preserve">
+    <value>Array size must be an integer ('i32' or 'u32') constant expression, got '{0}'.</value>
+  </data>
+  <data name="Wgsl_Const_ArraySizeMustBePositive" xml:space="preserve">
+    <value>Array size must be at least 1, got {0}.</value>
+  </data>
+  <data name="Wgsl_Const_BroadcastIdRequiresConstExpr" xml:space="preserve">
+    <value>The second argument of '{0}' (source invocation ID) must be a constant expression, but uses a runtime value ({1}).</value>
+  </data>
+  <data name="Wgsl_Const_ConditionNotBool" xml:space="preserve">
+    <value>Condition of '{0}' must be 'bool', got '{1}'.</value>
+  </data>
+  <data name="Wgsl_Const_ConstAssertConditionNotBool" xml:space="preserve">
+    <value>Condition of 'const_assert' must be 'bool', got '{0}'.</value>
+  </data>
+  <data name="Wgsl_Const_ConstAssertFalse" xml:space="preserve">
+    <value>'const_assert' condition evaluates to false.</value>
+  </data>
+  <data name="Wgsl_Const_ConstAssertRequiresConstExpr" xml:space="preserve">
+    <value>Condition of 'const_assert' requires a constant expression, but uses a runtime value ({0}).</value>
+  </data>
+  <data name="Wgsl_Const_ConstExprOverflow" xml:space="preserve">
+    <value>In constant expression, {0}.</value>
+  </data>
+  <data name="Wgsl_Const_ConstInitRequiresConstExpr" xml:space="preserve">
+    <value>Initializer of 'const' '{0}' requires a constant expression, but uses a runtime value ({1}).</value>
+  </data>
+  <data name="Wgsl_Const_IndexMustBeInteger" xml:space="preserve">
+    <value>Index must be an integer ('i32' or 'u32'), got '{0}'.</value>
+  </data>
+  <data name="Wgsl_Const_IndexNegative" xml:space="preserve">
+    <value>Index {0} is negative.</value>
+  </data>
+  <data name="Wgsl_Const_IndexOutOfRange" xml:space="preserve">
+    <value>Index {0} is out of bounds (length is {1}).</value>
+  </data>
+  <data name="Wgsl_Const_Int64Word" xml:space="preserve">
+    <value>a 64-bit integer</value>
+  </data>
+  <data name="Wgsl_Const_LiteralOutOfRange" xml:space="preserve">
+    <value>Literal '{0}' does not fit in {1}.</value>
+  </data>
+  <data name="Wgsl_Const_NegativeShiftAmount" xml:space="preserve">
+    <value>Shift amount {0} does not fit in 'u32'.</value>
+  </data>
+  <data name="Wgsl_Const_OpOverflow" xml:space="preserve">
+    <value>result of '{0}' overflows {1}</value>
+  </data>
+  <data name="Wgsl_Const_ParameterKind" xml:space="preserve">
+    <value>parameter</value>
+  </data>
+  <data name="Wgsl_Const_SelectConditionNotBool" xml:space="preserve">
+    <value>The third argument of 'select' must be 'bool' or 'vecN&lt;bool&gt;', got '{0}'.</value>
+  </data>
+  <data name="Wgsl_Const_ShiftAmountTooLarge" xml:space="preserve">
+    <value>Shift amount {0} is greater than or equal to the bit width of '{1}' ({2}).</value>
+  </data>
+  <data name="Wgsl_Const_ValueOutOfTypeRange" xml:space="preserve">
+    <value>Value {0} does not fit in '{1}'.</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcDuplicate" xml:space="preserve">
+    <value>Duplicate '@blend_src' index. Specify one '@blend_src(0)' and one '@blend_src(1)'.</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcInvalidIndexOrLocation" xml:space="preserve">
+    <value>'@blend_src' only accepts 0 or 1 and must be paired with '@location(0)'.</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcMustBeOnStructMember" xml:space="preserve">
+    <value>'@blend_src' cannot be placed directly on an entry point input or output; place it on a struct member instead.</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcNoOtherLocations" xml:space="preserve">
+    <value>Other members in a struct using '@blend_src' cannot have '@location'.</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcNotAllowedInVertex" xml:space="preserve">
+    <value>'@blend_src' cannot be used in a vertex shader input or output (only allowed on fragment shader outputs).</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcRequiresBoth" xml:space="preserve">
+    <value>A struct using '@blend_src' must declare both '@blend_src(0)' and '@blend_src(1)' outputs.</value>
+  </data>
+  <data name="Wgsl_Entry_BlendSrcTypeMismatch" xml:space="preserve">
+    <value>Members with '@blend_src(0)' and '@blend_src(1)' must have the same type.</value>
+  </data>
+  <data name="Wgsl_Entry_ClipDistancesInvalidType" xml:space="preserve">
+    <value>'@builtin(clip_distances)' must have type 'array&lt;f32, N&gt;' where N is at most 8.</value>
+  </data>
+  <data name="Wgsl_Entry_ComputeOnlyOperation" xml:space="preserve">
+    <value>'{0}' can only be used in a compute shader ({1}).</value>
+  </data>
+  <data name="Wgsl_Entry_FragmentOnlyOperation" xml:space="preserve">
+    <value>'{0}' can only be used in a fragment shader ({1}).</value>
+  </data>
+  <data name="Wgsl_Entry_ParameterMissingBinding" xml:space="preserve">
+    <value>Entry point parameter '{0}' is missing '@location' or '@builtin'.</value>
+  </data>
+  <data name="Wgsl_Entry_ParameterStructMemberMissingBinding" xml:space="preserve">
+    <value>Member '{2}' of struct '{1}' used as entry point parameter '{0}' is missing '@location' or '@builtin'.</value>
+  </data>
+  <data name="Wgsl_Entry_ReturnMissingBinding" xml:space="preserve">
+    <value>Entry point return value is missing '@location' or '@builtin'.</value>
+  </data>
+  <data name="Wgsl_Entry_ReturnStructMemberMissingBinding" xml:space="preserve">
+    <value>Member '{1}' of struct '{0}' used as entry point return value is missing '@location' or '@builtin'.</value>
+  </data>
+  <data name="Wgsl_Entry_StageCompute" xml:space="preserve">
+    <value>compute shader</value>
+  </data>
+  <data name="Wgsl_Entry_StageFragment" xml:space="preserve">
+    <value>fragment shader</value>
+  </data>
+  <data name="Wgsl_Entry_StageVertex" xml:space="preserve">
+    <value>vertex shader</value>
+  </data>
+  <data name="Wgsl_Entry_UsedFromEntryPoint" xml:space="preserve">
+    <value>used from {0} '{1}'</value>
+  </data>
+  <data name="Wgsl_Entry_VertexMustReturnPosition" xml:space="preserve">
+    <value>Vertex shader '{0}' must return '@builtin(position)'.</value>
+  </data>
+  <data name="Wgsl_Ext_FixAddEnable" xml:space="preserve">
+    <value>Add 'enable {0};'</value>
+  </data>
+  <data name="Wgsl_Ext_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Wgsl_Ext_UnknownEnable" xml:space="preserve">
+    <value>Unknown extension '{0}' (supported: {1}).</value>
+  </data>
+  <data name="Wgsl_Ext_UnknownLanguage" xml:space="preserve">
+    <value>Unknown language extension '{0}' (supported: {1}).</value>
+  </data>
+  <data name="Wgsl_Layout_AlignMustBePowerOfTwo" xml:space="preserve">
+    <value>'@align({1})' on member '{0}' must be a power of two.</value>
+  </data>
+  <data name="Wgsl_Layout_AlignTooSmall" xml:space="preserve">
+    <value>'@align({1})' on member '{0}' must be at least the type's alignment ({2}).</value>
+  </data>
+  <data name="Wgsl_Layout_MemberTypeTooLarge" xml:space="preserve">
+    <value>Type '{1}' of member '{0}' is too large (maximum is 2147483647 bytes).</value>
+  </data>
+  <data name="Wgsl_Layout_SizeTooSmall" xml:space="preserve">
+    <value>'@size({1})' on member '{0}' must be at least the type's size ({2}).</value>
+  </data>
+  <data name="Wgsl_Layout_StructTooLarge" xml:space="preserve">
+    <value>Struct '{0}' is too large (maximum is 2147483647 bytes).</value>
+  </data>
+  <data name="Wgsl_Layout_TypeTooLarge" xml:space="preserve">
+    <value>Type '{0}' is too large (maximum is 2147483647 bytes).</value>
+  </data>
+  <data name="Wgsl_Layout_UniformArrayStride" xml:space="preserve">
+    <value>Array element stride in 'var&lt;uniform&gt;' must be a multiple of 16, but '{0}' has stride {1}. Use a 16-byte aligned element type such as 'vec4' or a struct with '@align(16)'.</value>
+  </data>
+  <data name="Wgsl_Recursion_Direct" xml:space="preserve">
+    <value>Function '{0}' calls itself. Recursive calls are not allowed in WGSL.</value>
+  </data>
+  <data name="Wgsl_Recursion_Indirect" xml:space="preserve">
+    <value>Function '{0}' calls itself indirectly ({1}). Recursive calls are not allowed in WGSL.</value>
+  </data>
+  <data name="Wgsl_Type_ArrayElementNotAllowed" xml:space="preserve">
+    <value>Type '{0}' cannot be used as an array element.</value>
+  </data>
+  <data name="Wgsl_Type_ArrayElementRuntimeArray" xml:space="preserve">
+    <value>Type '{0}' containing a runtime-sized array cannot be used as an array element.</value>
+  </data>
+  <data name="Wgsl_Type_AtomicElementMustBeInt" xml:space="preserve">
+    <value>Atomic element type must be 'i32' or 'u32', got '{0}'.</value>
+  </data>
+  <data name="Wgsl_Type_BindingArrayAddressSpace" xml:space="preserve">
+    <value>'binding_array' cannot be declared in 'var&lt;{0}&gt;'.</value>
+  </data>
+  <data name="Wgsl_Type_BindingArrayElementMustBeStruct" xml:space="preserve">
+    <value>Element type of 'binding_array' in 'var&lt;{0}&gt;' must be a struct, got '{1}'.</value>
+  </data>
+  <data name="Wgsl_Type_BindingArrayExternalTexture" xml:space="preserve">
+    <value>'texture_external' cannot be used as a 'binding_array' element.</value>
+  </data>
+  <data name="Wgsl_Type_CannotConstructAtomic" xml:space="preserve">
+    <value>Cannot construct a value of atomic type '{0}'.</value>
+  </data>
+  <data name="Wgsl_Type_CannotConstructOverrideArray" xml:space="preserve">
+    <value>Cannot construct a value of override-sized array type '{0}'.</value>
+  </data>
+  <data name="Wgsl_Type_CannotConstructRuntimeArray" xml:space="preserve">
+    <value>Cannot construct a value of runtime-sized array type '{0}'.</value>
+  </data>
+  <data name="Wgsl_Type_CannotConstructStructWithRuntimeArrayOrAtomic" xml:space="preserve">
+    <value>Cannot construct struct '{0}' because it contains a runtime-sized array or an atomic.</value>
+  </data>
+  <data name="Wgsl_Type_GlobalVarRequiresAddressSpace" xml:space="preserve">
+    <value>A 'var' without an address space can only hold handle types such as textures or samplers, not '{0}'. Specify an address space such as 'var&lt;private&gt;'.</value>
+  </data>
+  <data name="Wgsl_Type_Immediate16BitNotAllowed" xml:space="preserve">
+    <value>Type '{0}' containing a 16-bit type ('f16', 'i16', or 'u16') cannot be used in 'var&lt;immediate&gt;'.</value>
+  </data>
+  <data name="Wgsl_Type_LocalVarTypeNotAllowed" xml:space="preserve">
+    <value>Type '{0}' cannot be used for a local 'var' (pointers, handle types, atomics, and runtime-sized arrays are not allowed).</value>
+  </data>
+  <data name="Wgsl_Type_MatrixConstructorNeedsTypeArg" xml:space="preserve">
+    <value>Element type of '{0}()' cannot be inferred without template arguments or arguments. Specify a template argument such as '{0}&lt;f32&gt;()'.</value>
+  </data>
+  <data name="Wgsl_Type_MatrixElementMustBeFloat" xml:space="preserve">
+    <value>Matrix element type must be a floating-point type ('f32' or 'f16'), got '{0}'.</value>
+  </data>
+  <data name="Wgsl_Type_ParamPointerAddressSpace" xml:space="preserve">
+    <value>Pointer parameter must use the 'function' or 'private' address space, got '{0}'.</value>
+  </data>
+  <data name="Wgsl_Type_ParamRuntimeArray" xml:space="preserve">
+    <value>Parameter '{0}' cannot have type '{1}' containing a runtime-sized array.</value>
+  </data>
+  <data name="Wgsl_Type_ReturnTypeNotAllowed" xml:space="preserve">
+    <value>Type '{0}' cannot be used as a function return type (pointers, handle types, atomics, and runtime-sized arrays are not allowed).</value>
+  </data>
+  <data name="Wgsl_Type_RuntimeArrayAddressSpace" xml:space="preserve">
+    <value>Type '{1}' containing a runtime-sized array cannot be used in 'var&lt;{0}&gt;'.</value>
+  </data>
+  <data name="Wgsl_Type_RuntimeArrayMustBeLastMember" xml:space="preserve">
+    <value>Runtime-sized array member '{0}' must be the last member of the struct.</value>
+  </data>
+  <data name="Wgsl_Type_RuntimeArrayOnlyInStorage" xml:space="preserve">
+    <value>Runtime-sized arrays are only allowed in the 'storage' address space ('{0}').</value>
+  </data>
+  <data name="Wgsl_Type_SampledTextureElementInvalid" xml:space="preserve">
+    <value>Element type of '{0}' must be 'f32', 'i32', or 'u32', got '{1}'.</value>
+  </data>
+  <data name="Wgsl_Type_StructMemberContainsRuntimeArray" xml:space="preserve">
+    <value>Struct '{0}' containing a runtime-sized array cannot be used for struct member '{1}'.</value>
+  </data>
+  <data name="Wgsl_Type_StructMemberNotDataType" xml:space="preserve">
+    <value>Type '{1}' cannot be used for struct member '{0}' (only data types are allowed).</value>
+  </data>
+  <data name="Wgsl_Type_UnknownAddressSpace" xml:space="preserve">
+    <value>Unknown address space '{0}' (for example, 'private', 'workgroup', 'uniform', or 'storage').</value>
+  </data>
+  <data name="Wgsl_Type_UnknownStorageTextureAccess" xml:space="preserve">
+    <value>Unknown access mode '{0}' (expected 'read', 'write', or 'read_write').</value>
+  </data>
+  <data name="Wgsl_Type_UnknownStorageTextureFormat" xml:space="preserve">
+    <value>Unknown storage texture format '{0}' (for example, 'rgba8unorm' or 'r32float').</value>
+  </data>
+  <data name="Wgsl_Type_UnknownVarAccess" xml:space="preserve">
+    <value>Unknown access mode '{0}' (expected 'read' or 'read_write').</value>
+  </data>
+  <data name="Wgsl_Type_VarInitializerNotAllowed" xml:space="preserve">
+    <value>Variables in 'var&lt;{0}&gt;' cannot have an initializer.</value>
+  </data>
+  <data name="Wgsl_Type_VectorElementMustBeScalar" xml:space="preserve">
+    <value>Vector element type must be a scalar, got '{0}'.</value>
+  </data>
+</root>

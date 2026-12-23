@@ -1,0 +1,1227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GL0001_Title" xml:space="preserve">
+    <value>このバージョンと拡張では使用できません</value>
+  </data>
+  <data name="GL0001_Description" xml:space="preserve">
+    <value>#version で決まる言語のバージョンとプロファイル、#extension で有効にした拡張、作る SPIR-V のバージョンでは使用できない機能を使用しています。glslang はコンパイルの誤りにします。拡張を有効にするか、バージョンを上げてください。</value>
+  </data>
+  <data name="GL0002_Title" xml:space="preserve">
+    <value>このステージでは使用できません</value>
+  </data>
+  <data name="GL0002_MessageFormat" xml:space="preserve">
+    <value>{0} は{1}では使用できません。</value>
+  </data>
+  <data name="GL0002_Description" xml:space="preserve">
+    <value>ファイルの拡張子で決まるステージ (.vert は頂点シェーダー、.frag はフラグメントシェーダーなど) では使用できない機能を使用しています。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0003_Title" xml:space="preserve">
+    <value>GLSL のプリプロセッサの指令の誤りです</value>
+  </data>
+  <data name="GL0003_Description" xml:space="preserve">
+    <value>GLSL のプリプロセッサの指令に、glslang が誤りにする書き方があります。たとえば ES では、#if / #elif の式に定義されていないマクロを書けません。#extension は「名前 : 振る舞い」の形で書きます。GL_ で始まる名前は #define できず、#version はファイルの最初に 1 つだけ書けます。到達した #error もコンパイルを止めます。</value>
+  </data>
+  <data name="GL0101_Title" xml:space="preserve">
+    <value>この修飾子はここに書けません</value>
+  </data>
+  <data name="GL0101_Description" xml:space="preserve">
+    <value>修飾子 (in / out / uniform / flat など) を、書けない場所に書いています。たとえば記憶域の修飾子は関数の外の宣言にだけ付けられます。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0102_Title" xml:space="preserve">
+    <value>layout にこの名前はありません</value>
+  </data>
+  <data name="GL0102_Description" xml:space="preserve">
+    <value>layout(…) に、GLSL に無い名前か、このステージでは使用できない名前を書いています。値を取る名前 (location など) に値を書いていないときも当たります。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0103_Title" xml:space="preserve">
+    <value>layout の値が正しくありません</value>
+  </data>
+  <data name="GL0103_Description" xml:space="preserve">
+    <value>layout(…) の値 (location = 2 の 2 など) が、負の数、大きすぎる数、2 のべき乗でない数、定数でない式などになっています。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0104_Title" xml:space="preserve">
+    <value>layout に必要な指定がありません</value>
+  </data>
+  <data name="GL0104_Description" xml:space="preserve">
+    <value>宣言に必要な layout の指定 (SPIR-V を作るときのブロックの binding、入力と出力の location など) を書いていません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0301_Title" xml:space="preserve">
+    <value>この型には演算子を使用できません</value>
+  </data>
+  <data name="GL0301_Description" xml:space="preserve">
+    <value>演算子を、使用できない型の組 (vec3 + vec4、float + bool、mat4 * vec3、ベクトルの &lt; など) に使用しています。GLSL には、成分の数を変える暗黙の変換も、bool から数への暗黙の変換もありません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0302_Title" xml:space="preserve">
+    <value>組み込み関数に合う形がありません</value>
+  </data>
+  <data name="GL0302_MessageFormat" xml:space="preserve">
+    <value>組み込み関数 '{0}' に、実引数の型 ({1}) に合う形がありません。</value>
+  </data>
+  <data name="GL0302_Description" xml:space="preserve">
+    <value>組み込み関数を、どの多重定義にも合わない型の実引数で呼んでいます (sampler2D の texture に vec3 を渡すなど)。暗黙の変換で合うかは #version と有効にした拡張で決まります。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0303_Title" xml:space="preserve">
+    <value>この実引数は定数でなければなりません</value>
+  </data>
+  <data name="GL0303_MessageFormat" xml:space="preserve">
+    <value>{0} は定数の式でなければなりません。</value>
+  </data>
+  <data name="GL0303_Description" xml:space="preserve">
+    <value>組み込み関数の、定数でなければならない実引数 (textureOffset のオフセット、サブグループのクラスターの大きさなど) に、変数や仮引数を使用する式を渡しています。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0304_Title" xml:space="preserve">
+    <value>実引数の値が範囲の外です</value>
+  </data>
+  <data name="GL0304_MessageFormat" xml:space="preserve">
+    <value>{0} は {1} でなければなりません。</value>
+  </data>
+  <data name="GL0304_Description" xml:space="preserve">
+    <value>組み込み関数の実引数の値が、使用できる範囲の外にあります (テクセルのオフセットは -8 から 7、textureGather の成分の番号は 0 から 3 など)。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0305_Title" xml:space="preserve">
+    <value>ここでは呼べない組み込み関数です</value>
+  </data>
+  <data name="GL0305_MessageFormat" xml:space="preserve">
+    <value>{0}() は{1}。</value>
+  </data>
+  <data name="GL0305_Description" xml:space="preserve">
+    <value>テッセレーションの制御シェーダーの barrier() と、beginInvocationInterlockARB() / endInvocationInterlockARB() は、main の中で、if・ループ・switch・?: の外に、return より前に書かなければなりません。サンプラーの値の作成 (sampler2D(t, s)) は、使用する場所 (組み込み関数の実引数など) に直接書かなければなりません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0306_Title" xml:space="preserve">
+    <value>実引数に渡せない値です</value>
+  </data>
+  <data name="GL0306_MessageFormat" xml:space="preserve">
+    <value>{0} の第 {1} 引数は{2}。</value>
+  </data>
+  <data name="GL0306_Description" xml:space="preserve">
+    <value>interpolateAt* の第 1 引数は入力の変数、アトミックの関数の第 1 引数と協調行列の読み書きの関数の第 2 引数は buffer のブロックか shared の変数でなければなりません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0307_Title" xml:space="preserve">
+    <value>添字が範囲の外です</value>
+  </data>
+  <data name="GL0307_MessageFormat" xml:space="preserve">
+    <value>添字 {0} は範囲の外です ({1})。</value>
+  </data>
+  <data name="GL0307_Description" xml:space="preserve">
+    <value>定数の添字が負の数か、配列の大きさ・ベクトルの成分の数・行列の列の数以上です。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0308_Title" xml:space="preserve">
+    <value>大きさの決まっていない配列です</value>
+  </data>
+  <data name="GL0308_MessageFormat" xml:space="preserve">
+    <value>大きさの決まっていない配列 '{0}' を{1}。</value>
+  </data>
+  <data name="GL0308_Description" xml:space="preserve">
+    <value>大きさを書かずに宣言した配列 (buffer のブロックの最後のメンバーを除く) は、定数でない添字で参照できず、length() も使用できません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0309_Title" xml:space="preserve">
+    <value>書き込めない値です</value>
+  </data>
+  <data name="GL0309_MessageFormat" xml:space="preserve">
+    <value>{0} には書き込めません ({1})。</value>
+  </data>
+  <data name="GL0309_Description" xml:space="preserve">
+    <value>const の変数、uniform、ステージの入力、readonly の buffer、変数でない値 (演算の結果など) に、代入・++ / --・out の実引数で書き込んでいます。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0310_Title" xml:space="preserve">
+    <value>writeonly の値を読み取っています</value>
+  </data>
+  <data name="GL0310_MessageFormat" xml:space="preserve">
+    <value>writeonly の '{0}' は読み取れません。</value>
+  </data>
+  <data name="GL0310_Description" xml:space="preserve">
+    <value>writeonly を付けた buffer のブロック (かそのメンバー) の値を、演算・代入の右辺・初期化子などで読み取っています。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0311_Title" xml:space="preserve">
+    <value>条件が bool ではありません</value>
+  </data>
+  <data name="GL0311_MessageFormat" xml:space="preserve">
+    <value>条件は bool のスカラーでなければなりません (今は {0})。</value>
+  </data>
+  <data name="GL0311_Description" xml:space="preserve">
+    <value>if・while・do・for・?: の条件に、bool のスカラーでない値 (int、bvec2 など) を書いています。GLSL は暗黙に bool へ変換しません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0312_Title" xml:space="preserve">
+    <value>変数を関数として呼んでいます</value>
+  </data>
+  <data name="GL0312_MessageFormat" xml:space="preserve">
+    <value>'{0}' はここでは変数です。同じ名前の関数は、この変数に隠れて呼べません。</value>
+  </data>
+  <data name="GL0312_Description" xml:space="preserve">
+    <value>関数の中の変数か仮引数が、同じ名前の関数 (組み込み関数を含む) を隠しています。その範囲では関数を呼べません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0313_Title" xml:space="preserve">
+    <value>実引数の修飾子が仮引数と合いません</value>
+  </data>
+  <data name="GL0313_MessageFormat" xml:space="preserve">
+    <value>'{0}' を渡せません。{1}</value>
+  </data>
+  <data name="GL0313_Description" xml:space="preserve">
+    <value>メモリの修飾子 (coherent・readonly・writeonly など) を持つイメージを、その修飾子が存在しない仮引数に渡しています。または、イメージの形式 (layout(rgba8) など) が仮引数と違います。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0314_Title" xml:space="preserve">
+    <value>メモリのセマンティクスの組み合わせが正しくありません</value>
+  </data>
+  <data name="GL0314_MessageFormat" xml:space="preserve">
+    <value>{0}() のセマンティクスが正しくありません。{1}。</value>
+  </data>
+  <data name="GL0314_Description" xml:space="preserve">
+    <value>GL_KHR_memory_scope_semantics のアトミックとバリアの関数に渡したセマンティクス (gl_SemanticsAcquire など) と記憶域のセマンティクス (gl_StorageSemanticsBuffer など) の組み合わせが、決まりに合っていません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0315_Title" xml:space="preserve">
+    <value>整数のリテラルが正しくありません</value>
+  </data>
+  <data name="GL0315_MessageFormat" xml:space="preserve">
+    <value>'{0}': {1}。</value>
+  </data>
+  <data name="GL0315_Description" xml:space="preserve">
+    <value>接尾辞が存在しない整数と u の付いた整数のリテラルは、32 ビット (0xFFFFFFFF) に収まらなければなりません。0 で始まるリテラルは 8 進数なので、8 と 9 は書けません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0316_Title" xml:space="preserve">
+    <value>整数のスカラーでなければなりません</value>
+  </data>
+  <data name="GL0316_MessageFormat" xml:space="preserve">
+    <value>{0}は整数のスカラーでなければなりません (今は {1})。</value>
+  </data>
+  <data name="GL0316_Description" xml:space="preserve">
+    <value>配列・ベクトル・行列の添字、switch の条件、case のラベルに、整数のスカラーでない値 (float、ivec2、atomic_uint など) を書いています。GLSL はこれらを暗黙に整数へ変換しません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0317_Title" xml:space="preserve">
+    <value>定数の式が必要です</value>
+  </data>
+  <data name="GL0317_MessageFormat" xml:space="preserve">
+    <value>{0}は定数の式でなければなりません。</value>
+  </data>
+  <data name="GL0317_Description" xml:space="preserve">
+    <value>配列の大きさと、関数の外の const の変数の初期値には、定数の式を書かなければなりません。uniform などの変数、const でない変数、定数でない式で初期化した const の変数、コンマの演算子は定数の式になりません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0318_Title" xml:space="preserve">
+    <value>const の変数には初期値が必要です</value>
+  </data>
+  <data name="GL0318_MessageFormat" xml:space="preserve">
+    <value>const の変数 '{0}' に初期値がありません。</value>
+  </data>
+  <data name="GL0318_Description" xml:space="preserve">
+    <value>const を付けた変数を、初期値を書かずに宣言しています。const の変数は宣言で値を決めなければなりません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0319_Title" xml:space="preserve">
+    <value>配列を作る実引数の数が合いません</value>
+  </data>
+  <data name="GL0319_Description" xml:space="preserve">
+    <value>配列を作る式 (float[3](a, b, c)) には、要素ごとに 1 つずつ実引数を渡さなければなりません。実引数が存在しない形 (float[]()) も書けません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0320_Title" xml:space="preserve">
+    <value>どの多重定義を呼ぶか決まりません</value>
+  </data>
+  <data name="GL0320_MessageFormat" xml:space="preserve">
+    <value>関数 '{0}' の呼び出しには、暗黙の変換で {1} と {2} のどちらも合い、どれを呼ぶか決まりません。</value>
+  </data>
+  <data name="GL0320_Description" xml:space="preserve">
+    <value>利用者の関数の呼び出しに型がすべて同じ宣言が存在せず、暗黙の変換で合う宣言が 2 つ以上あって、1 つに決まりません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0321_Title" xml:space="preserve">
+    <value>switch と break / continue の書き方が正しくありません</value>
+  </data>
+  <data name="GL0321_Description" xml:space="preserve">
+    <value>case / default を switch の波括弧の中にそのまま書いていない、同じ値の case や 2 つ目の default がある、最初の case より前に文がある、最後の case の後に文が存在しない、ループと switch の外に break を書いた、ループの外に continue を書いた、のどれかです。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0322_Title" xml:space="preserve">
+    <value>main の定義の形が正しくありません</value>
+  </data>
+  <data name="GL0322_Description" xml:space="preserve">
+    <value>main に仮引数を書いたか、戻り値を void 以外にしています。GLSL の main は仮引数を取らず、値を返しません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0323_Title" xml:space="preserve">
+    <value>関数の宣言どうしが一致しません</value>
+  </data>
+  <data name="GL0323_Description" xml:space="preserve">
+    <value>仮引数の型が同じ関数を 2 度宣言し (プロトタイプと定義など)、仮引数の記憶域 (in・const in・out・inout) か精度の修飾子、または戻り値の型が前の宣言と違います。GLSL は仮引数の型だけで関数を区別するので、これらは同じ関数の一致しない宣言になります。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0324_Title" xml:space="preserve">
+    <value>型の引数が正しくありません</value>
+  </data>
+  <data name="GL0324_MessageFormat" xml:space="preserve">
+    <value>{0} の型の引数が正しくありません。{1}</value>
+  </data>
+  <data name="GL0324_Description" xml:space="preserve">
+    <value>協調行列 (coopmat、fcoopmatNV など)、協調ベクトル (coopvecNV)、長いベクトル (vector)、テンソル (tensorARM など) の型の引数の数・要素の型・値が正しくないか、型の引数を取らない型 (float&lt;16&gt; など) に型の引数を書いています。数の引数は定数の整数の式でなければなりません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0325_Title" xml:space="preserve">
+    <value>協調行列の使用方法が正しくありません</value>
+  </data>
+  <data name="GL0325_Description" xml:space="preserve">
+    <value>協調行列 (coopmat、fcoopmatNV など) に、使用できない演算子・添字・成分の選択・値の作成を書いています。協調行列どうしの演算は同じ型どうしだけで、スカラーとは要素と同じ型の * だけが使用できます。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0401_Title" xml:space="preserve">
+    <value>予約された名前です</value>
+  </data>
+  <data name="GL0401_MessageFormat" xml:space="preserve">
+    <value>'{0}' は予約された名前です。{1}</value>
+  </data>
+  <data name="GL0401_Description" xml:space="preserve">
+    <value>gl_ で始まる名前 (再宣言できる組み込みの変数を除く) と、ES の 3.00 より前の __ を含む名前は宣言できません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0402_Title" xml:space="preserve">
+    <value>配列の大きさが必要です</value>
+  </data>
+  <data name="GL0402_MessageFormat" xml:space="preserve">
+    <value>{0}の配列には、大きさを書かなければなりません。</value>
+  </data>
+  <data name="GL0402_Description" xml:space="preserve">
+    <value>関数の戻り値・仮引数・構造体のメンバーの配列、配列の配列の内側の次元、ES の変数とブロックの配列 (初期化子と決まった例外を除く) は、大きさを書かなければなりません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0403_Title" xml:space="preserve">
+    <value>その宣言には使用できない型です</value>
+  </data>
+  <data name="GL0403_MessageFormat" xml:space="preserve">
+    <value>'{0}' の型は使用できません。{1}</value>
+  </data>
+  <data name="GL0403_Description" xml:space="preserve">
+    <value>サンプラーとイメージの型 (とそれを含む構造体) は uniform の変数と仮引数にしか使用できません。void の変数と、名前のある void の仮引数は宣言できません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0404_Title" xml:space="preserve">
+    <value>テッセレーションの入力の配列の大きさが違います</value>
+  </data>
+  <data name="GL0404_MessageFormat" xml:space="preserve">
+    <value>テッセレーションのシェーダーの入力の配列の大きさは、gl_MaxPatchVertices ({1}) にするか省いてください (今は {0})。</value>
+  </data>
+  <data name="GL0404_Description" xml:space="preserve">
+    <value>テッセレーションの制御・評価のシェーダーの、patch でない入力の配列 (とブロックの配列) の大きさは、gl_MaxPatchVertices か、省いたものでなければなりません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0405_Title" xml:space="preserve">
+    <value>組み込み関数を再宣言できません</value>
+  </data>
+  <data name="GL0405_MessageFormat" xml:space="preserve">
+    <value>'{0}' は組み込み関数の名前です。{1}</value>
+  </data>
+  <data name="GL0405_Description" xml:space="preserve">
+    <value>ES では、組み込み関数と同じ形の関数を宣言できません。ES の 3.00 以降では、組み込み関数と同じ名前の関数と、関数の外の変数も宣言できません。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0406_Title" xml:space="preserve">
+    <value>組み込みの変数とブロックの再宣言が正しくありません</value>
+  </data>
+  <data name="GL0406_MessageFormat" xml:space="preserve">
+    <value>'{0}' を、この形では再宣言できません。{1}</value>
+  </data>
+  <data name="GL0406_Description" xml:space="preserve">
+    <value>組み込みの変数 (gl_FragCoord・gl_FragDepth・gl_ClipDistance など) とブロック (gl_PerVertex) を再宣言するときは、型と記憶域を変えられず、変えられる修飾子も決まっています。使用した後には再宣言できないものもあります。ブロックは 1 度だけ、組み込みのメンバーだけで再宣言でき、含めなかったメンバーは使用できなくなります。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GL0201_Title" xml:space="preserve">
+    <value>精度を決めていない型です</value>
+  </data>
+  <data name="GL0201_MessageFormat" xml:space="preserve">
+    <value>'{0}' の精度を決めていません。宣言に highp / mediump / lowp を付けるか、その前で precision mediump {0}; と既定の精度を決めてください。</value>
+  </data>
+  <data name="GL0201_Description" xml:space="preserve">
+    <value>GLSL ES では、既定の精度が存在しない型 (フラグメントシェーダーの float、ほとんどのサンプラーとイメージ) の宣言に、精度の修飾子が必要です。glslang はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0001_Title" xml:space="preserve">
+    <value>このレンダラーでは使用できません</value>
+  </data>
+  <data name="GD0001_Description" xml:space="preserve">
+    <value>Compatibility のレンダラーでは、high-end の組み込み関数 (textureGather・dFdxFine など) を使用できません。hint_normal_roughness_texture は Forward+ のレンダラーでだけ使用できます。レンダラーは godot: renderer か project.godot で決まります。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0002_Title" xml:space="preserve">
+    <value>そのステージでは使用できません</value>
+  </data>
+  <data name="GD0002_Description" xml:space="preserve">
+    <value>フラグメントだけの組み込み関数 (dFdx など) とステージ関数の中でだけ使用できる組み込み関数 (texture_sdf など) を、vertex 関数の中か vertex 関数から呼ぶ関数の中で使用しています。dFdx などは spatial・canvas_item・sky のシェーダーでだけ使用できます。discard は spatial・canvas_item でだけ、vertex の外で使用できます。varying は vertex と fragment でだけ書き込め、最初に書き込んだ関数で使用できるところが決まります。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0101_Title" xml:space="preserve">
+    <value>この修飾子はここに書けません</value>
+  </data>
+  <data name="GD0101_Description" xml:space="preserve">
+    <value>instance uniform をサンプラー・行列・配列に使用するか、spatial と canvas_item 以外のシェーダーで使用しています。または、global uniform を配列にするか、varying を particles・sky・fog のシェーダーで使用するか、整数の varying に flat を書いていません。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0102_Title" xml:space="preserve">
+    <value>描画のモードかステンシルのモードが正しくありません</value>
+  </data>
+  <data name="GD0102_Description" xml:space="preserve">
+    <value>render_mode か stencil_mode に、そのシェーダーの種類に無い名前を書いたか、同じ名前を 2 度書いたか、同じモードの別の選択肢 (blend_mix と blend_add など) を書いています。ステンシルの参照値は 0 から 255 の 1 つだけです。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0103_Title" xml:space="preserve">
+    <value>uniform のヒントか既定値が正しくありません</value>
+  </data>
+  <data name="GD0103_Description" xml:space="preserve">
+    <value>uniform のヒントを、使用できない型に書いたか (float の source_color、サンプラーでない uniform の filter_linear など)、同じ種類のヒントを 2 度書いたか、そのシェーダーの種類で使用できないヒント (sky の hint_screen_texture など) を書いています。または、instance_index の範囲・instance uniform の数・既定値の型が正しくありません。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0104_Title" xml:space="preserve">
+    <value>varying が多すぎます</value>
+  </data>
+  <data name="GD0104_Description" xml:space="preserve">
+    <value>varying の数 (行列は列の数、配列は要素の数で数える) が上限の 32 を超えています。Forward+ と Mobile のレンダラーでは、組み込みの varying が spatial で 15、canvas_item で 9 を先に使用します。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0403_Title" xml:space="preserve">
+    <value>その宣言には使用できない型です</value>
+  </data>
+  <data name="GD0403_Description" xml:space="preserve">
+    <value>uniform に構造体か void の型を、varying にサンプラー・構造体・void の型を、構造体のメンバーにサンプラーか void の型を使用しています。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0306_Title" xml:space="preserve">
+    <value>out の実引数に渡せない値です</value>
+  </data>
+  <data name="GD0306_Description" xml:space="preserve">
+    <value>out / inout の仮引数に、書き込めない値 (リテラル・式・関数の呼び出しの結果・const の変数・uniform・書き込めない組み込み・ベクトルの添字) を渡しています。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0307_Title" xml:space="preserve">
+    <value>添字が正しくありません</value>
+  </data>
+  <data name="GD0307_Description" xml:space="preserve">
+    <value>添字がリテラルで、配列の長さ・ベクトルの成分の数・行列の列の数の外にあるか、添字が int / uint のスカラーでないか、配列・ベクトル・行列でない値 (float、構造体など) に添字を付けています。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0308_Title" xml:space="preserve">
+    <value>配列の大きさが正しくありません</value>
+  </data>
+  <data name="GD0308_Description" xml:space="preserve">
+    <value>配列の大きさが正の整数の定数でないか (0、負の数、浮動小数点数、変数)、大きさを省けないところ (仮引数・戻り値・uniform・varying・構造体のメンバー) で大きさを省いています。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0312_Title" xml:space="preserve">
+    <value>関数を値として使用しています</value>
+  </data>
+  <data name="GD0312_Description" xml:space="preserve">
+    <value>利用者の関数か組み込み関数の名前を、呼び出しの外で値として使用しています (float a = f;)。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0317_Title" xml:space="preserve">
+    <value>定数の式が必要です</value>
+  </data>
+  <data name="GD0317_Description" xml:space="preserve">
+    <value>const の初期値に、const でない変数・uniform・varying か、利用者の関数の呼び出しを書いています。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0319_Title" xml:space="preserve">
+    <value>配列の大きさが合いません</value>
+  </data>
+  <data name="GD0319_Description" xml:space="preserve">
+    <value>配列の初期値 ({ … }・float[](…)) の要素の数が配列の大きさと違うか、大きさの違う配列を代入するか仮引数に渡しています。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0332_Title" xml:space="preserve">
+    <value>関数は自分自身を呼べません</value>
+  </data>
+  <data name="GD0332_Description" xml:space="preserve">
+    <value>関数の中で、その関数自身を呼んでいます。Godot シェーダー言語では再帰を使用できません。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0333_Title" xml:space="preserve">
+    <value>整数のベクトルを 0 で割っています</value>
+  </data>
+  <data name="GD0333_Description" xml:space="preserve">
+    <value>定数の整数のベクトル (ivec2(4) など) を、0 の成分を持つ定数で割っているか、その剰余を求めています。Godot はコンパイルのときに計算し、誤りにします。</value>
+  </data>
+  <data name="GD0334_Title" xml:space="preserve">
+    <value>サンプラーの仮引数に設定の違うテクスチャを渡しています</value>
+  </data>
+  <data name="GD0334_Description" xml:space="preserve">
+    <value>利用者の関数の同じサンプラーの仮引数に、フィルター・繰り返し・ヒントの違う uniform を渡すか、uniform と組み込みのテクスチャを混ぜるか、違う組み込みのテクスチャを渡しています。sky の RADIANCE は利用者の関数に渡せません。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0309_Title" xml:space="preserve">
+    <value>書き込めない値です</value>
+  </data>
+  <data name="GD0309_Description" xml:space="preserve">
+    <value>const の変数・uniform・その関数で書き込めない組み込みの変数 (TIME、fragment の VERTEX など)・関数の呼び出しの結果・同じ成分を 2 度選んだスウィズルに、代入か ++ / -- で書き込んでいます。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0321_Title" xml:space="preserve">
+    <value>switch と break / continue の書き方が正しくありません</value>
+  </data>
+  <data name="GD0321_Description" xml:space="preserve">
+    <value>switch の式が int / uint でないか、case の値が switch の式と同じ型の整数の定数でないか、同じ case の値や 2 つ目の default を書いています。または、case / default を switch の外に、break をループと switch の外に、continue をループの外 (ループの中の switch の中を含む) に書いています。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0405_Title" xml:space="preserve">
+    <value>組み込みの名前を再宣言できません</value>
+  </data>
+  <data name="GD0405_Description" xml:space="preserve">
+    <value>組み込みの変数か定数の名前 (TIME、PI、ALBEDO など) で、変数・仮引数・関数を宣言しているか、組み込み関数の名前 (sin など) で関数を宣言しています。関数の外の宣言・関数・仮引数には、そのシェーダーの種類のどの関数の組み込みの名前も使用できません。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0322_Title" xml:space="preserve">
+    <value>ステージ関数の形が正しくありません</value>
+  </data>
+  <data name="GD0322_Description" xml:space="preserve">
+    <value>ステージ関数 (vertex・fragment・light・start・process・sky・fog など) に仮引数を書いたか、戻り値を void 以外にしています。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0301_Title" xml:space="preserve">
+    <value>この型には演算子を使用できません</value>
+  </data>
+  <data name="GD0301_Description" xml:space="preserve">
+    <value>演算子を、使用できない型の組 (vec3 + vec4、float + int、-mat4、ベクトルの &lt; など) に使用しています。Godot シェーダー言語には暗黙の変換がありません。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0302_Title" xml:space="preserve">
+    <value>組み込み関数に、実引数の型に合う形がありません</value>
+  </data>
+  <data name="GD0302_MessageFormat" xml:space="preserve">
+    <value>組み込み関数 '{0}' に、実引数の型 ({1}) に合う形がありません。</value>
+  </data>
+  <data name="GD0302_Description" xml:space="preserve">
+    <value>組み込み関数か値の作成 (vec2(…) など) に、どの形にも合わない型の実引数を渡しています (sin(vec2, float)、vec2(int, float) など)。Godot シェーダー言語には暗黙の変換がありません。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="GD0311_Title" xml:space="preserve">
+    <value>条件が bool ではありません</value>
+  </data>
+  <data name="GD0311_MessageFormat" xml:space="preserve">
+    <value>条件は bool でなければなりません (今は {0})。</value>
+  </data>
+  <data name="GD0311_Description" xml:space="preserve">
+    <value>if・while・do・for・?: の条件に、bool でない値 (int、bvec2 など) を書いています。Godot シェーダー言語は暗黙に bool へ変換しません。Godot はコンパイルの誤りにします。</value>
+  </data>
+  <data name="HL0210_Title" xml:space="preserve">
+    <value>セマンティクスが重複しています</value>
+  </data>
+  <data name="HL0210_MessageFormat" xml:space="preserve">
+    <value>セマンティクス '{0}' が構造体 '{1}' の中で重複しています。</value>
+  </data>
+  <data name="HL0210_Description" xml:space="preserve">
+    <value>同じ構造体の複数のメンバーに同じセマンティクスが付いています。どのメンバーに値が入るかは保証されず、シェーダーコンパイラによってはコンパイルエラーになります。TEXCOORD の番号の付け間違いで起きることがほとんどです。</value>
+  </data>
+  <data name="CF0301_Title" xml:space="preserve">
+    <value>エントリポイントが見つかりません</value>
+  </data>
+  <data name="CF0301_MessageFormat" xml:space="preserve">
+    <value>{0} が指定する関数 '{1}' が見つかりません。{2}</value>
+  </data>
+  <data name="CF0301_Description" xml:space="preserve">
+    <value>エントリポイントに指定した名前の関数が定義されていません (Unity の場合は #pragma vertex や #pragma fragment、設定ファイルでコンパイル単位を書く環境の場合は units の entry)。関数名のスペルミスか、共通コード片の取り込み漏れです。このコンパイル単位はコンパイルできず、シェーダー全体が使用できなくなります。</value>
+  </data>
+  <data name="CF0302_Title" xml:space="preserve">
+    <value>システム値のセマンティクスをそのステージで使用できません</value>
+  </data>
+  <data name="CF0302_MessageFormat" xml:space="preserve">
+    <value>{0} ({1} がエラーにします)</value>
+  </data>
+  <data name="CF0302_Description" xml:space="preserve">
+    <value>SV_ で始まるセマンティクス (システム値) は、使用できるステージと向き (入力か出力か) が決まっています。SV_Depth はピクセルシェーダーの出力、SV_VertexID は頂点シェーダーの入力、SV_DispatchThreadID はコンピュートシェーダーなどの入力にだけ使用できます。エントリポイントの仮引数・戻り値と、そこで受け渡す構造体のフィールドを検査します。</value>
+  </data>
+  <data name="CF0303_Title" xml:space="preserve">
+    <value>メッシュシェーダーのエントリポイントに必要なものが欠けています</value>
+  </data>
+  <data name="CF0303_MessageFormat" xml:space="preserve">
+    <value>{0} ({1} がエラーにします)</value>
+  </data>
+  <data name="CF0303_Description" xml:space="preserve">
+    <value>メッシュシェーダーのエントリポイントには、[outputtopology("triangle")] などの属性と、頂点の出力 (out vertices V verts[3] / OutputVertices&lt;V, 3&gt;) とインデックスの出力 (out indices uint3 tris[1] / OutputIndices&lt;uint3, 1&gt;) が必要です。out vertices などは、大きさを書いた配列にします。</value>
+  </data>
+  <data name="HL0303_Title" xml:space="preserve">
+    <value>cbuffer の中の関数をエントリポイントにしています</value>
+  </data>
+  <data name="HL0303_MessageFormat" xml:space="preserve">
+    <value>{0} が指定する関数 '{1}' は cbuffer '{2}' の中にあります。{3} ではコンパイルできますが、DXC ではエントリポイントにできません。関数を cbuffer の外へ出してください。</value>
+  </data>
+  <data name="HL0303_Description" xml:space="preserve">
+    <value>cbuffer (CBUFFER_START / CBUFFER_END) の中に関数を書き、それをエントリポイントにしています。FXC はこれをコンパイルできますが、DXC はエントリポイントを見つけられません (Unity の DXC はコンパイラが落ちます)。DX12 などで DXC に切り替えたときに壊れるので、関数は cbuffer の外に書いてください。cbuffer の中に #include を書き、取り込んだファイルに関数があると、こうなります。</value>
+  </data>
+  <data name="HL0304_Title" xml:space="preserve">
+    <value>cbuffer の中の関数は DXC でエントリポイントにできません</value>
+  </data>
+  <data name="HL0304_MessageFormat" xml:space="preserve">
+    <value>{0} が指定する関数 '{1}' は cbuffer '{2}' の中にあります。{3} では DXC がエントリポイントを見つけられず、コンパイルできません (Unity ではコンパイラが落ちます)。関数を cbuffer の外へ出してください。</value>
+  </data>
+  <data name="HL0304_Description" xml:space="preserve">
+    <value>cbuffer (CBUFFER_START / CBUFFER_END) の中の関数をエントリポイントにしています。DXC はこれをエントリポイントとして扱えず、「cannot find entry function」になります。Unity では、エラーの行も出ずに「Lost connection with shader compiler process. Suspected crash in DXC.」になります (Unity 6.6 で確認しました)。関数は cbuffer の外に書いてください。</value>
+  </data>
+  <data name="HL0355_Title" xml:space="preserve">
+    <value>GetAttributeAtVertex に nointerpolation の入力でない値を渡しています</value>
+  </data>
+  <data name="HL0355_Description" xml:space="preserve">
+    <value>GetAttributeAtVertex は、ピクセルシェーダーの入力のうち nointerpolation を付けたものの、頂点ごとの値を読みます。nointerpolation のない入力やグローバル変数を渡すと、DXC はコンパイルの誤り (Attribute ... must have nointerpolation mode) にします。入力の宣言に nointerpolation を付けてください。</value>
+  </data>
+  <data name="HL0356_Title" xml:space="preserve">
+    <value>そのステージでは使用できない機能を使用しています</value>
+  </data>
+  <data name="HL0356_Description" xml:space="preserve">
+    <value>discard と clip はピクセルシェーダーでしか使用できません。微分 (ddx など) と LOD を指定しないサンプリング (Sample・tex2D など) は、頂点・ジオメトリ・ハル・ドメインのシェーダーでは使用できません (FXC はコンピュートシェーダーでも使用できません)。FXC は X4532、DXC は「Opcode ... not valid in shader model」でコンパイルの誤りにします。SampleLevel や tex2Dlod で LOD を指定してください。</value>
+  </data>
+  <data name="CF0311_Title" xml:space="preserve">
+    <value>関数の定義が見つかりません</value>
+  </data>
+  <data name="CF0311_MessageFormat" xml:space="preserve">
+    <value>関数 '{0}' の定義が{1}存在しません。</value>
+  </data>
+  <data name="CF0311_Description" xml:space="preserve">
+    <value>呼んでいる関数の定義が、その構成には存在しません。宣言だけを書いて定義を #ifdef の中に置き、条件の付け方が呼ぶ側とずれている場合に起きます。その構成ではリンクに失敗し、シェーダーが使用できなくなります。</value>
+  </data>
+  <data name="CF0315_Title" xml:space="preserve">
+    <value>変数の宣言がその構成に存在しません</value>
+  </data>
+  <data name="CF0315_MessageFormat" xml:space="preserve">
+    <value>{1}変数 '{0}' の宣言が{2}存在しません。</value>
+  </data>
+  <data name="CF0315_Description" xml:space="preserve">
+    <value>使用している変数の宣言が、その構成には存在しません。宣言を #ifdef の中に置き、使用する側をその条件の外に書いた場合に起きます。その構成ではコンパイルに失敗し、シェーダーが使用できなくなります。</value>
+  </data>
+  <data name="CF0316_Title" xml:space="preserve">
+    <value>既定値のある仮引数の後ろに、既定値のない仮引数があります</value>
+  </data>
+  <data name="CF0316_MessageFormat" xml:space="preserve">
+    <value>仮引数 '{0}' に既定値がありません。前の仮引数 '{1}' に既定値があるので、後ろの仮引数にもすべて既定値が必要です。</value>
+  </data>
+  <data name="CF0316_Description" xml:space="preserve">
+    <value>関数の仮引数に既定値 (= 1.0 など) を書いた場合、その後ろの仮引数にもすべて既定値が必要です。呼び出しで省略できるのは後ろの実引数だけだからです。FXC・DXC・slangc はコンパイルエラーにします。</value>
+  </data>
+  <data name="CF0313_Title" xml:space="preserve">
+    <value>その構成に存在しない構造体メンバー</value>
+  </data>
+  <data name="CF0313_MessageFormat" xml:space="preserve">
+    <value>構造体 '{0}' のメンバー '{1}' は、{2}存在しません。</value>
+  </data>
+  <data name="CF0313_Description" xml:space="preserve">
+    <value>参照している構造体のメンバーが、その構成には宣言されていません。メンバーを #ifdef で囲んだのに、参照する側に同じ条件を付け忘れた場合に起きます。その構成ではコンパイルに失敗し、シェーダーが使用できなくなります。</value>
+  </data>
+  <data name="CF0401_Title" xml:space="preserve">
+    <value>実引数を仮引数の型へ変換できません</value>
+  </data>
+  <data name="CF0401_MessageFormat" xml:space="preserve">
+    <value>関数 '{0}' の第 {1} 引数に {2} を指定できません (仮引数は {3})。{4}</value>
+  </data>
+  <data name="CF0401_Description" xml:space="preserve">
+    <value>渡している値の成分が、仮引数の型より少なくなっています。HLSL は成分を減らす変換は許しますが、増やす変換は許しません。#ifdef で仮引数の型が切り替わる関数を呼んでいる場合、片方の構成でだけ成り立たないことがあります。その構成ではコンパイルに失敗します。</value>
+  </data>
+  <data name="CF0402_Title" xml:space="preserve">
+    <value>引数の個数が一致しません</value>
+  </data>
+  <data name="CF0402_MessageFormat" xml:space="preserve">
+    <value>関数 '{0}' に引数を {1} 個渡していますが、{2}。{3}</value>
+  </data>
+  <data name="CF0402_Description" xml:space="preserve">
+    <value>呼び出しの引数の個数が、その構成に存在するどの宣言とも合っていません。既定値のある仮引数は省略できるものとして数えています。その構成ではコンパイルに失敗します。</value>
+  </data>
+  <data name="CF0312_Title" xml:space="preserve">
+    <value>存在しないメンバー</value>
+  </data>
+  <data name="CF0312_MessageFormat" xml:space="preserve">
+    <value>{0} に{1}は存在しません。{2}</value>
+  </data>
+  <data name="CF0312_Description" xml:space="preserve">
+    <value>参照しているメンバーが存在しません。構造体のメンバー名のスペルミスか、成分の数を超えたスウィズル (float2 に対する .z など) です。位置 (xyzw) と色 (rgba) の成分名を混ぜることもできません。いずれもコンパイルに失敗します。</value>
+  </data>
+  <data name="CF0403_Title" xml:space="preserve">
+    <value>out の引数に書き戻せません</value>
+  </data>
+  <data name="CF0403_MessageFormat" xml:space="preserve">
+    <value>関数 '{0}' の第 {1} 引数は {2} です。{2} 引数には変数を指定してください。{3}</value>
+  </data>
+  <data name="CF0403_Description" xml:space="preserve">
+    <value>out / inout の仮引数は、呼び出し側の変数へ値を書き戻します。リテラルや関数の戻り値のように、書き戻す先が存在しない式は渡せません。その構成ではコンパイルに失敗します。</value>
+  </data>
+  <data name="CF0410_Title" xml:space="preserve">
+    <value>値を代入先の型へ変換できません</value>
+  </data>
+  <data name="CF0410_MessageFormat" xml:space="preserve">
+    <value>{1} を {0} に変換できません。{2}</value>
+  </data>
+  <data name="CF0410_Description" xml:space="preserve">
+    <value>代入や初期化において、右辺の成分数が左辺より不足しています（例: float2 を float3 に代入）。HLSL ではスカラー（1成分）から複数成分への拡張（全成分への複製）のみ許されており、それ以外の成分不足はコンパイルエラーになります。</value>
+  </data>
+  <data name="CF0411_Title" xml:space="preserve">
+    <value>return の値が戻り値の型と一致しません</value>
+  </data>
+  <data name="CF0411_MessageFormat" xml:space="preserve">
+    <value>関数 '{0}' の戻り値は {1} ですが、{2}。{3}</value>
+  </data>
+  <data name="CF0411_Description" xml:space="preserve">
+    <value>return が返している値が、関数の戻り値の型と一致しません。成分が不足している、void の関数が値を返している、値を返す関数が値なしで return している、のいずれかです。いずれもコンパイルに失敗します。</value>
+  </data>
+  <data name="CF0413_Title" xml:space="preserve">
+    <value>一部構成で成分が切り捨てられます</value>
+  </data>
+  <data name="CF0413_MessageFormat" xml:space="preserve">
+    <value>{0}、{1} は {2} です。{3} へ渡すと成分が切り捨てられます。</value>
+  </data>
+  <data name="CF0413_Description" xml:space="preserve">
+    <value>同じ名前を条件ごとに違う型で宣言していて、一部の構成でだけ成分の落ちる変換になっています。HLSL は成分を減らす変換を警告 (X3206) 付きで通すため、コンパイルは成功します。書き分けた構成の片方でだけ値が落ちるため、その構成でのみ現れる不具合になります。</value>
+  </data>
+  <data name="CF0501_Title" xml:space="preserve">
+    <value>値を返さずに終わる経路があります</value>
+  </data>
+  <data name="CF0501_MessageFormat" xml:space="preserve">
+    <value>関数 '{0}' は {1} を返しますが、値を返さない経路が存在します。{2}</value>
+  </data>
+  <data name="CF0501_Description" xml:space="preserve">
+    <value>値を返す関数に、return を経由せずに末尾へ到達する経路があります。</value>
+  </data>
+  <data name="CF0412_Title" xml:space="preserve">
+    <value>初期化の要素の個数が一致しません</value>
+  </data>
+  <data name="CF0412_MessageFormat" xml:space="preserve">
+    <value>{0} の初期化に要素を {1} 個書いていますが、{2} 個必要です。{3}</value>
+  </data>
+  <data name="CF0412_Description" xml:space="preserve">
+    <value>波括弧による初期化で、書いた要素の個数が代入先と合っていません。ベクトルや行列では成分の数と、配列では要素の数と一致していなければなりません。数えるのは書いた項目の個数ではなく、展開した成分の個数です。float4 v = { float2(1, 2), 3, 4 }; は項目 3 個ですが成分 4 個なので正しい書き方です。</value>
+  </data>
+  <data name="CF0310_Title" xml:space="preserve">
+    <value>宣言されていない識別子です</value>
+  </data>
+  <data name="CF0310_MessageFormat" xml:space="preserve">
+    <value>'{0}' は{1}宣言されていません。</value>
+  </data>
+  <data name="CF0310_Description" xml:space="preserve">
+    <value>使用している名前が、変数・仮引数・関数・構造体・マクロ・シェーダーシンボルのいずれとしても宣言されていません。一部の構成でだけ宣言されていない場合は、その構成を添えます。スペルミスか、宣言しているヘッダの取り込み漏れです。取り込めなかったヘッダがある場合、この検査は行いません。</value>
+  </data>
+  <data name="CF0314_Title" xml:space="preserve">
+    <value>シンボル宣言の重複</value>
+  </data>
+  <data name="CF0314_MessageFormat" xml:space="preserve">
+    <value>'{0}' は {1} 行目にも宣言されています。</value>
+  </data>
+  <data name="CF0314_Description" xml:space="preserve">
+    <value>同じ範囲に同じ名前の宣言が 2 つあります (FXC の X3003)。#ifdef で分けて宣言している形は、同時に成り立つ構成があるときだけ報告します。関数は仮引数の型まで同じで、どちらも実装を持つ場合だけ報告します。関数の中で宣言された名前は、名前の範囲を追っていないため対象にしません。</value>
+  </data>
+  <data name="CF0404_Title" xml:space="preserve">
+    <value>コンストラクタに渡す成分の数が一致しません</value>
+  </data>
+  <data name="CF0404_MessageFormat" xml:space="preserve">
+    <value>{0} のコンストラクタには成分を {1} 個渡してください (渡している成分は {2} 個です)。{3}</value>
+  </data>
+  <data name="CF0404_Description" xml:space="preserve">
+    <value>数値型のコンストラクタに渡した値の成分の数が、その型と合っていません。入れ子のベクトルは平らにして数えます。値を 1 つだけ渡す場合は、スカラーの複製と成分の切り捨てが許されます。</value>
+  </data>
+  <data name="HL0211_Title" xml:space="preserve">
+    <value>レジスタが重複しています</value>
+  </data>
+  <data name="HL0211_MessageFormat" xml:space="preserve">
+    <value>レジスタ '{0}' は '{1}' でも使用されています。</value>
+  </data>
+  <data name="HL0211_Description" xml:space="preserve">
+    <value>同じレジスタを 2 つ以上の宣言が指定しています。どちらが使用されるかは保証されず、コンパイルに失敗します。レジスタの番号を振り直してください。</value>
+  </data>
+  <data name="CF0510_Title" xml:space="preserve">
+    <value>配列の添字が範囲を超えています</value>
+  </data>
+  <data name="CF0510_MessageFormat" xml:space="preserve">
+    <value>'{0}' の長さは {1} ですが、要素 {2} を指定しています。</value>
+  </data>
+  <data name="CF0510_Description" xml:space="preserve">
+    <value>配列の長さを超えた添字を書いています。添字は 0 始まりであることに注意してください。</value>
+  </data>
+  <data name="CF0511_Title" xml:space="preserve">
+    <value>整数のリテラルが 32 ビットに収まりません</value>
+  </data>
+  <data name="CF0511_MessageFormat" xml:space="preserve">
+    <value>'{0}' は 32 bit に収まりません。下位 32 bit が使用されます。</value>
+  </data>
+  <data name="CF0511_Description" xml:space="preserve">
+    <value>整数のリテラルが 32 ビットで表せる範囲を超えています。上位の桁が捨てられ、書いた値とは違う値になります。16 進・8 進・10 進のいずれも同じです。</value>
+  </data>
+  <data name="CF0405_Title" xml:space="preserve">
+    <value>関数の配列型の引数が一致しません</value>
+  </data>
+  <data name="CF0405_MessageFormat" xml:space="preserve">
+    <value>関数 '{0}' の第 {1} 引数は {2} ですが、{3}。</value>
+  </data>
+  <data name="CF0405_Description" xml:space="preserve">
+    <value>配列の仮引数に、形の合わない実引数を渡しています。配列は要素の型と長さの両方が一致していなければなりません。配列でない値を渡すこともできません。</value>
+  </data>
+  <data name="HL0345_Title" xml:space="preserve">
+    <value>template の型引数を実引数から決められません</value>
+  </data>
+  <data name="HL0345_Description" xml:space="preserve">
+    <value>template の関数を型引数を書かずに呼ぶと、型引数は実引数の型から決まります (推論)。同じ型引数に当たる実引数の型は完全に一致しなければならず、float と half、float3 と float のような違いがあると呼び出せません。接尾辞が存在しない数 (1.0 / 1) は float / int とは別の型として扱われます。</value>
+  </data>
+  <data name="CF0406_Title" xml:space="preserve">
+    <value>構造体に使用できない演算子です</value>
+  </data>
+  <data name="CF0406_Description" xml:space="preserve">
+    <value>HLSL の演算子は数値型 (スカラー・ベクトル・行列) の値にしか使用できません。HLSL 2021 では、構造体の中で operator+ などを定義すると、その構造体を左辺にして使用できます。条件演算子 (?:) は構造体の値を選べず、++ / -- / 複合代入 (+= など) / &lt;&lt; / &gt;&gt; は多重定義できません。</value>
+  </data>
+  <data name="HL0354_Title" xml:space="preserve">
+    <value>HLSL 2021 では for の変数をループの外で使用できません</value>
+  </data>
+  <data name="HL0354_MessageFormat" xml:space="preserve">
+    <value>'{0}' は for 文の初期化で宣言した変数です。HLSL 2021 ではエラーになります。</value>
+  </data>
+  <data name="HL0354_Description" xml:space="preserve">
+    <value>for (int i = 0; ...) の i は、FXC と DXC 2021 より前ではループの後でも参照できますが、HLSL 2021 では C++ と同じくループの中でだけ参照できます。DXC の HLSL 2021 へ移すとき (Unity の DXC が 2021 になったときを含む) にエラーになるので、ループの前で宣言してください。</value>
+  </data>
+  <data name="HL0349_Title" xml:space="preserve">
+    <value>ベクトルに使用できない演算子です (HLSL 2021)</value>
+  </data>
+  <data name="HL0349_Description" xml:space="preserve">
+    <value>HLSL 2021 の &amp;&amp; / || / ?: は短絡評価になり、スカラーにしか使用できません。成分ごとに計算する場合は and() / or() / select() を使用してください。FXC と DXC 2021 より前は成分ごとに計算します。</value>
+  </data>
+  <data name="HL0348_Title" xml:space="preserve">
+    <value>構造体の ++ / -- は無視されます</value>
+  </data>
+  <data name="HL0348_Description" xml:space="preserve">
+    <value>FXC は構造体の値への ++ / -- をエラーにせず、何もしません。値は変わらないので、意図した計算になりません。DXC ではエラーになります (CF0406)。メンバーごとに増減してください。</value>
+  </data>
+  <data name="HL0347_Title" xml:space="preserve">
+    <value>enum の値の型が一致しません</value>
+  </data>
+  <data name="HL0347_Description" xml:space="preserve">
+    <value>enum の型の変数や仮引数へ入れられるのは、同じ enum の値 (か、その型へ変換したもの) だけです。数や別の enum の値は、型変換 ((Mode)1) を書かないと入れられません。enum class の値は数へ暗黙に変換されず、== / != (同じ enum どうし) のほかに演算子を使用できません。ふつうの enum の値は数として使用できますが、++ / -- は使用できません。</value>
+  </data>
+  <data name="CF0101_Title" xml:space="preserve">
+    <value>一部の検査を行っていません</value>
+  </data>
+  <data name="CF0101_MessageFormat" xml:space="preserve">
+    <value>{0}を行っていません。{1}</value>
+  </data>
+  <data name="CF0101_Description" xml:space="preserve">
+    <value>include を解決できなかった、あるいは HLSL の解析に失敗したため、uniform の一覧が不完全です。この状態で「対応する宣言が存在しない」と報告すると、正しく書かれたシェーダーを誤りとして指摘することになるため、対応検査 (SL1001 / SL1002 / SL1004 / URP0001 / URP0002) は実行していません。include を解決できていない場合は、Unity プロジェクトのパスを --unity-project で指定すると解決できる場合があります。HLSL の解析に失敗している場合は、同じファイルに報告されている構文エラーを修正してください。</value>
+  </data>
+  <data name="CF0102_Title" xml:space="preserve">
+    <value>未解析のシンボル構成が存在します</value>
+  </data>
+  <data name="CF0102_MessageFormat" xml:space="preserve">
+    <value>シンボル {0} を{1}有効にした構成は未解析です。</value>
+  </data>
+  <data name="CF0102_Description" xml:space="preserve">
+    <value>#pragma shader_feature / multi_compile で宣言されたシンボルは、マテリアルからも C# からも切り替えられるため、どの経路もいずれ実行されるコードです。解析はこのシェーダー自身の条件が見ているシンボルを 1 つずつ有効にして展開し、入れ子や論理積の条件でしか実行されない分岐は、シンボルの組を同時に有効にして展開します。ただし展開の件数には上限があります (--max-symbol-variants)。上限を超えた分の経路にあるコードは一度も解析していないため、そこにある構文エラーや、そこでしか使用されていないプロパティは報告されません。上限を上げると調べられますが、解析時間はシンボルの数に比例して伸びます。</value>
+  </data>
+  <data name="CF0104_Title" xml:space="preserve">
+    <value>#error に到達する構成があります</value>
+  </data>
+  <data name="CF0104_MessageFormat" xml:space="preserve">
+    <value>{0}#error ({1} の {2} 行目) に到達するため、コンパイルされません。</value>
+  </data>
+  <data name="CF0104_Description" xml:space="preserve">
+    <value>その構成の展開が #error に到達しました。#error に到達する構成はコンパイルできないので、エンジンもその構成をコンパイルしないはずです (Unreal Engine は C++ の ShouldCompilePermutation で除きます)。その構成のコードは、宣言の有無を見る検査 (CF0310 / CF0315 など) で考えません。どの構成でも到達する場合は、解析のマクロの状態 (設定の defines、Unreal の生成したファイル) が実際と違う見込みがあります。Unity では、宣言したキーワードの構成はコンパイルされるので、UN0103 (エラー) が伝えます。GLSL では、どの構成でも到達するものを GL0003 (エラー) が伝えます。</value>
+  </data>
+  <data name="CF0103_Title" xml:space="preserve">
+    <value>構成によって文の形が変わる箇所があります</value>
+  </data>
+  <data name="CF0103_MessageFormat" xml:space="preserve">
+    <value>この箇所は構成によって別の種類の文になるため、構成をまたいだ検査をしていません。</value>
+  </data>
+  <data name="CF0103_Description" xml:space="preserve">
+    <value>#if が構文の単位をまたいでいるため、構成ごとに組み立てた構文木の対応が取れませんでした。この箇所については、どのシンボルの組み合わせで存在するコードなのかが分かっていません。出現条件を根拠にするルール (CF0311 / CF0313 / CF0401) は、誤った指摘を出さないためにこの箇所では何も報告しません。#if を関数や文の単位で閉じるように書き換えると、条件を追えるようになります。</value>
+  </data>
+  <data name="SG0004_Title" xml:space="preserve">
+    <value>リテラルの書き方が正しくありません</value>
+  </data>
+  <data name="SG0004_Description" xml:space="preserve">
+    <value>文字や文字列のリテラルに使用できないエスケープ (\q、桁の不足している \u など) を書いているか、文字のリテラルの中身がちょうど 1 文字でないか、64 ビットの整数に収まらない整数のリテラルを書いています。slangc は字句の誤り (E10001・E10007・E10008・E10009・E10012・E10013) にします。</value>
+  </data>
+  <data name="SG0005_Title" xml:space="preserve">
+    <value>UTF-8 として認識できないバイトがあります</value>
+  </data>
+  <data name="SG0005_Description" xml:space="preserve">
+    <value>ファイルに、UTF-8 として認識できないバイトの並びがあります (Shift_JIS や Latin-1 で保存したファイルなど)。コメントの中も含みます。slangc はソースを UTF-8 として扱うため、字句の誤り (E10006) にします。</value>
+  </data>
+  <data name="SG0101_Title" xml:space="preserve">
+    <value>この宣言はここに書けません</value>
+  </data>
+  <data name="SG0101_Description" xml:space="preserve">
+    <value>型を書く位置 (仮引数・戻り値・型引数・typealias・as / is など) に構造体を定義しているか、その入れ物の中に書けない宣言 (構造体の中の namespace・extension・interface、インターフェイスの中の enum・struct、ファイルの直下の __init・associatedtype、関数の中の関数の定義、extension とインターフェイスの中の static でないフィールドなど) を書いているか、extension のジェネリックの仮引数に既定値を書いているか、名前が存在しない enum class か、型と extension の中の演算子 (operator() を除く) か、インターフェイスの __init と property の要件の本体か、[COM] のインターフェイスの associatedtype を書いています。slangc はコンパイルの誤りにします。</value>
+  </data>
+  <data name="SG0102_Title" xml:space="preserve">
+    <value>この修飾子はここに書けません</value>
+  </data>
+  <data name="SG0102_Description" xml:space="preserve">
+    <value>関数の外の static が存在しない const か constexpr の変数、初期値を書いた uniform の変数、局所変数の groupshared、構造体のフィールドの __ref / __constref を書いているか、同じ修飾子・1 つしか書けない属性 ([numthreads] など) を 2 度書いているか、可視性 (public・internal・private) を 2 つ書いているか、初期値を書いた groupshared、ポインターの coherent / globallycoherent / constexpr、typedef の volatile、static の特殊化定数、push constant でもある特殊化定数、標準のモジュールにだけ書ける修飾子 (__magic_type など)、インターフェイスの要件でない関数の [MaybeDifferentiable]、インターフェイスの要件の [TreatAsDifferentiable] を書いています。slangc はコンパイルの誤りにします。</value>
+  </data>
+  <data name="SG0103_Title" xml:space="preserve">
+    <value>レジスタの書き方か種類が正しくありません</value>
+  </data>
+  <data name="SG0103_Description" xml:space="preserve">
+    <value>register(…) の種類 (t・u・s・b) が、資源の型と合いません。t は読み取り専用の資源 (Texture2D・StructuredBuffer など)、u は書ける資源 (RW…)、s はサンプラー、b は定数バッファーです。番号が存在しない register(t)、2 つ目が space でない register(s0, s1)、番号が存在しない space も報告します。slangc はコンパイルの誤り (E31222・E39008・E39009・E39010) にします。</value>
+  </data>
+  <data name="SG0301_Title" xml:space="preserve">
+    <value>この型には演算子を使用できません</value>
+  </data>
+  <data name="SG0301_Description" xml:space="preserve">
+    <value>組み込みの演算子 (算術・比較・ビット・シフト・&amp;&amp; / ||) か複合代入を、形 (ベクトルの長さ、行列の行と列) の違う値どうしに使用しています。HLSL は短い方に切り詰めますが、Slang は組み込みの演算子が見つからないので、slangc はコンパイルの誤りにします。ビット演算とシフト (&amp; | ^ ~ &lt;&lt; &gt;&gt;) を浮動小数の値に使用しているものと、演算子を定義していない構造体の値に組み込みの演算子を使用しているもの、?: の 2 つの枝の型が合わないもの、ポインターでない構造体の値への -&gt;、スカラーの値への添字、関数の名前の sizeof、関わりがない具体的な型どうしの is / as、as の右のインターフェイス、制約が存在しないジェネリックの型の値の is (右がインターフェイス) と算術の演算子、並べ方の型でない sizeof の 2 つ目、大きさの違う型どうしの bit_cast とインターフェイスの型への bit_cast も報告します。</value>
+  </data>
+  <data name="SG0309_Title" xml:space="preserve">
+    <value>書き込めない値です</value>
+  </data>
+  <data name="SG0309_Description" xml:space="preserve">
+    <value>[mutating] を付けていない構造体 (かクラス) のメソッドの中で、自分のフィールドに代入しているか、++ / -- か複合代入で書き換えています。Slang のメソッドは既定で自分を書き換えられないので、slangc はコンパイルの誤り (E30011・E30047) にします。読み取り専用の資源 (StructuredBuffer・Texture2D など) の要素への書き込み (Interlocked の書き込み先・out の実引数・&amp; を含む) も報告します。Access::Read のポインターの指す先と、get だけの property への書き込みも報告します。</value>
+  </data>
+  <data name="SG0311_Title" xml:space="preserve">
+    <value>条件にはスカラーの値が必要です</value>
+  </data>
+  <data name="SG0311_Description" xml:space="preserve">
+    <value>if・while・for・do の条件にベクトル・行列・構造体・資源の型の値を書いているか、?: の条件か ! の値に構造体・資源の型の値を書いています。条件にできるのはスカラー (bool・int など) だけなので、slangc はコンパイルの誤りにします。</value>
+  </data>
+  <data name="SG0316_Title" xml:space="preserve">
+    <value>static const の初期値には定数式が必要です</value>
+  </data>
+  <data name="SG0316_Description" xml:space="preserve">
+    <value>関数の外の static const の初期値に、uniform・定数バッファーのメンバー・関数の外の変数の値か、利用者の関数やメソッドの呼び出しを使用しています。slangc はコンパイルの誤りにします。</value>
+  </data>
+  <data name="SG0403_Title" xml:space="preserve">
+    <value>この型の配列は作れません</value>
+  </data>
+  <data name="SG0403_Description" xml:space="preserve">
+    <value>ParameterBlock・大きさを決めない配列 (x[])・それを含む構造体の配列を宣言しています。それらはアドレスを持たない型なので、配列にできません。slangc はコンパイルの誤りにします。</value>
+  </data>
+  <data name="SG0404_Title" xml:space="preserve">
+    <value>この型は資源を包めません</value>
+  </data>
+  <data name="SG0404_Description" xml:space="preserve">
+    <value>StructuredBuffer (RW・Append・Consume を含む) か Optional の型引数に、資源の型 (テクスチャ・サンプラー・バッファー・ParameterBlock・ConstantBuffer) か、それをメンバーに持つ構造体を書いています。slangc はコンパイルの誤り (E38204・E30902) にします。</value>
+  </data>
+  <data name="SG0406_Title" xml:space="preserve">
+    <value>この型はフィールドにできません</value>
+  </data>
+  <data name="SG0406_Description" xml:space="preserve">
+    <value>構造体のフィールドの型に、参照の型 (Ref&lt;T&gt;・RefParam&lt;T&gt;・BorrowInParam&lt;T&gt;・OutParam&lt;T&gt;・BorrowInOutParam&lt;T&gt;) を書いています。参照は値を持たないので、slangc はコンパイルの誤り (E30030) にします。</value>
+  </data>
+  <data name="SG0405_Title" xml:space="preserve">
+    <value>テクスチャの要素にできない型です</value>
+  </data>
+  <data name="SG0405_Description" xml:space="preserve">
+    <value>テクスチャ (Texture2D・RWTexture2D・Sampler2D など) か型付きバッファー (Buffer・RWBuffer) の要素の型に、行列・構造体・bool・資源の型を書いています。要素にできるのは bool でないスカラーとベクトル (ITexelElement) だけなので、slangc はコンパイルの誤り (E38029) にします。</value>
+  </data>
+  <data name="SG0338_Title" xml:space="preserve">
+    <value>戻り値を使用しなければならない関数です</value>
+  </data>
+  <data name="SG0338_Description" xml:space="preserve">
+    <value>[NoDiscard] を書いた関数・メソッドの戻り値を捨てています (文として呼ぶ、for の更新の式、括弧・?: の枝・&amp;&amp; と || の右に書いて捨てる)。slangc はコンパイルの誤りにします。</value>
+  </data>
+  <data name="SG0341_Title" xml:space="preserve">
+    <value>取り除かれた宣言を使用しています</value>
+  </data>
+  <data name="SG0341_Description" xml:space="preserve">
+    <value>[RemovedSince(バージョン, "説明")] を書いた宣言を使用しています。そのバージョンの言語 (#language slang 2026 など。書かなければ 2025) から取り除かれたので、slangc はコンパイルの誤りにします。言語のバージョン 2026 で取り除かれた書き方 (ベクトルを含んで成分が不足している値の作成と並び。float4(v.xy, 1)) も報告します。</value>
+  </data>
+  <data name="SG0342_Title" xml:space="preserve">
+    <value>インターフェイスの適合が循環しています</value>
+  </data>
+  <data name="SG0342_Description" xml:space="preserve">
+    <value>インターフェイスに適合する構造体のフィールドに、たどると同じインターフェイスへ戻るインターフェイス型の値があります。動的なディスパッチでは値の大きさが決まらないので、slangc はコンパイルの誤り (E41002・E41003) にします。</value>
+  </data>
+  <data name="SG0401_Title" xml:space="preserve">
+    <value>その宣言にはアクセスできません</value>
+  </data>
+  <data name="SG0401_Description" xml:space="preserve">
+    <value>構造体の private のメンバー (フィールド・メソッド) をその構造体の外から使用しているか、import した別のモジュールの public でない宣言 (書かなければ internal) を使用しています。private のメンバーはその構造体 (と中の構造体) の中で、internal の宣言はそのモジュールの中でだけ使用できます。slangc はコンパイルの誤りにします。</value>
+  </data>
+  <data name="SG0402_Title" xml:space="preserve">
+    <value>可視性の書き方が正しくありません</value>
+  </data>
+  <data name="SG0402_Description" xml:space="preserve">
+    <value>関数の外の宣言を private にしているか (private は型のメンバーにだけ書けます)、public でない構造体のメンバーを public にしているか、public の宣言 (関数・変数・typealias・public の構造体の public のメンバー) が public でない型を使用しています。slangc はコンパイルの誤り (E30603・E30601・E30604) にします。</value>
+  </data>
+  <data name="SG0317_Title" xml:space="preserve">
+    <value>定数の初期値が自分自身に依っています</value>
+  </data>
+  <data name="SG0317_Description" xml:space="preserve">
+    <value>static const の初期値が、直接か、ほかの static const を通して自分自身の値を使用しているか、ジェネリックの型の別の特殊化の同じ定数をたどり続けます (Loop&lt;x + 1&gt;::value)。値が決まらないので、slangc はコンパイルの誤り (E39998 など) にします。</value>
+  </data>
+  <data name="SG0321_Title" xml:space="preserve">
+    <value>switch と break / continue の書き方が正しくありません</value>
+  </data>
+  <data name="SG0321_Description" xml:space="preserve">
+    <value>case か default を switch の本体の直下でない場所 (switch の外、case の中の { } の中) に書いているか、break をループと switch の外に、continue をループの外に書いているか、1 つの switch に default を 2 つ、同じ値の case を 2 つ書いているか、switch の値が整数でも列挙型でもないか、case の値が定数でない変数です。slangc はコンパイルの誤り (E30003・E30004・E30602・E30605・E30607・E39999) にします。</value>
+  </data>
+  <data name="SG0304_Title" xml:space="preserve">
+    <value>属性の値が正しくありません</value>
+  </data>
+  <data name="SG0304_Description" xml:space="preserve">
+    <value>[numthreads] に 1 より小さい値を、[WaveSize] に 4 から 128 までの 2 の累乗でない値を、[COM] に GUID でない文字列を、[RemovedSince] に -1 から 9999 の外のバージョンを書いているか、[DerivativeGroupLinear] / [DerivativeGroupQuad] の [numthreads] のスレッドの数が合いません。slangc はコンパイルの誤り (E31102・E31103・E31123・E31209・E31211・E31210) にします。</value>
+  </data>
+  <data name="SG0318_Title" xml:space="preserve">
+    <value>static const には初期値が必要です</value>
+  </data>
+  <data name="SG0318_Description" xml:space="preserve">
+    <value>関数の外か構造体の static const の変数に、初期値を書いていません。slangc はコンパイルの誤り (E31225) にします。インターフェイスの要件 (static const int N;) と extern の変数は除きます。</value>
+  </data>
+  <data name="SG0407_Title" xml:space="preserve">
+    <value>この宣言には使用できない型です</value>
+  </data>
+  <data name="SG0407_Description" xml:space="preserve">
+    <value>変数の型に void を、ビットフィールドに整数でない型か型の幅を超える幅を、列挙型の基の型に整数でない型を、特殊化定数にスカラーでも列挙型でもない型を使用しているか、構造体がフィールドを通して自分を値として含んでいるか、スレッドの番号 (SV_DispatchThreadID など) の仮引数の型が整数の 1 から 3 個の成分でないか、エントリポイントの入力と出力に受け渡せない型 (Atomic・DifferentialPair、ほかのステージの OutputVertices やストリーム、5 以上の大きさの行列など) を使用しています。slangc はコンパイルの誤り (E30009・E31300・E31301・E32000・E31218・E41001・E38024・E38050) にします。</value>
+  </data>
+  <data name="SG0308_Title" xml:space="preserve">
+    <value>大きさの決まらない型はここに使用できません</value>
+  </data>
+  <data name="SG0308_Description" xml:space="preserve">
+    <value>大きさを書かない配列 (int a[]) か、それを最後のフィールドに持つ構造体を、使用できない場所に使用しています。構造体の最後でないフィールド、ほかの構造体のフィールド、局所変数 (初期値が存在しないもの)、StructuredBuffer の要素、定数バッファーのメンバーには使用できません。slangc はコンパイルの誤り (E30070・E30071・E30072・E30031・E31215) にします。</value>
+  </data>
+  <data name="SG0344_Title" xml:space="preserve">
+    <value>static でないメンバーは値から使用してください</value>
+  </data>
+  <data name="SG0344_Description" xml:space="preserve">
+    <value>static のメソッドの中で this か、修飾しない static でないメソッドやフィールドを使用しているか、型の名前から static でないフィールドを使用しています (Color.Red の Color が構造体)。static のメソッドと型には、そのメンバーを持つ値がありません。slangc はコンパイルの誤り (E30100・E30120) にします。</value>
+  </data>
+  <data name="SG0345_Title" xml:space="preserve">
+    <value>throw と try の書き方が正しくありません</value>
+  </data>
+  <data name="SG0345_Description" xml:space="preserve">
+    <value>throws を書いていない関数に、catch で受けない throw か try を書いているか、defer の中に catch で受けない throw か try を書いているか、関数の throws の列挙型と違う列挙型の値を throw しています。slangc はコンパイルの誤り (E30093・E30113・E30114・E30115・E30116) にします。</value>
+  </data>
+  <data name="SG0346_Title" xml:space="preserve">
+    <value>class の値は new で作ってください</value>
+  </data>
+  <data name="SG0346_Description" xml:space="preserve">
+    <value>class の値を、new を書かずに作っています (MyClass()・(MyClass)4)。class は参照の型なので、slangc は new で作るものとしてコンパイルの誤り (E30066) にします。</value>
+  </data>
+  <data name="SG0347_Title" xml:space="preserve">
+    <value>継承と override の書き方が正しくありません</value>
+  </data>
+  <data name="SG0347_Description" xml:space="preserve">
+    <value>構造体が 2 つ以上の構造体を継承しているか、基底の構造体を継承の並びの最初に書いていないか、インターフェイスの既定の実装を置き換えるメソッドに override を書いていないか、基底に当たるメソッドが存在しないメソッドに override を書いているか、構造体が class を、class が構造体を、#lang 2026 の構造体が構造体を継承しているか、インターフェイスの要件に override を書いているか、[COM] のインターフェイスを構造体や [COM] でないインターフェイスが継承しています。slangc はコンパイルの誤り (E30820・E30853・E30854・E30811・E30814・E30312・E31124・E31126) にします。</value>
+  </data>
+  <data name="SG0348_Title" xml:space="preserve">
+    <value>property と __subscript の書き方が正しくありません</value>
+  </data>
+  <data name="SG0348_Description" xml:space="preserve">
+    <value>__subscript に -&gt; で戻り値の型を書いていないか、property の get に仮引数を、set に 2 つ以上の仮引数か property と違う型の仮引数を、accessor に型が存在しない仮引数を書いているか、インターフェイスの property や __subscript の accessor の片方だけに既定の実装を書いています。slangc はコンパイルの誤り (E30901・E31112・E31108・E31109・E30621・E30318) にします。</value>
+  </data>
+  <data name="SG0349_Title" xml:space="preserve">
+    <value>型引数がジェネリックの制約を満たしません</value>
+  </data>
+  <data name="SG0349_Description" xml:space="preserve">
+    <value>ジェネリックの関数か型の型の仮引数に、制約 (&lt;T : IFoo&gt;・where T : IFoo) のインターフェイスに適合しない型を渡しています。型が適合するのは、継承の並びか extension にそのインターフェイス (かそれを継承したインターフェイス) を書いたときだけです (基底の構造体の適合は受け継ぎません)。where T == int・where int(T)・関連型の制約 (where T.Element : I)・__constraint A == This を満たさない型と、どの型か決まらないインターフェイスの型の値による特殊化、標準ライブラリのジェネリックの型の制約 (DescriptorHandle&lt;T : IOpaqueDescriptor&gt;) に合わない型引数も報告します。slangc はコンパイルの誤り (E38029・E30440・E33180) にします。</value>
+  </data>
+  <data name="SG0350_Title" xml:space="preserve">
+    <value>ループの繰り返しの回数を決められません</value>
+  </data>
+  <data name="SG0350_Description" xml:space="preserve">
+    <value>[Differentiable]・[ForwardDifferentiable]・[BackwardDifferentiable] の関数の中に、繰り返しの回数を決められないループ (while・do、変数を定数と比較して定数ずつ増減する形でない for、本体でその変数を書き換える for) を、[MaxIters(n)] も [ForceUnroll] も付けずに書いています。微分のためにループの回数が必要なので、slangc はコンパイルの誤り (E30510) にします。[ForceUnroll] のループの回数が決まらないもの (条件で比較する値が uniform やエントリポイントの仮引数、回数が負の数) も、展開できないので誤り (E40020) です。</value>
+  </data>
+  <data name="SG0351_Title" xml:space="preserve">
+    <value>初期化子の並びがこの型に合いません</value>
+  </data>
+  <data name="SG0351_Description" xml:space="preserve">
+    <value>初期化子の並び ({ … }) が、その型に合いません。__init を書いた構造体では並びが __init の呼び出しになるので、要素の数を受け取る __init が必要です。__init を持つ構造体を継承した構造体と、資源の型の変数には並びを使用できません。資源の型のフィールドは、並びで埋めなければなりません。slangc はコンパイルの誤り (E30513・E39999) にします。</value>
+  </data>
+  <data name="SG0352_Title" xml:space="preserve">
+    <value>この実引数はコンパイル時の定数でなければなりません</value>
+  </data>
+  <data name="SG0352_Description" xml:space="preserve">
+    <value>テクスチャの Sample・SampleLevel・SampleGrad・Load などの offset の実引数か、ByteAddressBuffer の LoadAligned・Store の揃えの実引数に、定数でない値 (定数バッファーのメンバー、uniform、ループの変数、代入し直す局所変数、エントリポイントの仮引数) を使用しています。offset は命令に埋め込むので、slangc はコンパイルの誤り (E40012) にします。__floatAsInt の実引数も、浮動小数のリテラルでなければなりません (E30084・E30085)。</value>
+  </data>
+  <data name="SG0353_Title" xml:space="preserve">
+    <value>取り込んだモジュールに誤りがあります</value>
+  </data>
+  <data name="SG0353_Description" xml:space="preserve">
+    <value>import したモジュール (それがたどって取り込んだモジュールを含む) に構文の誤りがあります。slangc はそのモジュールを読み込めないため、import の行もコンパイルの誤り (E39999) にします。</value>
+  </data>
+  <data name="SG0354_Title" xml:space="preserve">
+    <value>空でありうる並びには使用できません</value>
+  </data>
+  <data name="SG0354_Description" xml:space="preserve">
+    <value>where nonempty(T) が存在しない可変長の型の仮引数 (each T) に __first・__last を使用しているか、where nonempty(…) を求める関数へ空でありうる並びか空の型引数を渡しているか、nonempty の制約を optional にしているか、countof(…) の制約の書き方 (== と左の countof(…)・この宣言の並び・定数の右辺) が正しくないか、型引数の数と並びの数が合いません。nonempty を求める並びが空になる実引数の呼び出しも報告します。slangc はコンパイルの誤り (E30411・E30412・E30415・E30440・E30430～E30437) にします。</value>
+  </data>
+  <data name="SG0355_Title" xml:space="preserve">
+    <value>ラムダ式の書き方が正しくありません</value>
+  </data>
+  <data name="SG0355_Description" xml:space="preserve">
+    <value>戻り値の型を書かないラムダ式が、型の違う値 (整数と浮動小数) を返しているか、コピーできない型 (RayQuery・HitObject) の変数を取り込んでいます。slangc はコンパイルの誤り (E30111・E30112) にします。</value>
+  </data>
+  <data name="SG0356_Title" xml:space="preserve">
+    <value>この値のアドレスは取れません</value>
+  </data>
+  <data name="SG0356_Description" xml:space="preserve">
+    <value>読み取り専用の資源 (StructuredBuffer・Texture など) の要素のアドレスを &amp;x か __getAddress(x) で取っているか、GPU のコンパイル先で局所変数か仮引数のアドレスを __getAddress で取っています。slangc はコンパイルの誤り (E30079・E31160) にします。</value>
+  </data>
+  <data name="SG0357_Title" xml:space="preserve">
+    <value>配列の大きさが正しくありません</value>
+  </data>
+  <data name="SG0357_Description" xml:space="preserve">
+    <value>配列の大きさの式が 0 で割っているか、配列の大きさを負の数にしています。slangc はコンパイルの誤り (E30002・E30025) にします。</value>
+  </data>
+  <data name="SG0358_Title" xml:space="preserve">
+    <value>ジェネリックの仮引数の書き方が正しくありません</value>
+  </data>
+  <data name="SG0358_Description" xml:space="preserve">
+    <value>値の仮引数 (let N) に型を書いていないか整数・列挙型・bool でない型を書いているか、制約にインターフェイスでない型 (int・構造体) を書いているか、制約の型引数が後ろの仮引数を指しているか、extension の型の仮引数が拡張する型に出てこないか、型引数が必要なジェネリックの型 (Buffer・Tuple など) に型引数を書いていないか、型引数の数が合わないか、可変長の並びの後ろに仮引数を書いているか、既定の値が後ろの仮引数を指しているか、where の左が仮引数でないか、== の右がインターフェイスか、nonempty(…) にこの宣言の可変長の並びでないものを書いているか、インターフェイスか制約が存在しない型の仮引数を extension で広げているか、エントリポイントにジェネリックの仮引数を書いているか、ファイル全体のジェネリックの仮引数 (type_param) をエントリポイントから届くコードで使用しています (slang: generic-entry-points で通す)。ジェネリックでない関数への型引数、where の左の __trimFirst(…)、並びに分けられない数の型引数、決まらない既定の値を使用する型引数も報告します。slangc はコンパイルの誤り (E30624・E30625・E30401・E30117・E30855・E30408・E30441・E30522・E30122・E30402・E30404・E30413・E30416・E30852・E30850・E38014・E38207・E39999・E30075) にします。</value>
+  </data>
+  <data name="SG0359_Title" xml:space="preserve">
+    <value>インターフェイスの要件を満たしていません</value>
+  </data>
+  <data name="SG0359_Description" xml:space="preserve">
+    <value>インターフェイスに適合する型に、インターフェイスの要件 (本体が存在しないメソッド) が存在しないか、要件と [mutating]・static・throws・nonempty の制約が合わないか要件より強い制約のメソッドで満たしているか、[anyValueSize(N)] を超える大きさの型か、[require(…)] で許されない機能を使用するメソッドで適合しています。slangc はコンパイルの誤り (E38100・E38105・E41019・E36110) にします。</value>
+  </data>
+  <data name="SG0360_Title" xml:space="preserve">
+    <value>微分の関数の書き方が正しくありません</value>
+  </data>
+  <data name="SG0360_Description" xml:space="preserve">
+    <value>[ForwardDerivative] / [BackwardDerivative] などで指した微分の関数の仮引数の数か型が、元の関数から決まる形と合わないか、static の関数の微分に static でないメソッドを指しているか、no_diff を関数の呼び出しでないものか、微分しない関数の中で使用しているか、微分する関数の中で後ろ向きの微分を呼んでいるか、let の DifferentialPair を後ろ向きの微分に渡しているか、微分する仮引数に __constref を書いているか、インターフェイスの要件と微分の関数を当てています。slangc はコンパイルの誤り (E31149・E31150・E31156・E38031・E38033・E38037・E30047・E38034・E38036・E31152・E31153) にします。</value>
+  </data>
+  <data name="SG0361_Title" xml:space="preserve">
+    <value>微分の型の書き方が正しくありません</value>
+  </data>
+  <data name="SG0361_Description" xml:space="preserve">
+    <value>IDifferentiable の型の微分の型 (typealias Differential) が自分でないのに、微分するフィールドに [DerivativeMember] も no_diff も書いていないか、[DerivativeMember] に微分の型のフィールドでないものを書いているか、微分しない型のフィールドか関数の外の変数に [DerivativeMember] を書いています。extension で IDifferentiable に適合させ、dzero と dadd を書いていない型の、定義の側では微分しないフィールドも報告します。slangc はコンパイルの誤り (E30121・E31130・E30310・E31132・E30125) にします。</value>
+  </data>
+  <data name="SG0362_Title" xml:space="preserve">
+    <value>実験中のモジュールを import するには、実験中の機能を有効にしてください</value>
+  </data>
+  <data name="SG0362_Description" xml:space="preserve">
+    <value>実験中のモジュール (slang.neural・slang.numerics・slang.functional・experimental.workgraph など) を import しています。slangc は -experimental-feature を渡さない場合は読み込みません (E00104)。-experimental-feature でコンパイルする場合は、設定ファイルの slang: experimental-features を true にしてください。</value>
+  </data>
+  <data name="SG0363_Title" xml:space="preserve">
+    <value>ジェネリックの型引数が決まりません</value>
+  </data>
+  <data name="SG0363_Description" xml:space="preserve">
+    <value>型引数を書かずにジェネリックの関数を呼んでいて、型の仮引数 (か値の仮引数) が仮引数の並びに出てこず既定の値も存在しないか、違う型 (片方が構造体) か違う大きさの配列が当たるか、where countof(T) == N の N のように並びの数からしか決まらないか、関数の型の戻り値の vector&lt;…, N&gt; に数のベクトルでない型を返す関数を渡しているので、決まりません。slangc はコンパイルの誤り (E30439・E30442・E39999) にします。f&lt;int&gt;() のように型引数を書いてください。</value>
+  </data>
+  <data name="SG0364_Title" xml:space="preserve">
+    <value>GetAttributeAtVertex に頂点の入力でない値を渡しています</value>
+  </data>
+  <data name="SG0364_Description" xml:space="preserve">
+    <value>GetAttributeAtVertex には、フラグメントシェーダーのエントリポイントの入力を直接渡す必要があります。局所変数・グローバル変数・ベクトルの成分と、nointerpolation (か pervertex) のないスカラーの入力を渡すと、slangc はコンパイルの誤り (E39027) にします。</value>
+  </data>
+  <data name="SG0365_Title" xml:space="preserve">
+    <value>エントリポイントから、そのステージでは使用できない機能に届きます</value>
+  </data>
+  <data name="SG0365_Description" xml:space="preserve">
+    <value>discard と clip はフラグメントシェーダーでしか使用できず、微分 (ddx など) は頂点・ジオメトリ・ハル・ドメインのシェーダーでは使用できません。[require(fragment)] のようにステージを書いた関数は、そのステージでしか使用できません。エントリポイントから直接か間接にこれらに届くと、slangc はコンパイルの誤り (E36107・E36100) にします。</value>
+  </data>
+  <data name="SG0366_Title" xml:space="preserve">
+    <value>#language の指令が誤っているか、ほかの指令と一致しません</value>
+  </data>
+  <data name="SG0366_Description" xml:space="preserve">
+    <value>#language には Slang のバージョン (2018・2025・2026・legacy・latest) を書きます。1 つの翻訳単位 (#include で取り込んだファイルを含む) に、#language と GLSL の #version を両方書いたり、違うバージョンの #language を 2 つ書いたりすると、slangc はコンパイルの誤り (E00121・E00126・E15206・E15207・E15208) にします。</value>
+  </data>
+  <data name="SG0343_Title" xml:space="preserve">
+    <value>条件に代入は書けません</value>
+  </data>
+  <data name="SG0343_Description" xml:space="preserve">
+    <value>if・while・for・do の条件に、括弧で包まない代入 (if (a = 0)) を書いています。'==' の書き間違いを防ぐため、slangc はコンパイルの誤り (E30057) にします。代入した値を条件に使用する場合は、括弧で包んでください (if ((a = 0)))。</value>
+  </data>
+  <data name="WG0001_Title" xml:space="preserve">
+    <value>この機能を使用するには enable が必要です</value>
+  </data>
+  <data name="WG0001_MessageFormat" xml:space="preserve">
+    <value>{0} を使用するには、ファイルの先頭に 'enable {1};' が必要です。</value>
+  </data>
+  <data name="WG0001_Description" xml:space="preserve">
+    <value>f16・i16 / u16 の型、binding_array、光線の照会と光線追跡、メッシュシェーダー、2 つの出力の合成 (@blend_src)、@builtin(clip_distances) などは、enable で拡張を有効にしたファイルでだけ使用できます。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0309_Title" xml:space="preserve">
+    <value>書き込めない値です</value>
+  </data>
+  <data name="WG0309_MessageFormat" xml:space="preserve">
+    <value>{0} には書き込めません ({1})。</value>
+  </data>
+  <data name="WG0309_Description" xml:space="preserve">
+    <value>let・const・override の値、関数の仮引数、var&lt;uniform&gt; と読み取りだけの var&lt;storage&gt; の変数、2 つ以上の成分のスウィズル、変数でない値 (演算の結果など) に、代入か ++ / -- で書き込んでいます。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0003_Title" xml:space="preserve">
+    <value>存在しない拡張の名前です</value>
+  </data>
+  <data name="WG0003_Description" xml:space="preserve">
+    <value>enable か requires に、naga が知らない拡張の名前を書いています。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0002_Title" xml:space="preserve">
+    <value>このステージでは使用できません</value>
+  </data>
+  <data name="WG0002_Description" xml:space="preserve">
+    <value>フラグメントシェーダーだけの操作 (discard・dpdx などの微分・textureSample などの暗黙の微分) を頂点か計算のエントリポイントから、計算シェーダーだけの操作 (workgroupBarrier などの同期・workgroupUniformLoad) を頂点かフラグメントのエントリポイントから使用しています。エントリポイントから呼ぶ関数の中も見ます。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0322_Title" xml:space="preserve">
+    <value>エントリポイントの形が正しくありません</value>
+  </data>
+  <data name="WG0322_Description" xml:space="preserve">
+    <value>エントリポイントの仮引数・戻り値 (構造体の場合はそのメンバー) に @location か @builtin が存在しない、頂点シェーダーが @builtin(position) を返さない、@blend_src の使用方法が正しくない (構造体のメンバーでない、location 0 の 2 つの出力 0 と 1 でない、型が違う、ほかに @location のメンバーがある、頂点シェーダーで使用する)、または @builtin(clip_distances) の型が array&lt;f32, N&gt; (N は 8 以下) でありません。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0101_Title" xml:space="preserve">
+    <value>この属性はここに書けません</value>
+  </data>
+  <data name="WG0101_Description" xml:space="preserve">
+    <value>@must_use を関数でないもの (変数・構造体のメンバー) か値を返さない関数に書いた、同じ属性を 2 度書いた、または構造体のメンバーに書けない属性を書いています。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0338_Title" xml:space="preserve">
+    <value>戻り値を使用しなければならない関数です</value>
+  </data>
+  <data name="WG0338_Description" xml:space="preserve">
+    <value>@must_use を書いた関数を、戻り値を使用せずに文として呼んでいます。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0103_Title" xml:space="preserve">
+    <value>メモリの配置の指定が正しくありません</value>
+  </data>
+  <data name="WG0103_Description" xml:space="preserve">
+    <value>構造体のメンバーの @align が 2 の累乗でないか、型の揃えより小さい、@size が型の大きさより小さい、または var&lt;uniform&gt; の配列の要素の間隔が 16 の倍数でありません。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0339_Title" xml:space="preserve">
+    <value>型が大きすぎます</value>
+  </data>
+  <data name="WG0339_Description" xml:space="preserve">
+    <value>配列・構造体の大きさが 2147483647 バイト (2 GiB から 1 を引いた大きさ) を超えています。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0301_Title" xml:space="preserve">
+    <value>この型には演算子を使用できません</value>
+  </data>
+  <data name="WG0301_Description" xml:space="preserve">
+    <value>&amp;&amp; と || を bool のスカラーでない値 (vec2&lt;bool&gt; など) に使用しています。ベクトルの成分ごとの論理演算は &amp; と | で書きます。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0302_Title" xml:space="preserve">
+    <value>実引数の型に合う形がありません</value>
+  </data>
+  <data name="WG0302_Description" xml:space="preserve">
+    <value>組み込み関数 (cross・dot・distance・select・textureSample・subgroupAnd など) か値の作成 (vec2f(…)・i32(…)・array&lt;i32, 1&gt;(…)・mat2x2&lt;f32&gt;(…)) に、受け付けない型の実引数を渡しています。WGSL は i32・u32・f32 の間を暗黙に変換しません。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0303_Title" xml:space="preserve">
+    <value>この実引数は定数式でなければなりません</value>
+  </data>
+  <data name="WG0303_Description" xml:space="preserve">
+    <value>subgroupBroadcast と quadBroadcast の 2 つ目の実引数 (値を受け取る呼び出しの番号) に、let・var・仮引数などの実行時の値を渡しています。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0307_Title" xml:space="preserve">
+    <value>添字が正しくありません</value>
+  </data>
+  <data name="WG0307_Description" xml:space="preserve">
+    <value>大きさの決まった配列・ベクトル・行列に、範囲の外の定数の添字 (負の数か、大きさ以上の数) を書いています。または、添字が整数でありません。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0308_Title" xml:space="preserve">
+    <value>配列の大きさが正しくありません</value>
+  </data>
+  <data name="WG0308_Description" xml:space="preserve">
+    <value>array&lt;T, N&gt; の N が、0 以下か、整数 (i32 か u32) でない定数式です。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0311_Title" xml:space="preserve">
+    <value>条件が bool ではありません</value>
+  </data>
+  <data name="WG0311_Description" xml:space="preserve">
+    <value>if・while・for・break if・const_assert の条件か、select の 3 つ目の実引数が bool (select では vecN&lt;bool&gt; も) ではありません。WGSL は数を真偽値に変換しません。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0315_Title" xml:space="preserve">
+    <value>数が型に収まりません</value>
+  </data>
+  <data name="WG0315_Description" xml:space="preserve">
+    <value>数のリテラルがその型 (i32・u32 など) の範囲を超えているか、型を書かない整数を、範囲に収まらない型 (u32 に -1 など) に変換しています。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0317_Title" xml:space="preserve">
+    <value>定数式が必要です</value>
+  </data>
+  <data name="WG0317_Description" xml:space="preserve">
+    <value>const の初期値か const_assert の条件に、let・var・仮引数・override の値を使用しています。const の値はシェーダーを作る前に決まらなければなりません。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0332_Title" xml:space="preserve">
+    <value>関数は自分自身を呼べません</value>
+  </data>
+  <data name="WG0332_Description" xml:space="preserve">
+    <value>関数が、直接か別の関数を通して自分自身を呼んでいます。WGSL では再帰の呼び出しができません。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0336_Title" xml:space="preserve">
+    <value>シフトの量か定数の演算の結果が範囲を超えています</value>
+  </data>
+  <data name="WG0336_Description" xml:space="preserve">
+    <value>シフトの量 (&lt;&lt; と &gt;&gt; の右) が左の型のビットの幅以上の定数です。または、定数式の演算 (+・-・*・&lt;&lt; など) の結果が型の範囲を超えています。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0337_Title" xml:space="preserve">
+    <value>const_assert の条件が成り立ちません</value>
+  </data>
+  <data name="WG0337_Description" xml:space="preserve">
+    <value>const_assert の条件の定数式が false になります。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0324_Title" xml:space="preserve">
+    <value>型の引数が正しくありません</value>
+  </data>
+  <data name="WG0324_Description" xml:space="preserve">
+    <value>ベクトルの要素がスカラーでない、行列の要素が浮動小数点数でない、テクスチャの要素の型が f32・i32・u32 でない、アトミックの型が i32・u32 でない、ストレージのテクスチャの形式かアクセスが存在しない名前、アドレス空間かアクセスが存在しない名前、または要素の型が決まらない値の作成 (mat2x2()) です。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0403_Title" xml:space="preserve">
+    <value>その宣言には使用できない型です</value>
+  </data>
+  <data name="WG0403_Description" xml:space="preserve">
+    <value>構造体のメンバー・配列の要素・局所変数・関数の仮引数と戻り値・関数の外の変数・値の作成に、その場所では使用できない型を使用しています (構造体のメンバーのテクスチャ、最後でないメンバーの大きさを決めない配列、局所変数のアトミック、storage のポインターの仮引数、アトミックを含む戻り値、アドレス空間を書かない数の変数、var&lt;immediate&gt; の f16、大きさを決めない配列の値の作成など)。naga はコンパイルの誤りにします。</value>
+  </data>
+  <data name="WG0330_Title" xml:space="preserve">
+    <value>アドレスを取れない値です</value>
+  </data>
+  <data name="WG0330_Description" xml:space="preserve">
+    <value>ベクトルの成分 (v.x、v[0]、m[0][0]) のアドレスを &amp; で取っています。WGSL ではベクトルの成分を指すポインターを作れません。naga はコンパイルの誤りにします。</value>
+  </data>
+</root>

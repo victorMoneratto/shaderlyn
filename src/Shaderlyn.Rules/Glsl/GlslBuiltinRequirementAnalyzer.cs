@@ -82,11 +82,11 @@ internal sealed class GlslBuiltinRequirementAnalyzer : SemanticRuleAnalyzer
                          && compilation.GetExpressionTypeBinder(program).ResolveName(identifier).Kind == DeclaredNameKind.NotFound:
                     if (types.IsBuiltinVariableOfOtherStage(identifier.Name) && requirement.Stage is { } stage)
                     {
-                        requirement.Report(GlslRuleDescriptors.NotAvailableInStage, identifier.Identifier, $"組み込みの変数 '{identifier.Name}'", GlslRequirements.DescribeStage(stage));
+                        requirement.Report(GlslRuleDescriptors.NotAvailableInStage, identifier.Identifier, SR.FormatGlslA_BuiltinReq_BuiltinVariable(identifier.Name), GlslRequirements.DescribeStage(stage));
                     }
                     else
                     {
-                        requirement.Report(GlslRuleDescriptors.NotAvailable, identifier.Identifier, $"組み込みの変数 '{identifier.Name}' は、この #version とプロファイルにはありません。");
+                        requirement.Report(GlslRuleDescriptors.NotAvailable, identifier.Identifier, SR.FormatGlslA_BuiltinReq_UnavailableVariable(identifier.Name));
                     }
 
                     break;
@@ -100,7 +100,7 @@ internal sealed class GlslBuiltinRequirementAnalyzer : SemanticRuleAnalyzer
                     requirement.Report(
                         GlslRuleDescriptors.NotAvailable,
                         access.NameToken,
-                        $"組み込みのブロック '{block.Name}' のメンバー '{access.NameToken.Text}' は、この #version とプロファイルにはありません。");
+                        SR.FormatGlslA_BuiltinReq_UnavailableBlockMember(block.Name, access.NameToken.Text));
                     break;
 
                 default:
@@ -151,7 +151,7 @@ internal sealed class GlslBuiltinRequirementAnalyzer : SemanticRuleAnalyzer
             return;
         }
 
-        requirement.RequireSpirv(callee.Identifier, 103, $"サブグループの関数 '{name}'");
+        requirement.RequireSpirv(callee.Identifier, 103, SR.FormatGlslA_BuiltinReq_SubgroupFunction(name));
 
         if (invocation.ArgumentExpressions.FirstOrDefault() is not { } first
             || compilation.GetExpressionTypeBinder(program).GetEvaluatorFor(first).Evaluate(first) is not { } type
@@ -171,7 +171,7 @@ internal sealed class GlslBuiltinRequirementAnalyzer : SemanticRuleAnalyzer
 
         if (extension is not null)
         {
-            requirement.RequireExtensions(callee.Identifier, [extension], $"サブグループの関数に {type} を渡すこと");
+            requirement.RequireExtensions(callee.Identifier, [extension], SR.FormatGlslA_BuiltinReq_SubgroupExtendedType(type));
         }
     }
 
@@ -276,12 +276,12 @@ internal sealed class GlslBuiltinRequirementAnalyzer : SemanticRuleAnalyzer
             case "mix" when arguments.Length == 3 && Numeric(0) is { } x && Numeric(1) is { } y && Numeric(2) is { Base: "bool" }:
                 if (requirement.IsEs && requirement.Version < 310 && x.Base != "float" && y.Base != "float")
                 {
-                    requirement.RequireExtensions(at, ["GL_EXT_shader_integer_mix"], "整数と bool の mix");
+                    requirement.RequireExtensions(at, ["GL_EXT_shader_integer_mix"], SR.GlslA_BuiltinReq_IntegerBoolMix);
                 }
 
                 if (!requirement.IsEs && requirement.Version < 450 && x.Base is not ("float" or "double") && y.Base is not ("float" or "double"))
                 {
-                    requirement.RequireExtensions(at, ["GL_EXT_shader_integer_mix"], "整数と bool の mix");
+                    requirement.RequireExtensions(at, ["GL_EXT_shader_integer_mix"], SR.GlslA_BuiltinReq_IntegerBoolMix);
                 }
 
                 break;
@@ -308,7 +308,7 @@ internal sealed class GlslBuiltinRequirementAnalyzer : SemanticRuleAnalyzer
 
                 if (needs)
                 {
-                    requirement.RequireExtensions(at, ["GL_EXT_texture_shadow_lod"], $"影のサンプラー {sampler} の '{name}'");
+                    requirement.RequireExtensions(at, ["GL_EXT_texture_shadow_lod"], SR.FormatGlslA_BuiltinReq_ShadowSamplerFunc(sampler, name));
                 }
 
                 break;
@@ -345,7 +345,7 @@ internal sealed class GlslBuiltinRequirementAnalyzer : SemanticRuleAnalyzer
 
                 if (name == "textureGatherOffset" && offset < arguments.Length && new GlslConstantEvaluator(binder).IsCertainlyNotConstant(arguments[offset]))
                 {
-                    requirement.ProfileRequires(at, GlslProfileMask.Es, 320, ["GL_EXT_gpu_shader5", "GL_OES_gpu_shader5"], "textureGatherOffset の定数でないオフセット");
+                    requirement.ProfileRequires(at, GlslProfileMask.Es, 320, ["GL_EXT_gpu_shader5", "GL_OES_gpu_shader5"], SR.GlslA_BuiltinReq_TextureGatherNonConstOffset);
                 }
 
                 break;

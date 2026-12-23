@@ -119,7 +119,7 @@ internal sealed class GodotArrayAnalyzer : SemanticRuleAnalyzer
                         case AssignmentExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.EqualsToken } assignment
                             when LengthOf(assignment.Left) is { } target && LengthOf(assignment.Right) is { } value && target != value:
                             report(GodotRuleDescriptors.ArraySizeMismatch, assignment.OperatorToken,
-                                [$"大きさ {value} の配列を、大きさ {target} の配列に代入できません。"]);
+                                [SR.FormatGodot_Array_CannotAssignDifferentSize(value, target)]);
                             break;
 
                         case InvocationExpressionSyntax { Target: IdentifierExpressionSyntax callee } invocation:
@@ -130,7 +130,7 @@ internal sealed class GodotArrayAnalyzer : SemanticRuleAnalyzer
                         case InvocationExpressionSyntax { Target: ArrayTypeExpressionSyntax constructor } invocation
                             when LengthOfRanks(constructor.ArrayRanks) is { } own && own != invocation.ArgumentExpressions.Count():
                             report(GodotRuleDescriptors.ArraySizeMismatch, constructor.ElementType.Identifier,
-                                [$"配列の要素の数が合いません。{own} 個が必要です (今は {invocation.ArgumentExpressions.Count()} 個)。"]);
+                                [SR.FormatGodot_Array_ElementCountMismatch(own, invocation.ArgumentExpressions.Count())]);
                             break;
                     }
                 }
@@ -190,7 +190,7 @@ internal sealed class GodotArrayAnalyzer : SemanticRuleAnalyzer
                     if (length is { } expected && expected != elements.Length)
                     {
                         report(GodotRuleDescriptors.ArraySizeMismatch, list.OpenBrace,
-                            [$"配列の要素の数が合いません。{expected} 個が必要です (今は {elements.Length} 個)。"]);
+                            [SR.FormatGodot_Array_ElementCountMismatch(expected, elements.Length)]);
                         return;
                     }
 
@@ -223,7 +223,7 @@ internal sealed class GodotArrayAnalyzer : SemanticRuleAnalyzer
                     if (constructed is { } own && own != count)
                     {
                         report(GodotRuleDescriptors.ArraySizeMismatch, constructor.ElementType.Identifier,
-                            [$"配列の要素の数が合いません。{own} 個が必要です (今は {count} 個)。"]);
+                            [SR.FormatGodot_Array_ElementCountMismatch(own, count)]);
                         return;
                     }
 
@@ -232,7 +232,7 @@ internal sealed class GodotArrayAnalyzer : SemanticRuleAnalyzer
                     if (length is { } expectedLength && expectedLength != found)
                     {
                         report(GodotRuleDescriptors.ArraySizeMismatch, constructor.ElementType.Identifier,
-                            [$"配列の要素の数が合いません。{expectedLength} 個が必要です (今は {found} 個)。"]);
+                            [SR.FormatGodot_Array_ElementCountMismatch(expectedLength, found)]);
                     }
 
                     break;
@@ -260,7 +260,7 @@ internal sealed class GodotArrayAnalyzer : SemanticRuleAnalyzer
                     && expected != actual)
                 {
                     report(GodotRuleDescriptors.ArraySizeMismatch, arguments[i].FirstToken,
-                        [$"関数 '{name}' の {i + 1} 番目の仮引数は大きさ {expected} の配列です (渡したのは大きさ {actual})。"]);
+                        [SR.FormatGodot_Array_ParameterSizeMismatch(name, i + 1, expected, actual)]);
                 }
             }
         }
@@ -286,7 +286,7 @@ internal sealed class GodotArrayAnalyzer : SemanticRuleAnalyzer
             {
                 if (!allowUnsized)
                 {
-                    report(GodotRuleDescriptors.InvalidArraySize, ranks[0], ["ここでは配列の大きさを省けません。"]);
+                    report(GodotRuleDescriptors.InvalidArraySize, ranks[0], [SR.Godot_Array_SizeRequired]);
                 }
 
                 return;
@@ -296,7 +296,7 @@ internal sealed class GodotArrayAnalyzer : SemanticRuleAnalyzer
                 || content.Any(t => t.Kind == ShaderSyntaxKind.IdentifierToken && _variables.Contains(t.Text) && !_constants.ContainsKey(t.Text))
                 || EvaluateTokens(content) is <= 0)
             {
-                report(GodotRuleDescriptors.InvalidArraySize, content[0], ["配列の大きさは正の整数の定数でなければなりません。"]);
+                report(GodotRuleDescriptors.InvalidArraySize, content[0], [SR.Godot_Array_SizeMustBePositiveConstant]);
             }
         }
 

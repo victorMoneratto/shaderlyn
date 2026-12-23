@@ -52,12 +52,12 @@ internal sealed class GlslMainAnalyzer : SemanticRuleAnalyzer
 
             if (function.ParameterList.Any(p => !(p.Type.Name == "void" && p.NameToken.Text.Length == 0)))
             {
-                requirement.Report(GlslRuleDescriptors.MainSignature, function.NameToken, "main は仮引数を取れません。");
+                requirement.Report(GlslRuleDescriptors.MainSignature, function.NameToken, SR.GlslB_MainNoParameters);
             }
 
             if (function.ReturnType.Name != "void")
             {
-                requirement.Report(GlslRuleDescriptors.MainSignature, function.NameToken, $"main の戻り値は void でなければなりません (今は {function.ReturnType.Name})。");
+                requirement.Report(GlslRuleDescriptors.MainSignature, function.NameToken, SR.FormatGlslB_MainMustReturnVoid(function.ReturnType.Name));
             }
         }
     }

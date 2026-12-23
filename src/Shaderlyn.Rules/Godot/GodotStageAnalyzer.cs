@@ -95,9 +95,10 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
 
                 if (used > GodotRenderers.MaxVaryings)
                 {
-                    string builtin = baseIndex > 0 ? $"{renderer.DisplayName()} のレンダラーの {shaderType} のシェーダーでは組み込みの varying が {baseIndex} を使用し、" : string.Empty;
-                    report(GodotRuleDescriptors.TooManyVaryings, declarator.NameToken,
-                        $"varying が多すぎます。{builtin}'{declarator.Name}' までで {used} になり、上限の {GodotRenderers.MaxVaryings} を超えます。");
+                    string message = baseIndex > 0
+                        ? SR.FormatGodot_Stage_TooManyVaryingsWithBuiltin(renderer.DisplayName(), shaderType, baseIndex, declarator.Name, used, GodotRenderers.MaxVaryings)
+                        : SR.FormatGodot_Stage_TooManyVaryings(declarator.Name, used, GodotRenderers.MaxVaryings);
+                    report(GodotRuleDescriptors.TooManyVaryings, declarator.NameToken, message);
                     return;
                 }
             }
@@ -133,11 +134,11 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
         {
             if (function.ParameterList.Any())
             {
-                report(GodotRuleDescriptors.StageFunctionSignature, function.NameToken, $"ステージ関数 '{function.Name}' は仮引数を持てません。");
+                report(GodotRuleDescriptors.StageFunctionSignature, function.NameToken, SR.FormatGodot_Stage_FunctionCannotHaveParameters(function.Name));
             }
             else if (function.ReturnType.Name != "void")
             {
-                report(GodotRuleDescriptors.StageFunctionSignature, function.NameToken, $"ステージ関数 '{function.Name}' の戻り値は void でなければなりません。");
+                report(GodotRuleDescriptors.StageFunctionSignature, function.NameToken, SR.FormatGodot_Stage_FunctionMustReturnVoid(function.Name));
             }
         }
     }
@@ -217,8 +218,8 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
                 if (varying.Stage != VaryingStage.Fragment && IntegerTypes.Contains(varying.Type) && !varying.IsFlat)
                 {
                     reportFix(GodotRuleDescriptors.QualifierNotAllowed, varying.Declarator.NameToken,
-                        $"整数の varying '{varying.Declarator.Name}' には flat が必要です (fragment 関数で書き込むものを除く)。",
-                        TokenFixes.InsertAfter(varying.VaryingKeyword, " flat", "flat を付ける"));
+                        SR.FormatGodot_Stage_IntegerVaryingRequiresFlat(varying.Declarator.Name),
+                        TokenFixes.InsertAfter(varying.VaryingKeyword, " flat", SR.Godot_Stage_FixAddFlat));
                 }
             }
         }
@@ -230,13 +231,13 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
                 case JumpStatementSyntax { Keyword.Text: "discard" } jump:
                     if (!_discard)
                     {
-                        report(GodotRuleDescriptors.NotAvailableInStage, jump.Keyword, $"discard は、{shaderType} のシェーダーでは使用できません。");
+                        report(GodotRuleDescriptors.NotAvailableInStage, jump.Keyword, SR.FormatGodot_Stage_DiscardNotAllowedInShaderType(shaderType));
                         return;
                     }
 
                     if (_current.Name == "vertex" && types.IsStageFunction("vertex"))
                     {
-                        report(GodotRuleDescriptors.NotAvailableInStage, jump.Keyword, "discard は vertex 関数の中では使用できません。");
+                        report(GodotRuleDescriptors.NotAvailableInStage, jump.Keyword, SR.Godot_Stage_DiscardNotAllowedInVertex);
                     }
 
                     _current.Items.Add((jump.Keyword, "discard", null));
@@ -291,8 +292,8 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
             else if (varying.Stage == VaryingStage.Unknown && BooleanTypes.Contains(varying.Type))
             {
                 report(GodotRuleDescriptors.NotAvailableInStage, identifier.Identifier, _current.Name == "vertex"
-                    ? $"{varying.Type} の varying '{identifier.Name}' は fragment 関数でだけ使用できます。"
-                    : $"varying '{identifier.Name}' は、先に fragment 関数で書き込みます。");
+                    ? SR.FormatGodot_Stage_BoolVaryingFragmentOnlyUse(varying.Type, identifier.Name)
+                    : SR.FormatGodot_Stage_BoolVaryingWriteInFragmentFirst(identifier.Name));
             }
         }
 
@@ -303,7 +304,7 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
 
             if (function is not ("vertex" or "fragment"))
             {
-                report(GodotRuleDescriptors.NotAvailableInStage, at, $"varying '{varying.Declarator.Name}' には、{function} 関数の中では書き込めません (vertex と fragment だけ)。");
+                report(GodotRuleDescriptors.NotAvailableInStage, at, SR.FormatGodot_Stage_VaryingWriteNotAllowedInFunction(varying.Declarator.Name, function));
                 return;
             }
 
@@ -312,7 +313,7 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
                 case VaryingStage.Unknown when function == "vertex":
                     if (BooleanTypes.Contains(varying.Type))
                     {
-                        report(GodotRuleDescriptors.NotAvailableInStage, at, $"{varying.Type} の varying '{varying.Declarator.Name}' は fragment 関数でだけ書き込めます。");
+                        report(GodotRuleDescriptors.NotAvailableInStage, at, SR.FormatGodot_Stage_BoolVaryingFragmentOnlyWrite(varying.Type, varying.Declarator.Name));
                         return;
                     }
 
@@ -324,11 +325,11 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
                     break;
 
                 case VaryingStage.Vertex when function == "fragment":
-                    report(GodotRuleDescriptors.NotAvailableInStage, at, $"vertex 関数で書き込んだ varying '{varying.Declarator.Name}' は、fragment と light では書き換えられません。");
+                    report(GodotRuleDescriptors.NotAvailableInStage, at, SR.FormatGodot_Stage_VertexVaryingReadOnlyInFragmentLight(varying.Declarator.Name));
                     break;
 
                 case VaryingStage.Fragment when function == "vertex":
-                    report(GodotRuleDescriptors.NotAvailableInStage, at, $"fragment 関数で書き込んだ varying '{varying.Declarator.Name}' は、vertex と light では書き換えられません。");
+                    report(GodotRuleDescriptors.NotAvailableInStage, at, SR.FormatGodot_Stage_FragmentVaryingReadOnlyInVertexLight(varying.Declarator.Name));
                     break;
             }
         }
@@ -361,7 +362,7 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
             {
                 if (!_fragmentFunctions)
                 {
-                    report(GodotRuleDescriptors.NotAvailableInStage, callee.Identifier, $"組み込み関数 '{name}' は、{shaderType} のシェーダーでは使用できません。");
+                    report(GodotRuleDescriptors.NotAvailableInStage, callee.Identifier, SR.FormatGodot_Stage_BuiltinNotAllowedInShaderType(name, shaderType));
                     return;
                 }
 
@@ -409,8 +410,8 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
             }
 
             report(GodotRuleDescriptors.NotAvailableInStage, token, inVertex
-                ? $"'{item}' は vertex 関数の中では使用できません。"
-                : $"'{item}' はここでは使用できません。関数 '{info.Name}' は vertex 関数から呼ばれています。");
+                ? SR.FormatGodot_Stage_ItemNotAllowedInVertex(item)
+                : SR.FormatGodot_Stage_ItemNotAllowedFromVertexCall(item, info.Name));
             return false;
         }
 
@@ -433,7 +434,7 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
                 {
                     if (GodotBuiltins.Instance.OutArguments.TryGetValue(name, out ImmutableArray<int> outs) && outs.Contains(i))
                     {
-                        report(GodotRuleDescriptors.InvalidOutArgument, identifier.Identifier, $"varying '{identifier.Name}' は組み込み関数の out の仮引数に渡せません。");
+                        report(GodotRuleDescriptors.InvalidOutArgument, identifier.Identifier, SR.FormatGodot_Stage_VaryingNotAllowedAsBuiltinOutArg(identifier.Name));
                     }
 
                     continue;
@@ -458,7 +459,7 @@ internal sealed class GodotStageAnalyzer : SemanticRuleAnalyzer
 
                 if (error)
                 {
-                    report(GodotRuleDescriptors.NotAvailableInStage, identifier.Identifier, $"varying '{identifier.Name}' は、ここでは {qualifier} の仮引数に渡せません。");
+                    report(GodotRuleDescriptors.NotAvailableInStage, identifier.Identifier, SR.FormatGodot_Stage_VaryingNotAllowedAsParameter(identifier.Name, qualifier));
                 }
             }
 

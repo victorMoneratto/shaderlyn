@@ -83,7 +83,7 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
                     {
                         if (!variable.IsArray && variable.Initializer is { } initializer and not InitializerListExpressionSyntax)
                         {
-                            Receiver receiver = new(ReceiverKind.Initializer, declaration.Type.Name, $"{declaration.Type.Name} の '{variable.Name}'") { VariableName = variable.Name };
+                            Receiver receiver = new(ReceiverKind.Initializer, declaration.Type.Name, SR.FormatHlsl_TypeOfVariable(declaration.Type.Name, variable.Name)) { VariableName = variable.Name };
                             CheckConversion(context, binder, receiver, initializer, reported);
                         }
                     }
@@ -101,7 +101,7 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
 
                 case ReturnStatementSyntax { Expression: { } value } statement
                     when statement.Ancestors().OfType<FunctionDeclarationSyntax>().FirstOrDefault() is { } function:
-                    Receiver returned = new(ReceiverKind.Return, function.ReturnType.Name, $"関数 '{function.Name}' の戻り値", function.Name);
+                    Receiver returned = new(ReceiverKind.Return, function.ReturnType.Name, SR.FormatHlsl_UserConv_ReturnOfFunction(function.Name), function.Name);
                     CheckConversion(context, binder, returned, value, reported);
                     break;
 
@@ -233,7 +233,8 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
         {
             if (valueIsNumeric || valueIsEnum)
             {
-                ReportEnum(context, value, $"{DescribeReceiver(receiver, DescribeEnum(targetEnum))} に {valueType} は{DescribeVerb(receiver)}。型変換 (({target}) x) を書いてください。", reported);
+                string clause = DescribeRejection(receiver, DescribeReceiver(receiver, DescribeEnum(targetEnum)), valueType);
+                ReportEnum(context, value, SR.FormatHlsl_UserConv_EnumTargetRequired(clause, target), reported);
             }
 
             return;
@@ -242,14 +243,16 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
         // Slang の enum の値は、基になる型 (書かなければ int) にだけ暗黙に変換される (slangc 2026.19 の E30019)。
         if (valueEnum is not null && targetIsNumeric && binder.TypeSystem is SlangTypeSystem && target != (valueEnum.BaseType ?? "int"))
         {
-            ReportEnum(context, value, $"{DescribeReceiver(receiver, target)} に {DescribeEnum(valueEnum)} の値は{DescribeVerb(receiver)}。Slang の enum の値は、基になる型 ({valueEnum.BaseType ?? "int"}) にだけ暗黙に変換されます。型変換 ({target}(x)) を書いてください。", reported);
+            string clause = DescribeRejection(receiver, DescribeReceiver(receiver, target), SR.FormatHlsl_UserConv_ValueOfType(DescribeEnum(valueEnum)));
+            ReportEnum(context, value, SR.FormatHlsl_UserConv_SlangEnumImplicitBase(clause, valueEnum.BaseType ?? "int", target), reported);
             return;
         }
 
         // enum class の値は、数へ暗黙に変換されない。
         if (valueEnum is { IsScoped: true } && targetIsNumeric && binder.TypeSystem is not SlangTypeSystem)
         {
-            ReportEnum(context, value, $"{DescribeReceiver(receiver, target)} に {DescribeEnum(valueEnum)} の値は{DescribeVerb(receiver)}。enum class の値は数へ暗黙に変換されません。型変換 (({target}) x) を書いてください。", reported);
+            string clause = DescribeRejection(receiver, DescribeReceiver(receiver, target), SR.FormatHlsl_UserConv_ValueOfType(DescribeEnum(valueEnum)));
+            ReportEnum(context, value, SR.FormatHlsl_UserConv_EnumClassNoImplicit(clause, target), reported);
             return;
         }
 
@@ -293,17 +296,17 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
         {
             // 派生した構造体の値は、基底の構造体へ入る (基底の部分だけが残る)。
             return binder.IsDerivedFrom(value, target) is false
-                ? $"構造体へは同じ構造体か、そこから派生した構造体の値しか入りません。型変換 (({target}) x) を書いてください。"
+                ? SR.FormatHlsl_UserConv_StructMismatch(target)
                 : null;
         }
 
         if (targetIsStruct && valueIsNumeric)
         {
-            return $"数は構造体へ暗黙に変換されません。型変換 (({target}) x) を書くか、メンバーごとに入れてください。";
+            return SR.FormatHlsl_UserConv_NumericToStruct(target);
         }
 
         return valueIsStruct && targetIsNumeric
-            ? "構造体は数へ暗黙に変換されません。メンバーを取り出してください。"
+            ? SR.Hlsl_UserConv_StructToNumeric
             : null;
     }
 
@@ -383,7 +386,7 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
                 continue;
             }
 
-            Receiver receiver = new(ReceiverKind.Argument, parameter.Type.Name, $"関数 '{name}' の第 {i + 1} 引数", name, i + 1);
+            Receiver receiver = new(ReceiverKind.Argument, parameter.Type.Name, SR.FormatHlsl_UserConv_FunctionArgument(name, i + 1), name, i + 1);
 
             if (CheckElementStruct(context, binder, receiver, parameter.Type, arguments[i], reported))
             {
@@ -466,7 +469,7 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
                 continue;
             }
 
-            Receiver receiver = new(ReceiverKind.Argument, parameters[i].Type.Name, $"関数 '{name}' の第 {i + 1} 引数", name, i + 1);
+            Receiver receiver = new(ReceiverKind.Argument, parameters[i].Type.Name, SR.FormatHlsl_UserConv_FunctionArgument(name, i + 1), name, i + 1);
             CheckConversion(context, binder, receiver, arguments[i], reported);
         }
     }
@@ -512,7 +515,7 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
             receiver with { TypeName = $"{parameterType.Name}<{expected}>" },
             value,
             $"{declared.TypeName}<{actual}>",
-            $"要素の構造体が違うバッファーは別の型で、暗黙には変換されません。要素を {expected} にした変数を渡してください。",
+            SR.FormatHlsl_UserConv_BufferElementMismatch(expected),
             reported);
         return true;
     }
@@ -583,8 +586,8 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
             if (reasons.All(r => r is not null))
             {
                 string accepted = string.Join(" / ", parameters.Select(p => p.Type.Name).Distinct(StringComparer.Ordinal));
-                Receiver receiver = new(ReceiverKind.Argument, accepted, $"関数 '{name}' の第 {i + 1} 引数", name, i + 1);
-                ReportStruct(context, receiver, arguments[i], valueType, $"どの多重定義もこの位置で {valueType} を受け取りません ({reasons[0]})", reported);
+                Receiver receiver = new(ReceiverKind.Argument, accepted, SR.FormatHlsl_UserConv_FunctionArgument(name, i + 1), name, i + 1);
+                ReportStruct(context, receiver, arguments[i], valueType, SR.FormatHlsl_UserConv_NoOverloadAccepts(valueType, reasons[0]!.TrimStart()), reported);
                 return;
             }
         }
@@ -725,9 +728,9 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
         }
 
         string accepted = string.Join(" / ", declarations.Where(d => d.ParameterList.Count() == arguments.Length).Select(d => d.ParameterList.ElementAt(position).Type.Name).Distinct(StringComparer.Ordinal));
-        Receiver receiver = new(ReceiverKind.Argument, accepted.Length > 0 ? accepted : "?", $"関数 '{name}' の第 {position + 1} 引数", name, position + 1);
+        Receiver receiver = new(ReceiverKind.Argument, accepted.Length > 0 ? accepted : "?", SR.FormatHlsl_UserConv_FunctionArgument(name, position + 1), name, position + 1);
         ReportStruct(context, receiver, arguments[position], argumentTypes[position]!,
-            "どの多重定義も、この呼び出しの実引数を受け取りません (ジェネリックの多重定義は、型の仮引数の制約を満たしません)", reported);
+            SR.Hlsl_UserConv_NoGenericOverloadAccepts, reported);
     }
 
     /// <summary>関数のジェネリックの仮引数の名前と、制約 (<c>: I</c>・<c>where T : I</c>) と、等しさの制約 (<c>where T == int</c>)。</summary>
@@ -843,7 +846,7 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
             {
                 if (symbol is "++" or "--")
                 {
-                    ReportEnum(context, expression, $"{DescribeEnum(enumeration)} の値に '{symbol}' は使用できません。", reported);
+                    ReportEnum(context, expression, SR.FormatHlsl_UserConv_EnumOpNotAllowed(DescribeEnum(enumeration), symbol), reported);
                 }
 
                 continue;
@@ -859,11 +862,11 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
                     return true;
                 }
 
-                ReportEnum(context, expression, $"{DescribeEnum(enumeration)} の値と {other} の値は比較できません。同じ enum の値どうしでだけ比較できます。", reported);
+                ReportEnum(context, expression, SR.FormatHlsl_UserConv_EnumClassCompareMismatch(DescribeEnum(enumeration), other), reported);
                 return true;
             }
 
-            ReportEnum(context, expression, $"{DescribeEnum(enumeration)} の値に '{symbol}' は使用できません。数として使用する場合は型変換 ((int) x) を書いてください。", reported);
+            ReportEnum(context, expression, SR.FormatHlsl_UserConv_EnumClassOpNotAllowed(DescribeEnum(enumeration), symbol), reported);
             return true;
         }
 
@@ -882,19 +885,21 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
     /// <returns>文に入れる言葉。</returns>
     private static string DescribeReceiver(Receiver receiver, string type) => receiver.Kind switch
     {
-        ReceiverKind.Initializer when receiver.VariableName is { } name => $"{type} の '{name}'",
+        ReceiverKind.Initializer when receiver.VariableName is { } name => SR.FormatHlsl_TypeOfVariable(type, name),
         ReceiverKind.Argument or ReceiverKind.Return => $"{receiver.Label} ({type})",
         _ => type,
     };
 
     /// <summary>受け取り方に合う「できない」の言い方。</summary>
     /// <param name="receiver">受け取る側。</param>
+    /// <param name="target">受け取る側の呼び名。</param>
+    /// <param name="value">渡そうとした値の呼び名。</param>
     /// <returns>文に入れる言葉。</returns>
-    private static string DescribeVerb(Receiver receiver) => receiver.Kind switch
+    private static string DescribeRejection(Receiver receiver, string target, string value) => receiver.Kind switch
     {
-        ReceiverKind.Argument => "指定できません",
-        ReceiverKind.Return => "返せません",
-        _ => "代入できません",
+        ReceiverKind.Argument => SR.FormatHlsl_UserConv_CannotPass(target, value),
+        ReceiverKind.Return => SR.FormatHlsl_UserConv_CannotReturn(target, value),
+        _ => SR.FormatHlsl_UserConv_CannotAssign(target, value),
     };
 
     /// <summary>enum の食い違いを報告する (HL0347)。</summary>
@@ -937,7 +942,7 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
             ReceiverKind.Argument => (HlslRuleDescriptors.ArgumentNotConvertible,
                 (Func<string, object?[]>)(note => [receiver.FunctionName, receiver.Index, valueType, receiver.TypeName, reason + note])),
             ReceiverKind.Return => (HlslRuleDescriptors.ReturnNotConvertible,
-                note => [receiver.FunctionName, receiver.TypeName, $"{valueType} の値を返しています", reason + note]),
+                note => [receiver.FunctionName, receiver.TypeName, SR.FormatHlsl_UserConv_ReturningValueOfType(valueType), reason + note]),
             _ => (HlslRuleDescriptors.ValueNotConvertible,
                 note => [receiver.Label, valueType, reason + note]),
         };
@@ -948,7 +953,7 @@ internal sealed class UserTypeConversionAnalyzer : SemanticRuleAnalyzer
             descriptor,
             location,
             arguments(string.Empty),
-            when => arguments(when.IsAlways ? string.Empty : $"構成：{when} のとき、この式は {valueType} です。"));
+            when => arguments(when.IsAlways ? string.Empty : SR.FormatHlsl_ValConv_ExprTypeInVariant(when, valueType)));
     }
 
     /// <summary>

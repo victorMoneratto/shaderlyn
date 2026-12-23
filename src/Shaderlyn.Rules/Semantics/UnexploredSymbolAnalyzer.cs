@@ -158,5 +158,5 @@ internal sealed class UnexploredSymbolAnalyzer : SemanticRuleAnalyzer
     /// <param name="combination">組。</param>
     /// <returns>メッセージの引数。</returns>
     private static string[] DescribeCombination(ImmutableArray<string> combination)
-        => [string.Join(" と ", combination.Select(s => $"'{s}'")), "同時に"];
+        => [string.Join(SR.Sem_Unexplored_SymbolJoinSeparator, combination.Select(s => $"'{s}'")), SR.Sem_Unexplored_Simultaneously];
 }

@@ -64,7 +64,7 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
                         if (TypeOf(binder, operand) is { } type && binder.TypeSystem.TryDescribeNumeric(type, out ShaderNumericShape shape) && shape.Kind != ShaderNumericKind.Scalar)
                         {
                             Report(WgslRuleDescriptors.OperatorNotApplicable, logical,
-                                $"{logical.OperatorToken.Text} は bool のスカラーにだけ使用できますが、{type} に使用しています。成分ごとの論理演算は {logical.OperatorToken.Text[0]} で書きます。");
+                                SR.FormatWgsl_Call_LogicalOperatorScalarBoolOnly(logical.OperatorToken.Text, type, logical.OperatorToken.Text[0]));
                             break;
                         }
                     }
@@ -99,7 +99,7 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
         // スカラーの値の作成 (変換): i32(vec2f(…)) は書けない。
         if (name is "i32" or "u32" or "f32" or "f16" or "bool" or "i64" or "u64" && arguments.Length == 1 && shapes[0] is { Kind: not ShaderNumericKind.Scalar })
         {
-            return $"{argumentTypes[0]} を {name} に変換できません (スカラーの値の作成にはスカラーを渡します)。";
+            return SR.FormatWgsl_Call_ScalarConstructorRequiresScalar(argumentTypes[0], name);
         }
 
         // ベクトルの値の作成 (vec2f(…)、vec3<f32>(…) は短い名前にしてある)。
@@ -107,14 +107,14 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
         {
             if (arguments.Length == 1 && shapes[0] is { Kind: ShaderNumericKind.Vector } single)
             {
-                return single.Columns != target.Columns ? $"{argumentTypes[0]} から {name} は作れません (成分の数が違います)。" : null;
+                return single.Columns != target.Columns ? SR.FormatWgsl_Call_VectorComponentCountMismatch(argumentTypes[0], name) : null;
             }
 
             for (int i = 0; i < arguments.Length; i++)
             {
                 if (shapes[i] is { } shape && shape.Kind != ShaderNumericKind.Matrix && !IsAbstract(shape.BaseName) && shape.BaseName != target.BaseName)
                 {
-                    return $"{name} の {i + 1} 番目の実引数は {target.BaseName} の値でなければなりませんが、{argumentTypes[i]} です (WGSL は暗黙に変換しません)。";
+                    return SR.FormatWgsl_Call_VectorArgTypeMismatch(name, i + 1, target.BaseName, argumentTypes[i]);
                 }
             }
 
@@ -129,7 +129,9 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
             {
                 if (shapes[i] is null && (arguments[i] is InvocationExpressionSyntax { TargetName: "array" } || (argumentTypes[i] is { } known && IsKnownNonNumeric(structs, arguments[i], known))))
                 {
-                    return $"{name} の {i + 1} 番目の実引数に {argumentTypes[i] ?? "配列"} は渡せません (スカラーか列のベクトルを渡します)。";
+                    return argumentTypes[i] is { } invalidType
+                        ? SR.FormatWgsl_Call_MatrixArgInvalidType(name, i + 1, invalidType)
+                        : SR.FormatWgsl_Call_MatrixArgInvalidArray(name, i + 1);
                 }
             }
 
@@ -145,7 +147,7 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
             {
                 if (argumentTypes[i] is { } type && shapes[i] is not null && types.TryDescribeNumeric(element, out _) && !types.IsConvertible(type, element))
                 {
-                    return $"array<{element}, …> の要素に {type} は渡せません ({element} に変換できません)。";
+                    return SR.FormatWgsl_Call_ArrayElementTypeMismatch(element, type);
                 }
             }
 
@@ -155,7 +157,7 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
         switch (name)
         {
             case "cross" when shapes.Any(s => s is not null && (s.Value.Kind != ShaderNumericKind.Vector || s.Value.Columns != 3 || !IsFloat(s.Value.BaseName))):
-                return "cross の実引数は 3 成分の浮動小数点数のベクトル (vec3<f32> など) でなければなりません。";
+                return SR.Wgsl_Call_CrossRequiresFloatVec3;
 
             case "select" when arguments.Length == 3:
             {
@@ -164,26 +166,26 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
                     if (arguments[i] is PrefixUnaryExpressionSyntax { OperatorToken.Kind: ShaderSyntaxKind.AmpersandToken }
                         || (argumentTypes[i] is { } type && shapes[i] is null && IsKnownNonNumeric(structs, arguments[i], type)))
                     {
-                        return "select の 1 つ目と 2 つ目の実引数は、スカラーかスカラーのベクトルでなければなりません (構造体・配列・ポインターは選べません)。";
+                        return SR.Wgsl_Call_SelectRequiresScalarOrVector;
                     }
                 }
 
                 if (shapes[0] is { } reject && shapes[1] is { } accept
                     && (reject.Kind != accept.Kind || reject.Columns != accept.Columns || types.GetWiderBaseName(reject.BaseName, accept.BaseName) is null))
                 {
-                    return $"select の 1 つ目と 2 つ目の実引数の型が合いません ({argumentTypes[0]} と {argumentTypes[1]})。";
+                    return SR.FormatWgsl_Call_SelectTypeMismatch(argumentTypes[0], argumentTypes[1]);
                 }
 
                 return null;
             }
 
             case "subgroupAnd" or "subgroupOr" or "subgroupXor" when shapes is [{ } operand] && operand.BaseName is not ("i32" or "u32" or WgslTypeSystem.AbstractInt):
-                return $"{name} の実引数は i32 か u32 (のベクトル) でなければなりませんが、{argumentTypes[0]} です。";
+                return SR.FormatWgsl_Call_SubgroupBitwiseRequiresInt(name, argumentTypes[0]);
         }
 
         if (ImplicitTextures.Contains(name) && arguments.Length > 0 && shapes[0] is not null)
         {
-            return $"{name} の 1 つ目の実引数はテクスチャでなければなりませんが、{argumentTypes[0]} です。";
+            return SR.FormatWgsl_Call_FirstArgMustBeTexture(name, argumentTypes[0]);
         }
 
         if (FloatOnly.Contains(name))
@@ -193,7 +195,7 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
                 // mix の 3 つ目、ldexp の 2 つ目などは型が違ってよいものがあるので、最初の 2 つだけを見る。
                 if (i < 2 && name is not ("ldexp" or "refract" or "mix" or "faceForward") && shapes[i] is { } shape && !IsFloat(shape.BaseName) && shape.BaseName != WgslTypeSystem.AbstractInt)
                 {
-                    return $"{name} の {i + 1} 番目の実引数は浮動小数点数でなければなりませんが、{argumentTypes[i]} です。";
+                    return SR.FormatWgsl_Call_ArgMustBeFloat(name, i + 1, argumentTypes[i]);
                 }
             }
         }
@@ -210,7 +212,7 @@ internal sealed class WgslCallAnalyzer : SemanticRuleAnalyzer
                 if (other.Kind != first.Kind || other.Columns != first.Columns || other.Rows != first.Rows
                     || types.GetWiderBaseName(first.BaseName, other.BaseName) is null)
                 {
-                    return $"{name} の実引数の型が合いません ({argumentTypes[0]} と {argumentTypes[i]})。";
+                    return SR.FormatWgsl_Call_ArgTypesMismatch(name, argumentTypes[0], argumentTypes[i]);
                 }
             }
         }

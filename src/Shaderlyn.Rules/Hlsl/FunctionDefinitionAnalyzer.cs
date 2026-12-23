@@ -149,7 +149,7 @@ internal sealed class FunctionDefinitionAnalyzer : SemanticRuleAnalyzer
     /// <param name="missing">定義が存在しない構成を表す条件。</param>
     /// <returns>画面に出す文字列。</returns>
     private static string Describe(SymbolCondition missing)
-        => missing.IsAlways ? "どの構成でも" : $" 構成：{missing} で";
+        => missing.IsAlways ? SR.Hlsl_FuncDef_AnyVariant : SR.FormatHlsl_FuncDef_InVariant(missing);
 
     /// <summary>宣言が見えている関数の名前を集める。</summary>
     /// <param name="programs">1 つのコードブロックの、既定の構成とバリアントの木。</param>

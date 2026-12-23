@@ -103,7 +103,7 @@ internal sealed partial class GlslArgumentQualifierAnalyzer : SemanticRuleAnalyz
                         GlslRuleDescriptors.ArgumentQualifierMismatch,
                         argument.At,
                         argument.Name,
-                        $"イメージの形式 ({argument.Format ?? "無し"}) が、仮引数の形式 ({formalFormat ?? "無し"}) と違います。");
+                        SR.FormatGlslA_ArgQual_ImageFormatMismatch(argument.Format ?? SR.GlslA_ArgQual_None, formalFormat ?? SR.GlslA_ArgQual_None));
                 }
             }
         }
@@ -139,7 +139,7 @@ internal sealed partial class GlslArgumentQualifierAnalyzer : SemanticRuleAnalyz
                     GlslRuleDescriptors.ArgumentQualifierMismatch,
                     argument.At,
                     argument.Name,
-                    $"{qualifier} を外して仮引数に渡せません。仮引数にも {qualifier} を付けてください。");
+                    SR.FormatGlslA_ArgQual_CannotDropMemoryQualifier(qualifier));
             }
         }
     }

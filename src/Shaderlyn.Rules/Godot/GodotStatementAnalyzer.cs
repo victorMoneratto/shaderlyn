@@ -56,18 +56,18 @@ internal sealed class GodotStatementAnalyzer : SemanticRuleAnalyzer
                     break;
 
                 case SwitchLabelStatementSyntax label when label.Parent is not SwitchStatementSyntax:
-                    Report(label.Keyword, $"'{label.Keyword.Text}' は switch の波括弧の中にそのまま書きます。");
+                    Report(label.Keyword, SR.FormatGodot_Stmt_SwitchLabelDirectChild(label.Keyword.Text));
                     break;
 
                 case JumpStatementSyntax { Keyword.Text: "break" } jump
                     when !jump.Ancestors().Any(a => a is SwitchStatementSyntax or ForStatementSyntax or WhileStatementSyntax or DoWhileStatementSyntax):
-                    Report(jump.Keyword, "break はループか switch の中にだけ書けます。");
+                    Report(jump.Keyword, SR.Godot_Stmt_BreakOnlyInLoopOrSwitch);
                     break;
 
                 case JumpStatementSyntax { Keyword.Text: "continue" } jump
                     when jump.Ancestors().FirstOrDefault(a => a is SwitchStatementSyntax or ForStatementSyntax or WhileStatementSyntax or DoWhileStatementSyntax)
                         is null or SwitchStatementSyntax:
-                    Report(jump.Keyword, "continue はループの中にだけ書けます (ループの中の switch の中にも書けません)。");
+                    Report(jump.Keyword, SR.Godot_Stmt_ContinueOnlyInLoop);
                     break;
             }
         }
@@ -82,7 +82,7 @@ internal sealed class GodotStatementAnalyzer : SemanticRuleAnalyzer
         {
             if (statement.Expression.FirstToken is { } first)
             {
-                report(first, $"switch の式は int か uint でなければなりません (今は {type})。");
+                report(first, SR.FormatGodot_Stmt_SwitchExprMustBeIntOrUint(type));
             }
 
             return;
@@ -97,7 +97,7 @@ internal sealed class GodotStatementAnalyzer : SemanticRuleAnalyzer
             {
                 if (hasDefault)
                 {
-                    report(label.Keyword, "default は 1 つだけ書けます。");
+                    report(label.Keyword, SR.Godot_Stmt_DuplicateDefault);
                     return;
                 }
 
@@ -115,8 +115,8 @@ internal sealed class GodotStatementAnalyzer : SemanticRuleAnalyzer
                 if (label.Value.FirstToken is { } first)
                 {
                     report(first, type == "uint"
-                        ? "case の値は uint の定数 (1u など) でなければなりません。"
-                        : "case の値は int の定数でなければなりません。");
+                        ? SR.Godot_Stmt_CaseValueMustBeUintConstant
+                        : SR.Godot_Stmt_CaseValueMustBeIntConstant);
                 }
 
                 return;
@@ -126,7 +126,7 @@ internal sealed class GodotStatementAnalyzer : SemanticRuleAnalyzer
             {
                 if (label.Value.FirstToken is { } first)
                 {
-                    report(first, $"case の値 {known} を 2 度書いています。");
+                    report(first, SR.FormatGodot_Stmt_DuplicateCaseValue(known));
                 }
 
                 return;

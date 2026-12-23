@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using Shaderlyn.CFamily.Syntax;
 using Shaderlyn.Glsl;
 using Shaderlyn.Semantics.Symbols;
@@ -129,15 +128,14 @@ internal sealed partial class GlslLayoutAnalyzer
                 if (check && Collide(range) is { } collision)
                 {
                     long repeated = Math.Max(range.First, collision.Location.First);
-                    string number = repeated.ToString(CultureInfo.InvariantCulture);
 
                     if (!collision.TypeMismatch)
                     {
-                        Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"location {number} は、ほかの宣言の location と重なります。");
+                        Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutLocationOverlap(repeated));
                     }
                     else if (storage is Storage.In or Storage.Out || set == 4)
                     {
-                        Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"location {number} を分け合う宣言は、型と補間の修飾子を同じにしなければなりません。");
+                        Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutLocationAliasMismatch(repeated));
                     }
 
                     return;
@@ -318,8 +316,7 @@ internal sealed partial class GlslLayoutAnalyzer
 
             if (!layout.HasLocation && withLocation && withoutLocation)
             {
-                Invalid(GlslRuleDescriptors.LayoutRequired, at,
-                    "ブロックに location が存在しない場合は、メンバーの location は、すべてに書くか、どれにも書かないかにしてください。");
+                Invalid(GlslRuleDescriptors.LayoutRequired, at, SR.GlslB_LayoutBlockMemberLocationsAllOrNone);
                 return;
             }
 
@@ -392,7 +389,7 @@ internal sealed partial class GlslLayoutAnalyzer
             if (Collide(range) is { } collision)
             {
                 long repeated = Math.Max(range.First, collision.Location.First);
-                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, $"location {repeated.ToString(CultureInfo.InvariantCulture)} は、ほかの宣言の location と重なります。");
+                Invalid(GlslRuleDescriptors.InvalidLayoutValue, at, SR.FormatGlslB_LayoutLocationOverlap(repeated));
                 return;
             }
 

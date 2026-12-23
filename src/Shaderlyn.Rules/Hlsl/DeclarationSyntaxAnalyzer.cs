@@ -175,7 +175,7 @@ internal sealed class DeclarationSyntaxAnalyzer : SemanticRuleAnalyzer
         if (deprecated && IsSlang2026(invocation))
         {
             context.ReportDiagnostic(Diagnostic.Create(Slang.SlangRuleDescriptors.RemovedDeclaration, location,
-                $"{name} の作成で、ベクトルを含んで成分が不足している形 (成分は {written} 個で、{required} 個が必要です) は、言語のバージョン 2026 で取り除かれています。不足している成分を書いてください。"));
+                SR.FormatHlsl_Decl_Slang2026VectorCtorRemoved(name, written, required)));
             return;
         }
 
@@ -249,9 +249,9 @@ internal sealed class DeclarationSyntaxAnalyzer : SemanticRuleAnalyzer
                 continue;
             }
 
-            string types = string.Join(", ", arguments.Select(a => a is LiteralExpressionSyntax ? "リテラル" : evaluator.Evaluate(a)));
+            string types = string.Join(", ", arguments.Select(a => a is LiteralExpressionSyntax ? SR.Hlsl_Decl_Literal : evaluator.Evaluate(a)));
 
-            return (written, assumption.IsAlways ? string.Empty : $"構成：{assumption} のとき、引数の型は {types} です。", evaluator);
+            return (written, assumption.IsAlways ? string.Empty : SR.FormatHlsl_Decl_CtorArgTypesInVariant(assumption, types), evaluator);
         }
 
         return null;

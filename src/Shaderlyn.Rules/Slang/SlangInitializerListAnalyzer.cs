@@ -107,13 +107,13 @@ internal sealed class SlangInitializerListAnalyzer : SemanticRuleAnalyzer
                         && !list.OpenBrace.IsMissing && compilation.IsReportable(list.OpenBrace) && list.OpenBrace.GetLocation() is { } removedLocation)
                     {
                         context.ReportDiagnostic(Diagnostic.Create(SlangRuleDescriptors.RemovedDeclaration, removedLocation,
-                            $"{type.Name} の並びで、ベクトルを含んで成分が不足している形 (成分は {written} 個で、{shape.Columns} 個が必要です) は、言語のバージョン 2026 で取り除かれています。不足している成分を書いてください。"));
+                            SR.FormatSlang_InitList_RemovedVectorShort2026(type.Name, written, shape.Columns)));
                         continue;
                     }
 
                     if (IsResource(type.Name))
                     {
-                        Report(list.OpenBrace, $"資源の型 {type.Name} の変数には、初期化子の並びを使用できません。");
+                        Report(list.OpenBrace, SR.FormatSlang_InitList_ResourceVariable(type.Name));
                         continue;
                     }
 
@@ -142,7 +142,7 @@ internal sealed class SlangInitializerListAnalyzer : SemanticRuleAnalyzer
         if (structure.BaseTypeName is { } baseName && structs.TryGetValue(baseName, out StructDeclarationSyntax? baseStructure)
             && baseStructure is not null && baseStructure.Members.OfType<FunctionDeclarationSyntax>().Any(f => f.Name == "__init"))
         {
-            return $"{name} は __init を持つ構造体 {baseName} を継承しているので、初期化子の並びを使用できません。__init を書いて呼んでください。";
+            return SR.FormatSlang_InitList_InheritsBaseWithInit(name, baseName);
         }
 
         if (initializers.Length > 0)
@@ -159,15 +159,15 @@ internal sealed class SlangInitializerListAnalyzer : SemanticRuleAnalyzer
                 return null;
             }
 
-            string accepted = string.Join("・", initializers.Select(i => i.ParameterList.Count()).Distinct().Order());
-            return $"{name} の初期化子の並びは __init の呼び出しになりますが、要素の数 ({count}) を受け取る __init がありません (仮引数の数は {accepted})。";
+            string accepted = string.Join(SR.Slang_ListSeparator, initializers.Select(i => i.ParameterList.Count()).Distinct().Order());
+            return SR.FormatSlang_InitList_NoMatchingInit(name, count, accepted);
         }
 
         // __init の無い構造体: slangc が作る __init は、構造体と同じかそれより広い可視性のフィールドだけを仮引数にする。
         // 並びの要素がその数を超えれば、合う __init が無い (E30513・E39999)。基底の構造体のフィールドも先に数える。
         if (count > 0 && VisibleFields(structs, structure, visibilityOf, since2026, 0) is { } visible && count > visible.Total && visible.Hidden > 0)
         {
-            return $"{name} の初期化子の並びで書けるのは、{name} と同じかそれより広い可視性のフィールドの {visible.Total} 個だけです (private / internal のフィールドは、作られる __init の仮引数になりません)。";
+            return SR.FormatSlang_InitList_ExceedsVisibleFields(name, visible.Total);
         }
 
         // __init の無い構造体: 資源の型のフィールドは、並びで埋めなければならない (既定の値が無い)。
@@ -189,7 +189,7 @@ internal sealed class SlangInitializerListAnalyzer : SemanticRuleAnalyzer
             {
                 if (IsResource(field.Type.Name) && !variable.IsArray && variable.Initializer is null && index >= count)
                 {
-                    return $"{name} の資源の型のフィールド '{variable.Name}' ({field.Type.Name}) には既定の値が存在しないので、初期化子の並びで埋めてください。";
+                    return SR.FormatSlang_InitList_ResourceFieldMissing(name, variable.Name, field.Type.Name);
                 }
 
                 index++;
@@ -221,7 +221,7 @@ internal sealed class SlangInitializerListAnalyzer : SemanticRuleAnalyzer
             return null;
         }
 
-        return $"{structure.Name} の __init はスカラーを 1 つ受け取るので、要素が {count} 個の並びは渡せません。";
+        return SR.FormatSlang_InitList_ScalarInitTooMany(structure.Name, count);
     }
 
     /// <summary>作られる __init の仮引数になるフィールドの数と、ならないフィールドの数。決められなければ <see langword="null"/>。</summary>

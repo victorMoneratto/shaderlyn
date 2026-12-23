@@ -178,7 +178,7 @@ internal sealed class WgslConstants
             switch (candidate.Declarator)
             {
                 case ParameterSyntax:
-                    return "仮引数";
+                    return SR.Wgsl_Const_ParameterKind;
 
                 case VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax declaration } when Keyword(declaration) is { } keyword and not "const":
                     return keyword;
@@ -340,14 +340,14 @@ internal sealed class WgslConstants
     {
         if (value.Kind == WgslValueKind.Integer && RangeOf(value.Type) is { } range && (value.Integer < range.Min || value.Integer > range.Max))
         {
-            Overflows.Add((expression, $"{op} の結果が {Describe(value.Type)} に収まりません"));
+            Overflows.Add((expression, SR.FormatWgsl_Const_OpOverflow(op, Describe(value.Type))));
             return null;
         }
 
         return value;
     }
 
-    private static string Describe(string type) => type == WgslTypeSystem.AbstractInt ? "抽象的な整数 (64 ビット)" : type;
+    private static string Describe(string type) => type == WgslTypeSystem.AbstractInt ? SR.Wgsl_Const_AbstractInt64 : type;
 
     /// <summary>抽象的な型と具体的な型を混ぜたら、具体的な型になる。</summary>
     private static string MixType(string left, string right)
