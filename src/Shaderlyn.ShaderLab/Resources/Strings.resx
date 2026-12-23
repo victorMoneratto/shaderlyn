@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SL0001_Title" xml:space="preserve">
+    <value>構文エラー</value>
+  </data>
+  <data name="SL0001_Description" xml:space="preserve">
+    <value>ShaderLab の構文として解釈できない記述があります。この箇所より後の解析結果は信頼できない可能性があるため、まずこのエラーを解消してください。</value>
+  </data>
+  <data name="LexerUnterminatedMultiLineComment" xml:space="preserve">
+    <value>複数行コメントが '*/' で閉じられていません。</value>
+  </data>
+  <data name="LexerUnterminatedStringLiteral" xml:space="preserve">
+    <value>文字列が '"' で閉じられていません。</value>
+  </data>
+  <data name="LexerMissingEndKeyword" xml:space="preserve">
+    <value>'{0}' に対応する '{1}' が見つかりません。</value>
+  </data>
+  <data name="ParserMissingShaderDeclaration" xml:space="preserve">
+    <value>'Shader' 宣言が見つかりません。ShaderLab ファイルは Shader "名前" { ... } で始まる必要があります。</value>
+  </data>
+  <data name="ParserTrailingContentAfterShader" xml:space="preserve">
+    <value>'Shader' 宣言より後に余分な記述があります。1 つのファイルに書ける Shader 宣言は 1 つだけです。</value>
+  </data>
+  <data name="ParserLeadingNulCharacter" xml:space="preserve">
+    <value>ファイルの先頭に 'Shader' 以外の記述があります (NUL 文字)。その文字を消してください。</value>
+  </data>
+  <data name="ParserLeadingInvisibleCharacter" xml:space="preserve">
+    <value>ファイルの先頭に 'Shader' 以外の記述があります (表示されない文字 U+{0:X4})。その文字を消してください。</value>
+  </data>
+  <data name="ParserLeadingUnexpectedContent" xml:space="preserve">
+    <value>ファイルの先頭に 'Shader' 以外の記述があります。</value>
+  </data>
+  <data name="ExpectationShaderNameString" xml:space="preserve">
+    <value>シェーダー名の文字列</value>
+  </data>
+  <data name="ParserExpectedCommandName" xml:space="preserve">
+    <value>命令名が必要ですが '{0}' がありました。</value>
+  </data>
+  <data name="ParserInvalidPropertyDeclaration" xml:space="preserve">
+    <value>プロパティ宣言として解釈できない記述があります: '{0}'</value>
+  </data>
+  <data name="ExpectationPropertyName" xml:space="preserve">
+    <value>プロパティ名</value>
+  </data>
+  <data name="ExpectationPropertyDisplayNameString" xml:space="preserve">
+    <value>インスペクタに表示する名前の文字列</value>
+  </data>
+  <data name="ExpectationAttributeName" xml:space="preserve">
+    <value>属性名</value>
+  </data>
+  <data name="ExpectationPropertyTypeName" xml:space="preserve">
+    <value>プロパティの型名</value>
+  </data>
+  <data name="ParserExpectedPropertyDefaultValue" xml:space="preserve">
+    <value>プロパティの既定値が必要ですが '{0}' がありました。</value>
+  </data>
+  <data name="ParserExpectedTagNameString" xml:space="preserve">
+    <value>タグ名の文字列が必要ですが '{0}' がありました。</value>
+  </data>
+  <data name="ExpectationTagValueString" xml:space="preserve">
+    <value>タグ値の文字列</value>
+  </data>
+  <data name="ParserExpectedStencilSettingName" xml:space="preserve">
+    <value>ステンシルの設定名が必要ですが '{0}' がありました。</value>
+  </data>
+  <data name="ExpectationReferencedPropertyName" xml:space="preserve">
+    <value>参照するプロパティ名</value>
+  </data>
+  <data name="ParserExpectedAtEndOfFileWithSpace" xml:space="preserve">
+    <value>ファイルの末尾には {0} が必要です。</value>
+  </data>
+  <data name="ParserExpectedAtEndOfFile" xml:space="preserve">
+    <value>ファイルの末尾には {0}が必要です。</value>
+  </data>
+  <data name="ParserExpectedTokenWithSpace" xml:space="preserve">
+    <value>{0} が必要ですが '{1}' がありました。</value>
+  </data>
+  <data name="ParserExpectedToken" xml:space="preserve">
+    <value>{0}が必要ですが '{1}' がありました。</value>
+  </data>
+  <data name="EmptyNodeOrToken" xml:space="preserve">
+    <value>&lt;空&gt;</value>
+  </data>
+  <data name="MissingTokenFormat" xml:space="preserve">
+    <value>{0}(欠落)</value>
+  </data>
+</root>

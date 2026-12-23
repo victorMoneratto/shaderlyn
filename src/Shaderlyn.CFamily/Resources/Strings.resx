@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CF0001_Title" xml:space="preserve">
+    <value>構文エラー</value>
+  </data>
+  <data name="CF0001_Description" xml:space="preserve">
+    <value>HLSL の構文として解釈できない記述があります。マクロ展開の結果として発生する場合もあるため、該当箇所にマクロが使用されている場合はその定義も確認してください。</value>
+  </data>
+  <data name="CF0001_ReservedWord_Description" xml:space="preserve">
+    <value>そのバージョンの GLSL の予約語を、名前やキーワードとして使用しています。</value>
+  </data>
+  <data name="CF0001_Recoverable_Description" xml:space="preserve">
+    <value>その言語では書けない記述があります。</value>
+  </data>
+  <data name="CF0002_Title" xml:space="preserve">
+    <value>プリプロセッサ指令の誤り</value>
+  </data>
+  <data name="CF0002_Description" xml:space="preserve">
+    <value>プリプロセッサ指令が正しく書かれていません。条件分岐の対応が取れていない場合、以降のコードが意図と異なる形で有効化または無効化される可能性があります。</value>
+  </data>
+  <data name="HL0003_Title" xml:space="preserve">
+    <value>この環境では使用できない構文です</value>
+  </data>
+  <data name="HL0003_MessageFormat" xml:space="preserve">
+    <value>{0} は 環境：{1} では使用できません。</value>
+  </data>
+  <data name="HL0003_Description" xml:space="preserve">
+    <value>enum / template の宣言、operator による演算子の多重定義、構造体のビットフィールドは、コンパイラ (FXC / DXC) と HLSL のバージョンによってはエラーになります。FXC (Unity の既定) はどれも使用できず、DXC は enum を 2017 から、ほかを 2021 から使用できます。int64_t / float32_t / float16_t などの型と、interface 型のグローバル変数も、コンパイラと HLSL のバージョンで使用できるかが変わります。1 つのコードが API ごとに別のコンパイラや HLSL のバージョンでコンパイルされるときは、使用できない API とコンパイラを添えます。#line 指令は Unity のシェーダーのコンパイルでエラーになります。class / interface の宣言はどのコンパイラと HLSL のバージョンでも使用できます。構文は解析を省略し、そのコードブロックでは「宣言が見つからない」ことを根拠とする検査を行いません (CF0101)。struct・定数・通常の関数で書き換えてください。</value>
+  </data>
+  <data name="CF0003_Title" xml:space="preserve">
+    <value>#ifdef / #ifndef の後ろの記述は無視されます</value>
+  </data>
+  <data name="CF0003_MessageFormat" xml:space="preserve">
+    <value>#{0} の後ろに指定できるシンボルは 1 つです。'{1}' は無視されます。{2}</value>
+  </data>
+  <data name="CF0003_Description" xml:space="preserve">
+    <value>#ifdef / #ifndef は直後の名前 1 つだけを条件にし、その後ろの記述を無視します。#ifdef A || B は #ifdef A と解釈されます。複数の名前を条件にするときは #if defined(A) || defined(B) と書いてください。</value>
+  </data>
+  <data name="CF0004_Title" xml:space="preserve">
+    <value>マクロを中身を変えて再定義しています</value>
+  </data>
+  <data name="CF0004_Description" xml:space="preserve">
+    <value>定義済みのマクロを、#undef せずに中身を変えて再定義しています。コンパイラは警告を出したうえで後の定義を使用するので、コンパイルは通ります。ただし、取り込む順序や構成によって、どちらの定義が使用されるかが読み手に分かりにくくなります。意図したものである場合は、#undef してから定義してください。</value>
+  </data>
+  <data name="CF0020_Title" xml:space="preserve">
+    <value>include が循環しています</value>
+  </data>
+  <data name="CF0020_MessageFormat" xml:space="preserve">
+    <value>'{0}' の include が循環しています。</value>
+  </data>
+  <data name="CF0020_Description" xml:space="preserve">
+    <value>include が自分自身を直接または間接に取り込んでいます。インクルードガード (#ifndef ... #define ... #endif) が書かれていないか、正しく機能していない可能性があります。</value>
+  </data>
+  <data name="CF0201_Title" xml:space="preserve">
+    <value>未宣言のシンボルが使用されています</value>
+  </data>
+  <data name="CF0201_MessageFormat" xml:space="preserve">
+    <value>シンボル '{0}' の宣言が存在しないため、この分岐は常に無効になります。</value>
+  </data>
+  <data name="CF0201_Description" xml:space="preserve">
+    <value>#ifdef などで参照しているシンボルが、#pragma shader_feature / multi_compile のどれでも宣言されていません。シンボルは宣言して初めてマテリアルやスクリプトから切り替えられるため、この分岐のコードは決してコンパイルに含まれません。スペルミスか、pragma の書き忘れです。</value>
+  </data>
+  <data name="CF0202_Title" xml:space="preserve">
+    <value>宣言したシンボルが未使用です</value>
+  </data>
+  <data name="CF0202_MessageFormat" xml:space="preserve">
+    <value>シンボル '{0}' はプリプロセッサ条件で使用されていません。</value>
+  </data>
+  <data name="CF0202_Description" xml:space="preserve">
+    <value>#pragma shader_feature / multi_compile で宣言したシンボルが、#ifdef などで一度も参照されていません。シンボルは 1 つ増えるごとにバリアントの数を倍にするため、使用していない宣言はビルド時間とメモリを無駄に消費します。</value>
+  </data>
+  <data name="CF0203_Title" xml:space="preserve">
+    <value>どの構成でも成り立たない条件です</value>
+  </data>
+  <data name="CF0203_MessageFormat" xml:space="preserve">
+    <value>条件 '{0}' はどの構成でも成立しないため、この分岐は常に無効になります。</value>
+  </data>
+  <data name="CF0203_Description" xml:space="preserve">
+    <value>#if / #elif の条件が、宣言されたシンボルをどう有効にしても成り立ちません。Unity は有効なシンボルを値 1 として定義するため、1 以外と比較する条件 (#if _A == 2) は成立しません。同じ #pragma 行のシンボルは同時に有効にならず、_ が存在しない multi_compile の行はどれか 1 つが必ず有効です。この分岐のコードは決してコンパイルに含まれません。</value>
+  </data>
+  <data name="CF0021_Title" xml:space="preserve">
+    <value>include を解決できません</value>
+  </data>
+  <data name="CF0021_MessageFormat" xml:space="preserve">
+    <value>include '{0}' を解決できませんでした。{1}</value>
+  </data>
+  <data name="CF0021_Description" xml:space="preserve">
+    <value>指定されたパスのファイルが見つかりませんでした。探索パスの設定が不足しているか、パスの書き方が誤っている可能性があります。解決できない include があると、その中で定義されるマクロや型が未知のままになり、その先の検査は根拠を欠いたまま行うことになります。ファイルがあっても、読み込んでよい範囲 (解析対象・Unity プロジェクト・設定ファイルのフォルダー・探索パス) の外の場合は読み込みません。</value>
+  </data>
+  <data name="UnsupportedOperatorOverloading" xml:space="preserve">
+    <value>operator による演算子の多重定義</value>
+  </data>
+  <data name="UnsupportedKeywordDeclaration" xml:space="preserve">
+    <value>{0} 宣言</value>
+  </data>
+  <data name="UnsupportedBitfield" xml:space="preserve">
+    <value>ビットフィールド</value>
+  </data>
+  <data name="UnsupportedDirective" xml:space="preserve">
+    <value>#{0} 指令</value>
+  </data>
+  <data name="ExpectationTypeName" xml:space="preserve">
+    <value>型名</value>
+  </data>
+  <data name="ExpectationDeclarationName" xml:space="preserve">
+    <value>宣言する名前</value>
+  </data>
+  <data name="ExpectationOperatorAndOpenParen" xml:space="preserve">
+    <value>演算子と '('</value>
+  </data>
+  <data name="ExpectationMemberName" xml:space="preserve">
+    <value>メンバーの名前</value>
+  </data>
+  <data name="ExpectationExpression" xml:space="preserve">
+    <value>式</value>
+  </data>
+  <data name="ParserTypedefRequiresAliasName" xml:space="preserve">
+    <value>typedef には、型の後ろに別名の名前が必要です。</value>
+  </data>
+  <data name="ParserTooManyBinaryOperands" xml:space="preserve">
+    <value>1 つの式に演算子を {0} 個以上つなげることはできません。</value>
+  </data>
+  <data name="ParserNumericLiteralSuffixNotSupported" xml:space="preserve">
+    <value>数値リテラルの接尾辞 '{0}' は {1} では使用できません。</value>
+  </data>
+  <data name="EndOfFile" xml:space="preserve">
+    <value>ファイルの終わり</value>
+  </data>
+  <data name="ParserExpectedAtEndOfFileWithSpace" xml:space="preserve">
+    <value>ファイルの末尾には {0} が必要です。</value>
+  </data>
+  <data name="ParserExpectedAtEndOfFile" xml:space="preserve">
+    <value>ファイルの末尾には {0}が必要です。</value>
+  </data>
+  <data name="ParserExpectedTokenWithSpace" xml:space="preserve">
+    <value>{0} が必要ですが '{1}' がありました。</value>
+  </data>
+  <data name="ParserExpectedToken" xml:space="preserve">
+    <value>{0}が必要ですが '{1}' がありました。</value>
+  </data>
+  <data name="ParserUndefinedMacroCall" xml:space="preserve">
+    <value>'{0}(' を宣言として解析できません。'{0}' はここではマクロとして定義されていません。'{0}' を定義する #define (またはそれを含む #include) がこの位置より前にあり、この構成で有効か確認してください。</value>
+  </data>
+  <data name="EmptyNodeOrToken" xml:space="preserve">
+    <value>&lt;空&gt;</value>
+  </data>
+  <data name="MissingTokenFormat" xml:space="preserve">
+    <value>{0}(欠落)</value>
+  </data>
+  <data name="ConditionTrailingTokens" xml:space="preserve">
+    <value>条件式の末尾に余分な記述があります: '{0}'</value>
+  </data>
+  <data name="ConditionEndOfExpression" xml:space="preserve">
+    <value>&lt;式の終わり&gt;</value>
+  </data>
+  <data name="ConditionTernaryMissingColon" xml:space="preserve">
+    <value>三項演算子に ':' が存在しません。</value>
+  </data>
+  <data name="ConditionEmptyExpression" xml:space="preserve">
+    <value>条件式が空です。</value>
+  </data>
+  <data name="ConditionUnclosedParen" xml:space="preserve">
+    <value>条件式の括弧が閉じられていません。</value>
+  </data>
+  <data name="ConditionUnexpectedToken" xml:space="preserve">
+    <value>条件式に使用できない記述があります: '{0}'</value>
+  </data>
+  <data name="ConditionInvalidHexLiteral" xml:space="preserve">
+    <value>16 進数として解釈できません: '{0}'</value>
+  </data>
+  <data name="ConditionNonIntegerLiteral" xml:space="preserve">
+    <value>条件式には整数しか書けません: '{0}'</value>
+  </data>
+  <data name="ConditionDivisionByZero" xml:space="preserve">
+    <value>条件式で 0 による除算が発生しました。</value>
+  </data>
+  <data name="ConditionModuloByZero" xml:space="preserve">
+    <value>条件式で 0 による剰余算が発生しました。</value>
+  </data>
+  <data name="ConditionUnsupportedOperator" xml:space="preserve">
+    <value>条件式に使用できない演算子です: '{0}'</value>
+  </data>
+  <data name="PreprocessorHashNotAtLineStart" xml:space="preserve">
+    <value>行の途中に # を書けません (プリプロセッサ指令の前には字句を書けません)。</value>
+  </data>
+  <data name="SyntheticSourceName" xml:space="preserve">
+    <value>&lt;合成&gt;</value>
+  </data>
+  <data name="PreprocessorIfdefMissingMacroName" xml:space="preserve">
+    <value>#ifdef / #ifndef にはマクロ名が必要です。</value>
+  </data>
+  <data name="PreprocessorMultipleSymbolConditionGuidance" xml:space="preserve">
+    <value>複数シンボル条件を書く場合は次のように書いてください：'#if {0}'</value>
+  </data>
+  <data name="PreprocessorDefinedMissingMacroName" xml:space="preserve">
+    <value>defined の後にはマクロ名が必要です。</value>
+  </data>
+  <data name="PreprocessorDefinedUnclosedParen" xml:space="preserve">
+    <value>defined の括弧が閉じられていません。</value>
+  </data>
+  <data name="PreprocessorDefineMissingMacroName" xml:space="preserve">
+    <value>#define にはマクロ名が必要です。</value>
+  </data>
+  <data name="PreprocessorMacroRedefined" xml:space="preserve">
+    <value>マクロ '{0}' を中身を変えて再定義しています。#undef してから定義してください。</value>
+  </data>
+  <data name="PreprocessorMacroRedefinedWhen" xml:space="preserve">
+    <value>マクロ '{0}' を中身を変えて再定義しています ({1} のとき)。#undef してから定義してください。</value>
+  </data>
+  <data name="PreprocessorDuplicateMacroParameter" xml:space="preserve">
+    <value>マクロ '{0}' の仮引数 '{1}' が重複しています。</value>
+  </data>
+  <data name="PreprocessorInvalidMacroParameter" xml:space="preserve">
+    <value>マクロの仮引数として解釈できません: '{0}'</value>
+  </data>
+  <data name="PreprocessorUnclosedMacroParameterList" xml:space="preserve">
+    <value>マクロの仮引数の括弧が閉じられていません。</value>
+  </data>
+  <data name="PreprocessorUndefMissingMacroName" xml:space="preserve">
+    <value>#undef にはマクロ名が必要です。</value>
+  </data>
+  <data name="PredefinedMacroSourceName" xml:space="preserve">
+    <value>&lt;定義済みマクロ&gt;</value>
+  </data>
+  <data name="PreprocessorUnknownDirective" xml:space="preserve">
+    <value>不明なプリプロセッサ指令です: '#{0}'</value>
+  </data>
+  <data name="PreprocessorIfNestingTooDeep" xml:space="preserve">
+    <value>#if の入れ子が深すぎます (65 段まで)。</value>
+  </data>
+  <data name="PreprocessorElifWithoutIf" xml:space="preserve">
+    <value>対応する #if がない #elif です。</value>
+  </data>
+  <data name="PreprocessorElifAfterElse" xml:space="preserve">
+    <value>#else より後に #elif は書けません。</value>
+  </data>
+  <data name="PreprocessorElseWithoutIf" xml:space="preserve">
+    <value>対応する #if がない #else です。</value>
+  </data>
+  <data name="PreprocessorDuplicateElse" xml:space="preserve">
+    <value>1 つの #if に #else は 1 つしか書けません。</value>
+  </data>
+  <data name="PreprocessorEndifWithoutIf" xml:space="preserve">
+    <value>対応する #if がない #endif です。</value>
+  </data>
+  <data name="PreprocessorUnterminatedIfAtLine" xml:space="preserve">
+    <value>#if ({0} 行目) に対応する #endif が存在しません。</value>
+  </data>
+  <data name="PreprocessorUnterminatedIf" xml:space="preserve">
+    <value>#if に対応する #endif が存在しません。</value>
+  </data>
+  <data name="PreprocessorLineMissingNumber" xml:space="preserve">
+    <value>#line の後には行番号が必要です。</value>
+  </data>
+  <data name="PreprocessorLineInvalidExpression" xml:space="preserve">
+    <value>#line の式を解析できません: {0}</value>
+  </data>
+  <data name="PreprocessorLineTrailingTokens" xml:space="preserve">
+    <value>#line の後に余分な記述があります: '{0}'</value>
+  </data>
+  <data name="PreprocessorTrailingTokensAfterBareDirective" xml:space="preserve">
+    <value>#{0} の後には何も書けません: '{1}'。コメントにする場合は // を付けてください。</value>
+  </data>
+  <data name="HoistedExpansionSourceName" xml:space="preserve">
+    <value>&lt;巻き上げ&gt;</value>
+  </data>
+  <data name="PreprocessorInvalidIncludePath" xml:space="preserve">
+    <value>#include のパスを解釈できません。</value>
+  </data>
+  <data name="PreprocessorIncludeNestingTooDeep" xml:space="preserve">
+    <value>include の入れ子が深すぎます (上限 {0} 段)。</value>
+  </data>
+  <data name="PreprocessorMacroArgumentCountMismatch" xml:space="preserve">
+    <value>マクロ '{0}' の引数の個数が一致しません (期待 {1} 個、実際 {2} 個)。</value>
+  </data>
+  <data name="PreprocessorUnterminatedMacroCallInArgument" xml:space="preserve">
+    <value>マクロ '{0}' の実引数を展開したマクロ '{1}' の呼び出しの括弧が、実引数の中で閉じられていません。</value>
+  </data>
+  <data name="PreprocessorUnclosedMacroCallParen" xml:space="preserve">
+    <value>マクロ '{0}' の引数の括弧が閉じられていません。</value>
+  </data>
+  <data name="TokenPasteSourceName" xml:space="preserve">
+    <value>&lt;トークン連結&gt;</value>
+  </data>
+  <data name="PreprocessorTokenPasteError" xml:space="preserve">
+    <value>## の連結: {0}</value>
+  </data>
+  <data name="PreprocessorTokenPasteTooLong" xml:space="preserve">
+    <value>連結した字句が長すぎます (1024 文字まで)。</value>
+  </data>
+  <data name="PreprocessorTokenPasteInvalidLeft" xml:space="preserve">
+    <value>'{0}' には ## を使用できません。名前か演算子の記号にだけ使用できます。</value>
+  </data>
+  <data name="PreprocessorTokenPasteNotSingleOperator" xml:space="preserve">
+    <value>連結した '{0}' は 1 つの演算子になりません。</value>
+  </data>
+  <data name="PreprocessorDefinedFromMacroExpansion" xml:space="preserve">
+    <value>マクロ '{0}' の展開で出てきた defined は、条件式に使用できません。</value>
+  </data>
+  <data name="PreprocessorFunctionLikeMacroWithoutArgsInCondition" xml:space="preserve">
+    <value>条件式の関数形式マクロ '{0}' に実引数の括弧がありません。</value>
+  </data>
+  <data name="PreprocessorConditionSuffix" xml:space="preserve">
+    <value> ({0} のとき)</value>
+  </data>
+  <data name="LexerUnterminatedMultiLineComment" xml:space="preserve">
+    <value>複数行コメントが '*/' で閉じられていません。</value>
+  </data>
+  <data name="LexerUnterminatedLiteral" xml:space="preserve">
+    <value>リテラルが '{0}' で閉じられていません。</value>
+  </data>
+</root>

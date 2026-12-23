@@ -26,7 +26,7 @@ internal sealed class SlangStandardConformance
         Dictionary<string, List<(int Index, string Parameter, string Constraint, string Module)>> generics = new(StringComparer.Ordinal);
 
         using Stream stream = typeof(SlangStandardConformance).Assembly.GetManifestResourceStream(ResourceName)
-                              ?? throw new InvalidOperationException($"埋め込みのリソース {ResourceName} がありません。");
+                              ?? throw new InvalidOperationException(SR.FormatMissingEmbeddedResource(ResourceName));
         using StreamReader reader = new(stream);
 
         while (reader.ReadLine() is { } line)

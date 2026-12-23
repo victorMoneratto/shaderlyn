@@ -144,7 +144,7 @@ public sealed class ConditionalReports
     /// <param name="condition">短くした条件。</param>
     /// <returns>「構成：○○ のとき、」。どの構成でもなら空。</returns>
     public static string Describe(SymbolCondition condition)
-        => condition.IsAlways ? string.Empty : $"構成：{condition} のとき、";
+        => condition.IsAlways ? string.Empty : SR.FormatConditionalReportVariantPrefix(condition);
 
     /// <summary>1 件分。条件は足すたびに和をとる。</summary>
     private sealed class Entry(DiagnosticDescriptor descriptor, Location location, Func<SymbolCondition, object?[]> arguments)

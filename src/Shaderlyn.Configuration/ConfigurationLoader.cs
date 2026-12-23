@@ -137,7 +137,7 @@ internal static class ConfigurationLoader
             return new ShaderlynConfiguration
             {
                 FilePath = filePath,
-                Problems = [new ConfigurationProblem(0, $"設定ファイルを読み込めません: {FileErrorDescriber.Describe(ex, filePath)}")],
+                Problems = [new ConfigurationProblem(0, SR.FormatFailedToReadConfigurationFile(FileErrorDescriber.Describe(ex, filePath)))],
             };
         }
 
@@ -170,7 +170,7 @@ internal static class ConfigurationLoader
 
         if (root is not YamlMapping mapping)
         {
-            problems.Add(new ConfigurationProblem(root.Line, "設定ファイルの最上位はキーと値の対でなければなりません。"));
+            problems.Add(new ConfigurationProblem(root.Line, SR.ConfigurationRootMustBeMapping));
             return new ShaderlynConfiguration { FilePath = filePath, Problems = problems.ToImmutable() };
         }
 
@@ -189,61 +189,61 @@ internal static class ConfigurationLoader
     {
         public ShaderlynConfiguration Read()
         {
-            ReportUnknownKeys(root, KnownRootKeys, "設定");
+            ReportUnknownKeys(root, KnownRootKeys, static (k, known) => SR.FormatUnknownKeyInConfiguration(k, known));
             CheckVersion();
 
             YamlMapping? unity = ReadSection("unity");
 
             if (unity is not null)
             {
-                ReportUnknownKeys(unity, KnownUnityKeys, "unity:");
+                ReportUnknownKeys(unity, KnownUnityKeys, static (k, known) => SR.FormatUnknownKeyInSection("unity:", k, known));
             }
 
             YamlMapping? unreal = ReadSection("unreal");
 
             if (unreal is not null)
             {
-                ReportUnknownKeys(unreal, KnownUnrealKeys, "unreal:");
+                ReportUnknownKeys(unreal, KnownUnrealKeys, static (k, known) => SR.FormatUnknownKeyInSection("unreal:", k, known));
             }
 
             YamlMapping? hlsl = ReadSection("hlsl");
 
             if (hlsl is not null)
             {
-                ReportUnknownKeys(hlsl, KnownHlslKeys, "hlsl:");
+                ReportUnknownKeys(hlsl, KnownHlslKeys, static (k, known) => SR.FormatUnknownKeyInSection("hlsl:", k, known));
             }
 
-            ReportNonScalars(root, string.Empty, "version", "environment", "profile");
-            ReportNonScalars(unity, "unity: の ", "profile", "project", "editor", "generated", "version", "shader-compiler-backend");
-            ReportNonScalars(unreal, "unreal: の ", "engine", "project");
-            ReportNonScalars(hlsl, "hlsl: の ", "compiler", "version", "enable-16bit-types");
+            ReportNonScalars(root, static k => SR.FormatNonScalarRoot(k), "version", "environment", "profile");
+            ReportNonScalars(unity, static k => SR.FormatNonScalarInSection("unity:", k), "profile", "project", "editor", "generated", "version", "shader-compiler-backend");
+            ReportNonScalars(unreal, static k => SR.FormatNonScalarInSection("unreal:", k), "engine", "project");
+            ReportNonScalars(hlsl, static k => SR.FormatNonScalarInSection("hlsl:", k), "compiler", "version", "enable-16bit-types");
 
             YamlMapping? glsl = ReadSection("glsl");
 
             if (glsl is not null)
             {
-                ReportUnknownKeys(glsl, KnownGlslKeys, "glsl:");
+                ReportUnknownKeys(glsl, KnownGlslKeys, static (k, known) => SR.FormatUnknownKeyInSection("glsl:", k, known));
             }
 
-            ReportNonScalars(glsl, "glsl: の ", "compiler", "target", "spirv", "auto-map-locations", "auto-map-bindings");
+            ReportNonScalars(glsl, static k => SR.FormatNonScalarInSection("glsl:", k), "compiler", "target", "spirv", "auto-map-locations", "auto-map-bindings");
 
             YamlMapping? godot = ReadSection("godot");
 
             if (godot is not null)
             {
-                ReportUnknownKeys(godot, KnownGodotKeys, "godot:");
+                ReportUnknownKeys(godot, KnownGodotKeys, static (k, known) => SR.FormatUnknownKeyInSection("godot:", k, known));
             }
 
-            ReportNonScalars(godot, "godot: の ", "project", "renderer");
+            ReportNonScalars(godot, static k => SR.FormatNonScalarInSection("godot:", k), "project", "renderer");
 
             YamlMapping? slang = ReadSection("slang");
 
             if (slang is not null)
             {
-                ReportUnknownKeys(slang, KnownSlangKeys, "slang:");
+                ReportUnknownKeys(slang, KnownSlangKeys, static (k, known) => SR.FormatUnknownKeyInSection("slang:", k, known));
             }
 
-            ReportNonScalars(slang, "slang: の ", "target", "unscoped-enums", "experimental-features", "generic-entry-points");
+            ReportNonScalars(slang, static k => SR.FormatNonScalarInSection("slang:", k), "target", "unscoped-enums", "experimental-features", "generic-entry-points");
 
             (ImmutableArray<ConfiguredSymbol> symbols, ImmutableArray<ConfiguredSymbolGroup> groups) = ReadSymbols();
 
@@ -307,7 +307,7 @@ internal static class ConfigurationLoader
 
             if (!version.TryGetInt32(out int value))
             {
-                problems.Add(new ConfigurationProblem(version.Line, $"version には整数を指定してください ('{version.Value}')。"));
+                problems.Add(new ConfigurationProblem(version.Line, SR.FormatVersionMustBeInteger(version.Value)));
                 return;
             }
 
@@ -315,18 +315,16 @@ internal static class ConfigurationLoader
             {
                 problems.Add(new ConfigurationProblem(
                     version.Line,
-                    $"設定ファイルのバージョン {value} はこのツールより新しいものです "
-                    + $"(対応しているバージョン: {ShaderlynConfiguration.SupportedVersion})。"
-                    + "解釈できない設定は無視されます。"));
+                    SR.FormatConfigurationVersionNewerThanTool(value, ShaderlynConfiguration.SupportedVersion)));
             }
         }
 
         /// <summary>値を 1 つだけ書くキーに、並びや写像が書かれていないかを確認する。</summary>
         /// <param name="mapping">確かめる写像。無ければ何もしない。</param>
-        /// <param name="context">メッセージに含める文脈 (<c>unity:</c> など)。最上位なら空。</param>
+        /// <param name="formatMessage">キー名からエラーメッセージを組み立てる処理。</param>
         /// <param name="keys">値を 1 つだけ書くキー。</param>
         /// <remarks>型の違う値を黙って捨てない。 <c>environment: [unreal]</c> を読めないまま捨てると、既定の Unity の環境で解析し、設定が効いていないことに気づけない。</remarks>
-        private void ReportNonScalars(YamlMapping? mapping, string context, params string[] keys)
+        private void ReportNonScalars(YamlMapping? mapping, Func<string, string> formatMessage, params string[] keys)
         {
             if (mapping is null)
             {
@@ -337,8 +335,7 @@ internal static class ConfigurationLoader
             {
                 if (mapping.TryGet(key, out YamlNode? node) && node is not YamlScalar)
                 {
-                    problems.Add(new ConfigurationProblem(
-                        node.Line, $"{context}{key} には値を 1 つだけ書いてください。並びやキーと値の対は書けません。"));
+                    problems.Add(new ConfigurationProblem(node.Line, formatMessage(key)));
                 }
             }
         }
@@ -367,7 +364,7 @@ internal static class ConfigurationLoader
                 return mapping;
             }
 
-            problems.Add(new ConfigurationProblem(node.Line, $"{key}: にはキーと値の対を指定してください。"));
+            problems.Add(new ConfigurationProblem(node.Line, SR.FormatSectionMustBeMapping(key)));
             return null;
         }
 
@@ -396,15 +393,13 @@ internal static class ConfigurationLoader
             {
                 problems.Add(new ConfigurationProblem(
                     legacy.Line,
-                    "profile は unity: の節の下に書いてください。Unity の環境だけの設定です。"
-                    + "節の外の profile も読み込みます。"));
+                    SR.ProfileShouldBeUnderUnitySection));
                 return legacy.Value;
             }
 
             problems.Add(new ConfigurationProblem(
                 legacy.Line,
-                $"profile が節の外と unity: の節の両方にあります。unity: の節の '{inSection}' を使用します。"
-                + "節の外の profile は消してください。"));
+                SR.FormatProfileSpecifiedBothRootAndUnity(inSection)));
             return inSection;
         }
 
@@ -429,7 +424,7 @@ internal static class ConfigurationLoader
 
             if (node is not YamlMapping mapping)
             {
-                problems.Add(new ConfigurationProblem(node.Line, "unreal: の virtual-paths には、仮想パスとフォルダーの対を書いてください。"));
+                problems.Add(new ConfigurationProblem(node.Line, SR.UnrealVirtualPathsMustBeMapping));
                 return paths.ToImmutable();
             }
 
@@ -438,7 +433,7 @@ internal static class ConfigurationLoader
                 if (!key.StartsWith('/'))
                 {
                     problems.Add(new ConfigurationProblem(
-                        mapping.Entries[key].Line, $"仮想パス '{key}' は / で始めてください (/Plugin/MyPlugin のように)。"));
+                        mapping.Entries[key].Line, SR.FormatVirtualPathMustStartWithSlash(key)));
                 }
                 else if (mapping.Entries[key] is YamlScalar { Value.Length: > 0 } directory)
                 {
@@ -446,7 +441,7 @@ internal static class ConfigurationLoader
                 }
                 else
                 {
-                    problems.Add(new ConfigurationProblem(mapping.Entries[key].Line, $"仮想パス '{key}' にはフォルダーを書いてください。"));
+                    problems.Add(new ConfigurationProblem(mapping.Entries[key].Line, SR.FormatVirtualPathMustSpecifyDirectory(key)));
                 }
             }
 
@@ -476,7 +471,7 @@ internal static class ConfigurationLoader
             if (!value.TryGetBoolean(out bool result))
             {
                 problems.Add(new ConfigurationProblem(
-                    value.Line, $"{sectionName} の {key} には true か false を指定してください ('{value.Value}')。"));
+                    value.Line, SR.FormatBooleanOptionExpected(sectionName, key, value.Value)));
                 return null;
             }
 
@@ -496,7 +491,7 @@ internal static class ConfigurationLoader
             if (!value.TryGetBoolean(out bool enabled))
             {
                 problems.Add(new ConfigurationProblem(
-                    value.Line, $"hlsl: の enable-16bit-types には true か false を指定してください ('{value.Value}')。"));
+                    value.Line, SR.FormatBooleanOptionExpected("hlsl:", "enable-16bit-types", value.Value)));
                 return null;
             }
 
@@ -504,12 +499,12 @@ internal static class ConfigurationLoader
             if (enabled && ReadOptionalScalar(hlsl, "compiler")?.Trim().ToLowerInvariant() == "fxc")
             {
                 problems.Add(new ConfigurationProblem(
-                    value.Line, "hlsl: の enable-16bit-types は DXC の設定です。compiler が fxc では使用できません (FXC に 16 ビットの型は存在しません)。"));
+                    value.Line, SR.Hlsl16BitTypesRequiresDxc));
             }
             else if (enabled && hlsl.TryGetScalar("version", out YamlScalar? version) && version.TryGetInt32(out int number) && number < 2018)
             {
                 problems.Add(new ConfigurationProblem(
-                    value.Line, $"hlsl: の enable-16bit-types は HLSL 2018 から使用できます (version が {number})。"));
+                    value.Line, SR.FormatHlsl16BitTypesRequiresHlsl2018(number)));
             }
 
             return enabled;
@@ -537,7 +532,7 @@ internal static class ConfigurationLoader
                     && (major * 10) + minor < 62)
                 {
                     problems.Add(new ConfigurationProblem(
-                        unit.Line, $"16 ビットの型 (hlsl: の enable-16bit-types) はシェーダーモデル 6.2 から使用できます (target が {unit.Target})。"));
+                        unit.Line, SR.FormatHlsl16BitTypesRequiresShaderModel62(unit.Target)));
                 }
             }
 
@@ -562,7 +557,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                compiler.Line, $"hlsl: の compiler には dxc か fxc を指定してください ('{compiler.Value}')。"));
+                compiler.Line, SR.FormatInvalidHlslCompiler(compiler.Value)));
             return null;
         }
 
@@ -584,7 +579,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                compiler.Line, $"glsl: の compiler には glslang か glslc を指定してください ('{compiler.Value}')。"));
+                compiler.Line, SR.FormatInvalidGlslCompiler(compiler.Value)));
             return null;
         }
 
@@ -606,7 +601,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                target.Line, $"glsl: の target には {string.Join(" / ", KnownGlslTargets)} のどれかを指定してください ('{target.Value}')。"));
+                target.Line, SR.FormatInvalidSectionOptionChoice("glsl:", "target", string.Join(" / ", KnownGlslTargets), target.Value)));
             return null;
         }
 
@@ -628,7 +623,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                target.Line, $"slang: の target には {string.Join(" / ", KnownSlangTargets)} のどれかを指定してください ('{target.Value}')。"));
+                target.Line, SR.FormatInvalidSectionOptionChoice("slang:", "target", string.Join(" / ", KnownSlangTargets), target.Value)));
             return null;
         }
 
@@ -650,7 +645,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                renderer.Line, $"godot: の renderer には {string.Join(" / ", KnownGodotRenderers)} のどれかを指定してください ('{renderer.Value}')。"));
+                renderer.Line, SR.FormatInvalidSectionOptionChoice("godot:", "renderer", string.Join(" / ", KnownGodotRenderers), renderer.Value)));
             return null;
         }
 
@@ -672,7 +667,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                spirv.Line, $"glsl: の spirv には {string.Join(" / ", KnownSpirvVersions)} のどれかを指定してください ('{spirv.Value}')。"));
+                spirv.Line, SR.FormatInvalidSectionOptionChoice("glsl:", "spirv", string.Join(" / ", KnownSpirvVersions), spirv.Value)));
             return null;
         }
 
@@ -700,7 +695,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                version.Line, $"unity: の version には 6.3 や 2022.3 のようなバージョンを指定してください ('{version.Value}')。"));
+                version.Line, SR.FormatInvalidUnityVersion(version.Value)));
             return null;
         }
 
@@ -714,15 +709,15 @@ internal static class ConfigurationLoader
                 return [];
             }
 
-            return ReadGraphicsApiNames(unity, "graphics-apis", "graphics-apis");
+            return ReadGraphicsApiNames(unity, "graphics-apis");
         }
 
         /// <summary>グラフィックス API の名前の並びを読む。</summary>
         /// <param name="mapping">並びを持つ節。</param>
         /// <param name="key">並びのキー。</param>
-        /// <param name="label">エラーの文に入れる名前。</param>
+        /// <param name="platform">プラットフォームごとの指定なら、その名前。</param>
         /// <returns>API の名前 (小文字)。</returns>
-        private ImmutableArray<string> ReadGraphicsApiNames(YamlMapping mapping, string key, string label)
+        private ImmutableArray<string> ReadGraphicsApiNames(YamlMapping mapping, string key, string? platform = null)
         {
             ImmutableArray<string>.Builder apis = ImmutableArray.CreateBuilder<string>();
             int line = mapping.TryGet(key, out YamlNode? node) ? node.Line : 0;
@@ -742,8 +737,12 @@ internal static class ConfigurationLoader
                 }
                 else
                 {
+                    string known = string.Join(" / ", KnownGraphicsApis);
                     problems.Add(new ConfigurationProblem(
-                        line, $"unity: の {label} に知らない API '{value}' があります ({string.Join(" / ", KnownGraphicsApis)} のどれか)。"));
+                        line,
+                        platform is null
+                            ? SR.FormatUnknownUnityGraphicsApi(value, known)
+                            : SR.FormatUnknownUnityPlatformGraphicsApi(platform, value, known)));
                 }
             }
 
@@ -769,11 +768,11 @@ internal static class ConfigurationLoader
                 if (!KnownPlatforms.Contains(platform))
                 {
                     problems.Add(new ConfigurationProblem(
-                        mapping.Entries[key].Line, $"unity: の graphics-apis に知らないプラットフォーム '{key}' があります ({string.Join(" / ", KnownPlatforms)} のどれか)。"));
+                        mapping.Entries[key].Line, SR.FormatUnknownUnityGraphicsApiPlatform(key, string.Join(" / ", KnownPlatforms))));
                     continue;
                 }
 
-                result[platform] = ReadGraphicsApiNames(mapping, key, $"graphics-apis の {key}");
+                result[platform] = ReadGraphicsApiNames(mapping, key, key);
             }
 
             return result.ToImmutable();
@@ -803,7 +802,7 @@ internal static class ConfigurationLoader
                 else
                 {
                     problems.Add(new ConfigurationProblem(
-                        line, $"unity: の platforms に知らないプラットフォーム '{value}' があります ({string.Join(" / ", KnownPlatforms)} のどれか)。"));
+                        line, SR.FormatUnknownUnityPlatform(value, string.Join(" / ", KnownPlatforms))));
                 }
             }
 
@@ -828,7 +827,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                backend.Line, $"unity: の shader-compiler-backend には dxc か fxc を指定してください ('{backend.Value}')。"));
+                backend.Line, SR.FormatInvalidUnityShaderCompilerBackend(backend.Value)));
             return null;
         }
 
@@ -849,7 +848,7 @@ internal static class ConfigurationLoader
             }
 
             problems.Add(new ConfigurationProblem(
-                version.Line, $"hlsl: の version には 2016 / 2017 / 2018 / 2021 のどれかを指定してください ('{version.Value}')。"));
+                version.Line, SR.FormatInvalidSectionOptionChoice("hlsl:", "version", "2016 / 2017 / 2018 / 2021", version.Value)));
             return null;
         }
 
@@ -873,15 +872,15 @@ internal static class ConfigurationLoader
 
             foreach (YamlMapping item in ReadMappingSequence("symbols"))
             {
-                ReportUnknownKeys(item, KnownSymbolKeys, "symbols の要素");
-                ReportNonScalars(item, "symbols の要素の ", "name");
+                ReportUnknownKeys(item, KnownSymbolKeys, static (k, known) => SR.FormatUnknownKeyInSymbolsItem(k, known));
+                ReportNonScalars(item, static k => SR.FormatNonScalarInSymbolsItem(k), "name");
 
                 string[] kinds = [.. new[] { "name", "one-of", "at-most-one" }.Where(item.Entries.ContainsKey)];
 
                 if (kinds.Length != 1)
                 {
                     problems.Add(new ConfigurationProblem(
-                        item.Line, "symbols の要素には name / one-of / at-most-one のどれか 1 つを書いてください。"));
+                        item.Line, SR.SymbolEntryMustSpecifyExactlyOneKind));
                     continue;
                 }
 
@@ -891,7 +890,7 @@ internal static class ConfigurationLoader
                     {
                         if (symbols.Any(s => s.Name == symbol.Name))
                         {
-                            problems.Add(new ConfigurationProblem(symbol.Line, $"シンボル '{symbol.Name}' が 2 回宣言されています。"));
+                            problems.Add(new ConfigurationProblem(symbol.Line, SR.FormatDuplicateSymbolDeclaration(symbol.Name)));
                             continue;
                         }
 
@@ -905,7 +904,7 @@ internal static class ConfigurationLoader
                     || members.Items.Length < 2
                     || members.Items.Any(m => m is not YamlScalar { Value.Length: > 0 }))
                 {
-                    problems.Add(new ConfigurationProblem(item.Line, $"{kinds[0]} にはシンボルの名前を 2 つ以上並べてください。"));
+                    problems.Add(new ConfigurationProblem(item.Line, SR.FormatSymbolGroupRequiresAtLeastTwoNames(kinds[0])));
                     continue;
                 }
 
@@ -920,7 +919,7 @@ internal static class ConfigurationLoader
                 foreach (string name in group.Symbols.Where(n => symbols.FirstOrDefault(s => s.Name == n) is { Values.IsEmpty: false }))
                 {
                     problems.Add(new ConfigurationProblem(
-                        group.Line, $"値を持つシンボル '{name}' は組に入れられません。値ごとの構成はもともと同時には有効になりません。"));
+                        group.Line, SR.FormatMultiValueSymbolCannotBeInGroup(name)));
                 }
             }
 
@@ -937,7 +936,7 @@ internal static class ConfigurationLoader
                 // 値が 1 つでないものは ReportNonScalars が報告している。
                 if (item.Entries["name"] is YamlScalar)
                 {
-                    problems.Add(new ConfigurationProblem(item.Line, "symbols の name にはシンボルの名前を書いてください。"));
+                    problems.Add(new ConfigurationProblem(item.Line, SR.SymbolNameRequired));
                 }
 
                 return null;
@@ -963,7 +962,7 @@ internal static class ConfigurationLoader
                     }
                     else
                     {
-                        problems.Add(new ConfigurationProblem(value.Line, $"シンボル '{name.Value}' の values には整数を並べてください。"));
+                        problems.Add(new ConfigurationProblem(value.Line, SR.FormatSymbolValuesMustBeIntegers(name.Value)));
                         return null;
                     }
                 }
@@ -972,7 +971,7 @@ internal static class ConfigurationLoader
             if (values.Count < 2)
             {
                 problems.Add(new ConfigurationProblem(
-                    valuesNode.Line, $"シンボル '{name.Value}' の values には、とりうる値を 2 つ以上並べてください。"));
+                    valuesNode.Line, SR.FormatSymbolValuesRequiresAtLeastTwo(name.Value)));
                 return null;
             }
 
@@ -1004,15 +1003,15 @@ internal static class ConfigurationLoader
 
             foreach (YamlMapping item in ReadMappingSequence("units"))
             {
-                ReportUnknownKeys(item, KnownUnitKeys, "units の要素");
-                ReportNonScalars(item, "units の要素の ", "files", "entry", "target", "stage");
+                ReportUnknownKeys(item, KnownUnitKeys, static (k, known) => SR.FormatUnknownKeyInUnitsItem(k, known));
+                ReportNonScalars(item, static k => SR.FormatNonScalarInUnitsItem(k), "files", "entry", "target", "stage");
 
                 if (ReadOptionalScalar(item, "files") is not { } files)
                 {
                     // 書いてあるのに値が 1 つでないものは、上で報告している。
                     if (!item.Entries.ContainsKey("files"))
                     {
-                        problems.Add(new ConfigurationProblem(item.Line, "units の要素には files (対象のファイルの glob) を書いてください。"));
+                        problems.Add(new ConfigurationProblem(item.Line, SR.UnitEntryRequiresFiles));
                     }
 
                     continue;
@@ -1024,8 +1023,7 @@ internal static class ConfigurationLoader
                 {
                     problems.Add(new ConfigurationProblem(
                         item.Entries["target"].Line,
-                        $"target '{target}' を解釈できません。ps_6_6 のように、ステージ (ps / vs / gs / hs / ds / cs / lib / ms / as) と"
-                        + "シェーダーモデルを書いてください。"));
+                        SR.FormatInvalidUnitTarget(target)));
                     target = null;
                 }
 
@@ -1035,7 +1033,7 @@ internal static class ConfigurationLoader
                 {
                     problems.Add(new ConfigurationProblem(
                         item.Entries["stage"].Line,
-                        $"stage '{stage}' を解釈できません。slangc の -stage と同じ名前 ({string.Join(" / ", KnownStages)}) を書いてください。"));
+                        SR.FormatInvalidUnitStage(stage, string.Join(" / ", KnownStages))));
                     stage = null;
                 }
 
@@ -1048,7 +1046,7 @@ internal static class ConfigurationLoader
                     foreach (string name in unitSymbols.Value.Where(n => !declared.Contains(n)))
                     {
                         problems.Add(new ConfigurationProblem(
-                            item.Entries["symbols"].Line, $"シンボル '{name}' は symbols: で宣言されていません。"));
+                            item.Entries["symbols"].Line, SR.FormatUndeclaredUnitSymbol(name)));
                     }
                 }
 
@@ -1077,7 +1075,7 @@ internal static class ConfigurationLoader
 
             if (node is not YamlSequence sequence)
             {
-                problems.Add(new ConfigurationProblem(node.Line, $"{key} には要素の並びを指定してください。"));
+                problems.Add(new ConfigurationProblem(node.Line, SR.FormatMappingSequenceExpected(key)));
                 yield break;
             }
 
@@ -1089,7 +1087,7 @@ internal static class ConfigurationLoader
                 }
                 else
                 {
-                    problems.Add(new ConfigurationProblem(item.Line, $"{key} の要素にはキーと値の対を書いてください。"));
+                    problems.Add(new ConfigurationProblem(item.Line, SR.FormatMappingSequenceItemMustBeMapping(key)));
                 }
             }
         }
@@ -1143,7 +1141,7 @@ internal static class ConfigurationLoader
 
             if (node is not YamlSequence sequence)
             {
-                problems.Add(new ConfigurationProblem(node.Line, $"{key} には値の並びを指定してください。"));
+                problems.Add(new ConfigurationProblem(node.Line, SR.FormatStringSequenceExpected(key)));
                 return [];
             }
 
@@ -1157,7 +1155,7 @@ internal static class ConfigurationLoader
                 }
                 else
                 {
-                    problems.Add(new ConfigurationProblem(item.Line, $"{key} の要素は文字列でなければなりません。"));
+                    problems.Add(new ConfigurationProblem(item.Line, SR.FormatStringSequenceItemMustBeString(key)));
                 }
             }
 
@@ -1214,14 +1212,14 @@ internal static class ConfigurationLoader
 
                         default:
                             problems.Add(new ConfigurationProblem(
-                                value.Line, $"ルール {ruleId} の設定を解釈できません。"));
+                                value.Line, SR.FormatInvalidRuleConfiguration(ruleId)));
                             break;
                     }
                 }
             }
             else if (node is not null and not YamlScalar { Value.Length: 0 })
             {
-                problems.Add(new ConfigurationProblem(node.Line, "rules にはルール ID と設定の対を指定してください。"));
+                problems.Add(new ConfigurationProblem(node.Line, SR.RulesMustBeMapping));
             }
 
             options = optionBuilder.ToImmutable();
@@ -1240,13 +1238,13 @@ internal static class ConfigurationLoader
 
             if (value is YamlMapping detail)
             {
-                ReportUnknownKeys(detail, ["severity", "options"], $"ルール {key}");
-                ReportNonScalars(detail, $"ルール {key} の ", "severity");
+                ReportUnknownKeys(detail, ["severity", "options"], (k, known) => SR.FormatUnknownKeyInRule(key, k, known));
+                ReportNonScalars(detail, k => SR.FormatNonScalarInRule(key, k), "severity");
 
                 if (detail.TryGet("options", out YamlNode? optionsNode))
                 {
                     problems.Add(new ConfigurationProblem(
-                        optionsNode.Line, $"ルール {key} には options を書けません。正規表現で指定したルールには重要度だけを書けます。"));
+                        optionsNode.Line, SR.FormatRegexRuleCannotHaveOptions(key)));
                 }
 
                 detail.TryGetScalar("severity", out scalar);
@@ -1256,7 +1254,7 @@ internal static class ConfigurationLoader
             {
                 if (value is not YamlMapping)
                 {
-                    problems.Add(new ConfigurationProblem(value.Line, $"ルール {key} の設定を解釈できません。"));
+                    problems.Add(new ConfigurationProblem(value.Line, SR.FormatInvalidRuleConfiguration(key)));
                 }
 
                 return;
@@ -1266,8 +1264,7 @@ internal static class ConfigurationLoader
             {
                 problems.Add(new ConfigurationProblem(
                     scalar.Line,
-                    $"ルール {key} の重要度 '{scalar.Value}' を解釈できません。"
-                    + "none, info, warning, error のいずれかを指定してください。"));
+                    SR.FormatInvalidRuleSeverity(key, scalar.Value)));
                 return;
             }
 
@@ -1278,7 +1275,7 @@ internal static class ConfigurationLoader
             catch (ArgumentException exception)
             {
                 problems.Add(new ConfigurationProblem(
-                    value.Line, $"ルール {key} を正規表現として解析できません: {exception.Message}"));
+                    value.Line, SR.FormatInvalidRuleRegex(key, exception.Message)));
             }
         }
 
@@ -1311,7 +1308,7 @@ internal static class ConfigurationLoader
                 return scalar.Value;
             }
 
-            problems.Add(new ConfigurationProblem(value.Line, "report: の include-trace には none, first, all のいずれかを指定してください。"));
+            problems.Add(new ConfigurationProblem(value.Line, SR.InvalidReportIncludeTrace));
             return null;
         }
 
@@ -1326,7 +1323,7 @@ internal static class ConfigurationLoader
                 return severities.ToImmutable();
             }
 
-            ReportUnknownKeys(report, KnownReportKeys, "report:");
+            ReportUnknownKeys(report, KnownReportKeys, static (k, known) => SR.FormatUnknownKeyInSection("report:", k, known));
 
             switch (report.Entries.GetValueOrDefault("min-severity"))
             {
@@ -1339,7 +1336,7 @@ internal static class ConfigurationLoader
                     break;
 
                 case YamlMapping formats:
-                    ReportUnknownKeys(formats, KnownReportFormats, "report: の min-severity ");
+                    ReportUnknownKeys(formats, KnownReportFormats, static (k, known) => SR.FormatUnknownKeyInReportMinSeverity(k, known));
 
                     foreach (string format in formats.Keys.Where(k => KnownReportFormats.Contains(k, StringComparer.Ordinal)))
                     {
@@ -1350,7 +1347,7 @@ internal static class ConfigurationLoader
                         else
                         {
                             problems.Add(new ConfigurationProblem(
-                                formats.Entries[format].Line, $"report: の min-severity の {format} には重要度を 1 つ指定してください。"));
+                                formats.Entries[format].Line, SR.FormatReportMinSeverityFormatMustBeScalar(format)));
                         }
                     }
 
@@ -1359,7 +1356,7 @@ internal static class ConfigurationLoader
                 case YamlNode other:
                     problems.Add(new ConfigurationProblem(
                         other.Line,
-                        "report: の min-severity には、重要度 (info, warning, error) か、出力形式と重要度の対を指定してください。"));
+                        SR.InvalidReportMinSeverityStructure));
                     break;
             }
 
@@ -1379,8 +1376,9 @@ internal static class ConfigurationLoader
 
             problems.Add(new ConfigurationProblem(
                 scalar.Line,
-                $"report: の min-severity{(format.Length == 0 ? string.Empty : " の " + format)} の重要度 '{scalar.Value}' を解釈できません。"
-                + "info, warning, error のいずれかを指定してください。"));
+                format.Length == 0
+                    ? SR.FormatInvalidReportMinSeverity(scalar.Value)
+                    : SR.FormatInvalidReportMinSeverityForFormat(format, scalar.Value)));
         }
 
         private void ReadRuleDetail(
@@ -1389,8 +1387,8 @@ internal static class ConfigurationLoader
             ImmutableDictionary<string, DiagnosticSeverity>.Builder severities,
             ImmutableDictionary<string, ImmutableDictionary<string, string>>.Builder optionBuilder)
         {
-            ReportUnknownKeys(detail, ["severity", "options"], $"ルール {ruleId}");
-            ReportNonScalars(detail, $"ルール {ruleId} の ", "severity");
+            ReportUnknownKeys(detail, ["severity", "options"], (k, known) => SR.FormatUnknownKeyInRule(ruleId, k, known));
+            ReportNonScalars(detail, k => SR.FormatNonScalarInRule(ruleId, k), "severity");
 
             if (detail.TryGetScalar("severity", out YamlScalar? severity))
             {
@@ -1405,7 +1403,7 @@ internal static class ConfigurationLoader
             if (optionsNode is not YamlMapping optionsMapping)
             {
                 problems.Add(new ConfigurationProblem(
-                    optionsNode.Line, $"ルール {ruleId} の options にはキーと値の対を指定してください。"));
+                    optionsNode.Line, SR.FormatRuleOptionsMustBeMapping(ruleId)));
                 return;
             }
 
@@ -1422,7 +1420,7 @@ internal static class ConfigurationLoader
                 {
                     problems.Add(new ConfigurationProblem(
                         optionsMapping.Entries[optionName].Line,
-                        $"ルール {ruleId} の options の値は文字列でなければなりません。"));
+                        SR.FormatRuleOptionValueMustBeString(ruleId)));
                 }
             }
 
@@ -1442,16 +1440,15 @@ internal static class ConfigurationLoader
 
             problems.Add(new ConfigurationProblem(
                 scalar.Line,
-                $"ルール {ruleId} の重要度 '{scalar.Value}' を解釈できません。"
-                + "none, info, warning, error のいずれかを指定してください。"));
+                SR.FormatInvalidRuleSeverity(ruleId, scalar.Value)));
         }
 
         /// <summary>認識できないキーを報告する。</summary>
         /// <param name="mapping">検査する写像。</param>
         /// <param name="knownKeys">認識するキー。</param>
-        /// <param name="context">メッセージに含める文脈。</param>
+        /// <param name="formatMessage">未知のキー名と有効なキー一覧からエラーメッセージを組み立てる処理。</param>
         /// <remarks>綴りを間違えたキーを、何も伝えずに無視してはならない。「設定したつもりで効いていない」ことに気づけないまま運用されるのは、設定を書けないことよりも悪い。</remarks>
-        private void ReportUnknownKeys(YamlMapping mapping, string[] knownKeys, string context)
+        private void ReportUnknownKeys(YamlMapping mapping, string[] knownKeys, Func<string, string, string> formatMessage)
         {
             foreach (string key in mapping.Keys)
             {
@@ -1459,8 +1456,7 @@ internal static class ConfigurationLoader
                 {
                     problems.Add(new ConfigurationProblem(
                         mapping.Entries[key].Line,
-                        $"{context}{(context.EndsWith(':') ? " " : string.Empty)}に指定できないキー '{key}' があります。"
-                        + $"指定できるキー: {string.Join(", ", knownKeys)}"));
+                        formatMessage(key, string.Join(", ", knownKeys))));
                 }
             }
         }

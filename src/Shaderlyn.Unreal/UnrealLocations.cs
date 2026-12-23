@@ -10,7 +10,7 @@ namespace Shaderlyn.Unreal;
 internal sealed record UnrealLocations(string? EngineDirectory, string? ProjectDirectory, string Description)
 {
     /// <summary>探さなかった、または何も見つからなかった。</summary>
-    public static UnrealLocations None { get; } = new(null, null, "見つかりませんでした");
+    public static UnrealLocations None => new(null, null, SR.UnrealLocationsNotFound);
 }
 
 /// <summary>設定で指定されていない Unreal Engine とプロジェクトの場所を、解析対象のパスから特定する。</summary>
@@ -53,7 +53,7 @@ internal static class UnrealLocator
             if (directory.Name.Equals("Engine", StringComparison.OrdinalIgnoreCase) && IsEngine(directory.FullName))
             {
                 // エンジンのファイルにプロジェクトはない。上へたどると、エンジンの外の無関係な .uproject を掴む。
-                return new UnrealLocations(directory.FullName, null, $"ファイルがエンジンの中にある ({directory.FullName})");
+                return new UnrealLocations(directory.FullName, null, SR.FormatUnrealLocationsInsideEngine(directory.FullName));
             }
 
             // 手がかり 2: .uproject。止める場所より上は見ない (手がかり 1 は、ファイル自身がエンジンの中にあるので取り違えがなく、止めずに見る)。
@@ -62,14 +62,14 @@ internal static class UnrealLocator
             if (projects.Length > 1)
             {
                 return new UnrealLocations(null, null,
-                    $"{directory.FullName} に .uproject が {projects.Length} 個あり、どれか決められないので使いません");
+                    SR.FormatUnrealLocationsMultipleUprojects(directory.FullName, projects.Length));
             }
 
             if (projects.Length == 1)
             {
                 string project = directory.FullName;
                 (string? associated, string how) = EngineOf(projects[0]);
-                return new UnrealLocations(associated, project, $"{projects[0]} の EngineAssociation から{how}");
+                return new UnrealLocations(associated, project, SR.FormatUnrealLocationsFromEngineAssociation(projects[0], how));
             }
 
             if (stop is not null && Path.TrimEndingDirectorySeparator(directory.FullName).Equals(stop, PathComparison))
@@ -118,7 +118,7 @@ internal static class UnrealLocator
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {
-            return (null, $"決めようとしましたが、読み込めませんでした ({e.Message})");
+            return (null, SR.FormatUnrealLocationsAssociationReadFailed(e.Message));
         }
 
         if (association.Length == 0)
@@ -129,11 +129,11 @@ internal static class UnrealLocator
                 string candidate = Path.Combine(directory.FullName, "Engine");
                 if (IsEngine(candidate))
                 {
-                    return (candidate, $"決めました (空なので、プロジェクトを含むエンジン {candidate})");
+                    return (candidate, SR.FormatUnrealLocationsAssociationEmptyFound(candidate));
                 }
             }
 
-            return (null, "決めようとしましたが、空で、プロジェクトを含むエンジンが見つかりませんでした");
+            return (null, SR.UnrealLocationsAssociationEmptyNotFound);
         }
 
         foreach ((string root, string source) in InstalledEngines(association))
@@ -141,11 +141,11 @@ internal static class UnrealLocator
             string candidate = Path.Combine(root, "Engine");
             if (IsEngine(candidate))
             {
-                return (candidate, $"決めました ({association}。{source})");
+                return (candidate, SR.FormatUnrealLocationsAssociationFound(association, source));
             }
         }
 
-        return (null, $"決めようとしましたが、{association} のエンジンがこの PC に見つかりませんでした");
+        return (null, SR.FormatUnrealLocationsAssociationNotFound(association));
     }
 
     /// <summary>EngineAssociation に当たる、インストールしたエンジンのルートの候補を、優先する順に返す。</summary>
@@ -163,18 +163,18 @@ internal static class UnrealLocator
         {
             if (ReadRegistry(Registry.CurrentUser, @"Software\Epic Games\Unreal Engine\Builds", association) is { } build)
             {
-                yield return (build, "ソースからビルドしたエンジンの登録");
+                yield return (build, SR.UnrealLocationsSourceSourceBuildRegistry);
             }
 
             if (ReadRegistry(Registry.LocalMachine, $@"SOFTWARE\EpicGames\Unreal Engine\{association}", "InstalledDirectory") is { } installed)
             {
-                yield return (installed, "インストールしたエンジンの登録");
+                yield return (installed, SR.UnrealLocationsSourceInstalledRegistry);
             }
 
             string programData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
             foreach (string launcher in LauncherInstalls(Path.Combine(programData, "Epic", "UnrealEngineLauncher", "LauncherInstalled.dat"), association))
             {
-                yield return (launcher, "Epic Games Launcher のインストールの記録");
+                yield return (launcher, SR.UnrealLocationsSourceLauncherRecord);
             }
 
             yield break;
@@ -187,14 +187,14 @@ internal static class UnrealLocator
 
         foreach (string installed in InstallIni(Path.Combine(config, "UnrealEngine", "Install.ini"), association))
         {
-            yield return (installed, "Install.ini の登録");
+            yield return (installed, SR.UnrealLocationsSourceInstallIni);
         }
 
         if (OperatingSystem.IsMacOS())
         {
             foreach (string launcher in LauncherInstalls(Path.Combine(config, "UnrealEngineLauncher", "LauncherInstalled.dat"), association))
             {
-                yield return (launcher, "Epic Games Launcher のインストールの記録");
+                yield return (launcher, SR.UnrealLocationsSourceLauncherRecord);
             }
         }
     }

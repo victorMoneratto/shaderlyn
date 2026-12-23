@@ -186,11 +186,11 @@ internal sealed partial class MacroExpander
         result.AddRange(left.Take(left.Length - 1));
 
         string fused = left[^1].Text + string.Concat(right.Take(fuse).Select(t => t.Text));
-        ImmutableArray<ShaderSyntaxToken> fusedTokens = [.. new ShaderLexer(SourceText.From(fused, "<トークン連結>")).Lex(out _).Where(t => t.Kind != ShaderSyntaxKind.EndOfFileToken)];
+        ImmutableArray<ShaderSyntaxToken> fusedTokens = [.. new ShaderLexer(SourceText.From(fused, SR.TokenPasteSourceName)).Lex(out _).Where(t => t.Kind != ShaderSyntaxKind.EndOfFileToken)];
 
         if (_options.GlslRules && PasteError(left[^1], fused, fusedTokens.Length) is { } error)
         {
-            Report(callSite, $"## の連結: {error}");
+            Report(callSite, SR.FormatPreprocessorTokenPasteError(error));
         }
 
         result.AddRange(fusedTokens.Select(t => t.RelocateToMacroCallSite(callSite.Source, callSite.Span)));
@@ -203,15 +203,15 @@ internal sealed partial class MacroExpander
     {
         if (left.Kind == ShaderSyntaxKind.IdentifierToken)
         {
-            return fused.Length > 1024 ? "連結した字句が長すぎます (1024 文字まで)。" : null;
+            return fused.Length > 1024 ? SR.PreprocessorTokenPasteTooLong : null;
         }
 
         if (left.Text is not ("=" or "!" or "-" or "~" or "+" or "*" or "/" or "%" or "<" or ">" or "|" or "^" or "&" or ">>" or "<<" or "&&" or "||" or "^^"))
         {
-            return $"'{left.Text}' には ## を使用できません。名前か演算子の記号にだけ使用できます。";
+            return SR.FormatPreprocessorTokenPasteInvalidLeft(left.Text);
         }
 
-        return fusedCount == 1 ? null : $"連結した '{fused}' は 1 つの演算子になりません。";
+        return fusedCount == 1 ? null : SR.FormatPreprocessorTokenPasteNotSingleOperator(fused);
     }
 
     /// <summary>つなぐか文字列にするトークンの値が構成で変わるなら、値ごとに分ける。結果が別のトークンになるためである。</summary>

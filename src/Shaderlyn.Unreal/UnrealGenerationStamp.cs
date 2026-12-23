@@ -31,7 +31,7 @@ public static class UnrealGenerationStamp
         ArgumentNullException.ThrowIfNull(sourceRoots);
 
         StringBuilder builder = new();
-        builder.AppendLine("# Shaderlyn が --unreal-generate のときに読み込んだ ini と C++ の記録。解析を始めるときに、生成した後に変わったかを確認する。");
+        builder.AppendLine(SR.GenerationStampHeaderComment);
         builder.Append("version\t").AppendLine(FormatVersion);
 
         foreach (string ini in IniFiles(engineDirectory, projectDirectory))
@@ -232,42 +232,42 @@ public sealed class UnrealGenerationStaleness
         {
             return string.Join(
                 Environment.NewLine,
-                "Unreal の生成物に、前回の --unreal-generate で読み込んだ ini と C++ の記録がありません。",
-                "--unreal-generate をやり直すと、ini や C++ の変更を検出できるようになります。");
+                SR.GenerationStalenessNoRecordLine1,
+                SR.GenerationStalenessNoRecordLine2);
         }
 
         List<string> reasons = [];
 
         if (!ChangedIniFiles.IsEmpty)
         {
-            reasons.Add($"ini が変更されました ({string.Join(", ", ChangedIniFiles.Select(Path.GetFileName))})");
+            reasons.Add(SR.FormatGenerationStalenessIniChanged(string.Join(", ", ChangedIniFiles.Select(Path.GetFileName))));
         }
 
         List<string> sources = [];
 
         if (ChangedSourceFiles > 0)
         {
-            sources.Add($"変更 {ChangedSourceFiles} 件");
+            sources.Add(SR.FormatGenerationStalenessChangedSources(ChangedSourceFiles));
         }
 
         if (AddedSourceFiles > 0)
         {
-            sources.Add($"追加 {AddedSourceFiles} 件");
+            sources.Add(SR.FormatGenerationStalenessAddedSources(AddedSourceFiles));
         }
 
         if (RemovedSourceFiles > 0)
         {
-            sources.Add($"削除 {RemovedSourceFiles} 件");
+            sources.Add(SR.FormatGenerationStalenessRemovedSources(RemovedSourceFiles));
         }
 
         if (sources.Count > 0)
         {
-            reasons.Add($"C++ ファイルが変更されました ({string.Join("、", sources)})");
+            reasons.Add(SR.FormatGenerationStalenessCppChanged(string.Join(SR.GenerationStalenessListSeparator, sources)));
         }
 
         // 1 行に 1 つずつ並べる。CLI でも VS Code の通知でも読みやすい。
         return string.Join(
             Environment.NewLine,
-            ["前回の --unreal-generate から変更が検出されました。", .. reasons.Select(reason => reason + "。"), "変更を解析に反映する場合は --unreal-generate をやり直してください。"]);
+            [SR.GenerationStalenessHeader, .. reasons, SR.GenerationStalenessFooter]);
     }
 }

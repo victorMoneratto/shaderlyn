@@ -399,7 +399,7 @@ public sealed partial record UnrealOptions
             macros = macros.SetItem(registration.EntryPoint, registration.EntryPoint);
         }
 
-        string origin = $"C++ の {registration.Macro} ({Path.GetFileName(registration.SourceFile)} の {registration.ShaderClass})";
+        string origin = SR.FormatUnrealEntryPointOrigin(registration.Macro, Path.GetFileName(registration.SourceFile), registration.ShaderClass);
 
         return whole with
         {

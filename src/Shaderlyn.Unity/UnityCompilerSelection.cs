@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Collections.Immutable;
 using Shaderlyn.CFamily.Syntax;
+using Shaderlyn.Core.Localization;
 using Shaderlyn.Core.Syntax;
 using Shaderlyn.Hlsl.Parsing;
 
@@ -29,12 +30,13 @@ public static class UnityCompilerSelection
         Label = "DXC (HLSL 2018)",
     };
 
+    private static HlslDialect? _dxc16BitJapanese;
+    private static HlslDialect? _dxc16BitEnglish;
+
     /// <summary>Unity の DXC で、16 ビットの型を有効にしたもの (<c>require native16bit</c>)。</summary>
-    public static HlslDialect Dxc16Bit { get; } = Dxc with
-    {
-        Enable16BitTypes = true,
-        Label = "DXC (HLSL 2018、16 ビットの型)",
-    };
+    public static HlslDialect Dxc16Bit => ShaderlynLocalization.CurrentLanguage == ShaderlynLanguage.English
+        ? _dxc16BitEnglish ??= Dxc with { Enable16BitTypes = true, Label = SR.CompilerDxc16BitLabel }
+        : _dxc16BitJapanese ??= Dxc with { Enable16BitTypes = true, Label = SR.CompilerDxc16BitLabel };
 
     /// <summary>16 ビットの型のキーワード。</summary>
     public const string Native16BitKeyword = "UNITY_DEVICE_SUPPORTS_NATIVE_16BIT";
@@ -216,8 +218,8 @@ public static class UnityCompilerSelection
             return api switch
             {
                 UnityGraphicsApi.Direct3D12 => [new HlslCompileTarget(platform, dialect) { Reason = "#pragma raytracing" }],
-                UnityGraphicsApi.Direct3D11 => [new HlslCompileTarget(platform, dialect) { IsUsable = false, Reason = "#pragma raytracing は DX11 では実行できない" }],
-                _ => [new HlslCompileTarget(platform, dialect) { IsUsable = false, Reason = "#pragma raytracing はこの API でコンパイルされない" }],
+                UnityGraphicsApi.Direct3D11 => [new HlslCompileTarget(platform, dialect) { IsUsable = false, Reason = SR.CompilerReasonRayTracingNotUsableOnDx11 }],
+                _ => [new HlslCompileTarget(platform, dialect) { IsUsable = false, Reason = SR.CompilerReasonRayTracingNotCompiledOnApi }],
             };
         }
 
@@ -229,7 +231,7 @@ public static class UnityCompilerSelection
             return [new HlslCompileTarget(platform, Dxc)
             {
                 IsUsable = false,
-                Reason = "#pragma require inlineraytracing はコンパイルされない",
+                Reason = SR.CompilerReasonInlineRayTracingNotCompiled,
             }];
         }
 
@@ -276,7 +278,7 @@ public static class UnityCompilerSelection
             return [new HlslCompileTarget(platform, sixteenBit ? Dxc16Bit : Dxc)
             {
                 IsUsable = false,
-                Reason = $"#pragma require {required} は OpenGL 系ではコンパイルされない",
+                Reason = SR.FormatCompilerReasonRequireNotCompiledOnOpenGl(required),
             }];
         }
 
@@ -293,7 +295,7 @@ public static class UnityCompilerSelection
                 return [new HlslCompileTarget(platform, sixteenBit ? Dxc16Bit : Dxc)
                 {
                     IsUsable = false,
-                    Reason = $"#pragma require {required} は DXC が必要なので DX11 では使用できない",
+                    Reason = SR.FormatCompilerReasonRequireNeedsDxcNotUsableOnDx11(required),
                 }];
             }
 
@@ -307,7 +309,7 @@ public static class UnityCompilerSelection
                 return [new HlslCompileTarget(platform, Dxc)
                 {
                     IsUsable = false,
-                    Reason = "6.5 以前の #pragma use_dxc は DX11 も DXC にするので、DX11 では使用できない",
+                    Reason = SR.CompilerReasonUseDxcPre66NotUsableOnDx11,
                 }];
             }
 
@@ -322,7 +324,7 @@ public static class UnityCompilerSelection
                 {
                     WhenAnySymbol = [k.Keyword],
                     IsUsable = false,
-                    Reason = k.Reason is null ? "DX11 では有効にならないキーワード" : $"{k.Reason} は DX11 では使用できない",
+                    Reason = k.Reason is null ? SR.CompilerReasonKeywordInactiveOnDx11 : SR.FormatCompilerReasonNotUsableOnDx11(k.Reason),
                 }),
             ];
         }
@@ -339,7 +341,7 @@ public static class UnityCompilerSelection
             return [new HlslCompileTarget(platform, sixteenBit ? Dxc16Bit : Dxc)
             {
                 IsUsable = false,
-                Reason = $"#pragma require {unsupported} はコンパイルされない",
+                Reason = SR.FormatCompilerReasonRequireNotCompiled(unsupported),
             }];
         }
 
@@ -351,7 +353,7 @@ public static class UnityCompilerSelection
                 : pragmas.UseDxcApplies(api, band)
                     ? "#pragma use_dxc"
                     : options.DxcBackendApis.Contains(api) && latest
-                        ? "Shader Compiler Backend が DXC"
+                        ? SR.CompilerReasonBackendIsDxc
                         : null;
 
         HlslDialect baseDialect = reason is null ? HlslDialect.Fxc : sixteenBit ? Dxc16Bit : Dxc;
@@ -414,7 +416,7 @@ public static class UnityCompilerSelection
             {
                 WhenAnySymbol = [k.Keyword],
                 IsUsable = false,
-                Reason = "6.6 は OpenGL 系でこのキーワードの構成をコンパイルしない",
+                Reason = SR.CompilerReasonOpenGlKeywordNotCompiled66,
             }),
         ];
 
@@ -447,7 +449,7 @@ public static class UnityCompilerSelection
     /// <param name="bands">バージョンの範囲。</param>
     /// <returns>添えた理由。</returns>
     private static string JoinReason(string? reason, string bands)
-        => reason is null ? bands : $"{reason}、{bands}";
+        => reason is null ? bands : SR.FormatCompilerReasonWithVersionBands(reason, bands);
 
     /// <summary>バージョンの範囲の並びを短く言う (<c>Unity 6.5 以前</c> など)。</summary>
     /// <param name="bands">バージョンの範囲 (古い順)。</param>
@@ -462,20 +464,20 @@ public static class UnityCompilerSelection
 
         if (last - first + 1 != bands.Count)
         {
-            return string.Join("・", bands.Select(UnityVersions.Describe));
+            return string.Join(SR.ListSeparator, bands.Select(UnityVersions.Describe));
         }
 
         if (first == 0)
         {
-            return $"Unity {upper[last]} 以前";
+            return SR.FormatUnityVersionOrEarlier(upper[last]);
         }
 
         if (last == UnityVersions.AllBands.Count - 1)
         {
-            return $"Unity {lower[first]} 以降";
+            return SR.FormatUnityVersionOrLater(lower[first]);
         }
 
-        return first == last ? UnityVersions.Describe(bands[0]) : $"Unity {lower[first]}〜{upper[last]}";
+        return first == last ? UnityVersions.Describe(bands[0]) : SR.FormatUnityVersionRange(lower[first], upper[last]);
     }
 }
 
@@ -703,11 +705,11 @@ public sealed class UnityCompilerPragmas
 
         if (!only.IsDefault && !only.Any(name => RendererIncludes(name, api, band)))
         {
-            return "#pragma only_renderers に含まれない";
+            return SR.CompilerReasonExcludedByOnlyRenderers;
         }
 
         return ExcludeRendererLines.Any(line => line.Any(name => RendererIncludes(name, api, band)))
-            ? "#pragma exclude_renderers で外している"
+            ? SR.CompilerReasonExcludedByExcludeRenderers
             : null;
     }
 

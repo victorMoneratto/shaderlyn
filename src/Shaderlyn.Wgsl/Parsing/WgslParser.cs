@@ -36,7 +36,7 @@ internal sealed class WgslParser
             ShaderSyntaxToken? last = list.Count > 0 ? list[^1] : null;
             list.Add(last is not null
                 ? new ShaderSyntaxToken(ShaderSyntaxKind.EndOfFileToken, last.Source, new TextSpan(last.Span.End, 0), string.Empty)
-                : new ShaderSyntaxToken(ShaderSyntaxKind.EndOfFileToken, SourceText.From(string.Empty, "<空>"), new TextSpan(0, 0), string.Empty));
+                : new ShaderSyntaxToken(ShaderSyntaxKind.EndOfFileToken, SourceText.From(string.Empty, SR.Parser_EmptySourceName), new TextSpan(0, 0), string.Empty));
         }
 
         _templateEnds = DiscoverTemplates(list);
@@ -326,7 +326,7 @@ internal sealed class WgslParser
 
             if (_index == start)
             {
-                declarations.Add(Recover(DescribeExpected("宣言")));
+                declarations.Add(Recover(DescribeExpected(SR.Parser_ExpectedDeclaration)));
             }
         }
 
@@ -372,7 +372,7 @@ internal sealed class WgslParser
             }
         }
 
-        return attributes.IsEmpty ? null : Recover(DescribeExpected("宣言"), [.. AttributeTokens(attributes)]);
+        return attributes.IsEmpty ? null : Recover(DescribeExpected(SR.Parser_ExpectedDeclaration), [.. AttributeTokens(attributes)]);
     }
 
     /// <summary><c>alias A = T;</c> を読む。</summary>
@@ -380,7 +380,7 @@ internal sealed class WgslParser
     {
         ShaderSyntaxToken keyword = Advance();
         ImmutableArray<ShaderSyntaxToken>.Builder tokens = ImmutableArray.CreateBuilder<ShaderSyntaxToken>();
-        tokens.Add(ExpectName("別名"));
+        tokens.Add(ExpectName(SR.Parser_ExpectedAliasName));
         tokens.Add(Expect(ShaderSyntaxKind.EqualsToken, "'='"));
         tokens.AddRange(ParseType().DescendantTokens());
         return new TypedefDeclarationSyntax(keyword, tokens.ToImmutable(), Expect(ShaderSyntaxKind.SemicolonToken, "';'"));
@@ -390,7 +390,7 @@ internal sealed class WgslParser
     private DeclarationSyntax ParseStruct()
     {
         ShaderSyntaxToken keyword = Advance();
-        ShaderSyntaxToken name = ExpectName("構造体の名前");
+        ShaderSyntaxToken name = ExpectName(SR.Parser_ExpectedStructName);
         ShaderSyntaxToken openBrace = Expect(ShaderSyntaxKind.OpenBraceToken, "'{'");
         ImmutableArray<DeclarationSyntax>.Builder members = ImmutableArray.CreateBuilder<DeclarationSyntax>();
 
@@ -398,7 +398,7 @@ internal sealed class WgslParser
         {
             int start = _index;
             ImmutableArray<ShaderSyntaxToken> modifiers = AttributeTokens(ParseAttributes());
-            ShaderSyntaxToken member = ExpectName("メンバーの名前");
+            ShaderSyntaxToken member = ExpectName(SR.Parser_ExpectedMemberName);
             _ = Expect(ShaderSyntaxKind.ColonToken, "':'");
             TypeSyntax type = ParseType();
             ShaderSyntaxToken separator = Current.Kind == ShaderSyntaxKind.CommaToken
@@ -433,7 +433,7 @@ internal sealed class WgslParser
     private DeclarationSyntax ParseFunction(ImmutableArray<AttributeSyntax> attributes)
     {
         ShaderSyntaxToken keyword = Advance();
-        ShaderSyntaxToken name = ExpectName("関数の名前");
+        ShaderSyntaxToken name = ExpectName(SR.Parser_ExpectedFunctionName);
         ShaderSyntaxToken openParen = Expect(ShaderSyntaxKind.OpenParenToken, "'('");
         ImmutableArray<ShaderNodeOrTokenEntry>.Builder parameters = ImmutableArray.CreateBuilder<ShaderNodeOrTokenEntry>();
 
@@ -441,7 +441,7 @@ internal sealed class WgslParser
         {
             int start = _index;
             ImmutableArray<ShaderSyntaxToken> modifiers = AttributeTokens(ParseAttributes());
-            ShaderSyntaxToken parameter = ExpectName("引数の名前");
+            ShaderSyntaxToken parameter = ExpectName(SR.Parser_ExpectedParameterName);
             _ = Expect(ShaderSyntaxKind.ColonToken, "':'");
             TypeSyntax type = ParseType();
             parameters.Add(ShaderNodeOrTokenEntry.FromNode(new ParameterSyntax(modifiers, type, parameter, [], [], null, null)));
@@ -454,7 +454,7 @@ internal sealed class WgslParser
 
             if (Current.Kind != ShaderSyntaxKind.CloseParenToken)
             {
-                ReportError(DescribeExpected("',' か ')'"));
+                ReportError(DescribeExpected(SR.Parser_ExpectedCommaOrCloseParen));
                 SkipUntil(ShaderSyntaxKind.CloseParenToken, ShaderSyntaxKind.OpenBraceToken);
             }
 
@@ -509,14 +509,14 @@ internal sealed class WgslParser
                 // アドレス空間とアクセスの指定 (var<storage, read>) は名前だけで、型引数を書けない (var<private<x>> は誤り)。
                 if (_index > 0 && _index < end && Current.Kind == ShaderSyntaxKind.IdentifierToken && _templateEnds.ContainsKey(_index + 1))
                 {
-                    ReportErrorAt(Current, $"'{Current.Text}' に型引数は書けません。");
+                    ReportErrorAt(Current, SR.FormatParser_TypeArgumentsNotAllowed(Current.Text));
                 }
 
                 modifiers.Add(Advance());
             }
         }
 
-        ShaderSyntaxToken name = ExpectName("変数の名前");
+        ShaderSyntaxToken name = ExpectName(SR.Parser_ExpectedVariableName);
         TypeSyntax type = MakeType(keyword);
         bool typed = false;
 
@@ -541,11 +541,11 @@ internal sealed class WgslParser
         {
             if (!typed && keyword.Text is "var" or "override")
             {
-                ReportErrorAt(name, $"'{name.Text}' の宣言には、型か初期値が必要です。");
+                ReportErrorAt(name, SR.FormatParser_VariableRequiresTypeOrInitializer(name.Text));
             }
             else if (keyword.Text is "let" or "const")
             {
-                ReportErrorAt(name, $"{keyword.Text} の '{name.Text}' には初期値が必要です。");
+                ReportErrorAt(name, SR.FormatParser_BindingRequiresInitializer(keyword.Text, name.Text));
             }
         }
 
@@ -563,7 +563,7 @@ internal sealed class WgslParser
     {
         if (Current.Kind != ShaderSyntaxKind.IdentifierToken)
         {
-            ReportError(DescribeExpected("型"));
+            ReportError(DescribeExpected(SR.Parser_ExpectedType));
             return MakeType(CreateMissingToken(ShaderSyntaxKind.IdentifierToken));
         }
 
@@ -603,7 +603,7 @@ internal sealed class WgslParser
         while (IsAt())
         {
             ShaderSyntaxToken at = Advance();
-            ShaderSyntaxToken name = Expect(ShaderSyntaxKind.IdentifierToken, "属性の名前");
+            ShaderSyntaxToken name = Expect(ShaderSyntaxKind.IdentifierToken, SR.Parser_ExpectedAttributeName);
             ShaderSyntaxToken? openParen = null;
             ShaderSyntaxToken? closeParen = null;
             ImmutableArray<ShaderSyntaxToken>.Builder arguments = ImmutableArray.CreateBuilder<ShaderSyntaxToken>();
@@ -663,7 +663,7 @@ internal sealed class WgslParser
 
         if (++_braceDepth == MaxBraceDepth + 1 && !openBrace.IsMissing)
         {
-            ReportErrorAt(openBrace, $"波括弧の入れ子が深すぎます ({MaxBraceDepth} まで)。");
+            ReportErrorAt(openBrace, SR.FormatParser_BraceNestingTooDeep(MaxBraceDepth));
         }
 
         return openBrace;
@@ -696,7 +696,7 @@ internal sealed class WgslParser
 
             if (_index == start)
             {
-                ReportError(DescribeExpected("文"));
+                ReportError(DescribeExpected(SR.Parser_ExpectedStatement));
                 statements.Add(new IncompleteStatementSyntax([Advance()]));
             }
         }
@@ -756,7 +756,7 @@ internal sealed class WgslParser
                         // break if c; → if (c) break;。continuing のブロックの直下にだけ書ける。
                         if (_continuingDepth != _braceDepth)
                         {
-                            ReportErrorAt(Current, "break if は loop の continuing のブロックの中にだけ書けます。");
+                            ReportErrorAt(Current, SR.Parser_BreakIfOnlyInContinuing);
                         }
 
                         ShaderSyntaxToken keyword = Advance();
@@ -800,7 +800,7 @@ internal sealed class WgslParser
         // 式だけの文は、関数の呼び出しに限る (3 + 5; や (f()); は書けない)。
         if (simple is not (AssignmentExpressionSyntax or PostfixUnaryExpressionSyntax or InvocationExpressionSyntax))
         {
-            ReportErrorAt(first, "文として書けるのは、代入・増減・関数の呼び出しだけです。");
+            ReportErrorAt(first, SR.Parser_InvalidExpressionStatement);
         }
 
         return new ExpressionStatementSyntax(simple, ExpectSemicolon());
@@ -924,7 +924,7 @@ internal sealed class WgslParser
             }
             else
             {
-                ReportError(DescribeExpected("'case' か 'default'"));
+                ReportError(DescribeExpected(SR.Parser_ExpectedCaseOrDefault));
             }
 
             if (_index == start)
@@ -1060,7 +1060,7 @@ internal sealed class WgslParser
                 case ShaderSyntaxKind.DotToken:
                 {
                     ShaderSyntaxToken dot = Advance();
-                    expression = new MemberAccessExpressionSyntax(expression, dot, Expect(ShaderSyntaxKind.IdentifierToken, "メンバーの名前"));
+                    expression = new MemberAccessExpressionSyntax(expression, dot, Expect(ShaderSyntaxKind.IdentifierToken, SR.Parser_ExpectedMemberName));
                     continue;
                 }
             }
@@ -1133,7 +1133,7 @@ internal sealed class WgslParser
             }
         }
 
-        ReportError(DescribeExpected("式"));
+        ReportError(DescribeExpected(SR.Parser_ExpectedExpression));
         return new IncompleteExpressionSyntax([CreateMissingToken(ShaderSyntaxKind.IdentifierToken)]);
     }
 
@@ -1291,10 +1291,10 @@ internal sealed class WgslParser
         if (Current is { Kind: ShaderSyntaxKind.IdentifierToken } name && WgslKeywords.IsReserved(name.Text))
         {
             ReportErrorAt(name, name.Text.StartsWith("__", StringComparison.Ordinal)
-                ? $"'{name.Text}' は名前にできません (__ で始まる名前は予約されています)。"
+                ? SR.FormatParser_ReservedDoubleUnderscoreName(name.Text)
                 : WgslKeywords.Keywords.Contains(name.Text)
-                    ? $"'{name.Text}' は WGSL のキーワードなので、名前にできません。"
-                    : $"'{name.Text}' は WGSL の予約語なので、名前にできません。");
+                    ? SR.FormatParser_KeywordCannotBeIdentifier(name.Text)
+                    : SR.FormatParser_ReservedWordCannotBeIdentifier(name.Text));
             return Advance();
         }
 
@@ -1306,8 +1306,8 @@ internal sealed class WgslParser
 
     private string DescribeExpected(string expectation)
         => Current.Kind == ShaderSyntaxKind.EndOfFileToken
-            ? $"ファイルの末尾には {expectation} が必要です。"
-            : $"{expectation} が必要ですが '{Current.Text}' がありました。";
+            ? SR.FormatParser_ExpectedAtEndOfFile(expectation)
+            : SR.FormatParser_ExpectedToken(expectation, Current.Text);
 
     /// <summary>指定のトークンの位置で構文エラーを記録する。</summary>
     private void ReportErrorAt(ShaderSyntaxToken token, string message)

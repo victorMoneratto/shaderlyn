@@ -47,7 +47,7 @@ internal sealed partial class ShaderPreprocessor
 
             if (chain.SeenElse)
             {
-                ReportError(directive, "1 つの #if に #else は 1 つしか書けません。");
+                ReportError(directive, SR.PreprocessorDuplicateElse);
             }
 
             chain.SeenElse = true;
@@ -57,7 +57,7 @@ internal sealed partial class ShaderPreprocessor
         {
             if (chain.SeenElse)
             {
-                ReportError(directive, "#else より後に #elif は書けません。");
+                ReportError(directive, SR.PreprocessorElifAfterElse);
             }
 
             condition = directive.Text is "ifdef" or "ifndef" ? ReadDefinedLine(directive, line, at) : ReadExpressionLine(directive, line, at);
@@ -106,7 +106,7 @@ internal sealed partial class ShaderPreprocessor
     {
         if (line is not [{ Kind: ShaderSyntaxKind.IdentifierToken } name, ..])
         {
-            ReportError(line.IsEmpty ? directive : line[0], "#ifdef / #ifndef にはマクロ名が必要です。");
+            ReportError(line.IsEmpty ? directive : line[0], SR.PreprocessorIfdefMissingMacroName);
             return Presence.Never;
         }
 
@@ -137,7 +137,7 @@ internal sealed partial class ShaderPreprocessor
 
         if (_options.GlslRules && _nesting == MaxGlslNesting)
         {
-            ReportError(chain.Directive, "#if の入れ子が深すぎます (65 段まで)。");
+            ReportError(chain.Directive, SR.PreprocessorIfNestingTooDeep);
         }
 
         _nesting++;
@@ -235,7 +235,7 @@ internal sealed partial class ShaderPreprocessor
                 case "if" or "ifdef" or "ifndef":
                     if (_options.GlslRules && _nesting + nested.Count == MaxGlslNesting)
                     {
-                        ReportError(nameToken, "#if の入れ子が深すぎます (65 段まで)。");
+                        ReportError(nameToken, SR.PreprocessorIfNestingTooDeep);
                     }
 
                     nested.Push(false);
@@ -244,7 +244,7 @@ internal sealed partial class ShaderPreprocessor
                 case "elif":
                     if (nested.TryPeek(out bool seenElse) && seenElse)
                     {
-                        ReportError(nameToken, "#else より後に #elif は書けません。");
+                        ReportError(nameToken, SR.PreprocessorElifAfterElse);
                     }
 
                     RecordConditionalIdentifiers(line[1..]);
@@ -256,7 +256,7 @@ internal sealed partial class ShaderPreprocessor
                     {
                         if (seen)
                         {
-                            ReportError(nameToken, "1 つの #if に #else は 1 つしか書けません。");
+                            ReportError(nameToken, SR.PreprocessorDuplicateElse);
                         }
 
                         nested.Push(true);
@@ -299,13 +299,13 @@ internal sealed partial class ShaderPreprocessor
                 SourceText source = reader.Tokens[^1].Source;
                 int line = chain.Directive.GetLocation().LineSpan.Start.Line + 1;
                 Report(ShaderDescriptors.PreprocessorError, Location.Create(source, new TextSpan(source.Length, 0)),
-                    $"#if ({line.ToString(System.Globalization.CultureInfo.InvariantCulture)} 行目) に対応する #endif が存在しません。");
+                    SR.FormatPreprocessorUnterminatedIfAtLine(line));
             }
 
             return;
         }
 
-        ReportError(chain.Directive, "#if に対応する #endif が存在しません。");
+        ReportError(chain.Directive, SR.PreprocessorUnterminatedIf);
     }
 
     /// <summary><c>#else</c> と <c>#endif</c> の後ろの記述を報告する。書いても無視されるので、意図した対応が失われる。</summary>
@@ -316,7 +316,7 @@ internal sealed partial class ShaderPreprocessor
             return;
         }
 
-        ReportError(line[0], $"#{directive} の後には何も書けません: '{line[0].Text}'。コメントにする場合は // を付けてください。");
+        ReportError(line[0], SR.FormatPreprocessorTrailingTokensAfterBareDirective(directive, line[0].Text));
 
         foreach (ShaderSyntaxToken token in line)
         {
@@ -334,11 +334,8 @@ internal sealed partial class ShaderPreprocessor
         string ignored = string.Join(" ", line[1..].Select(token => token.Text));
         string? expression = expectDefined ? TryJoinAsDefinedExpression(line) : null;
 
-        string guidance = expression is not null
-            ? $"複数シンボル条件を書く場合は次のように書いてください：'#if {expression}'"
-            : expectDefined
-                ? "複数シンボル条件を書く場合は次のように書いてください：'#if defined(A) || defined(B)'"
-                : "複数シンボル条件を書く場合は次のように書いてください：'#if !defined(A) && !defined(B)'";
+        string guidance = SR.FormatPreprocessorMultipleSymbolConditionGuidance(
+            expression ?? (expectDefined ? "defined(A) || defined(B)" : "!defined(A) && !defined(B)"));
 
         Diagnostic diagnostic = Diagnostic.Create(ShaderDescriptors.ExtraTokensAfterConditionName, location, directive.Text, ignored, guidance);
         _records.Diagnostics.Add(expression is not null ? diagnostic.WithSuggestedReplacement($"if {expression}") : diagnostic);

@@ -185,7 +185,7 @@ internal static class UnityIncludeGeneration
             if (!File.Exists(Path.Combine(outputDirectory, RecordFileName)))
             {
                 throw new InvalidOperationException(
-                    $"{outputDirectory} には、--unity-generate で書き出していないファイルがあります。空のフォルダーか、新しいフォルダーを指定してください。");
+                    SR.FormatUnityGenerateDirectoryNotOwned(outputDirectory));
             }
 
             // 前に書き出したものを消す。パッケージを上げると古いフォルダー (名前@古いハッシュ) が残るため。
@@ -253,8 +253,7 @@ internal static class UnityIncludeGeneration
 
         if (!lines.Contains($"version\t{FormatVersion}"))
         {
-            return $"unity: generated のフォルダー ({generatedDirectory}) に、--unity-generate で書き出したファイルがありません。"
-                + "Library や Unity Editor が存在しないところで解析する場合は、--unity-generate で書き出してください。";
+            return SR.FormatUnityGenerateMissingFiles(generatedDirectory);
         }
 
         List<string> reasons = [];
@@ -263,7 +262,9 @@ internal static class UnityIncludeGeneration
 
         if (recordedVersion != currentVersion)
         {
-            reasons.Add($"Unity のバージョンが変わりました (書き出したとき {recordedVersion ?? "不明"}、今 {currentVersion ?? "不明"})。");
+            reasons.Add(SR.FormatUnityGenerateMismatchVersionChanged(
+                recordedVersion ?? SR.UnityGenerateUnknownVersion,
+                currentVersion ?? SR.UnityGenerateUnknownVersion));
         }
 
         string lockPath = Path.Combine(projectDirectory, "Packages", "packages-lock.json");
@@ -271,7 +272,7 @@ internal static class UnityIncludeGeneration
 
         if (Value("packages-lock") != currentLock)
         {
-            reasons.Add("Packages/packages-lock.json が変わりました。");
+            reasons.Add(SR.UnityGenerateMismatchPackagesLockChanged);
         }
 
         // 本物の Library/PackageCache があれば、書き出したパッケージのフォルダー (名前@ハッシュ) が今もあるかを見る。
@@ -290,14 +291,13 @@ internal static class UnityIncludeGeneration
 
             if (changed.Length > 0)
             {
-                reasons.Add($"Library/PackageCache のパッケージが変わりました ({string.Join(", ", changed)})。");
+                reasons.Add(SR.FormatUnityGenerateMismatchPackageCacheChanged(string.Join(", ", changed)));
             }
         }
 
         return reasons.Count == 0
             ? null
-            : $"--unity-generate で書き出したファイル ({generatedDirectory}) が、プロジェクトと合っていません。{string.Join(string.Empty, reasons)}"
-              + "--unity-generate で書き出し直してください。";
+            : SR.FormatUnityGenerateMismatchSummary(generatedDirectory, string.Join(SR.UnityGenerateSentenceSeparator, reasons));
 
         string? Value(string key)
             => lines.Select(line => line.Split('\t')).FirstOrDefault(fields => fields.Length == 2 && fields[0] == key)?[1];
@@ -307,7 +307,7 @@ internal static class UnityIncludeGeneration
     private static string CreateRecord(UnityGenerationPlan plan)
     {
         StringBuilder builder = new();
-        builder.AppendLine("# Shaderlyn が --unity-generate のときに書き出したファイルの記録。解析を始めるときに、プロジェクトと合っているかを確認する。");
+        builder.AppendLine(SR.UnityGenerateRecordHeaderComment);
         builder.Append("version\t").AppendLine(FormatVersion);
 
         if (plan.ProjectEditorVersion is { } editorVersion)
@@ -400,7 +400,7 @@ internal static class UnityIncludeGeneration
             return (declared, null);
         }
 
-        return (null, licenseFile is null ? "LICENSE が存在しない" : "LICENSE を見分けられない");
+        return (null, licenseFile is null ? SR.UnityGenerateLicenseMissing : SR.UnityGenerateLicenseUnrecognized);
 
         static string? Classify(string? text)
             => text is null ? null

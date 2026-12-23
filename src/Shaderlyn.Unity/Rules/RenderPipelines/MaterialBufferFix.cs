@@ -74,7 +74,7 @@ internal static partial class MaterialBufferFix
         TextSpan inserted = new(insertAt, 0);
 
         return new DiagnosticFix(
-            $"'{name}' の宣言を {bufferName} の中へ移す",
+            SR.FormatFixMoveDeclarationIntoBuffer(name, bufferName),
             [new TextReplacement(removed, string.Empty), new TextReplacement(inserted, indent + line)],
             IsPreferred: true);
     }

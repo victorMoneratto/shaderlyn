@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SL1001_Title" xml:space="preserve">
+    <value>プロパティに対応する HLSL の宣言が存在しません</value>
+  </data>
+  <data name="SL1001_MessageFormat" xml:space="preserve">
+    <value>プロパティ '{0}' は HLSL コードで未使用です。</value>
+  </data>
+  <data name="SL1001_Description" xml:space="preserve">
+    <value>Properties に宣言されているのに、HLSL 側に対応する uniform が存在せず、コード中にその名前が一度も現れていません。マテリアルのインスペクタには表示され、値も保存されますが、描画には一切影響しません。プロパティ名のスペルミスか、使用しなくなったプロパティの消し忘れです。</value>
+  </data>
+  <data name="SL1002_Title" xml:space="preserve">
+    <value>定数バッファの uniform が Properties に公開されていません</value>
+  </data>
+  <data name="SL1002_MessageFormat" xml:space="preserve">
+    <value>'{1}' の '{0}' に対応するプロパティが Properties にありません。マテリアルから値を設定できません。</value>
+  </data>
+  <data name="SL1002_Description" xml:space="preserve">
+    <value>マテリアルごとの値を収める定数バッファに、Properties へ公開されていない uniform があります。マテリアルのインスペクタからは設定できず、スクリプトから明示的に設定しない限り既定値のままになります。スクリプトから設定する意図的な内部状態であれば、この指摘は抑制して構いません。</value>
+  </data>
+  <data name="SL1003_Title" xml:space="preserve">
+    <value>プロパティの型と HLSL の型が一致しません</value>
+  </data>
+  <data name="SL1003_MessageFormat" xml:space="preserve">
+    <value>プロパティ '{0}' は {1} ですが、HLSL では '{2}' として宣言されています。{3}が必要です。</value>
+  </data>
+  <data name="SL1003_Description" xml:space="preserve">
+    <value>Properties に宣言された型と、HLSL 側の uniform の型が一致しません。Unity はこれをエラーにせず、値の一部だけを転送するか、まったく転送しません。「マテリアルで設定した色が反映されない」「スライダーを動かしても何も起きない」という形で現れます。成分数の違い (Color を half3 で受けるなど) は正常な書き方なので報告しません。</value>
+  </data>
+  <data name="SL1004_Title" xml:space="preserve">
+    <value>プロパティはシェーダー側で宣言されていますが、使用されていません</value>
+  </data>
+  <data name="SL1004_MessageFormat" xml:space="preserve">
+    <value>プロパティ '{0}' は uniform として宣言されていますが、シェーダーコードで未使用です。</value>
+  </data>
+  <data name="SL1004_Description" xml:space="preserve">
+    <value>uniform の宣言はあるものの、その値をどこからも読み取っていません。機能を削除した際の消し残しであることが多く、定数バッファの容量とマテリアルの表示を無駄に占有します。スクリプトから読み取る用途や、将来使用する予定がある場合は抑制して構いません。</value>
+  </data>
+  <data name="UN0301_Title" xml:space="preserve">
+    <value>シェーダーステージが指定されていません</value>
+  </data>
+  <data name="UN0301_MessageFormat" xml:space="preserve">
+    <value>コードブロックに {0} が存在しません。{1}</value>
+  </data>
+  <data name="UN0301_Description" xml:space="preserve">
+    <value>どの関数を頂点シェーダー・フラグメントシェーダーとして使用するかが指定されていません。Unity はこの Pass をコンパイルから外し (警告だけを出す)、SubShader ごと使用できなくなります。共通コード片 (HLSLINCLUDE) に書いたつもりの #pragma が、別の SubShader に属していて届いていない場合によく起きます。</value>
+  </data>
+  <data name="UN0201_Title" xml:space="preserve">
+    <value>コンパイラの指定が無視されます</value>
+  </data>
+  <data name="UN0201_Description" xml:space="preserve">
+    <value>#pragma use_dxc / require のうち、Unity が認識しない、または無効になる場所に書いたために無視されるものです。use_dxc の API 名 d3d12 (どのバージョンでも)、dx12 (6.5 以前)、include ファイルの中の指定 (2023.2 以降)、require inlineraytracing (2022.3) が当たります。DXC に切り替わらず、ほかに DXC の指定が存在しなければ FXC でコンパイルされます。</value>
+  </data>
+  <data name="UN0203_Title" xml:space="preserve">
+    <value>DX11 で使用できなくなるコンパイラの指定です</value>
+  </data>
+  <data name="UN0203_Description" xml:space="preserve">
+    <value>DXC でコンパイルしたシェーダーは DX11 では使用できません。キーワードの条件が存在しない、DXC が必要な #pragma require と、Unity 6.5 以前の use_dxc (API なし / d3d11) は、DX11 でもパスを DXC でコンパイルさせます。対象の API に DX11 があるときだけ報告します。</value>
+  </data>
+  <data name="UN0204_Title" xml:space="preserve">
+    <value>Unity のバージョンでコンパイラが変わる指定です</value>
+  </data>
+  <data name="UN0204_Description" xml:space="preserve">
+    <value>#pragma never_use_dxc と、DXC が必要な #pragma require を同じコードブロックに書くと、Unity 6.5 以前は never_use_dxc が勝って FXC、6.6 からは require が勝って DXC でコンパイルされます。</value>
+  </data>
+  <data name="UN0202_Title" xml:space="preserve">
+    <value>コンパイラの指定についての注意</value>
+  </data>
+  <data name="UN0202_Description" xml:space="preserve">
+    <value>Unity 6.6 で非推奨になった use_dxc d3d11、Unity 2023.2〜6.3 でコンパイルされない require inlineraytracing など、エラーにはならないが意図と違う結果になりうる指定を伝えます。</value>
+  </data>
+  <data name="UN0101_Title" xml:space="preserve">
+    <value>Unity では #pragma once が無効です</value>
+  </data>
+  <data name="UN0101_MessageFormat" xml:space="preserve">
+    <value>Unity では #pragma once が無効です。このファイルを 2 度取り込むと、中の宣言が再定義のエラーになります。#ifndef / #define / #endif のインクルードガードで囲んでください。</value>
+  </data>
+  <data name="UN0101_Description" xml:space="preserve">
+    <value>Unity のシェーダーのプリプロセッサは #pragma once を無視します (Unity 2022.3 / 6.3 / 6.6 で確認しました)。同じファイルを 2 か所から取り込むと、関数や構造体が再定義のエラーになります。Unity のヘッダと同じく、#ifndef MY_HEADER_INCLUDED / #define MY_HEADER_INCLUDED / #endif で囲んでください。</value>
+  </data>
+  <data name="UN0001_Title" xml:space="preserve">
+    <value>Unity は UTF-16 のファイルを読み込めません</value>
+  </data>
+  <data name="UN0001_Description" xml:space="preserve">
+    <value>Unity は UTF-16 で保存したシェーダーのファイルを読み込めません (BOM があっても読み込めません。Unity 2022.3 / 6.3 / 6.6 で確認しました)。.shader は構文エラーに、取り込んだ .hlsl / .cginc は Unexpected directive や構文エラーになります。UTF-8 (BOM の有無はどちらでもよい) で保存し直してください。</value>
+  </data>
+  <data name="UN0102_Title" xml:space="preserve">
+    <value>取り込みをシェーダーからの相対で見つけています</value>
+  </data>
+  <data name="UN0102_MessageFormat" xml:space="preserve">
+    <value>'{0}' はこのファイルからは見つからず、取り込んでいるシェーダーからの相対で見つけています。Unity では通りますが、別のフォルダーのシェーダーから取り込むと見つからなくなります。このファイルからの相対の '{1}' に書き換えてください。</value>
+  </data>
+  <data name="UN0102_Description" xml:space="preserve">
+    <value>ヘッダ (.hlsl など) の中の #include "..." が、そのヘッダからの相対では見つからず、ヘッダを取り込んでいるシェーダー (.shader) からの相対で見つかりました。Unity はヘッダから見つからないとシェーダーから探し直すので、このシェーダーではコンパイルできます。しかし、別のフォルダーにあるシェーダーがこのヘッダを取り込むと見つからず、エラーになります。ヘッダからの相対パスに書き換えてください。</value>
+  </data>
+  <data name="UN0103_Title" xml:space="preserve">
+    <value>キーワードの構成が #error に到達します</value>
+  </data>
+  <data name="UN0103_MessageFormat" xml:space="preserve">
+    <value>{0}#error ({1} の {2} 行目) に到達するため、コンパイルに失敗します。</value>
+  </data>
+  <data name="UN0103_Description" xml:space="preserve">
+    <value>Unity は宣言したキーワードの構成をすべてコンパイルします。その構成の展開が #error に到達すると、コンパイルに失敗します。multi_compile ではシェーダー全体が使用できなくなり (キーワードを有効にしていないマテリアルもピンクになります)、shader_feature ではキーワードを有効にしたマテリアルがピンクになります。その構成を宣言から除くか、#error の条件を見直してください。</value>
+  </data>
+  <data name="UN0205_Title" xml:space="preserve">
+    <value>16 ビットの型を有効にしたパスの定数バッファに half があります</value>
+  </data>
+  <data name="UN0205_Description" xml:space="preserve">
+    <value>#pragma require native16bit や UNITY_DEVICE_SUPPORTS_NATIVE_16BIT の構成では、DXC が 16 ビットの型を有効にしてコンパイルし、half / min16float は 2 バイトの float16_t になります。定数バッファの配置が変わり、Unity が 32 ビットで書き込んだ値を正しく読み取れません。定数バッファのメンバーは float で宣言し、使用するところで half に変換してください。</value>
+  </data>
+  <data name="SL1010_Title" xml:space="preserve">
+    <value>タグ名にスペルミスの可能性があります</value>
+  </data>
+  <data name="SL1010_MessageFormat" xml:space="preserve">
+    <value>タグ '{0}' は既知のタグ名ではありません。'{1}' の誤字の可能性があります。</value>
+  </data>
+  <data name="SL1010_Description" xml:space="preserve">
+    <value>既知のタグ名によく似た、しかし一致しないタグ名が指定されています。Unity はタグ名のスペルミスをエラーにしないため、「設定したつもりが反映されていない」という形でしか現れません。独自に定義したタグであれば、この指摘は無視して構いません。</value>
+  </data>
+  <data name="SL1041_Title" xml:space="preserve">
+    <value>Pass 名が重複しています</value>
+  </data>
+  <data name="SL1041_MessageFormat" xml:space="preserve">
+    <value>Pass 名 '{0}' が同じ SubShader 内で重複しています。</value>
+  </data>
+  <data name="SL1041_Description" xml:space="preserve">
+    <value>同じ SubShader 内に同名の Pass があります。Unity は Pass 名を大文字に正規化して扱うため、大文字小文字だけが異なる名前も重複とみなされます。UsePass で参照した場合にどちらが使用されるかは保証されません。</value>
+  </data>
+  <data name="SL1012_Title" xml:space="preserve">
+    <value>タグの値にスペルミスの可能性があります</value>
+  </data>
+  <data name="SL1012_MessageFormat" xml:space="preserve">
+    <value>タグ '{0}' の値 '{1}' は既知の値ではありません。'{2}' の誤字の可能性があります。</value>
+  </data>
+  <data name="SL1012_Description" xml:space="preserve">
+    <value>既知の値によく似た、しかし一致しない値がタグに指定されています。Unity はタグ値のスペルミスをエラーにしないため、「設定したつもりが反映されていない」という形でしか現れません。意図してその値を使用している場合、この指摘は無視して構いません。</value>
+  </data>
+  <data name="SL1011_Title" xml:space="preserve">
+    <value>タグの値が不正です</value>
+  </data>
+  <data name="SL1011_MessageFormat" xml:space="preserve">
+    <value>タグ '{0}' の値 '{1}' は不正です。{2}</value>
+  </data>
+  <data name="SL1011_Description" xml:space="preserve">
+    <value>既知のタグに、そのタグが受け付けない値が指定されています。Unity は不正なタグ値をエラーにせず既定値で動作させるため、意図した設定になっていないことに気づきにくい不具合になります。</value>
+  </data>
+  <data name="SL1020_Title" xml:space="preserve">
+    <value>半透明描画で深度書き込みが有効になっています</value>
+  </data>
+  <data name="SL1020_MessageFormat" xml:space="preserve">
+    <value>描画キューが '{0}' でブレンドが有効ですが、ZWrite が On です。ZWrite Off を指定してください。</value>
+  </data>
+  <data name="SL1020_Description" xml:space="preserve">
+    <value>半透明のオブジェクトが深度バッファへ書き込むと、後ろにある半透明オブジェクトが深度テストで捨てられ、見え方が描画順に依存して破綻します。ZWrite の既定値は On であるため、Transparent キューのシェーダーでは明示的に Off を指定する必要があります。意図的に深度を書き込む場合はこのルールを抑制してください。</value>
+  </data>
+  <data name="SL1021_Title" xml:space="preserve">
+    <value>レンダーステートの値が不正です</value>
+  </data>
+  <data name="SL1021_MessageFormat" xml:space="preserve">
+    <value>'{0}' に指定された値 '{1}' は不正です。指定できる値: {2}</value>
+  </data>
+  <data name="SL1021_Description" xml:space="preserve">
+    <value>レンダーステート命令に、その命令が受け付けない値が指定されています。Unity は不正な値を既定値へ倒して動作を続けるため、意図した描画設定になっていないことに実行するまで気づけません。</value>
+  </data>
+  <data name="SL1030_Title" xml:space="preserve">
+    <value>プロパティ名がアンダースコア '_' で始まっていません</value>
+  </data>
+  <data name="SL1030_MessageFormat" xml:space="preserve">
+    <value>プロパティ名 '{0}' はアンダースコアで始めてください ('_{0}')。</value>
+  </data>
+  <data name="SL1030_Description" xml:space="preserve">
+    <value>Unity のシェーダープロパティはアンダースコア始まりにするのが慣習です。これに従わないと、HLSL 側の組み込み変数や関数名と衝突する危険があり、またプロジェクト内で機械的にプロパティを探す仕組みからも漏れます。</value>
+  </data>
+  <data name="SL1031_Title" xml:space="preserve">
+    <value>プロパティ属性の引数が不正です</value>
+  </data>
+  <data name="SL1031_MessageFormat" xml:space="preserve">
+    <value>属性 '{0}' は {2}。引数個数 {1} 個は不正です。</value>
+  </data>
+  <data name="SL1031_Description" xml:space="preserve">
+    <value>既知のプロパティ属性に、必要な引数が渡されていないか、余分な引数が渡されています。Unity のインスペクタは引数が不正な属性を無視するため、意図した表示にならない原因になります。</value>
+  </data>
+  <data name="UN0002_Title" xml:space="preserve">
+    <value>ファイルの先頭に BOM が重なっています</value>
+  </data>
+  <data name="UN0002_MessageFormat" xml:space="preserve">
+    <value>ファイルの先頭に BOM (U+FEFF) が {0} 個あります。Unity は読み込めますが、表示されない文字が先頭に残っています。重なった BOM を消してください。</value>
+  </data>
+  <data name="UN0002_Description" xml:space="preserve">
+    <value>UTF-8 の BOM が 2 つ以上重なっています。別のエディタやツールで BOM を付けて保存し直すと、こうなることがあります。Unity は読み込めます (Unity 6.6 で確認しました) が、ほかのツールではファイルの先頭に表示されない文字があるものとして扱われ、構文エラーになることがあります。BOM を 1 つにするか、BOM なしの UTF-8 で保存し直してください。</value>
+  </data>
+  <data name="SL0005_Title" xml:space="preserve">
+    <value>解析の対象外のコードブロックです</value>
+  </data>
+  <data name="SL0005_MessageFormat" xml:space="preserve">
+    <value>{0} の中は解析の対象外です。</value>
+  </data>
+  <data name="SL0005_Description" xml:space="preserve">
+    <value>GLSLPROGRAM / GLSLINCLUDE の中のコードは解析しません。このブロックについては、構文の誤りもプロパティとの対応も検査していません。</value>
+  </data>
+  <data name="SL1040_Title" xml:space="preserve">
+    <value>シェーダー名の構造が不正です</value>
+  </data>
+  <data name="SL1040_MessageFormat" xml:space="preserve">
+    <value>シェーダー名 '{0}' は不正です。{1}</value>
+  </data>
+  <data name="SL1040_Description" xml:space="preserve">
+    <value>シェーダー名は Unity のマテリアルインスペクタでスラッシュ区切りのメニュー階層になります。空の階層や前後の空白があると、メニューに表示されないか、選択できない項目になります。</value>
+  </data>
+  <data name="URP0001_Title" xml:space="preserve">
+    <value>プロパティがマテリアル定数バッファに含まれていません</value>
+  </data>
+  <data name="URP0001_MessageFormat" xml:space="preserve">
+    <value>プロパティ '{0}' が '{1}' に含まれていません。SRP Batcher が無効になります。</value>
+  </data>
+  <data name="URP0001_Description" xml:space="preserve">
+    <value>SRP Batcher は、マテリアルごとの値がすべて所定の定数バッファへ収められていることを前提に描画呼び出しをまとめます。Properties に宣言された値が 1 つでもバッファの外にあると、そのシェーダーはバッチの対象から外れます。コンパイルは通り、描画結果も変わらないため、プロファイラで描画呼び出し数を見るまで気づけません。</value>
+  </data>
+  <data name="URP0002_Title" xml:space="preserve">
+    <value>定数バッファにテクスチャまたはサンプラが含まれています</value>
+  </data>
+  <data name="URP0002_MessageFormat" xml:space="preserve">
+    <value>'{1}' に含まれる '{0}' はテクスチャまたはサンプラです。{2}定数バッファの外で宣言してください。</value>
+  </data>
+  <data name="URP0002_Description" xml:space="preserve">
+    <value>定数バッファに書いたテクスチャとサンプラは、コンパイラが定数バッファの外へ出します。ほとんどの場合は動作も SRP Batcher との互換も変わりませんが、Unity 2022.3 の DXC は Metal 向けのコンパイルでエラーになります。テクスチャの宣言は CBUFFER_START / CBUFFER_END の外に置き、スケールとオフセット (_ST) だけをバッファへ入れてください。</value>
+  </data>
+  <data name="URP0003_Title" xml:space="preserve">
+    <value>このレンダーパイプラインで推奨されない API を使用しています</value>
+  </data>
+  <data name="URP0003_MessageFormat" xml:space="preserve">
+    <value>'{0}' は {1} では推奨されません。代わりに {2} を使用してください。</value>
+  </data>
+  <data name="URP0003_Description" xml:space="preserve">
+    <value>Built-in レンダーパイプライン向けの API を SRP のシェーダーで使用しています。多くは互換のために残されているだけで、SRP Batcher やインスタンシングと組み合わせたときに正しく動かないことがあります。このルールは、対象のシェーダーが実際に SRP のヘッダを取り込んでいる場合にのみ適用されます。</value>
+  </data>
+  <data name="UnitKernelDisplayName" xml:space="preserve">
+    <value>カーネル {0}</value>
+  </data>
+  <data name="UnitBlockAtLineDisplayName" xml:space="preserve">
+    <value>{0} ({1} 行目)</value>
+  </data>
+  <data name="ExpectedTypeVector" xml:space="preserve">
+    <value>float4 / half4 などのベクトル型</value>
+  </data>
+  <data name="ExpectedTypeFloatScalar" xml:space="preserve">
+    <value>float / half などのスカラー型</value>
+  </data>
+  <data name="ExpectedTypeIntScalar" xml:space="preserve">
+    <value>int / float などのスカラー型</value>
+  </data>
+  <data name="ExpectedTypeTexture2D" xml:space="preserve">
+    <value>Texture2D (または Cg 記法の sampler2D)</value>
+  </data>
+  <data name="ExpectedTypeTexture3D" xml:space="preserve">
+    <value>Texture3D (または Cg 記法の sampler3D)</value>
+  </data>
+  <data name="ExpectedTypeTextureCube" xml:space="preserve">
+    <value>TextureCube (または Cg 記法の samplerCUBE)</value>
+  </data>
+  <data name="ExpectedTypeMatching" xml:space="preserve">
+    <value>対応する型</value>
+  </data>
+  <data name="UnknownPropertyKind" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="CompilerDxc16BitLabel" xml:space="preserve">
+    <value>DXC (HLSL 2018、16 ビットの型)</value>
+  </data>
+  <data name="CompilerReasonInlineRayTracingNotCompiled" xml:space="preserve">
+    <value>#pragma require inlineraytracing はコンパイルされない</value>
+  </data>
+  <data name="CompilerReasonRequireNeedsDxcNotUsableOnDx11" xml:space="preserve">
+    <value>#pragma require {0} は DXC が必要なので DX11 では使用できない</value>
+  </data>
+  <data name="CompilerReasonUseDxcPre66NotUsableOnDx11" xml:space="preserve">
+    <value>6.5 以前の #pragma use_dxc は DX11 も DXC にするので、DX11 では使用できない</value>
+  </data>
+  <data name="CompilerReasonKeywordInactiveOnDx11" xml:space="preserve">
+    <value>DX11 では有効にならないキーワード</value>
+  </data>
+  <data name="CompilerReasonNotUsableOnDx11" xml:space="preserve">
+    <value>{0} は DX11 では使用できない</value>
+  </data>
+  <data name="CompilerReasonRequireNotCompiled" xml:space="preserve">
+    <value>#pragma require {0} はコンパイルされない</value>
+  </data>
+  <data name="CompilerReasonBackendIsDxc" xml:space="preserve">
+    <value>Shader Compiler Backend が DXC</value>
+  </data>
+  <data name="CompilerReasonRayTracingNotUsableOnDx11" xml:space="preserve">
+    <value>#pragma raytracing は DX11 では実行できない</value>
+  </data>
+  <data name="CompilerReasonRayTracingNotCompiledOnApi" xml:space="preserve">
+    <value>#pragma raytracing はこの API でコンパイルされない</value>
+  </data>
+  <data name="CompilerReasonRequireNotCompiledOnOpenGl" xml:space="preserve">
+    <value>#pragma require {0} は OpenGL 系ではコンパイルされない</value>
+  </data>
+  <data name="CompilerReasonOpenGlKeywordNotCompiled66" xml:space="preserve">
+    <value>6.6 は OpenGL 系でこのキーワードの構成をコンパイルしない</value>
+  </data>
+  <data name="CompilerReasonExcludedByOnlyRenderers" xml:space="preserve">
+    <value>#pragma only_renderers に含まれない</value>
+  </data>
+  <data name="CompilerReasonExcludedByExcludeRenderers" xml:space="preserve">
+    <value>#pragma exclude_renderers で外している</value>
+  </data>
+  <data name="CompilerReasonWithVersionBands" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>・</value>
+  </data>
+  <data name="UnityVersionOrEarlier" xml:space="preserve">
+    <value>Unity {0} 以前</value>
+  </data>
+  <data name="UnityVersionOrLater" xml:space="preserve">
+    <value>Unity {0} 以降</value>
+  </data>
+  <data name="UnityVersionRange" xml:space="preserve">
+    <value>Unity {0}〜{1}</value>
+  </data>
+  <data name="UnityGenerateDirectoryNotOwned" xml:space="preserve">
+    <value>{0} には、--unity-generate で書き出していないファイルがあります。空のフォルダーか、新しいフォルダーを指定してください。</value>
+  </data>
+  <data name="UnityGenerateMissingFiles" xml:space="preserve">
+    <value>unity: generated のフォルダー ({0}) に、--unity-generate で書き出したファイルがありません。Library や Unity Editor が存在しないところで解析する場合は、--unity-generate で書き出してください。</value>
+  </data>
+  <data name="UnityGenerateUnknownVersion" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="UnityGenerateMismatchVersionChanged" xml:space="preserve">
+    <value>Unity のバージョンが変わりました (書き出したとき {0}、今 {1})。</value>
+  </data>
+  <data name="UnityGenerateMismatchPackagesLockChanged" xml:space="preserve">
+    <value>Packages/packages-lock.json が変わりました。</value>
+  </data>
+  <data name="UnityGenerateMismatchPackageCacheChanged" xml:space="preserve">
+    <value>Library/PackageCache のパッケージが変わりました ({0})。</value>
+  </data>
+  <data name="UnityGenerateSentenceSeparator" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UnityGenerateMismatchSummary" xml:space="preserve">
+    <value>--unity-generate で書き出したファイル ({0}) が、プロジェクトと合っていません。{1}--unity-generate で書き出し直してください。</value>
+  </data>
+  <data name="UnityGenerateRecordHeaderComment" xml:space="preserve">
+    <value># Shaderlyn が --unity-generate のときに書き出したファイルの記録。解析を始めるときに、プロジェクトと合っているかを確認する。</value>
+  </data>
+  <data name="UnityGenerateLicenseMissing" xml:space="preserve">
+    <value>LICENSE が存在しない</value>
+  </data>
+  <data name="UnityGenerateLicenseUnrecognized" xml:space="preserve">
+    <value>LICENSE を見分けられない</value>
+  </data>
+  <data name="UnityShaderModelNotAttached" xml:space="preserve">
+    <value>セマンティックモデルに結び付けられていません。</value>
+  </data>
+  <data name="DefaultMacrosSourceName" xml:space="preserve">
+    <value>&lt;shaderlyn 既定マクロ&gt;</value>
+  </data>
+  <data name="UrpObsoleteMatrixMvpReplacement" xml:space="preserve">
+    <value>UNITY_MATRIX_VP と UNITY_MATRIX_M の組み合わせ</value>
+  </data>
+  <data name="CompilerPragmaIgnoredInInclude" xml:space="preserve">
+    <value>include ファイル '{0}' に書いた #pragma {1} は、Unity 2023.2 以降では無視されます。#pragma {1} をコードブロックか HLSLINCLUDE に移してください。</value>
+  </data>
+  <data name="CompilerPragmaNeverUseDxcAndRequire" xml:space="preserve">
+    <value>同じコードブロックに never_use_dxc と、DXC を要する require {0} が書かれています。Unity 6.5 以前は FXC、6.6 からは DXC でコンパイルされます。</value>
+  </data>
+  <data name="CompilerPragmaUseDxcNoApiBreaksDx11" xml:space="preserve">
+    <value>Unity 6.5 以前は、API名を指定しない use_dxc は、Graphics API for Windows: DX11 / DX12 のどちらの環境でもDXCコンパイルを行います。DXCコンパイルされたシェーダーは Graphics API for Windows: DX11 では動作しません。Graphics API for Windows: DX11 でもこのシェーダーを使用する場合、 use_dxc を外してください。</value>
+  </data>
+  <data name="CompilerPragmaUseDxcD3d12Ignored" xml:space="preserve">
+    <value>use_dxc の API 名 d3d12 は、どのバージョンの Unity でも認識されず、DXCが使用されません。ほかに DXC の指定が存在しなければ FXC でコンパイルされます。Graphics API for Windows: DX12 で DXC を使用する場合、Unity 6.6 以降は dx12、6.5 以前は d3d11 を指定してください (d3d11 は Graphics API for Windows: DX11/DX12 どちらもDXCコンパイルするため、DX11 では動作しません)。</value>
+  </data>
+  <data name="CompilerPragmaUseDxcDx12IgnoredPre66" xml:space="preserve">
+    <value>Unity 6.5 以前は、use_dxc の API 名 dx12 が認識されず、DXCが使用されません。ほかに DXC の指定が存在しなければ FXC でコンパイルされます。6.5 以前で Graphics API for Windows: DX12 を DXC にするには d3d11 を書いてください (DXCコンパイルされたシェーダーは Graphics API for Windows: DX11 では動作しません)。</value>
+  </data>
+  <data name="CompilerPragmaUseDxcD3d11Deprecated" xml:space="preserve">
+    <value>Unity 6.6 では、use_dxc の API 名 d3d11 は非推奨です。dx12 と書いてください。</value>
+  </data>
+  <data name="CompilerPragmaUseDxcD3d11BreaksDx11" xml:space="preserve">
+    <value>Unity 6.5 以前の use_dxc d3d11 は、Graphics API for Windows: DX11 / DX12 のどちらの環境でもDXCコンパイルを行います。DXCコンパイルされたシェーダーは Graphics API for Windows: DX11 では動作しません。Graphics API for Windows: DX11 でもこのシェーダーを使用する場合、 use_dxc を外してください。</value>
+  </data>
+  <data name="CompilerPragmaRequireInlineRayTracingIgnored2022" xml:space="preserve">
+    <value>Unity 2022.3 は require の値 inlineraytracing を認識しません。inlineraytracing は Unity 6.4 以降で使用できます。</value>
+  </data>
+  <data name="CompilerPragmaRequireInlineRayTracingNotCompiledPre64" xml:space="preserve">
+    <value>Unity 2023.2〜6.3 では、inlineraytracing を満たす GPU が存在しないと判定され、コンパイルされません。inlineraytracing は Unity 6.4 以降で使用できます。6.3 以前でもこのシェーダーを使用する場合、multi_compile _ UNITY_DEVICE_SUPPORTS_INLINE_RAY_TRACING で分け、キーワードが無効な構成にレイトレーシングを使用しない処理を書いてください (6.3 以前はこのキーワードが有効になりません)。</value>
+  </data>
+  <data name="CompilerPragmaRequireUnconditionalBreaksDx11" xml:space="preserve">
+    <value>require {0} がキーワードの条件なしで書かれています。このパスは DXCコンパイルされるため、Graphics API for Windows: DX11 では動作しません。Graphics API for Windows: DX11 でも使用する場合、require {0} : キーワード のように条件を付け、DXC と FXC の構成を分けてください。</value>
+  </data>
+  <data name="Native16BitConstantBufferNamed" xml:space="preserve">
+    <value>定数バッファ '{0}' の {1} は {2} ですが、{3} では 16 ビットの型になり、Unity が書き込んだ値を正しく読み取れません。{4} で宣言し、使用するところで変換してください。</value>
+  </data>
+  <data name="Native16BitConstantBufferUnnamed" xml:space="preserve">
+    <value>定数バッファ の {0} は {1} ですが、{2} では 16 ビットの型になり、Unity が書き込んだ値を正しく読み取れません。{3} で宣言し、使用するところで変換してください。</value>
+  </data>
+  <data name="FixChangeTypeTo" xml:space="preserve">
+    <value>型を '{0}' にする</value>
+  </data>
+  <data name="ShaderStagePassExcluded" xml:space="preserve">
+    <value>Unity はこの Pass をコンパイルから外し、SubShader ごと使用できなくなります。</value>
+  </data>
+  <data name="Utf16CurrentFile" xml:space="preserve">
+    <value>このファイルは UTF-16 で保存されています。Unity は UTF-16 のファイルを読み込めず (BOM があっても)、シェーダーがエラーになります。UTF-8 で保存し直してください。</value>
+  </data>
+  <data name="Utf16IncludedFile" xml:space="preserve">
+    <value>取り込む '{0}' は UTF-16 で保存されています。Unity は UTF-16 のファイルを読み込めず (BOM があっても)、このシェーダーがエラーになります。'{0}' を UTF-8 で保存し直してください。</value>
+  </data>
+  <data name="FixMoveDeclarationIntoBuffer" xml:space="preserve">
+    <value>'{0}' の宣言を {1} の中へ移す</value>
+  </data>
+  <data name="SrpBatcherTextureDxcMetalError" xml:space="preserve">
+    <value>Unity 2022.3 の DXC は、Metal 向けのコンパイルでエラーになります。</value>
+  </data>
+  <data name="FixRemoveDuplicateBom" xml:space="preserve">
+    <value>重なった BOM を消す</value>
+  </data>
+  <data name="PropertyAttributeEnumExpected" xml:space="preserve">
+    <value>列挙型名 1 つか、名前と値の組を偶数個指定する必要があります (例: Enum(Off, 0, On, 1))</value>
+  </data>
+  <data name="PropertyAttributeExactArgsExpected" xml:space="preserve">
+    <value>{0} 個の引数が必要です</value>
+  </data>
+  <data name="PropertyAttributeRangeArgsExpected" xml:space="preserve">
+    <value>{0} 個から {1} 個の引数が必要です</value>
+  </data>
+  <data name="ShaderNameEmpty" xml:space="preserve">
+    <value>シェーダー名が空です。</value>
+  </data>
+  <data name="ShaderNameLeadingOrTrailingWhitespace" xml:space="preserve">
+    <value>先頭または末尾に空白があります。</value>
+  </data>
+  <data name="ShaderNameEmptySegment" xml:space="preserve">
+    <value>空の階層があります。</value>
+  </data>
+  <data name="ShaderNameSegmentLeadingOrTrailingWhitespace" xml:space="preserve">
+    <value>階層 '{0}' の先頭または末尾に空白があります。</value>
+  </data>
+  <data name="TagHintBoolean" xml:space="preserve">
+    <value>True または False を指定してください。</value>
+  </data>
+  <data name="TagHintDisableBatching" xml:space="preserve">
+    <value>True, False, LODFading のいずれかを指定してください。</value>
+  </data>
+  <data name="TagHintPreviewType" xml:space="preserve">
+    <value>Sphere, Plane, Skybox のいずれかを指定してください。</value>
+  </data>
+  <data name="FixChangeToSuggestion" xml:space="preserve">
+    <value>{0} に修正する</value>
+  </data>
+  <data name="TagHintQueueEmpty" xml:space="preserve">
+    <value>描画キュー名または数値を指定してください。</value>
+  </data>
+  <data name="TagHintQueueAllowedNames" xml:space="preserve">
+    <value>指定できる queue name: {0} ('Geometry+1' のようにオフセットを指定可能 [queue name] [offset] )</value>
+  </data>
+  <data name="TagHintQueueInvalidOffset" xml:space="preserve">
+    <value>オフセットは整数で指定してください (例: Transparent+100)。</value>
+  </data>
+</root>

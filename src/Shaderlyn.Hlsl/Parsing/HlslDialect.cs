@@ -208,5 +208,5 @@ public sealed record HlslLanguageFeatures(
     public static string Describe(ImmutableArray<HlslDialect> dialects)
         => dialects.IsDefaultOrEmpty
             ? "HLSL"
-            : string.Join("・", dialects.Select(d => d.DisplayName).Distinct(StringComparer.Ordinal));
+            : string.Join(SR.DialectSeparator, dialects.Select(d => d.DisplayName).Distinct(StringComparer.Ordinal));
 }

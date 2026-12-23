@@ -109,7 +109,7 @@ public sealed class MacroDefinition
                     // 同じ名前の仮引数が 2 つあると、どちらに置き換えるか決まらない。
                     if (report is not null && parameters.Contains(line[index].Text, StringComparer.Ordinal))
                     {
-                        report(line[index], $"マクロ '{nameToken.Text}' の仮引数 '{line[index].Text}' が重複しています。");
+                        report(line[index], SR.FormatPreprocessorDuplicateMacroParameter(nameToken.Text, line[index].Text));
                     }
 
                     parameters.Add(line[index].Text);
@@ -119,7 +119,7 @@ public sealed class MacroDefinition
 
                 if (report is not null)
                 {
-                    report(line[index], $"マクロの仮引数として解釈できません: '{line[index].Text}'");
+                    report(line[index], SR.FormatPreprocessorInvalidMacroParameter(line[index].Text));
                 }
 
                 index++;
@@ -131,7 +131,7 @@ public sealed class MacroDefinition
             }
             else if (report is not null)
             {
-                report(nameToken, "マクロの仮引数の括弧が閉じられていません。");
+                report(nameToken, SR.PreprocessorUnclosedMacroParameterList);
             }
         }
 

@@ -62,5 +62,5 @@ internal sealed class GeneratedIncludeAnalyzer : SemanticRuleAnalyzer
 
     private static string List(ImmutableArray<string> paths)
         => string.Join(", ", paths.Take(MaxListedIncludes))
-           + (paths.Length > MaxListedIncludes ? $" ほか {paths.Length - MaxListedIncludes} 件" : string.Empty);
+           + (paths.Length > MaxListedIncludes ? SR.FormatGeneratedIncludeMoreCount(paths.Length - MaxListedIncludes) : string.Empty);
 }

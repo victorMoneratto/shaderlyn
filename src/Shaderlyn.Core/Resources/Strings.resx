@@ -18,4 +18,103 @@
   <data name="DefaultSeverityCannotBeNone" xml:space="preserve">
     <value>ルール {0} の既定の重要度に None は指定できません。無効化は設定ファイルで行ってください。</value>
   </data>
+  <data name="TOOL0001_Title" xml:space="preserve">
+    <value>アナライザの実行中に例外が発生しました</value>
+  </data>
+  <data name="TOOL0001_MessageFormat" xml:space="preserve">
+    <value>アナライザ '{0}' の実行中に例外が発生しました: {1}</value>
+  </data>
+  <data name="TOOL0001_Description" xml:space="preserve">
+    <value>解析ツール自身の不具合です。シェーダーコードの問題ではありません。このメッセージが出た場合は、対象ファイルとあわせて不具合として報告してください。</value>
+  </data>
+  <data name="TOOL0002_Title" xml:space="preserve">
+    <value>ファイルを読み込めませんでした</value>
+  </data>
+  <data name="TOOL0002_MessageFormat" xml:space="preserve">
+    <value>ファイル '{0}' を読み込めませんでした: {1}</value>
+  </data>
+  <data name="TOOL0002_Description" xml:space="preserve">
+    <value>対象ファイルが存在しないか、アクセス権限が存在しないか、他プロセスが排他ロックしています。</value>
+  </data>
+  <data name="TOOL0003_Title" xml:space="preserve">
+    <value>設定ファイルの内容に問題があります</value>
+  </data>
+  <data name="TOOL0003_Description" xml:space="preserve">
+    <value>設定ファイルに解釈できない記述があります。その部分の設定は適用されていません。</value>
+  </data>
+  <data name="TOOL0004_Title" xml:space="preserve">
+    <value>取り込むヘッダを 1 つも解決できません</value>
+  </data>
+  <data name="TOOL0004_MessageFormat" xml:space="preserve">
+    <value>取り込むヘッダを 1 つも解決できません ({0})。{1}</value>
+  </data>
+  <data name="TOOL0004_Description" xml:space="preserve">
+    <value>そのファイルが書いた #include を 1 つも解決できませんでした。Unity のパッケージ (Packages/...) の場合は Unity プロジェクトのルートを指定し、CI では Library/PackageCache がキャッシュされているかを確認してください。自前のヘッダの場合は、パスの書き方と探索パスを確認してください。ヘッダを取得できないまま行った検査は、根拠を欠いたものになります。</value>
+  </data>
+  <data name="TOOL0005_Title" xml:space="preserve">
+    <value>申告していないルールが報告されました</value>
+  </data>
+  <data name="TOOL0005_MessageFormat" xml:space="preserve">
+    <value>アナライザ '{0}' がルール '{1}' を報告しましたが、SupportedDiagnostics に含まれていません。</value>
+  </data>
+  <data name="TOOL0005_Description" xml:space="preserve">
+    <value>アナライザの実装の誤りです。SupportedDiagnostics へ加えてください。申告されていないルールは設定ファイルから無効にできず、--list-rules にも出ません。</value>
+  </data>
+  <data name="TOOL0006_Title" xml:space="preserve">
+    <value>メッセージの引数の数が合っていません</value>
+  </data>
+  <data name="TOOL0006_MessageFormat" xml:space="preserve">
+    <value>ルール '{0}' のメッセージは引数を {1} 個必要としますが、{2} 個渡されました。</value>
+  </data>
+  <data name="TOOL0006_Description" xml:space="preserve">
+    <value>アナライザの実装の誤りです。書式の穴の数と、Diagnostic.Create へ渡す引数の数を合わせてください。合っていないと、書式指定子が埋まらないまま利用者へ表示されます。</value>
+  </data>
+  <data name="FileErrorInvalidPathCharacters" xml:space="preserve">
+    <value>パスに使用できない文字が含まれています。</value>
+  </data>
+  <data name="FileErrorPathIsDirectory" xml:space="preserve">
+    <value>そのパスはフォルダーです。ファイルのパスを指定してください。</value>
+  </data>
+  <data name="FileErrorAncestorIsFile" xml:space="preserve">
+    <value>途中の '{0}' がフォルダーではなくファイルです。</value>
+  </data>
+  <data name="FileErrorRootNotFound" xml:space="preserve">
+    <value>ドライブ (またはネットワークの場所) '{0}' がありません。</value>
+  </data>
+  <data name="FileErrorFileNotFound" xml:space="preserve">
+    <value>ファイルがありません。</value>
+  </data>
+  <data name="FileErrorDirectoryNotFound" xml:space="preserve">
+    <value>フォルダー '{0}' がありません。</value>
+  </data>
+  <data name="FileErrorPathTooLong" xml:space="preserve">
+    <value>パスが長すぎます。</value>
+  </data>
+  <data name="FileErrorReadOnly" xml:space="preserve">
+    <value>ファイルが読み取り専用です。</value>
+  </data>
+  <data name="FileErrorAccessDenied" xml:space="preserve">
+    <value>アクセスする権限がありません。</value>
+  </data>
+  <data name="FileErrorInUse" xml:space="preserve">
+    <value>ほかのプログラムがファイルを使用しています。</value>
+  </data>
+  <data name="FileErrorDiskFull" xml:space="preserve">
+    <value>ディスクの空きがありません。</value>
+  </data>
+  <data name="FileErrorUnexpected" xml:space="preserve">
+    <value>{0} (0x{1:X8}) が起きました。</value>
+  </data>
+  <data name="SymbolConditionAlways" xml:space="preserve">
+    <value>常に</value>
+  </data>
+  <data name="SymbolConditionNever" xml:space="preserve">
+    <value>決して成り立たない</value>
+  </data>
+  <data name="SymbolConditionUnknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="SyntaxNodeAlreadyHasParent" xml:space="preserve">
+    <value>ノード {0} には既に親 {1} が設定されています。</value>
+  </data>
 </root>

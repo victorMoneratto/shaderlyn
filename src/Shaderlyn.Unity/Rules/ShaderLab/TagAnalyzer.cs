@@ -151,7 +151,7 @@ internal sealed class TagAnalyzer : DiagnosticAnalyzer
 
         if (ShaderLabKnownValues.BooleanTagKeys.Contains(tag.Key))
         {
-            ValidateAgainstSet(context, tag, BooleanValues, "True または False を指定してください。");
+            ValidateAgainstSet(context, tag, BooleanValues, SR.TagHintBoolean);
             return;
         }
 
@@ -159,7 +159,7 @@ internal sealed class TagAnalyzer : DiagnosticAnalyzer
         {
             ValidateAgainstSet(
                 context, tag, ShaderLabKnownValues.DisableBatchingValues,
-                "True, False, LODFading のいずれかを指定してください。");
+                SR.TagHintDisableBatching);
             return;
         }
 
@@ -167,7 +167,7 @@ internal sealed class TagAnalyzer : DiagnosticAnalyzer
         {
             ValidateAgainstSet(
                 context, tag, ShaderLabKnownValues.PreviewTypeValues,
-                "Sphere, Plane, Skybox のいずれかを指定してください。");
+                SR.TagHintPreviewType);
             return;
         }
 
@@ -242,7 +242,7 @@ internal sealed class TagAnalyzer : DiagnosticAnalyzer
         // 綴りの近さから選んだ候補で、書き手の意図と同じとは限らない。既定の候補にしない (CLI の --fix は、--fix-rule でこのルールを指定したときだけ当てる)。
         context.ReportDiagnostic(
             Diagnostic.Create(descriptor, Location.Create(context.Unit.Text, token.Span), messageArguments)
-                .WithFix(DiagnosticFix.Replace($"{replacement} に修正する", token.Span, replacement, isPreferred: false)));
+                .WithFix(DiagnosticFix.Replace(SR.FormatFixChangeToSuggestion(replacement), token.Span, replacement, isPreferred: false)));
     }
 
     /// <summary>元のトークンに合わせて引用符を付け直す。</summary>
@@ -263,7 +263,7 @@ internal sealed class TagAnalyzer : DiagnosticAnalyzer
 
         if (value.Length == 0)
         {
-            Report(context, tag, "描画キュー名または数値を指定してください。");
+            Report(context, tag, SR.TagHintQueueEmpty);
             return;
         }
 
@@ -278,14 +278,13 @@ internal sealed class TagAnalyzer : DiagnosticAnalyzer
         if (!ShaderLabKnownValues.RenderQueues.Contains(baseName))
         {
             Report(context, tag,
-                $"指定できる queue name: {string.Join(", ", ShaderLabKnownValues.RenderQueues.Order(StringComparer.Ordinal))} "
-                + "('Geometry+1' のようにオフセットを指定可能 [queue name] [offset] )");
+                SR.FormatTagHintQueueAllowedNames(string.Join(", ", ShaderLabKnownValues.RenderQueues.Order(StringComparer.Ordinal))));
             return;
         }
 
         if (offset.Length > 0 && !int.TryParse(offset, out _))
         {
-            Report(context, tag, "オフセットは整数で指定してください (例: Transparent+100)。");
+            Report(context, tag, SR.TagHintQueueInvalidOffset);
         }
     }
 

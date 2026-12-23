@@ -46,13 +46,13 @@ internal sealed partial class ShaderPreprocessor
     {
         if (token.Kind == ShaderSyntaxKind.HashHashToken && token.IsAtLineStart)
         {
-            ReportError(token, "不明なプリプロセッサ指令です: '##'");
+            ReportError(token, SR.FormatPreprocessorUnknownDirective("#"));
             return true;
         }
 
         if (token.Kind == ShaderSyntaxKind.HashToken)
         {
-            ReportError(token, "行の途中に # を書けません (プリプロセッサ指令の前には字句を書けません)。");
+            ReportError(token, SR.PreprocessorHashNotAtLineStart);
         }
 
         return false;

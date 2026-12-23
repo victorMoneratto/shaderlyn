@@ -58,7 +58,7 @@ public readonly struct SymbolCondition : IEquatable<SymbolCondition>
     /// <summary>「表しきれない」ことを表す目印。</summary>
     /// <remarks>中身ではなく配列の同一性で見分ける。<see cref="ImmutableArray{T}"/> の等値比較は下にある配列の参照を見るため、この目印は他のどの値とも一致しない。</remarks>
     private static readonly ImmutableArray<ImmutableArray<SymbolTerm>> UnknownMarker =
-        [[new SymbolTerm("<不明>", true)]];
+        [[new SymbolTerm("<unknown>", true)]];
 
     /// <summary>積和形の項。</summary>
     /// <remarks>
@@ -519,9 +519,9 @@ public readonly struct SymbolCondition : IEquatable<SymbolCondition>
     /// <returns>表示用の文字列。</returns>
     public override string ToString()
     {
-        if (IsAlways) { return "常に"; }
-        if (IsNever) { return "決して成り立たない"; }
-        if (IsUnknown) { return "不明"; }
+        if (IsAlways) { return SR.SymbolConditionAlways; }
+        if (IsNever) { return SR.SymbolConditionNever; }
+        if (IsUnknown) { return SR.SymbolConditionUnknown; }
 
         IEnumerable<string> terms = _terms.Select(
             t => t.Length == 1 ? t[0].ToString() : string.Join(" && ", t));

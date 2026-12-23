@@ -24,21 +24,20 @@ internal static class WellKnownDescriptors
     /// </remarks>
     public static DiagnosticDescriptor AnalyzerThrew { get; } = new(
         id: "TOOL0001",
-        title: "アナライザの実行中に例外が発生しました",
-        messageFormat: "アナライザ '{0}' の実行中に例外が発生しました: {1}",
+        title: () => SR.TOOL0001_Title,
+        messageFormat: () => SR.TOOL0001_MessageFormat,
         category: "Tool",
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "解析ツール自身の不具合です。シェーダーコードの問題ではありません。"
-            + "このメッセージが出た場合は、対象ファイルとあわせて不具合として報告してください。");
+        description: () => SR.TOOL0001_Description);
 
     /// <summary>ファイルの読み込みに失敗したことを表す。</summary>
     public static DiagnosticDescriptor FileReadFailed { get; } = new(
         id: "TOOL0002",
-        title: "ファイルを読み込めませんでした",
-        messageFormat: "ファイル '{0}' を読み込めませんでした: {1}",
+        title: () => SR.TOOL0002_Title,
+        messageFormat: () => SR.TOOL0002_MessageFormat,
         category: "Tool",
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "対象ファイルが存在しないか、アクセス権限が存在しないか、他プロセスが排他ロックしています。");
+        description: () => SR.TOOL0002_Description);
 
     /// <summary>設定ファイルの内容に問題があることを表す。</summary>
     /// <remarks>
@@ -55,12 +54,11 @@ internal static class WellKnownDescriptors
     /// </remarks>
     public static DiagnosticDescriptor ConfigurationProblem { get; } = new(
         id: "TOOL0003",
-        title: "設定ファイルの内容に問題があります",
-        messageFormat: "{0}",
+        title: () => SR.TOOL0003_Title,
+        messageFormat: static () => "{0}",
         category: "Tool",
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "設定ファイルに解釈できない記述があります。"
-            + "その部分の設定は適用されていません。");
+        description: () => SR.TOOL0003_Description);
 
     /// <summary>取り込むヘッダが 1 つも解決できないことを表す。</summary>
     /// <remarks>
@@ -69,16 +67,12 @@ internal static class WellKnownDescriptors
     /// </remarks>
     public static DiagnosticDescriptor IncludesUnavailable { get; } = new(
         id: "TOOL0004",
-        title: "取り込むヘッダを 1 つも解決できません",
-        messageFormat: "取り込むヘッダを 1 つも解決できません ({0})。{1}",
+        title: () => SR.TOOL0004_Title,
+        messageFormat: () => SR.TOOL0004_MessageFormat,
         category: "Tool",
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "そのファイルが書いた #include を 1 つも解決できませんでした。"
-            + "Unity のパッケージ (Packages/...) の場合は Unity プロジェクトのルートを指定し、"
-            + "CI では Library/PackageCache がキャッシュされているかを確認してください。"
-            + "自前のヘッダの場合は、パスの書き方と探索パスを確認してください。"
-            + "ヘッダを取得できないまま行った検査は、根拠を欠いたものになります。",
-        helpLinkUri: DocumentationLinks.For("TOOL0004"));
+        description: () => SR.TOOL0004_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("TOOL0004"));
 
     /// <summary>アナライザが、申告していないルールを報告したことを表す。</summary>
     /// <remarks>
@@ -97,15 +91,12 @@ internal static class WellKnownDescriptors
     /// </remarks>
     public static DiagnosticDescriptor UndeclaredRuleReported { get; } = new(
         id: "TOOL0005",
-        title: "申告していないルールが報告されました",
-        messageFormat:
-            "アナライザ '{0}' がルール '{1}' を報告しましたが、SupportedDiagnostics に含まれていません。",
+        title: () => SR.TOOL0005_Title,
+        messageFormat: () => SR.TOOL0005_MessageFormat,
         category: "Tool",
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "アナライザの実装の誤りです。"
-            + "SupportedDiagnostics へ加えてください。"
-            + "申告されていないルールは設定ファイルから無効にできず、--list-rules にも出ません。",
-        helpLinkUri: DocumentationLinks.For("TOOL0005"));
+        description: () => SR.TOOL0005_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("TOOL0005"));
 
     /// <summary>メッセージの書式と、渡された引数の数が一致しないことを表す。</summary>
     /// <remarks>
@@ -122,13 +113,10 @@ internal static class WellKnownDescriptors
     /// </remarks>
     public static DiagnosticDescriptor MessageArgumentMismatch { get; } = new(
         id: "TOOL0006",
-        title: "メッセージの引数の数が合っていません",
-        messageFormat:
-            "ルール '{0}' のメッセージは引数を {1} 個必要としますが、{2} 個渡されました。",
+        title: () => SR.TOOL0006_Title,
+        messageFormat: () => SR.TOOL0006_MessageFormat,
         category: "Tool",
         defaultSeverity: DiagnosticSeverity.Warning,
-        description: "アナライザの実装の誤りです。"
-            + "書式の穴の数と、Diagnostic.Create へ渡す引数の数を合わせてください。"
-            + "合っていないと、書式指定子が埋まらないまま利用者へ表示されます。",
-        helpLinkUri: DocumentationLinks.For("TOOL0006"));
+        description: () => SR.TOOL0006_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("TOOL0006"));
 }

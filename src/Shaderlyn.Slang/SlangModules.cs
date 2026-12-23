@@ -40,9 +40,9 @@ internal static class SlangModules
         List<string> unresolved = [];
         List<IncludeReference> references = [];
         List<Diagnostic> diagnostics = [];
-        HashSet<string> visited = new(StringComparer.OrdinalIgnoreCase) { Path.GetFullPath(text.FilePath ?? "<無名>") };
+        HashSet<string> visited = new(StringComparer.OrdinalIgnoreCase) { Path.GetFullPath(text.FilePath ?? SR.Modules_UnnamedFile) };
 
-        List<string> chain = [Path.GetFullPath(text.FilePath ?? "<無名>")];
+        List<string> chain = [Path.GetFullPath(text.FilePath ?? SR.Modules_UnnamedFile)];
         Collect(text.FilePath ?? string.Empty, preprocessed.Tokens, options, visited, chain, diagnostics, moduleTokens, resolved, unresolved, references, rootImport: null, isStandardModule);
 
         // 見つからないモジュールは、取り込みと同じく、その行で伝える (CF0021)。
@@ -51,7 +51,7 @@ internal static class SlangModules
             diagnostics.AddRange(references
                 .Where(r => !r.IsResolved)
                 .Select(r => Diagnostic.Create(CFamily.ShaderDescriptors.UnresolvedInclude, r.Location, r.Path,
-                    $"import のモジュールのファイル ({r.Path}.slang) が、このファイルのフォルダーと探索パスに見つかりません。")));
+                    SR.FormatModules_UnresolvedImport(r.Path))));
         }
 
         if (moduleTokens.Count == 0 && unresolved.Count == 0)

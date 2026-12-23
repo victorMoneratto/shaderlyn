@@ -131,7 +131,7 @@ internal sealed partial class MacroExpander(
             }
 
             // 定義ごとに分けた結果の一部だけで起きる誤りには、起きる構成を添える。
-            string condition = when.Kind == PresenceKind.Always ? string.Empty : $" ({_space.ToCondition(_at)} のとき)";
+            string condition = when.Kind == PresenceKind.Always ? string.Empty : SR.FormatPreprocessorConditionSuffix(_space.ToCondition(_at));
 
             foreach ((ShaderSyntaxToken token, string message) in _errors.Skip(reported))
             {
@@ -284,7 +284,7 @@ internal sealed partial class MacroExpander(
 
             if (_options.GlslRules && _operands is not null && _active.Count == 0)
             {
-                Report(token, $"条件式の関数形式マクロ '{macro.Name}' に実引数の括弧がありません。");
+                Report(token, SR.FormatPreprocessorFunctionLikeMacroWithoutArgsInCondition(macro.Name));
             }
 
             Keep(token);
@@ -318,7 +318,7 @@ internal sealed partial class MacroExpander(
 
         if (!macro.AcceptsArgumentCount(arguments.Length))
         {
-            Report(token, $"マクロ '{macro.Name}' の引数の個数が一致しません (期待 {macro.Parameters.Length} 個、実際 {arguments.Length} 個)。");
+            Report(token, SR.FormatPreprocessorMacroArgumentCountMismatch(macro.Name, macro.Parameters.Length, arguments.Length));
             return;
         }
 
@@ -326,7 +326,7 @@ internal sealed partial class MacroExpander(
         // (「End of input in macro」)。
         if (_options.GlslRules && _operands is null && FindUnterminatedCall(arguments) is { } unterminated)
         {
-            Report(token, $"マクロ '{macro.Name}' の実引数を展開したマクロ '{unterminated}' の呼び出しの括弧が、実引数の中で閉じられていません。");
+            Report(token, SR.FormatPreprocessorUnterminatedMacroCallInArgument(macro.Name, unterminated));
             return;
         }
 
@@ -437,7 +437,7 @@ internal sealed partial class MacroExpander(
 
         if (ahead.Length <= operand || ahead[operand].Kind != ShaderSyntaxKind.IdentifierToken)
         {
-            Report(token, "defined の後にはマクロ名が必要です。");
+            Report(token, SR.PreprocessorDefinedMissingMacroName);
             Take(floor, int.MaxValue);
             output.Add(CreateNumber(token, 0));
             return true;
@@ -447,7 +447,7 @@ internal sealed partial class MacroExpander(
 
         if (!closed)
         {
-            Report(token, "defined の括弧が閉じられていません。");
+            Report(token, SR.PreprocessorDefinedUnclosedParen);
         }
 
         Take(floor, parenthesized && closed ? 4 : operand + 1);
@@ -469,7 +469,7 @@ internal sealed partial class MacroExpander(
         // GLSL (glslang) は、マクロの展開で出てきた defined を条件式の誤りにする (値は求める)。
         if (_options.GlslRules && _operands is not null && macro.Body is [.., { Text: "defined" }])
         {
-            Report(token, $"マクロ '{macro.Name}' の展開で出てきた defined は、条件式に使用できません。");
+            Report(token, SR.FormatPreprocessorDefinedFromMacroExpansion(macro.Name));
         }
     }
 
@@ -564,7 +564,7 @@ internal sealed partial class MacroExpander(
             current.Add(token);
         }
 
-        Report(name, $"マクロ '{name.Text}' の引数の括弧が閉じられていません。");
+        Report(name, SR.FormatPreprocessorUnclosedMacroCallParen(name.Text));
         return null;
     }
 

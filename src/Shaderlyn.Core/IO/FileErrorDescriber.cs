@@ -42,37 +42,37 @@ internal static class FileErrorDescriber
 
         if (exception is ArgumentException or NotSupportedException || TryGetFullPath(path) is not { } fullPath)
         {
-            return "パスに使用できない文字が含まれています。";
+            return SR.FileErrorInvalidPathCharacters;
         }
 
         if (Directory.Exists(fullPath))
         {
-            return "そのパスはフォルダーです。ファイルのパスを指定してください。";
+            return SR.FileErrorPathIsDirectory;
         }
 
         // 途中のフォルダーの位置にファイルがある (a.txt/cache.json)。
         if (FindFileInAncestors(fullPath) is { } file)
         {
-            return $"途中の '{file}' がフォルダーではなくファイルです。";
+            return SR.FormatFileErrorAncestorIsFile(file);
         }
 
         if (Path.GetPathRoot(fullPath) is { Length: > 0 } root && !Directory.Exists(root))
         {
-            return $"ドライブ (またはネットワークの場所) '{root}' がありません。";
+            return SR.FormatFileErrorRootNotFound(root);
         }
 
         return exception switch
         {
-            FileNotFoundException => "ファイルがありません。",
-            DirectoryNotFoundException => $"フォルダー '{Path.GetDirectoryName(fullPath)}' がありません。",
-            PathTooLongException => "パスが長すぎます。",
+            FileNotFoundException => SR.FileErrorFileNotFound,
+            DirectoryNotFoundException => SR.FormatFileErrorDirectoryNotFound(Path.GetDirectoryName(fullPath)),
+            PathTooLongException => SR.FileErrorPathTooLong,
             UnauthorizedAccessException => File.Exists(fullPath) && File.GetAttributes(fullPath).HasFlag(FileAttributes.ReadOnly)
-                ? "ファイルが読み取り専用です。"
-                : "アクセスする権限がありません。",
-            IOException io when SharingViolations.Contains(io.HResult) => "ほかのプログラムがファイルを使用しています。",
-            IOException io when DiskFull.Contains(io.HResult) => "ディスクの空きがありません。",
-            IOException io when InvalidName.Contains(io.HResult) => "パスに使用できない文字が含まれています。",
-            _ => $"{exception.GetType().Name} (0x{exception.HResult:X8}) が起きました。",
+                ? SR.FileErrorReadOnly
+                : SR.FileErrorAccessDenied,
+            IOException io when SharingViolations.Contains(io.HResult) => SR.FileErrorInUse,
+            IOException io when DiskFull.Contains(io.HResult) => SR.FileErrorDiskFull,
+            IOException io when InvalidName.Contains(io.HResult) => SR.FileErrorInvalidPathCharacters,
+            _ => SR.FormatFileErrorUnexpected(exception.GetType().Name, exception.HResult),
         };
     }
 

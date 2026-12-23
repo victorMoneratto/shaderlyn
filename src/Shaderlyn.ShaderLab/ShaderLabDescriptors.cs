@@ -19,11 +19,10 @@ internal static class ShaderLabDescriptors
     /// </remarks>
     public static DiagnosticDescriptor SyntaxError { get; } = new(
         id: "SL0001",
-        title: "構文エラー",
-        messageFormat: "{0}",
+        title: () => SR.SL0001_Title,
+        messageFormat: static () => "{0}",
         category: "Syntax",
         defaultSeverity: DiagnosticSeverity.Error,
-        description: "ShaderLab の構文として解釈できない記述があります。"
-            + "この箇所より後の解析結果は信頼できない可能性があるため、まずこのエラーを解消してください。",
-        helpLinkUri: DocumentationLinks.For("SL0001"));
+        description: () => SR.SL0001_Description,
+        helpLinkUri: DocumentationLinks.ForLocalized("SL0001"));
 }

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Directive_ErrorReached" xml:space="preserve">
+    <value>#error に到達しました。</value>
+  </data>
+  <data name="Directive_MissingCondition" xml:space="preserve">
+    <value>#{0} に条件がありません。</value>
+  </data>
+  <data name="Directive_MissingPragmaArgument" xml:space="preserve">
+    <value>#pragma の後ろに指定がありません。</value>
+  </data>
+  <data name="Directive_UnknownPragma" xml:space="preserve">
+    <value>Godot は #pragma {0} を知りません (使用できるのは #pragma {1} だけです)。</value>
+  </data>
+  <data name="Directive_MacroParameterCommaRequired" xml:space="preserve">
+    <value>マクロの仮引数の間にはカンマが必要です。</value>
+  </data>
+  <data name="Directive_MacroLeadingTokenPaste" xml:space="preserve">
+    <value>マクロの本体の先頭に ## は書けません。</value>
+  </data>
+  <data name="Directive_MacroTrailingTokenPaste" xml:space="preserve">
+    <value>マクロの本体の末尾に ## は書けません。</value>
+  </data>
+  <data name="Grammar_ExpectedCloseBracket" xml:space="preserve">
+    <value>']' が必要です。</value>
+  </data>
+  <data name="Grammar_ExpectedCloseParen" xml:space="preserve">
+    <value>')' が必要です。</value>
+  </data>
+  <data name="Grammar_DoRequiresWhile" xml:space="preserve">
+    <value>do の文の後ろには while が必要です。</value>
+  </data>
+  <data name="Grammar_StructRequiresName" xml:space="preserve">
+    <value>構造体には名前が必要です。</value>
+  </data>
+  <data name="Grammar_ForRequiresVariableDeclaration" xml:space="preserve">
+    <value>for の最初には変数の宣言を書きます。</value>
+  </data>
+  <data name="Grammar_StructRequiresMember" xml:space="preserve">
+    <value>構造体には 1 つ以上のメンバーが必要です。</value>
+  </data>
+  <data name="Grammar_SwitchMustStartWithLabel" xml:space="preserve">
+    <value>switch の中には case か default から書きます。</value>
+  </data>
+  <data name="Grammar_CannotCallNonFunctionName" xml:space="preserve">
+    <value>関数の名前でないものは呼び出せません。</value>
+  </data>
+  <data name="Grammar_DotRequiresMemberName" xml:space="preserve">
+    <value>'.' の後ろにはメンバーの名前が必要です。</value>
+  </data>
+  <data name="Grammar_TypeNameRequiresOpenParen" xml:space="preserve">
+    <value>型の名前 '{0}' の後ろには ( が必要です。</value>
+  </data>
+  <data name="Grammar_DuplicateShaderType" xml:space="preserve">
+    <value>shader_type は 1 度だけ書けます。</value>
+  </data>
+  <data name="Grammar_ShaderTypeRequiresSemicolon" xml:space="preserve">
+    <value>shader_type {0} の後ろには ';' が必要です。</value>
+  </data>
+  <data name="Grammar_ModeRequiresName" xml:space="preserve">
+    <value>{0} の後ろには、モードの名前が必要です。</value>
+  </data>
+  <data name="Grammar_GroupUniformsNotOpen" xml:space="preserve">
+    <value>group_uniforms; で閉じるグループが開かれていません。</value>
+  </data>
+  <data name="Grammar_GroupUniformsInvalidSyntax" xml:space="preserve">
+    <value>group_uniforms の後ろには、グループの名前 (a や a.b) と ; を書きます。</value>
+  </data>
+  <data name="Grammar_ScopeQualifierRequiresUniform" xml:space="preserve">
+    <value>{0} の後ろには uniform が必要です。</value>
+  </data>
+  <data name="Grammar_UniformCannotHaveInterpolation" xml:space="preserve">
+    <value>uniform に補間の修飾子は付けられません。</value>
+  </data>
+  <data name="Grammar_InterpolationMustFollowVarying" xml:space="preserve">
+    <value>補間の修飾子は varying の後ろに書きます (varying {0} …)。</value>
+  </data>
+  <data name="Grammar_GlobalMustBeConstUniformOrVarying" xml:space="preserve">
+    <value>関数の外には、const の定数・uniform・varying だけを宣言できます。</value>
+  </data>
+  <data name="Grammar_ConstSamplerNotAllowed" xml:space="preserve">
+    <value>サンプラーの定数は宣言できません。</value>
+  </data>
+  <data name="Grammar_ConstRequiresInitializer" xml:space="preserve">
+    <value>定数 '{0}' には初期値が必要です。</value>
+  </data>
+  <data name="Grammar_FunctionRequiresBody" xml:space="preserve">
+    <value>関数 '{0}' には本体 {{ … }} が必要です (Godot では前方宣言を書けません)。</value>
+  </data>
+  <data name="Grammar_FunctionReturnConstNotAllowed" xml:space="preserve">
+    <value>関数の戻り値に const は付けられません。</value>
+  </data>
+  <data name="Grammar_FunctionCannotReturnSampler" xml:space="preserve">
+    <value>サンプラーを返す関数は宣言できません。</value>
+  </data>
+  <data name="Grammar_ConstParameterCannotHaveDirection" xml:space="preserve">
+    <value>const の仮引数に {0} は付けられません。</value>
+  </data>
+  <data name="Grammar_SamplerParameterCannotBeOutOrInout" xml:space="preserve">
+    <value>サンプラーは out / inout の仮引数にできません。</value>
+  </data>
+  <data name="Grammar_VoidParameterNotAllowed" xml:space="preserve">
+    <value>仮引数の型に void は使用できません。</value>
+  </data>
+  <data name="Grammar_ParameterRequiresName" xml:space="preserve">
+    <value>仮引数には名前が必要です。</value>
+  </data>
+  <data name="Grammar_LocalSamplerNotAllowed" xml:space="preserve">
+    <value>関数の中にサンプラーの変数は宣言できません。</value>
+  </data>
+  <data name="Grammar_PrecisionOnBoolNotAllowed" xml:space="preserve">
+    <value>bool の型に精度の修飾子は付けられません。</value>
+  </data>
+  <data name="Grammar_PrecisionOnStructNotAllowed" xml:space="preserve">
+    <value>構造体の型に精度の修飾子は付けられません。</value>
+  </data>
+  <data name="Grammar_UnsizedArrayRequiresInitializer" xml:space="preserve">
+    <value>大きさを書かない配列 '{0}' には、初期値 {{ … }} が必要です。</value>
+  </data>
+  <data name="Grammar_UnsizedArrayMustUseBraceInitializer" xml:space="preserve">
+    <value>大きさを書かない配列 '{0}' は {{ … }} で初期化します。</value>
+  </data>
+  <data name="Grammar_ArrayRequiresListOrConstructorInitializer" xml:space="preserve">
+    <value>配列 '{0}' の初期化には {{ … }} か配列の値の作成が必要です。</value>
+  </data>
+  <data name="Grammar_MultiDimensionalArrayNotAllowed" xml:space="preserve">
+    <value>Godot の配列は 1 次元だけです (配列の配列は書けません)。</value>
+  </data>
+  <data name="Grammar_StringLiteralOnlyInHintOrInclude" xml:space="preserve">
+    <value>Godot では、文字列はヒントの引数と #include の中にしか書けません。</value>
+  </data>
+  <data name="Grammar_HintArgumentsCommaRequired" xml:space="preserve">
+    <value>{0} の引数はカンマで区切ります。</value>
+  </data>
+  <data name="Parser_UnavailableSubject" xml:space="preserve">
+    <value>Godot シェーダー言語</value>
+  </data>
+</root>

@@ -130,7 +130,7 @@ internal sealed class PropertyUniformAnalyzer : SemanticRuleAnalyzer
 
         return replacement is null || replacement == token.Text
             ? null
-            : DiagnosticFix.Replace($"型を '{replacement}' にする", token.Span, replacement, isPreferred: false);
+            : DiagnosticFix.Replace(SR.FormatFixChangeTypeTo(replacement), token.Span, replacement, isPreferred: false);
     }
 
     /// <summary>プロパティに対応する宣言がまったく無いことを検査する (SL1001)。</summary>

@@ -104,7 +104,7 @@ internal static class ShaderPropertyKinds
         ShaderPropertyKind.Texture2DArray => "2DArray",
         ShaderPropertyKind.TextureCubeArray => "CubeArray",
         ShaderPropertyKind.Any => "Any",
-        _ => "不明",
+        _ => SR.UnknownPropertyKind,
     };
 
     private static bool Is(string value, string name) => string.Equals(value, name, StringComparison.OrdinalIgnoreCase);

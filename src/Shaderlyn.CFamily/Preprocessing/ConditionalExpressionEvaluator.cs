@@ -50,7 +50,7 @@ internal static class ConditionalExpressionEvaluator
 
         if (!parser.AtEnd)
         {
-            error = $"条件式の末尾に余分な記述があります: '{parser.CurrentText}'";
+            error = SR.FormatConditionTrailingTokens(parser.CurrentText);
             return false;
         }
 
@@ -128,7 +128,7 @@ internal static class ConditionalExpressionEvaluator
         public int Index => _index;
 
         /// <summary>現在位置のトークンのテキスト。</summary>
-        public string CurrentText => AtEnd ? "<式の終わり>" : _tokens[_index].Text;
+        public string CurrentText => AtEnd ? SR.ConditionEndOfExpression : _tokens[_index].Text;
 
         private ShaderSyntaxKind CurrentKind => AtEnd ? ShaderSyntaxKind.EndOfFileToken : _tokens[_index].Kind;
 
@@ -152,7 +152,7 @@ internal static class ConditionalExpressionEvaluator
 
             if (CurrentKind != ShaderSyntaxKind.ColonToken)
             {
-                Fail("三項演算子に ':' が存在しません。");
+                Fail(SR.ConditionTernaryMissingColon);
                 return 0;
             }
 
@@ -218,7 +218,7 @@ internal static class ConditionalExpressionEvaluator
         {
             if (AtEnd)
             {
-                Fail("条件式が空です。");
+                Fail(SR.ConditionEmptyExpression);
                 return 0;
             }
 
@@ -247,7 +247,7 @@ internal static class ConditionalExpressionEvaluator
 
                     if (CurrentKind != ShaderSyntaxKind.CloseParenToken)
                     {
-                        Fail("条件式の括弧が閉じられていません。");
+                        Fail(SR.ConditionUnclosedParen);
                         return 0;
                     }
 
@@ -269,7 +269,7 @@ internal static class ConditionalExpressionEvaluator
                     return 0;
 
                 default:
-                    Fail($"条件式に使用できない記述があります: '{CurrentText}'");
+                    Fail(SR.FormatConditionUnexpectedToken(CurrentText));
                     return 0;
             }
         }
@@ -291,7 +291,7 @@ internal static class ConditionalExpressionEvaluator
                     return Wrap(hex);
                 }
 
-                Fail($"16 進数として解釈できません: '{text}'");
+                Fail(SR.FormatConditionInvalidHexLiteral(text));
                 return 0;
             }
 
@@ -300,7 +300,7 @@ internal static class ConditionalExpressionEvaluator
                 return Wrap(value);
             }
 
-            Fail($"条件式には整数しか書けません: '{text}'");
+            Fail(SR.FormatConditionNonIntegerLiteral(text));
             return 0;
         }
 
@@ -336,7 +336,7 @@ internal static class ConditionalExpressionEvaluator
                 case ShaderSyntaxKind.SlashToken:
                     if (right == 0)
                     {
-                        Fail("条件式で 0 による除算が発生しました。");
+                        Fail(SR.ConditionDivisionByZero);
                         return 0;
                     }
 
@@ -346,14 +346,14 @@ internal static class ConditionalExpressionEvaluator
                 case ShaderSyntaxKind.PercentToken:
                     if (right == 0)
                     {
-                        Fail("条件式で 0 による剰余算が発生しました。");
+                        Fail(SR.ConditionModuloByZero);
                         return 0;
                     }
 
                     return Int32 && left == int.MinValue && right == -1 ? 0 : left % right;
 
                 default:
-                    Fail($"条件式に使用できない演算子です: '{operatorKind}'");
+                    Fail(SR.FormatConditionUnsupportedOperator(operatorKind));
                     return 0;
             }
         }

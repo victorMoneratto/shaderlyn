@@ -3678,9 +3678,9 @@ public static partial class UnrealShaderClasses
         IReadOnlyDictionary<string, string>? globalDefines = null)
     {
         StringBuilder text = new();
-        text.Append("# Shaderlyn が C++ のシェーダーのクラスから作った。クラス\t種類 (define / permutation / flag / varies / exclude / never / global)\t名前\t値 (? は決まらない。#? は必ず定義するが値が決まらない)\n");
-        text.Append("# varies はパーミュテーションの組で値の変わる定義とフラグ。exclude は、コンパイルされる組では同時に現れない 2 つの値。\n");
-        text.Append("# global (クラスは *) は、エンジンがどのシェーダーにも定義するマクロ (GlobalBeginCompileShader)。\n");
+        text.Append(SR.ShaderClassesHeaderLine1).Append('\n');
+        text.Append(SR.ShaderClassesHeaderLine2).Append('\n');
+        text.Append(SR.ShaderClassesHeaderLine3).Append('\n');
 
         foreach ((string name, string value) in (globalDefines ?? new Dictionary<string, string>()).OrderBy(p => p.Key, StringComparer.Ordinal))
         {

@@ -29,7 +29,10 @@ internal sealed class GodotParser : ShaderParser
     }
 
     /// <inheritdoc/>
-    protected override string UnavailableSubject => "Godot シェーダー言語";
+    protected override string UnavailableSubject => SR.Parser_UnavailableSubject;
+
+    /// <inheritdoc/>
+    protected override bool ReportsEndOfFileAtTextEnd => true;
 
     /// <inheritdoc/>
     protected override bool AcceptsEnums => false;

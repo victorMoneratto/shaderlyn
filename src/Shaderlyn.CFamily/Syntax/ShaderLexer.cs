@@ -259,7 +259,7 @@ public sealed class ShaderLexer
         {
             _diagnostics.Add(new LexerDiagnostic(
                 TextSpan.FromBounds(start, Math.Min(start + 2, _text.Length)),
-                "複数行コメントが '*/' で閉じられていません。"));
+                SR.LexerUnterminatedMultiLineComment));
         }
 
         return new ShaderSyntaxTrivia(ShaderSyntaxKind.MultiLineCommentTrivia, TextSpan.FromBounds(start, _position));
@@ -475,7 +475,7 @@ public sealed class ShaderLexer
         {
             _diagnostics.Add(new LexerDiagnostic(
                 TextSpan.FromBounds(start, _position),
-                $"リテラルが '{quote}' で閉じられていません。"));
+                SR.FormatLexerUnterminatedLiteral(quote)));
         }
 
         return (kind, _text.ToString(TextSpan.FromBounds(Math.Min(start + 1, _position), _position)));

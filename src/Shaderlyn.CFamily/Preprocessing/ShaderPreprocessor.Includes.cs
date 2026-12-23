@@ -76,7 +76,7 @@ internal sealed partial class ShaderPreprocessor
     {
         if (ExtractIncludePath(line) is not { } path)
         {
-            ReportError(directive, "#include のパスを解釈できません。");
+            ReportError(directive, SR.PreprocessorInvalidIncludePath);
             return;
         }
 
@@ -128,7 +128,7 @@ internal sealed partial class ShaderPreprocessor
 
         if (_activeFiles.Count >= _options.MaxIncludeDepth)
         {
-            ReportError(directive, $"include の入れ子が深すぎます (上限 {_options.MaxIncludeDepth} 段)。");
+            ReportError(directive, SR.FormatPreprocessorIncludeNestingTooDeep(_options.MaxIncludeDepth));
             return;
         }
 

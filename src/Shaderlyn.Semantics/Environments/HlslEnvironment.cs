@@ -175,7 +175,7 @@ public sealed class HlslEnvironment(HlslEnvironmentOptions? options = null) : IH
         {
             options = options with
             {
-                Prelude = SourceText.From(options.Prelude is { } existing ? existing + "\n" + prelude : prelude, "<単位の前置き>"),
+                Prelude = SourceText.From(options.Prelude is { } existing ? existing + "\n" + prelude : prelude, SR.UnitPreludeSourceName),
             };
         }
 

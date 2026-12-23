@@ -118,7 +118,7 @@ internal sealed class ConditionReader(MacroExpander expander, ConfigurationSpace
 
             if (_error is null && !AtEnd)
             {
-                _error = $"条件式の末尾に余分な記述があります: '{_tokens[_index].Text}'";
+                _error = SR.FormatConditionTrailingTokens(_tokens[_index].Text);
             }
 
             error = _error;
@@ -139,7 +139,7 @@ internal sealed class ConditionReader(MacroExpander expander, ConfigurationSpace
 
             if (CurrentKind != ShaderSyntaxKind.ColonToken)
             {
-                return Fail("三項演算子に ':' が存在しません。");
+                return Fail(SR.ConditionTernaryMissingColon);
             }
 
             _index++;
@@ -209,7 +209,7 @@ internal sealed class ConditionReader(MacroExpander expander, ConfigurationSpace
         {
             if (AtEnd)
             {
-                return Fail("条件式が空です。");
+                return Fail(SR.ConditionEmptyExpression);
             }
 
             switch (CurrentKind)
@@ -236,7 +236,7 @@ internal sealed class ConditionReader(MacroExpander expander, ConfigurationSpace
 
                     if (CurrentKind != ShaderSyntaxKind.CloseParenToken)
                     {
-                        return Fail("条件式の括弧が閉じられていません。");
+                        return Fail(SR.ConditionUnclosedParen);
                     }
 
                     _index++;
@@ -252,7 +252,7 @@ internal sealed class ConditionReader(MacroExpander expander, ConfigurationSpace
                     return _operands.ValueOf(_tokens[_index++]) ?? ConditionValue.Constant(0);
 
                 default:
-                    return Fail($"条件式に使用できない記述があります: '{_tokens[_index].Text}'");
+                    return Fail(SR.FormatConditionUnexpectedToken(_tokens[_index].Text));
             }
         }
 

@@ -70,14 +70,14 @@ internal static class PropertyTypeCompatibility
     /// <remarks>「何が間違っているか」だけでなく「どう書けばよいか」を示すために使う。直し方の書かれていない指摘は、抑制されるか誤った直し方をされる。</remarks>
     public static string DescribeExpectedType(ShaderPropertyKind propertyKind) => propertyKind switch
     {
-        ShaderPropertyKind.Color or ShaderPropertyKind.Vector => "float4 / half4 などのベクトル型",
-        ShaderPropertyKind.Float or ShaderPropertyKind.Range => "float / half などのスカラー型",
-        ShaderPropertyKind.Int or ShaderPropertyKind.Integer => "int / float などのスカラー型",
-        ShaderPropertyKind.Texture2D => "Texture2D (または Cg 記法の sampler2D)",
-        ShaderPropertyKind.Texture3D => "Texture3D (または Cg 記法の sampler3D)",
-        ShaderPropertyKind.TextureCube => "TextureCube (または Cg 記法の samplerCUBE)",
+        ShaderPropertyKind.Color or ShaderPropertyKind.Vector => SR.ExpectedTypeVector,
+        ShaderPropertyKind.Float or ShaderPropertyKind.Range => SR.ExpectedTypeFloatScalar,
+        ShaderPropertyKind.Int or ShaderPropertyKind.Integer => SR.ExpectedTypeIntScalar,
+        ShaderPropertyKind.Texture2D => SR.ExpectedTypeTexture2D,
+        ShaderPropertyKind.Texture3D => SR.ExpectedTypeTexture3D,
+        ShaderPropertyKind.TextureCube => SR.ExpectedTypeTextureCube,
         ShaderPropertyKind.Texture2DArray => "Texture2DArray",
         ShaderPropertyKind.TextureCubeArray => "TextureCubeArray",
-        _ => "対応する型",
+        _ => SR.ExpectedTypeMatching,
     };
 }

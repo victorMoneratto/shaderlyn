@@ -717,13 +717,13 @@ public static partial class UnrealUniformBufferGenerator
         SortedSet<string> incomplete = new(StringComparer.Ordinal);
         List<string> written = [];
         StringBuilder all = new();
-        all.Append("// Shaderlyn が C++ から作った。すべての uniform buffer を取り込む (エンジンは、シェーダーが参照するものだけを取り込む)。\n");
+        all.Append(SR.UniformBufferAllHeaderComment).Append('\n');
 
         foreach ((string name, (string structName, string registeredIn)) in parsed.UniformBuffers.OrderBy(p => p.Key, StringComparer.Ordinal))
         {
             if (Resolve(parsed, structName, registeredIn) is not { } definition)
             {
-                incomplete.Add($"{name} ({structName} の定義が見つからない)");
+                incomplete.Add(SR.FormatUniformBufferDefinitionMissing(name, structName));
                 continue;
             }
 
@@ -742,7 +742,7 @@ public static partial class UnrealUniformBufferGenerator
                 incomplete.Add($"{name} ({string.Join(", ", reasons.Distinct(StringComparer.Ordinal))})");
             }
 
-            declaration.Append(CultureInfo.InvariantCulture, $"// Shaderlyn が C++ ({Path.GetFileName(definition.File)} の {structName}) から作った。\n");
+            declaration.Append(SR.FormatUniformBufferStructHeaderComment(Path.GetFileName(definition.File), structName)).Append('\n');
             declaration.Append("#pragma once\n");
 
             if (constants.Count > 0)
@@ -890,7 +890,7 @@ public static partial class UnrealUniformBufferGenerator
     {
         if (depth > 16)
         {
-            reasons.Add("入れ子が深すぎる");
+            reasons.Add(SR.UniformBufferNestingTooDeep);
             return;
         }
 
@@ -907,7 +907,7 @@ public static partial class UnrealUniformBufferGenerator
     {
         if (!definition.UnknownMacros.IsEmpty)
         {
-            reasons.Add($"{definition.Name} の {string.Join(" / ", definition.UnknownMacros.Distinct(StringComparer.Ordinal))} を解析できない");
+            reasons.Add(SR.FormatUniformBufferUnknownMacros(definition.Name, string.Join(" / ", definition.UnknownMacros.Distinct(StringComparer.Ordinal))));
         }
     }
 
@@ -933,7 +933,7 @@ public static partial class UnrealUniformBufferGenerator
                 case MemberKind.Included:
                     if (Resolve(parsed, member.Type, definition.File) is not { } inner)
                     {
-                        reasons.Add($"{member.Type} の定義が見つからない");
+                        reasons.Add(SR.FormatUniformBufferMemberDefinitionMissing(member.Type));
                         continue;
                     }
 
@@ -1016,7 +1016,7 @@ public static partial class UnrealUniformBufferGenerator
             : viewDefinition.Members.Length;
 
         StringBuilder text = new();
-        text.Append("// Shaderlyn が C++ (View と InstancedView) から作った。\n");
+        text.Append(SR.UniformBufferViewHeaderComment).Append('\n');
         text.Append("#pragma once\n");
         text.Append("struct ViewStateTileOffsetData\n{\n");
         text.Append("\tFLWCVector3 WorldCameraOrigin;\n\tFLWCVector3 WorldViewOrigin;\n\tFLWCVector3 PrevWorldCameraOrigin;\n");

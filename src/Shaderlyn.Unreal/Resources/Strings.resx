@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="UE0001_Title" xml:space="preserve">
+    <value>エンジンが生成するファイルが存在しないため、一部の検査を行っていません</value>
+  </data>
+  <data name="UE0001_MessageFormat" xml:space="preserve">
+    <value>宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など) を行っていません。ビルドのときにエンジンが生成するファイル ({0}) の中身が不明なため、宣言の一覧が不完全です。--unreal-generate で C++ から作り、設定ファイルの unreal: generated に書くと検査できます。</value>
+  </data>
+  <data name="UE0001_Description" xml:space="preserve">
+    <value>エンジンは、C++ に書いた uniform buffer の構造体から、シェーダーをコンパイルする直前に /Engine/Generated/ の宣言をメモリ上で作ります。ディスクには無いので、そのままでは宣言の一覧が揃わず、「宣言が存在しない」ことを根拠にする検査 (CF0301 / CF0310 など) を見送ります。--unreal-generate で同じ宣言をエンジンとプロジェクトの C++ から作り、unreal: generated に書くと検査できます。</value>
+  </data>
+  <data name="UE0002_Title" xml:space="preserve">
+    <value>マテリアルのシェーダーが取り込む生成ファイルが存在しないため、一部の検査を行っていません</value>
+  </data>
+  <data name="UE0002_MessageFormat" xml:space="preserve">
+    <value>宣言が存在しないことを根拠にする検査 (CF0301 / CF0310 など) を行っていません。マテリアルのシェーダーが取り込む生成ファイル ({0}) が存在しないため、宣言の一覧が不完全です。</value>
+  </data>
+  <data name="UE0002_Description" xml:space="preserve">
+    <value>Material.ush と VertexFactory.ush は、エンジンがマテリアルと頂点ファクトリごとに作ります。ディスクには無いので、これらを取り込むシェーダー (マテリアルのシェーダー) では、「宣言が存在しない」ことを根拠にする検査 (CF0301 / CF0310 など) を見送ります。--unreal-generate で代わりを作り、unreal: generated に書くと検査できます。</value>
+  </data>
+  <data name="UE0003_Title" xml:space="preserve">
+    <value>このプラットフォームではコンパイルされないシェーダーのため、解析していません</value>
+  </data>
+  <data name="UE0003_MessageFormat" xml:space="preserve">
+    <value>このファイルを解析していません。登録した C++ のクラス ({0}) は、どのパーミュテーションも ShouldCompilePermutation が PC の Direct3D 12 (SM6) では除きます。</value>
+  </data>
+  <data name="UE0003_Description" xml:space="preserve">
+    <value>--unreal-generate は、C++ の ShouldCompilePermutation を PC の Direct3D 12 (SM6) として解析します。ファイルを登録したクラスがどれも、どのパーミュテーションでもコンパイルされないと分かったファイル (モバイルだけ、コンソールだけのシェーダーなど) は、エンジンも PC ではコンパイルしません。既定の構成で解析すると、実在しない構成の誤りを報告することになるので、解析しません。</value>
+  </data>
+  <data name="GeneratedIncludeMoreCount" xml:space="preserve">
+    <value> ほか {0} 件</value>
+  </data>
+  <data name="GenerationStampHeaderComment" xml:space="preserve">
+    <value># Shaderlyn が --unreal-generate のときに読み込んだ ini と C++ の記録。解析を始めるときに、生成した後に変わったかを確認する。</value>
+  </data>
+  <data name="GenerationStalenessNoRecordLine1" xml:space="preserve">
+    <value>Unreal の生成物に、前回の --unreal-generate で読み込んだ ini と C++ の記録がありません。</value>
+  </data>
+  <data name="GenerationStalenessNoRecordLine2" xml:space="preserve">
+    <value>--unreal-generate をやり直すと、ini や C++ の変更を検出できるようになります。</value>
+  </data>
+  <data name="GenerationStalenessIniChanged" xml:space="preserve">
+    <value>ini が変更されました ({0})。</value>
+  </data>
+  <data name="GenerationStalenessChangedSources" xml:space="preserve">
+    <value>変更 {0} 件</value>
+  </data>
+  <data name="GenerationStalenessAddedSources" xml:space="preserve">
+    <value>追加 {0} 件</value>
+  </data>
+  <data name="GenerationStalenessRemovedSources" xml:space="preserve">
+    <value>削除 {0} 件</value>
+  </data>
+  <data name="GenerationStalenessListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="GenerationStalenessCppChanged" xml:space="preserve">
+    <value>C++ ファイルが変更されました ({0})。</value>
+  </data>
+  <data name="GenerationStalenessHeader" xml:space="preserve">
+    <value>前回の --unreal-generate から変更が検出されました。</value>
+  </data>
+  <data name="GenerationStalenessFooter" xml:space="preserve">
+    <value>変更を解析に反映する場合は --unreal-generate をやり直してください。</value>
+  </data>
+  <data name="UnrealLocationsNotFound" xml:space="preserve">
+    <value>見つかりませんでした</value>
+  </data>
+  <data name="UnrealLocationsInsideEngine" xml:space="preserve">
+    <value>ファイルがエンジンの中にある ({0})</value>
+  </data>
+  <data name="UnrealLocationsMultipleUprojects" xml:space="preserve">
+    <value>{0} に .uproject が {1} 個あり、どれか決められないので使いません</value>
+  </data>
+  <data name="UnrealLocationsFromEngineAssociation" xml:space="preserve">
+    <value>{0} の EngineAssociation から{1}</value>
+  </data>
+  <data name="UnrealLocationsAssociationReadFailed" xml:space="preserve">
+    <value>決めようとしましたが、読み込めませんでした ({0})</value>
+  </data>
+  <data name="UnrealLocationsAssociationEmptyFound" xml:space="preserve">
+    <value>決めました (空なので、プロジェクトを含むエンジン {0})</value>
+  </data>
+  <data name="UnrealLocationsAssociationEmptyNotFound" xml:space="preserve">
+    <value>決めようとしましたが、空で、プロジェクトを含むエンジンが見つかりませんでした</value>
+  </data>
+  <data name="UnrealLocationsAssociationFound" xml:space="preserve">
+    <value>決めました ({0}。{1})</value>
+  </data>
+  <data name="UnrealLocationsAssociationNotFound" xml:space="preserve">
+    <value>決めようとしましたが、{0} のエンジンがこの PC に見つかりませんでした</value>
+  </data>
+  <data name="UnrealLocationsSourceSourceBuildRegistry" xml:space="preserve">
+    <value>ソースからビルドしたエンジンの登録</value>
+  </data>
+  <data name="UnrealLocationsSourceInstalledRegistry" xml:space="preserve">
+    <value>インストールしたエンジンの登録</value>
+  </data>
+  <data name="UnrealLocationsSourceLauncherRecord" xml:space="preserve">
+    <value>Epic Games Launcher のインストールの記録</value>
+  </data>
+  <data name="UnrealLocationsSourceInstallIni" xml:space="preserve">
+    <value>Install.ini の登録</value>
+  </data>
+  <data name="MaterialUniformBufferHeaderComment" xml:space="preserve">
+    <value>// Shaderlyn が作った。マテリアルの uniform buffer の代わり。中身はマテリアルごとに変わるので、何も宣言しない。</value>
+  </data>
+  <data name="MaterialTemplateHeaderComment" xml:space="preserve">
+    <value>// Shaderlyn が MaterialTemplate.ush の穴を既定値で埋めて作った。実際のマテリアルの中身ではない。</value>
+  </data>
+  <data name="UnrealEntryPointOrigin" xml:space="preserve">
+    <value>C++ の {0} ({1} の {2})</value>
+  </data>
+  <data name="ShaderClassesHeaderLine1" xml:space="preserve">
+    <value># Shaderlyn が C++ のシェーダーのクラスから作った。クラス&#x9;種類 (define / permutation / flag / varies / exclude / never / global)&#x9;名前&#x9;値 (? は決まらない。#? は必ず定義するが値が決まらない)</value>
+  </data>
+  <data name="ShaderClassesHeaderLine2" xml:space="preserve">
+    <value># varies はパーミュテーションの組で値の変わる定義とフラグ。exclude は、コンパイルされる組では同時に現れない 2 つの値。</value>
+  </data>
+  <data name="ShaderClassesHeaderLine3" xml:space="preserve">
+    <value># global (クラスは *) は、エンジンがどのシェーダーにも定義するマクロ (GlobalBeginCompileShader)。</value>
+  </data>
+  <data name="ShaderRegistrationsHeader" xml:space="preserve">
+    <value># Shaderlyn が C++ のシェーダーの登録から作った。仮想パス&#x9;エントリポイント&#x9;ステージ&#x9;クラス&#x9;マクロ&#x9;C++ のファイル</value>
+  </data>
+  <data name="UniformBufferAllHeaderComment" xml:space="preserve">
+    <value>// Shaderlyn が C++ から作った。すべての uniform buffer を取り込む (エンジンは、シェーダーが参照するものだけを取り込む)。</value>
+  </data>
+  <data name="UniformBufferDefinitionMissing" xml:space="preserve">
+    <value>{0} ({1} の定義が見つからない)</value>
+  </data>
+  <data name="UniformBufferStructHeaderComment" xml:space="preserve">
+    <value>// Shaderlyn が C++ ({0} の {1}) から作った。</value>
+  </data>
+  <data name="UniformBufferNestingTooDeep" xml:space="preserve">
+    <value>入れ子が深すぎる</value>
+  </data>
+  <data name="UniformBufferUnknownMacros" xml:space="preserve">
+    <value>{0} の {1} を解析できない</value>
+  </data>
+  <data name="UniformBufferMemberDefinitionMissing" xml:space="preserve">
+    <value>{0} の定義が見つからない</value>
+  </data>
+  <data name="UniformBufferViewHeaderComment" xml:space="preserve">
+    <value>// Shaderlyn が C++ (View と InstancedView) から作った。</value>
+  </data>
+  <data name="UniformBufferSelectionHeaderComment" xml:space="preserve">
+    <value>// Shaderlyn が作った。この単位が名前で参照する uniform buffer だけを取り込む (エンジンと同じ)。</value>
+  </data>
+  <data name="VertexFactoryDefinesHeaderComment" xml:space="preserve">
+    <value>// Shaderlyn が C++ の頂点ファクトリの登録から作った。{0} の値の頂点ファクトリが定義するマクロを定義する。</value>
+  </data>
+  <data name="VertexFactoryIncludeHeaderComment" xml:space="preserve">
+    <value>// Shaderlyn が C++ の頂点ファクトリの登録から作った。{0} の値の頂点ファクトリを取り込む。</value>
+  </data>
+</root>

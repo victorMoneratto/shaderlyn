@@ -38,7 +38,7 @@ internal sealed class DuplicatedByteOrderMarkAnalyzer : DiagnosticAnalyzer
             TextSpan span = new(0, count);
             context.ReportDiagnostic(
                 Diagnostic.Create(ShaderLabRuleDescriptors.DuplicatedByteOrderMark, Location.Create(text, span), count + 1)
-                    .WithFix(DiagnosticFix.Replace("重なった BOM を消す", span, string.Empty)));
+                    .WithFix(DiagnosticFix.Replace(SR.FixRemoveDuplicateBom, span, string.Empty)));
         }
     }
 }

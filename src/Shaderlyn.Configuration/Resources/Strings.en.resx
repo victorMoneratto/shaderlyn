@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="FailedToReadConfigurationFile" xml:space="preserve">
+    <value>Failed to read configuration file: {0}</value>
+  </data>
+  <data name="ConfigurationRootMustBeMapping" xml:space="preserve">
+    <value>The top level of the configuration file must be key-value pairs.</value>
+  </data>
+  <data name="VersionMustBeInteger" xml:space="preserve">
+    <value>version must be an integer ('{0}').</value>
+  </data>
+  <data name="ConfigurationVersionNewerThanTool" xml:space="preserve">
+    <value>Configuration file version {0} is newer than this tool supports (supported version: {1}). Unrecognized settings will be ignored.</value>
+  </data>
+  <data name="NonScalarRoot" xml:space="preserve">
+    <value>{0} must be a single value. Sequences and key-value pairs are not allowed.</value>
+  </data>
+  <data name="NonScalarInSection" xml:space="preserve">
+    <value>{1} in {0} must be a single value. Sequences and key-value pairs are not allowed.</value>
+  </data>
+  <data name="NonScalarInSymbolsItem" xml:space="preserve">
+    <value>{0} in a symbols entry must be a single value. Sequences and key-value pairs are not allowed.</value>
+  </data>
+  <data name="NonScalarInUnitsItem" xml:space="preserve">
+    <value>{0} in a units entry must be a single value. Sequences and key-value pairs are not allowed.</value>
+  </data>
+  <data name="NonScalarInRule" xml:space="preserve">
+    <value>{1} in rule {0} must be a single value. Sequences and key-value pairs are not allowed.</value>
+  </data>
+  <data name="SectionMustBeMapping" xml:space="preserve">
+    <value>{0}: must contain key-value pairs.</value>
+  </data>
+  <data name="ProfileShouldBeUnderUnitySection" xml:space="preserve">
+    <value>Place profile under the unity: section. It only applies to the Unity environment. The top-level profile will still be loaded.</value>
+  </data>
+  <data name="ProfileSpecifiedBothRootAndUnity" xml:space="preserve">
+    <value>profile is specified both at the top level and under unity:. Using '{0}' from the unity: section. Remove the top-level profile.</value>
+  </data>
+  <data name="UnrealVirtualPathsMustBeMapping" xml:space="preserve">
+    <value>virtual-paths in unreal: must map virtual paths to directories.</value>
+  </data>
+  <data name="VirtualPathMustStartWithSlash" xml:space="preserve">
+    <value>Virtual path '{0}' must start with '/' (for example, /Plugin/MyPlugin).</value>
+  </data>
+  <data name="VirtualPathMustSpecifyDirectory" xml:space="preserve">
+    <value>Virtual path '{0}' must specify a directory.</value>
+  </data>
+  <data name="BooleanOptionExpected" xml:space="preserve">
+    <value>{1} in {0} must be true or false ('{2}').</value>
+  </data>
+  <data name="Hlsl16BitTypesRequiresDxc" xml:space="preserve">
+    <value>enable-16bit-types in hlsl: is a DXC setting and cannot be used when compiler is fxc (FXC does not support 16-bit types).</value>
+  </data>
+  <data name="Hlsl16BitTypesRequiresHlsl2018" xml:space="preserve">
+    <value>enable-16bit-types in hlsl: requires HLSL 2018 or later (version is {0}).</value>
+  </data>
+  <data name="Hlsl16BitTypesRequiresShaderModel62" xml:space="preserve">
+    <value>16-bit types (enable-16bit-types in hlsl:) require Shader Model 6.2 or later (target is {0}).</value>
+  </data>
+  <data name="InvalidHlslCompiler" xml:space="preserve">
+    <value>compiler in hlsl: must be dxc or fxc ('{0}').</value>
+  </data>
+  <data name="InvalidGlslCompiler" xml:space="preserve">
+    <value>compiler in glsl: must be glslang or glslc ('{0}').</value>
+  </data>
+  <data name="InvalidSectionOptionChoice" xml:space="preserve">
+    <value>{1} in {0} must be one of {2} ('{3}').</value>
+  </data>
+  <data name="InvalidUnityVersion" xml:space="preserve">
+    <value>version in unity: must be a version like 6.3 or 2022.3 ('{0}').</value>
+  </data>
+  <data name="UnknownUnityGraphicsApi" xml:space="preserve">
+    <value>Unknown API '{0}' in graphics-apis under unity: (must be one of {1}).</value>
+  </data>
+  <data name="UnknownUnityPlatformGraphicsApi" xml:space="preserve">
+    <value>Unknown API '{1}' in {0} under unity: graphics-apis (must be one of {2}).</value>
+  </data>
+  <data name="UnknownUnityGraphicsApiPlatform" xml:space="preserve">
+    <value>Unknown platform '{0}' in graphics-apis under unity: (must be one of {1}).</value>
+  </data>
+  <data name="UnknownUnityPlatform" xml:space="preserve">
+    <value>Unknown platform '{0}' in platforms under unity: (must be one of {1}).</value>
+  </data>
+  <data name="InvalidUnityShaderCompilerBackend" xml:space="preserve">
+    <value>shader-compiler-backend in unity: must be dxc or fxc ('{0}').</value>
+  </data>
+  <data name="SymbolEntryMustSpecifyExactlyOneKind" xml:space="preserve">
+    <value>Each symbols entry must specify exactly one of name, one-of, or at-most-one.</value>
+  </data>
+  <data name="DuplicateSymbolDeclaration" xml:space="preserve">
+    <value>Symbol '{0}' is declared more than once.</value>
+  </data>
+  <data name="SymbolGroupRequiresAtLeastTwoNames" xml:space="preserve">
+    <value>{0} must list at least two symbol names.</value>
+  </data>
+  <data name="MultiValueSymbolCannotBeInGroup" xml:space="preserve">
+    <value>Multi-value symbol '{0}' cannot be placed in a group. Variants for different values of the same symbol are already mutually exclusive.</value>
+  </data>
+  <data name="SymbolNameRequired" xml:space="preserve">
+    <value>name in symbols must specify a symbol name.</value>
+  </data>
+  <data name="SymbolValuesMustBeIntegers" xml:space="preserve">
+    <value>values for symbol '{0}' must be a list of integers.</value>
+  </data>
+  <data name="SymbolValuesRequiresAtLeastTwo" xml:space="preserve">
+    <value>values for symbol '{0}' must list at least two possible values.</value>
+  </data>
+  <data name="UnitEntryRequiresFiles" xml:space="preserve">
+    <value>Each units entry must specify files (a glob matching target files).</value>
+  </data>
+  <data name="InvalidUnitTarget" xml:space="preserve">
+    <value>Cannot parse target '{0}'. Specify a stage (ps / vs / gs / hs / ds / cs / lib / ms / as) and shader model, such as ps_6_6.</value>
+  </data>
+  <data name="InvalidUnitStage" xml:space="preserve">
+    <value>Cannot parse stage '{0}'. Use a name accepted by slangc -stage ({1}).</value>
+  </data>
+  <data name="UndeclaredUnitSymbol" xml:space="preserve">
+    <value>Symbol '{0}' is not declared under symbols:.</value>
+  </data>
+  <data name="MappingSequenceExpected" xml:space="preserve">
+    <value>{0} must be a sequence of entries.</value>
+  </data>
+  <data name="MappingSequenceItemMustBeMapping" xml:space="preserve">
+    <value>Each entry in {0} must contain key-value pairs.</value>
+  </data>
+  <data name="StringSequenceExpected" xml:space="preserve">
+    <value>{0} must be a sequence of values.</value>
+  </data>
+  <data name="StringSequenceItemMustBeString" xml:space="preserve">
+    <value>Each entry in {0} must be a string.</value>
+  </data>
+  <data name="InvalidRuleConfiguration" xml:space="preserve">
+    <value>Cannot parse configuration for rule {0}.</value>
+  </data>
+  <data name="RulesMustBeMapping" xml:space="preserve">
+    <value>rules must map rule IDs to their configuration.</value>
+  </data>
+  <data name="RegexRuleCannotHaveOptions" xml:space="preserve">
+    <value>options cannot be set for rule {0}. Regular expression rule entries only accept severity.</value>
+  </data>
+  <data name="InvalidRuleSeverity" xml:space="preserve">
+    <value>Invalid severity '{1}' for rule {0}. Specify one of: none, info, warning, error.</value>
+  </data>
+  <data name="InvalidRuleRegex" xml:space="preserve">
+    <value>Cannot parse rule {0} as a regular expression: {1}</value>
+  </data>
+  <data name="InvalidReportIncludeTrace" xml:space="preserve">
+    <value>include-trace in report: must be one of: none, first, all.</value>
+  </data>
+  <data name="ReportMinSeverityFormatMustBeScalar" xml:space="preserve">
+    <value>{0} in report: min-severity must specify a single severity.</value>
+  </data>
+  <data name="InvalidReportMinSeverityStructure" xml:space="preserve">
+    <value>min-severity in report: must be a severity (info, warning, error) or a mapping of output formats to severities.</value>
+  </data>
+  <data name="InvalidReportMinSeverity" xml:space="preserve">
+    <value>Invalid severity '{0}' for report: min-severity. Specify one of: info, warning, error.</value>
+  </data>
+  <data name="InvalidReportMinSeverityForFormat" xml:space="preserve">
+    <value>Invalid severity '{1}' for {0} in report: min-severity. Specify one of: info, warning, error.</value>
+  </data>
+  <data name="RuleOptionsMustBeMapping" xml:space="preserve">
+    <value>options for rule {0} must contain key-value pairs.</value>
+  </data>
+  <data name="RuleOptionValueMustBeString" xml:space="preserve">
+    <value>Each option value for rule {0} must be a string.</value>
+  </data>
+  <data name="UnknownKeyInConfiguration" xml:space="preserve">
+    <value>Unknown key '{0}' in configuration. Allowed keys: {1}</value>
+  </data>
+  <data name="UnknownKeyInSection" xml:space="preserve">
+    <value>Unknown key '{1}' in {0}. Allowed keys: {2}</value>
+  </data>
+  <data name="UnknownKeyInSymbolsItem" xml:space="preserve">
+    <value>Unknown key '{0}' in a symbols entry. Allowed keys: {1}</value>
+  </data>
+  <data name="UnknownKeyInUnitsItem" xml:space="preserve">
+    <value>Unknown key '{0}' in a units entry. Allowed keys: {1}</value>
+  </data>
+  <data name="UnknownKeyInRule" xml:space="preserve">
+    <value>Unknown key '{1}' in rule {0}. Allowed keys: {2}</value>
+  </data>
+  <data name="UnknownKeyInReportMinSeverity" xml:space="preserve">
+    <value>Unknown key '{0}' in report: min-severity. Allowed keys: {1}</value>
+  </data>
+  <data name="YamlTabsNotAllowed" xml:space="preserve">
+    <value>Tabs cannot be used for indentation. Use spaces instead.</value>
+  </data>
+  <data name="YamlInconsistentIndentation" xml:space="preserve">
+    <value>Inconsistent indentation.</value>
+  </data>
+  <data name="YamlExpectedKeyValuePair" xml:space="preserve">
+    <value>'{0}' is not a key-value pair.</value>
+  </data>
+  <data name="YamlDuplicateKey" xml:space="preserve">
+    <value>Duplicate key '{0}'.</value>
+  </data>
+  <data name="YamlUnexpectedTrailingContent" xml:space="preserve">
+    <value>Cannot parse '{0}'.</value>
+  </data>
+  <data name="YamlUnclosedBracket" xml:space="preserve">
+    <value>Missing closing ']'.</value>
+  </data>
+  <data name="YamlUnclosedBrace" xml:space="preserve">
+    <value>Missing closing '}'.</value>
+  </data>
+  <data name="YamlMissingColon" xml:space="preserve">
+    <value>Missing ':' after key '{0}'.</value>
+  </data>
+  <data name="YamlUnclosedQuote" xml:space="preserve">
+    <value>Unterminated quoted string.</value>
+  </data>
+</root>

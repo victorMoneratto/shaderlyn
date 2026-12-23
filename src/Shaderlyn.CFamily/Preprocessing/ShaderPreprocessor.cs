@@ -177,7 +177,7 @@ internal sealed partial class ShaderPreprocessor
 
     private MacroDefinition CreateDefinition(string name, string value, bool isSymbolValue)
     {
-        SourceText text = SourceText.From($"#define {name} {value}", "<定義済みマクロ>");
+        SourceText text = SourceText.From($"#define {name} {value}", SR.PredefinedMacroSourceName);
         ImmutableArray<ShaderSyntaxToken> tokens = new ShaderLexer(text).Lex(out _);
         ShaderSyntaxToken nameToken = tokens.Length > 2 ? tokens[2] : new ShaderSyntaxToken(ShaderSyntaxKind.IdentifierToken, text, new TextSpan(0, 0), name);
 

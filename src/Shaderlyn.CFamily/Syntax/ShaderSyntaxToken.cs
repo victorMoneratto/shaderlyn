@@ -287,5 +287,5 @@ public sealed class ShaderSyntaxToken
 
     /// <summary>トークンの種別とテキストを並べた文字列を返す。</summary>
     /// <returns>デバッグ用の文字列表現。</returns>
-    public override string ToString() => IsMissing ? $"{Kind}(欠落)" : $"{Kind}('{Text}')";
+    public override string ToString() => IsMissing ? SR.FormatMissingTokenFormat(Kind) : $"{Kind}('{Text}')";
 }

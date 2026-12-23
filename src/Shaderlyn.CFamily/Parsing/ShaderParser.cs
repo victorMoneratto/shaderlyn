@@ -477,8 +477,8 @@ internal abstract class ShaderParser
         if (reported)
         {
             string description = keyword.Text == "operator"
-                ? "operator による演算子の多重定義"
-                : $"{keyword.Text} 宣言";
+                ? SR.UnsupportedOperatorOverloading
+                : SR.FormatUnsupportedKeywordDeclaration(keyword.Text);
 
             _diagnostics.Add(Diagnostic.Create(
                 ShaderDescriptors.UnsupportedDeclaration, keyword.GetLocation(), description, UnavailableSubject));
@@ -548,7 +548,7 @@ internal abstract class ShaderParser
         if (Current.Kind != ShaderSyntaxKind.IdentifierToken
             && !(AcceptsDottedTypeNames && Current.Kind == ShaderSyntaxKind.ColonColonToken && Peek(1).Kind == ShaderSyntaxKind.IdentifierToken))
         {
-            return RecoverDeclaration(DescribeExpected("型名"));
+            return RecoverDeclaration(DescribeExpected(SR.ExpectationTypeName));
         }
 
         TypeSyntax type = ParseType();
@@ -569,7 +569,7 @@ internal abstract class ShaderParser
 
         if (Current.Kind != ShaderSyntaxKind.IdentifierToken)
         {
-            return RecoverDeclaration(DescribeExpected("宣言する名前"));
+            return RecoverDeclaration(DescribeExpected(SR.ExpectationDeclarationName));
         }
 
         ShaderSyntaxToken name = Advance();
@@ -735,7 +735,7 @@ internal abstract class ShaderParser
 
         if (symbols.Count == 0 || Current.Kind != ShaderSyntaxKind.OpenParenToken)
         {
-            return RecoverDeclaration(DescribeExpected("演算子と '('"));
+            return RecoverDeclaration(DescribeExpected(SR.ExpectationOperatorAndOpenParen));
         }
 
         return ParseFunctionRest(attributes, modifiers, returnType, keyword, operatorTokens: symbols.ToImmutable());
@@ -1215,7 +1215,7 @@ internal abstract class ShaderParser
         // 別名の名前の無い typedef (typedef int;)。
         if (RequiresTypedefName && target is not null && Current.Kind == ShaderSyntaxKind.SemicolonToken)
         {
-            ReportError("typedef には、型の後ろに別名の名前が必要です。");
+            ReportError(SR.ParserTypedefRequiresAliasName);
         }
 
         if (target is not null
@@ -1506,7 +1506,7 @@ internal abstract class ShaderParser
             if (!AcceptsBitfields)
             {
                 _diagnostics.Add(Diagnostic.Create(
-                    ShaderDescriptors.UnsupportedDeclaration, width.GetLocation(), "ビットフィールド", UnavailableSubject));
+                    ShaderDescriptors.UnsupportedDeclaration, width.GetLocation(), SR.UnsupportedBitfield, UnavailableSubject));
             }
         }
 
@@ -2274,7 +2274,7 @@ internal abstract class ShaderParser
 
         if (name.IsMissing)
         {
-            ReportError(DescribeExpected("宣言する名前"));
+            ReportError(DescribeExpected(SR.ExpectationDeclarationName));
         }
 
         VariableDeclaratorSyntax declarator = ParseDeclaratorRest(name);
@@ -2356,7 +2356,7 @@ internal abstract class ShaderParser
             // 上限が無いとスタックを使い切ってプロセスごと落ちる。
             if (++operands > MaxBinaryOperands)
             {
-                ReportError($"1 つの式に演算子を {MaxBinaryOperands} 個以上つなげることはできません。");
+                ReportError(SR.FormatParserTooManyBinaryOperands(MaxBinaryOperands));
                 break;
             }
 
@@ -2574,7 +2574,7 @@ internal abstract class ShaderParser
                     ShaderSyntaxToken separator = Advance();
 
                     // x.; (名前の無いメンバー) は構文の誤り。構文木には名前の欠けたメンバーアクセスを残す (補完が x の型を引く)。
-                    ShaderSyntaxToken name = Expect(ShaderSyntaxKind.IdentifierToken, "メンバーの名前");
+                    ShaderSyntaxToken name = Expect(ShaderSyntaxKind.IdentifierToken, SR.ExpectationMemberName);
                     expression = new MemberAccessExpressionSyntax(expression, separator, name);
                     break;
                 }
@@ -2782,7 +2782,7 @@ internal abstract class ShaderParser
                 if (suffix.Length > 0 && !IsNumericSuffixAccepted(suffix, ShaderLiteral.GetKind(literal) == ShaderLiteralKind.Floating))
                 {
                     _diagnostics.Add(Diagnostic.Create(
-                        ShaderDescriptors.SyntaxError, literal.GetLocation(), $"数値リテラルの接尾辞 '{suffix}' は {UnavailableSubject} では使用できません。"));
+                        ShaderDescriptors.SyntaxError, literal.GetLocation(), SR.FormatParserNumericLiteralSuffixNotSupported(suffix, UnavailableSubject)));
                 }
 
                 return new LiteralExpressionSyntax(literal);
@@ -2824,11 +2824,11 @@ internal abstract class ShaderParser
             // 式の無い } と ; (return x + }) は読み進めない。} はブロックを、; は文を閉じる (読み進めると、後ろの宣言を本体に飲み込む)。
             // ブロックと関数の外の繰り返しは、進まなければ 1 トークン読み飛ばすので、止まらない。
             case ShaderSyntaxKind.CloseBraceToken or ShaderSyntaxKind.SemicolonToken:
-                ReportError(DescribeExpected("式"));
+                ReportError(DescribeExpected(SR.ExpectationExpression));
                 return new IncompleteExpressionSyntax([CreateMissingToken(ShaderSyntaxKind.IdentifierToken)]);
 
             default:
-                ReportError(DescribeExpected("式"));
+                ReportError(DescribeExpected(SR.ExpectationExpression));
                 return new IncompleteExpressionSyntax([AdvanceIfPossible()]);
         }
     }
@@ -2996,15 +2996,22 @@ internal abstract class ShaderParser
     /// <summary>現在のトークンを説明する文字列を返す。</summary>
     /// <returns>エラーメッセージに埋め込む文字列。</returns>
     private string DescribeCurrent()
-        => Current.Kind == ShaderSyntaxKind.EndOfFileToken ? "ファイルの終わり" : Current.Text;
+        => Current.Kind == ShaderSyntaxKind.EndOfFileToken ? SR.EndOfFile : Current.Text;
 
     /// <summary>今の位置で何かが要ることを伝える文を作る。</summary>
     /// <param name="expectation">要るもの (<c>';'</c> / <c>式</c> など)。</param>
     /// <returns>文。ファイルの終わりなら「ファイルの末尾には … が必要です。」</returns>
     protected string DescribeExpected(string expectation)
-        => Current.Kind == ShaderSyntaxKind.EndOfFileToken
-            ? $"ファイルの末尾には {expectation}{Space(expectation)}が必要です。"
-            : $"{expectation}{Space(expectation)}が必要ですが '{Current.Text}' がありました。";
+    {
+        bool endsWithAscii = expectation.Length > 0 && char.IsAscii(expectation[^1]);
+        return Current.Kind == ShaderSyntaxKind.EndOfFileToken
+            ? endsWithAscii
+                ? SR.FormatParserExpectedAtEndOfFileWithSpace(expectation)
+                : SR.FormatParserExpectedAtEndOfFile(expectation)
+            : endsWithAscii
+                ? SR.FormatParserExpectedTokenWithSpace(expectation, Current.Text)
+                : SR.FormatParserExpectedToken(expectation, Current.Text);
+    }
 
     /// <summary>今の位置の <c>(</c> が、定義されていない関数形式のマクロの呼び出しに見えるなら、そう伝える文を作る。</summary>
     /// <returns>文。<c>名前(</c> の形でなければ <see langword="null"/>。</returns>
@@ -3028,15 +3035,8 @@ internal abstract class ShaderParser
             return null;
         }
 
-        return $"'{name.Text}(' を宣言として解析できません。'{name.Text}' はここではマクロとして定義されていません。"
-            + $"'{name.Text}' を定義する #define (またはそれを含む #include) がこの位置より前にあり、この構成で有効か確認してください。";
+        return SR.FormatParserUndefinedMacroCall(name.Text);
     }
-
-    /// <summary>要るものの名前と「が」の間の空白。記号や英字 ('}' / HLSLPROGRAM) なら空け、日本語 (式 / 型名) なら詰める。</summary>
-    /// <param name="expectation">要るもの。</param>
-    /// <returns>空白か空。</returns>
-    private static string Space(string expectation)
-        => expectation.Length > 0 && char.IsAscii(expectation[^1]) ? " " : string.Empty;
 
     /// <summary>欠落トークンを合成する。</summary>
     /// <param name="kind">合成するトークンの種別。</param>
@@ -3052,7 +3052,7 @@ internal abstract class ShaderParser
             ? new ShaderSyntaxToken(ShaderSyntaxKind.EndOfFileToken, last.Source,
                 new TextSpan(ReportsEndOfFileAtTextEnd && last.Source.Length >= last.Span.End ? last.Source.Length : last.Span.End, 0), string.Empty)
             : new ShaderSyntaxToken(ShaderSyntaxKind.EndOfFileToken,
-                SourceText.From(string.Empty, "<空>"), new TextSpan(0, 0), string.Empty);
+                SourceText.From(string.Empty, SR.EmptyNodeOrToken), new TextSpan(0, 0), string.Empty);
 
     /// <summary>構文エラーを記録する。</summary>
     /// <param name="message">エラーの内容。</param>

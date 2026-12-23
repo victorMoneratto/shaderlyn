@@ -87,7 +87,13 @@ internal sealed partial class ShaderPreprocessor
                     return;
                 }
 
-                ReportError(reader.Tokens[reader.Index + 1], $"対応する #if がない #{name} です。");
+                string message = name switch
+                {
+                    "elif" => SR.PreprocessorElifWithoutIf,
+                    "else" => SR.PreprocessorElseWithoutIf,
+                    _ => SR.PreprocessorEndifWithoutIf,
+                };
+                ReportError(reader.Tokens[reader.Index + 1], message);
                 reader.Index = SourceLines.EndOfLine(reader.Tokens, reader.Index);
                 continue;
             }
@@ -117,7 +123,7 @@ internal sealed partial class ShaderPreprocessor
         // 環境が受け付けない指令 (Unity の #line など)。
         if (_options.UnsupportedDirectives.Contains(name))
         {
-            Report(ShaderDescriptors.UnsupportedDeclaration, directive.GetLocation(), $"#{name} 指令", _options.DescribeUnavailable());
+            Report(ShaderDescriptors.UnsupportedDeclaration, directive.GetLocation(), SR.FormatUnsupportedDirective(name), _options.DescribeUnavailable());
             return;
         }
 
@@ -170,7 +176,7 @@ internal sealed partial class ShaderPreprocessor
                 break;
 
             default:
-                ReportError(directive, $"不明なプリプロセッサ指令です: '#{directive.Text}'");
+                ReportError(directive, SR.FormatPreprocessorUnknownDirective(directive.Text));
                 break;
         }
     }
@@ -179,7 +185,7 @@ internal sealed partial class ShaderPreprocessor
     {
         if (line is not [{ Kind: ShaderSyntaxKind.IdentifierToken } name, ..])
         {
-            ReportError(line.IsEmpty ? directive : line[0], "#define にはマクロ名が必要です。");
+            ReportError(line.IsEmpty ? directive : line[0], SR.PreprocessorDefineMissingMacroName);
             return;
         }
 
@@ -223,9 +229,9 @@ internal sealed partial class ShaderPreprocessor
             }
 
             Report(ShaderDescriptors.MacroRedefinition, name.GetLocation(),
-                $"マクロ '{name.Text}' を中身を変えて再定義しています"
-                + (both.IsAlways ? string.Empty : $" ({both} のとき)")
-                + "。#undef してから定義してください。");
+                both.IsAlways
+                    ? SR.FormatPreprocessorMacroRedefined(name.Text)
+                    : SR.FormatPreprocessorMacroRedefinedWhen(name.Text, both));
             return;
         }
     }
@@ -234,7 +240,7 @@ internal sealed partial class ShaderPreprocessor
     {
         if (line is not [{ Kind: ShaderSyntaxKind.IdentifierToken } name, ..])
         {
-            ReportError(line.IsEmpty ? directive : line[0], "#undef にはマクロ名が必要です。");
+            ReportError(line.IsEmpty ? directive : line[0], SR.PreprocessorUndefMissingMacroName);
             return;
         }
 
@@ -286,7 +292,7 @@ internal sealed partial class ShaderPreprocessor
             // Slang は行番号を書かない #line を許す (付け替えを元に戻す)。
             if (_options.Language?.AllowsBareLineDirective != true)
             {
-                ReportError(directive, "#line の後には行番号が必要です。");
+                ReportError(directive, SR.PreprocessorLineMissingNumber);
             }
 
             return;
@@ -307,7 +313,7 @@ internal sealed partial class ShaderPreprocessor
 
             if (error is not null)
             {
-                ReportError(line[0], $"#line の式を解析できません: {error}");
+                ReportError(line[0], SR.FormatPreprocessorLineInvalidExpression(error));
                 return;
             }
 
@@ -316,7 +322,7 @@ internal sealed partial class ShaderPreprocessor
 
         if (index < expanded.Length)
         {
-            ReportError(line[0], $"#line の後に余分な記述があります: '{expanded[index].Text}'");
+            ReportError(line[0], SR.FormatPreprocessorLineTrailingTokens(expanded[index].Text));
         }
     }
 }

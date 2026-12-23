@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="UE0001_Title" xml:space="preserve">
+    <value>Some checks were skipped because engine-generated files are missing</value>
+  </data>
+  <data name="UE0001_MessageFormat" xml:space="preserve">
+    <value>Checks that rely on missing declarations (such as CF0301 and CF0310) were skipped. The contents of engine-generated build files ({0}) are unknown, so the list of declarations is incomplete. Run --unreal-generate to generate them from C++ and set unreal: generated in the configuration file.</value>
+  </data>
+  <data name="UE0001_Description" xml:space="preserve">
+    <value>The engine generates /Engine/Generated/ declarations in memory right before shader compilation from uniform buffer structs written in C++. Because they do not exist on disk, the list of declarations is incomplete and checks based on missing declarations (such as CF0301 and CF0310) are skipped. Run --unreal-generate to generate the same declarations from engine and project C++ sources, and set unreal: generated in the configuration file.</value>
+  </data>
+  <data name="UE0002_Title" xml:space="preserve">
+    <value>Some checks were skipped because generated files for material shaders are missing</value>
+  </data>
+  <data name="UE0002_MessageFormat" xml:space="preserve">
+    <value>Checks that rely on missing declarations (such as CF0301 and CF0310) were skipped. Generated files included by material shaders ({0}) are missing, so the list of declarations is incomplete.</value>
+  </data>
+  <data name="UE0002_Description" xml:space="preserve">
+    <value>The engine generates Material.ush and VertexFactory.ush per material and vertex factory. Because they do not exist on disk, checks based on missing declarations (such as CF0301 and CF0310) are skipped for material shaders that include them. Run --unreal-generate to create stubs and set unreal: generated in the configuration file.</value>
+  </data>
+  <data name="UE0003_Title" xml:space="preserve">
+    <value>Analysis skipped because this shader is not compiled on this platform</value>
+  </data>
+  <data name="UE0003_MessageFormat" xml:space="preserve">
+    <value>This file was not analyzed. ShouldCompilePermutation excludes all permutations of the registered C++ class(es) ({0}) on PC Direct3D 12 (SM6).</value>
+  </data>
+  <data name="UE0003_Description" xml:space="preserve">
+    <value>--unreal-generate evaluates C++ ShouldCompilePermutation for PC Direct3D 12 (SM6). When no registered class for a file compiles under any permutation (such as mobile-only or console-only shaders), the engine does not compile it on PC either. Analyzing it under the default variant would report false errors for non-existent variants, so analysis is skipped.</value>
+  </data>
+  <data name="GeneratedIncludeMoreCount" xml:space="preserve">
+    <value> and {0} more</value>
+  </data>
+  <data name="GenerationStampHeaderComment" xml:space="preserve">
+    <value># Record of ini and C++ files read by Shaderlyn during --unreal-generate. Checked at the start of analysis to detect changes since generation.</value>
+  </data>
+  <data name="GenerationStalenessNoRecordLine1" xml:space="preserve">
+    <value>The Unreal generated output has no record of the ini and C++ files read by the previous --unreal-generate.</value>
+  </data>
+  <data name="GenerationStalenessNoRecordLine2" xml:space="preserve">
+    <value>Re-run --unreal-generate to enable change detection for ini and C++ files.</value>
+  </data>
+  <data name="GenerationStalenessIniChanged" xml:space="preserve">
+    <value>ini files changed ({0}).</value>
+  </data>
+  <data name="GenerationStalenessChangedSources" xml:space="preserve">
+    <value>{0} modified</value>
+  </data>
+  <data name="GenerationStalenessAddedSources" xml:space="preserve">
+    <value>{0} added</value>
+  </data>
+  <data name="GenerationStalenessRemovedSources" xml:space="preserve">
+    <value>{0} removed</value>
+  </data>
+  <data name="GenerationStalenessListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="GenerationStalenessCppChanged" xml:space="preserve">
+    <value>C++ files changed ({0}).</value>
+  </data>
+  <data name="GenerationStalenessHeader" xml:space="preserve">
+    <value>Changes were detected since the last --unreal-generate.</value>
+  </data>
+  <data name="GenerationStalenessFooter" xml:space="preserve">
+    <value>Re-run --unreal-generate to reflect these changes in analysis.</value>
+  </data>
+  <data name="UnrealLocationsNotFound" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="UnrealLocationsInsideEngine" xml:space="preserve">
+    <value>File is inside the engine ({0})</value>
+  </data>
+  <data name="UnrealLocationsMultipleUprojects" xml:space="preserve">
+    <value>Found {1} .uproject files in {0}; skipping because it is ambiguous</value>
+  </data>
+  <data name="UnrealLocationsFromEngineAssociation" xml:space="preserve">
+    <value>From EngineAssociation in {0}: {1}</value>
+  </data>
+  <data name="UnrealLocationsAssociationReadFailed" xml:space="preserve">
+    <value>could not read file ({0})</value>
+  </data>
+  <data name="UnrealLocationsAssociationEmptyFound" xml:space="preserve">
+    <value>resolved (empty; using enclosing engine {0})</value>
+  </data>
+  <data name="UnrealLocationsAssociationEmptyNotFound" xml:space="preserve">
+    <value>empty, and no enclosing engine was found</value>
+  </data>
+  <data name="UnrealLocationsAssociationFound" xml:space="preserve">
+    <value>resolved ({0}; {1})</value>
+  </data>
+  <data name="UnrealLocationsAssociationNotFound" xml:space="preserve">
+    <value>engine '{0}' was not found on this PC</value>
+  </data>
+  <data name="UnrealLocationsSourceSourceBuildRegistry" xml:space="preserve">
+    <value>source-built engine registration</value>
+  </data>
+  <data name="UnrealLocationsSourceInstalledRegistry" xml:space="preserve">
+    <value>installed engine registration</value>
+  </data>
+  <data name="UnrealLocationsSourceLauncherRecord" xml:space="preserve">
+    <value>Epic Games Launcher installation record</value>
+  </data>
+  <data name="UnrealLocationsSourceInstallIni" xml:space="preserve">
+    <value>Install.ini registration</value>
+  </data>
+  <data name="MaterialUniformBufferHeaderComment" xml:space="preserve">
+    <value>// Generated by Shaderlyn as a stub for the material uniform buffer. Contents vary per material, so nothing is declared here.</value>
+  </data>
+  <data name="MaterialTemplateHeaderComment" xml:space="preserve">
+    <value>// Generated by Shaderlyn by filling placeholders in MaterialTemplate.ush with default values. Not actual material contents.</value>
+  </data>
+  <data name="UnrealEntryPointOrigin" xml:space="preserve">
+    <value>C++ {0} ({2} in {1})</value>
+  </data>
+  <data name="ShaderClassesHeaderLine1" xml:space="preserve">
+    <value># Generated by Shaderlyn from C++ shader classes. Class&#x9;Kind (define / permutation / flag / varies / exclude / never / global)&#x9;Name&#x9;Value (? means undetermined; #? means always defined with an undetermined value)</value>
+  </data>
+  <data name="ShaderClassesHeaderLine2" xml:space="preserve">
+    <value># varies lists defines and flags whose values vary across permutation combinations. exclude lists pairs of values that never appear together in compiled combinations.</value>
+  </data>
+  <data name="ShaderClassesHeaderLine3" xml:space="preserve">
+    <value># global (class is *) lists macros defined by the engine for all shaders (GlobalBeginCompileShader).</value>
+  </data>
+  <data name="ShaderRegistrationsHeader" xml:space="preserve">
+    <value># Generated by Shaderlyn from C++ shader registrations. VirtualPath&#x9;EntryPoint&#x9;Stage&#x9;Class&#x9;Macro&#x9;C++File</value>
+  </data>
+  <data name="UniformBufferAllHeaderComment" xml:space="preserve">
+    <value>// Generated by Shaderlyn from C++. Includes all uniform buffers (the engine only includes those referenced by the shader).</value>
+  </data>
+  <data name="UniformBufferDefinitionMissing" xml:space="preserve">
+    <value>{0} (definition of {1} not found)</value>
+  </data>
+  <data name="UniformBufferStructHeaderComment" xml:space="preserve">
+    <value>// Generated by Shaderlyn from C++ ({1} in {0}).</value>
+  </data>
+  <data name="UniformBufferNestingTooDeep" xml:space="preserve">
+    <value>nesting too deep</value>
+  </data>
+  <data name="UniformBufferUnknownMacros" xml:space="preserve">
+    <value>cannot parse {1} in {0}</value>
+  </data>
+  <data name="UniformBufferMemberDefinitionMissing" xml:space="preserve">
+    <value>definition of {0} not found</value>
+  </data>
+  <data name="UniformBufferViewHeaderComment" xml:space="preserve">
+    <value>// Generated by Shaderlyn from C++ (View and InstancedView).</value>
+  </data>
+  <data name="UniformBufferSelectionHeaderComment" xml:space="preserve">
+    <value>// Generated by Shaderlyn. Includes only uniform buffers referenced by name in this unit (matching the engine).</value>
+  </data>
+  <data name="VertexFactoryDefinesHeaderComment" xml:space="preserve">
+    <value>// Generated by Shaderlyn from C++ vertex factory registrations. Defines macros for the vertex factory selected by {0}.</value>
+  </data>
+  <data name="VertexFactoryIncludeHeaderComment" xml:space="preserve">
+    <value>// Generated by Shaderlyn from C++ vertex factory registrations. Includes the vertex factory selected by {0}.</value>
+  </data>
+</root>

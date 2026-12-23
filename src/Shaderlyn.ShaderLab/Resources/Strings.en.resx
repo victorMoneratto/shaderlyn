@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SL0001_Title" xml:space="preserve">
+    <value>Syntax error</value>
+  </data>
+  <data name="SL0001_Description" xml:space="preserve">
+    <value>This construct cannot be parsed as valid ShaderLab syntax. Analysis results after this point may be unreliable, so fix this error first.</value>
+  </data>
+  <data name="LexerUnterminatedMultiLineComment" xml:space="preserve">
+    <value>Multi-line comment is not closed with '*/'.</value>
+  </data>
+  <data name="LexerUnterminatedStringLiteral" xml:space="preserve">
+    <value>String literal is not closed with '"'.</value>
+  </data>
+  <data name="LexerMissingEndKeyword" xml:space="preserve">
+    <value>Missing matching '{1}' for '{0}'.</value>
+  </data>
+  <data name="ParserMissingShaderDeclaration" xml:space="preserve">
+    <value>Missing 'Shader' declaration. A ShaderLab file must start with Shader "Name" { ... }.</value>
+  </data>
+  <data name="ParserTrailingContentAfterShader" xml:space="preserve">
+    <value>Unexpected content after 'Shader' declaration. Only one Shader declaration is allowed per file.</value>
+  </data>
+  <data name="ParserLeadingNulCharacter" xml:space="preserve">
+    <value>Unexpected content before 'Shader' at the start of the file (NUL character). Remove that character.</value>
+  </data>
+  <data name="ParserLeadingInvisibleCharacter" xml:space="preserve">
+    <value>Unexpected content before 'Shader' at the start of the file (invisible character U+{0:X4}). Remove that character.</value>
+  </data>
+  <data name="ParserLeadingUnexpectedContent" xml:space="preserve">
+    <value>Unexpected content before 'Shader' at the start of the file.</value>
+  </data>
+  <data name="ExpectationShaderNameString" xml:space="preserve">
+    <value>a shader name string</value>
+  </data>
+  <data name="ParserExpectedCommandName" xml:space="preserve">
+    <value>Expected a command name, but found '{0}'.</value>
+  </data>
+  <data name="ParserInvalidPropertyDeclaration" xml:space="preserve">
+    <value>Cannot parse as a property declaration: '{0}'</value>
+  </data>
+  <data name="ExpectationPropertyName" xml:space="preserve">
+    <value>a property name</value>
+  </data>
+  <data name="ExpectationPropertyDisplayNameString" xml:space="preserve">
+    <value>a display name string for the Inspector</value>
+  </data>
+  <data name="ExpectationAttributeName" xml:space="preserve">
+    <value>an attribute name</value>
+  </data>
+  <data name="ExpectationPropertyTypeName" xml:space="preserve">
+    <value>a property type name</value>
+  </data>
+  <data name="ParserExpectedPropertyDefaultValue" xml:space="preserve">
+    <value>Expected a property default value, but found '{0}'.</value>
+  </data>
+  <data name="ParserExpectedTagNameString" xml:space="preserve">
+    <value>Expected a tag name string, but found '{0}'.</value>
+  </data>
+  <data name="ExpectationTagValueString" xml:space="preserve">
+    <value>a tag value string</value>
+  </data>
+  <data name="ParserExpectedStencilSettingName" xml:space="preserve">
+    <value>Expected a stencil setting name, but found '{0}'.</value>
+  </data>
+  <data name="ExpectationReferencedPropertyName" xml:space="preserve">
+    <value>a referenced property name</value>
+  </data>
+  <data name="ParserExpectedAtEndOfFileWithSpace" xml:space="preserve">
+    <value>Expected {0} before end of file.</value>
+  </data>
+  <data name="ParserExpectedAtEndOfFile" xml:space="preserve">
+    <value>Expected {0} before end of file.</value>
+  </data>
+  <data name="ParserExpectedTokenWithSpace" xml:space="preserve">
+    <value>Expected {0}, but found '{1}'.</value>
+  </data>
+  <data name="ParserExpectedToken" xml:space="preserve">
+    <value>Expected {0}, but found '{1}'.</value>
+  </data>
+  <data name="EmptyNodeOrToken" xml:space="preserve">
+    <value>&lt;empty&gt;</value>
+  </data>
+  <data name="MissingTokenFormat" xml:space="preserve">
+    <value>{0}(missing)</value>
+  </data>
+</root>

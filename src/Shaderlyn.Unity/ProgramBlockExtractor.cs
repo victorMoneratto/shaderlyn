@@ -305,7 +305,7 @@ public sealed record UnityProgramBlock(
     {
         if (KernelName is { } kernel)
         {
-            return $"カーネル {kernel}";
+            return SR.FormatUnitKernelDisplayName(kernel);
         }
 
         if (PassName is { } pass)
@@ -314,7 +314,7 @@ public sealed record UnityProgramBlock(
         }
 
         return Block?.Delimiter is { } delimiter
-            ? $"{delimiter.StartKeyword} ({MaskedText.GetLinePositionSpan(CodeSpan).Start.Line + 1} 行目)"
+            ? SR.FormatUnitBlockAtLineDisplayName(delimiter.StartKeyword, MaskedText.GetLinePositionSpan(CodeSpan).Start.Line + 1)
             : null;
     }
 }

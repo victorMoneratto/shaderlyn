@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Parser_EmptySourceName" xml:space="preserve">
+    <value>&lt;空&gt;</value>
+  </data>
+  <data name="Parser_ExpectedDeclaration" xml:space="preserve">
+    <value>宣言</value>
+  </data>
+  <data name="Parser_ExpectedAliasName" xml:space="preserve">
+    <value>別名</value>
+  </data>
+  <data name="Parser_ExpectedStructName" xml:space="preserve">
+    <value>構造体の名前</value>
+  </data>
+  <data name="Parser_ExpectedMemberName" xml:space="preserve">
+    <value>メンバーの名前</value>
+  </data>
+  <data name="Parser_ExpectedFunctionName" xml:space="preserve">
+    <value>関数の名前</value>
+  </data>
+  <data name="Parser_ExpectedParameterName" xml:space="preserve">
+    <value>引数の名前</value>
+  </data>
+  <data name="Parser_ExpectedCommaOrCloseParen" xml:space="preserve">
+    <value>',' か ')'</value>
+  </data>
+  <data name="Parser_TypeArgumentsNotAllowed" xml:space="preserve">
+    <value>'{0}' に型引数は書けません。</value>
+  </data>
+  <data name="Parser_ExpectedVariableName" xml:space="preserve">
+    <value>変数の名前</value>
+  </data>
+  <data name="Parser_VariableRequiresTypeOrInitializer" xml:space="preserve">
+    <value>'{0}' の宣言には、型か初期値が必要です。</value>
+  </data>
+  <data name="Parser_BindingRequiresInitializer" xml:space="preserve">
+    <value>{0} の '{1}' には初期値が必要です。</value>
+  </data>
+  <data name="Parser_ExpectedType" xml:space="preserve">
+    <value>型</value>
+  </data>
+  <data name="Parser_ExpectedAttributeName" xml:space="preserve">
+    <value>属性の名前</value>
+  </data>
+  <data name="Parser_BraceNestingTooDeep" xml:space="preserve">
+    <value>波括弧の入れ子が深すぎます ({0} まで)。</value>
+  </data>
+  <data name="Parser_ExpectedStatement" xml:space="preserve">
+    <value>文</value>
+  </data>
+  <data name="Parser_BreakIfOnlyInContinuing" xml:space="preserve">
+    <value>break if は loop の continuing のブロックの中にだけ書けます。</value>
+  </data>
+  <data name="Parser_InvalidExpressionStatement" xml:space="preserve">
+    <value>文として書けるのは、代入・増減・関数の呼び出しだけです。</value>
+  </data>
+  <data name="Parser_ExpectedCaseOrDefault" xml:space="preserve">
+    <value>'case' か 'default'</value>
+  </data>
+  <data name="Parser_ExpectedExpression" xml:space="preserve">
+    <value>式</value>
+  </data>
+  <data name="Parser_ReservedDoubleUnderscoreName" xml:space="preserve">
+    <value>'{0}' は名前にできません (__ で始まる名前は予約されています)。</value>
+  </data>
+  <data name="Parser_KeywordCannotBeIdentifier" xml:space="preserve">
+    <value>'{0}' は WGSL のキーワードなので、名前にできません。</value>
+  </data>
+  <data name="Parser_ReservedWordCannotBeIdentifier" xml:space="preserve">
+    <value>'{0}' は WGSL の予約語なので、名前にできません。</value>
+  </data>
+  <data name="Parser_ExpectedAtEndOfFile" xml:space="preserve">
+    <value>ファイルの末尾には {0} が必要です。</value>
+  </data>
+  <data name="Parser_ExpectedToken" xml:space="preserve">
+    <value>{0} が必要ですが '{1}' がありました。</value>
+  </data>
+</root>

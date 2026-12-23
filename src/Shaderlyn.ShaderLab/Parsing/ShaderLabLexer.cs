@@ -199,7 +199,7 @@ internal sealed class ShaderLabLexer
 
         _diagnostics.Add(new LexerDiagnostic(
             TextSpan.FromBounds(start, Math.Min(start + 2, _text.Length)),
-            "複数行コメントが '*/' で閉じられていません。"));
+            SR.LexerUnterminatedMultiLineComment));
 
         return new SyntaxTrivia(SyntaxKind.MultiLineCommentTrivia, TextSpan.FromBounds(start, _position));
     }
@@ -275,7 +275,7 @@ internal sealed class ShaderLabLexer
         {
             _diagnostics.Add(new LexerDiagnostic(
                 TextSpan.FromBounds(start, _position),
-                "文字列が '\"' で閉じられていません。"));
+                SR.LexerUnterminatedStringLiteral));
 
             return (SyntaxKind.StringLiteralToken, _text.ToString(TextSpan.FromBounds(start + 1, _position)));
         }
@@ -426,7 +426,7 @@ internal sealed class ShaderLabLexer
 
         _diagnostics.Add(new LexerDiagnostic(
             TextSpan.FromBounds(blockStart, Math.Min(blockStart + startKeyword.Length, _text.Length)),
-            $"'{startKeyword}' に対応する '{endKeyword}' が見つかりません。"));
+            SR.FormatLexerMissingEndKeyword(startKeyword, endKeyword)));
     }
 
     /// <summary>埋め込みコードブロック内の文字列リテラルを読み飛ばす。</summary>

@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CF0001_Title" xml:space="preserve">
+    <value>Syntax error</value>
+  </data>
+  <data name="CF0001_Description" xml:space="preserve">
+    <value>This construct cannot be parsed as valid HLSL syntax. Because it may result from macro expansion, check the definition of any macro used at this location.</value>
+  </data>
+  <data name="CF0001_ReservedWord_Description" xml:space="preserve">
+    <value>A word reserved in this version of GLSL is used as an identifier or keyword.</value>
+  </data>
+  <data name="CF0001_Recoverable_Description" xml:space="preserve">
+    <value>This construct is not allowed in this language.</value>
+  </data>
+  <data name="CF0002_Title" xml:space="preserve">
+    <value>Preprocessor directive error</value>
+  </data>
+  <data name="CF0002_Description" xml:space="preserve">
+    <value>A preprocessor directive is malformed. When conditional directives are mismatched, subsequent code may be enabled or disabled unexpectedly.</value>
+  </data>
+  <data name="HL0003_Title" xml:space="preserve">
+    <value>Syntax or type is not supported in this environment</value>
+  </data>
+  <data name="HL0003_MessageFormat" xml:space="preserve">
+    <value>{0} is not supported in {1}.</value>
+  </data>
+  <data name="HL0003_Description" xml:space="preserve">
+    <value>enum and template declarations, operator overloads, and struct bitfields cause errors depending on the compiler (FXC / DXC) and HLSL version. FXC (Unity's default) supports none of them; DXC supports enum starting in HLSL 2017 and the others starting in HLSL 2021. Types such as int64_t, float32_t, and float16_t, as well as global variables of interface types, also vary by compiler and HLSL version. When code is compiled with different compilers or HLSL versions per graphics API, the unsupported API and compiler are included in the message. The #line directive fails to compile in Unity shaders. class and interface declarations are accepted by all compilers and HLSL versions. Parsing of unsupported constructs is skipped, and checks based on missing declarations are suppressed for that code block (CF0101). Rewrite using structs, constants, and regular functions.</value>
+  </data>
+  <data name="CF0003_Title" xml:space="preserve">
+    <value>Trailing tokens after #ifdef / #ifndef are ignored</value>
+  </data>
+  <data name="CF0003_MessageFormat" xml:space="preserve">
+    <value>Only one symbol can follow #{0}. '{1}' is ignored. {2}</value>
+  </data>
+  <data name="CF0003_Description" xml:space="preserve">
+    <value>#ifdef and #ifndef test only the single identifier immediately following them and ignore everything after it. #ifdef A || B is treated as #ifdef A. To test multiple symbols, write #if defined(A) || defined(B).</value>
+  </data>
+  <data name="CF0004_Title" xml:space="preserve">
+    <value>Macro redefined with a different body</value>
+  </data>
+  <data name="CF0004_Description" xml:space="preserve">
+    <value>An already-defined macro is redefined with a different body without #undef first. The compiler emits a warning and uses the later definition, so compilation still succeeds. However, include order and variants make it hard to tell which definition takes effect. If the redefinition is intentional, #undef the macro before defining it again.</value>
+  </data>
+  <data name="CF0020_Title" xml:space="preserve">
+    <value>Circular include</value>
+  </data>
+  <data name="CF0020_MessageFormat" xml:space="preserve">
+    <value>Circular include of '{0}'.</value>
+  </data>
+  <data name="CF0020_Description" xml:space="preserve">
+    <value>An include file directly or indirectly includes itself. An include guard (#ifndef ... #define ... #endif) may be missing or not working as intended.</value>
+  </data>
+  <data name="CF0201_Title" xml:space="preserve">
+    <value>Undeclared symbol is used</value>
+  </data>
+  <data name="CF0201_MessageFormat" xml:space="preserve">
+    <value>Symbol '{0}' is not declared, so this branch is always inactive.</value>
+  </data>
+  <data name="CF0201_Description" xml:space="preserve">
+    <value>A symbol referenced in #ifdef or a similar directive is not declared by any #pragma shader_feature or #pragma multi_compile. Symbols can only be toggled from materials or scripts once declared, so code in this branch is never compiled. Check for a typo or a missing pragma.</value>
+  </data>
+  <data name="CF0202_Title" xml:space="preserve">
+    <value>Declared symbol is unused</value>
+  </data>
+  <data name="CF0202_MessageFormat" xml:space="preserve">
+    <value>Symbol '{0}' is not used in any preprocessor condition.</value>
+  </data>
+  <data name="CF0202_Description" xml:space="preserve">
+    <value>A symbol declared with #pragma shader_feature or #pragma multi_compile is never referenced in #ifdef or similar directives. Each extra symbol doubles the number of shader variants, so unused declarations waste build time and memory.</value>
+  </data>
+  <data name="CF0203_Title" xml:space="preserve">
+    <value>Condition is never true in any variant</value>
+  </data>
+  <data name="CF0203_MessageFormat" xml:space="preserve">
+    <value>Condition '{0}' is never true in any variant, so this branch is always inactive.</value>
+  </data>
+  <data name="CF0203_Description" xml:space="preserve">
+    <value>This #if / #elif condition cannot evaluate to true under any combination of declared symbols. Unity defines enabled symbols with value 1, so comparisons against other values (#if _A == 2) are never true. Symbols on the same #pragma line cannot be enabled at the same time, and a multi_compile line without _ always has exactly one symbol enabled. Code in this branch is never compiled.</value>
+  </data>
+  <data name="CF0021_Title" xml:space="preserve">
+    <value>Unable to resolve include</value>
+  </data>
+  <data name="CF0021_MessageFormat" xml:space="preserve">
+    <value>Could not resolve include '{0}'. {1}</value>
+  </data>
+  <data name="CF0021_Description" xml:space="preserve">
+    <value>The file at the specified path could not be found. Search paths may be missing, or the path may be written incorrectly. When an include cannot be resolved, macros and types defined in it remain unknown, leaving subsequent checks without full information. Even if the file exists, it is not loaded if it lies outside the allowed include boundary (analysis target, Unity project, configuration file folder, or search paths).</value>
+  </data>
+  <data name="UnsupportedOperatorOverloading" xml:space="preserve">
+    <value>Operator overloading with 'operator'</value>
+  </data>
+  <data name="UnsupportedKeywordDeclaration" xml:space="preserve">
+    <value>{0} declaration</value>
+  </data>
+  <data name="UnsupportedBitfield" xml:space="preserve">
+    <value>Bitfields</value>
+  </data>
+  <data name="UnsupportedDirective" xml:space="preserve">
+    <value>The #{0} directive</value>
+  </data>
+  <data name="ExpectationTypeName" xml:space="preserve">
+    <value>a type name</value>
+  </data>
+  <data name="ExpectationDeclarationName" xml:space="preserve">
+    <value>a declaration name</value>
+  </data>
+  <data name="ExpectationOperatorAndOpenParen" xml:space="preserve">
+    <value>an operator and '('</value>
+  </data>
+  <data name="ExpectationMemberName" xml:space="preserve">
+    <value>a member name</value>
+  </data>
+  <data name="ExpectationExpression" xml:space="preserve">
+    <value>an expression</value>
+  </data>
+  <data name="ParserTypedefRequiresAliasName" xml:space="preserve">
+    <value>typedef requires an alias name after the type.</value>
+  </data>
+  <data name="ParserTooManyBinaryOperands" xml:space="preserve">
+    <value>An expression cannot chain {0} or more operators.</value>
+  </data>
+  <data name="ParserNumericLiteralSuffixNotSupported" xml:space="preserve">
+    <value>Numeric literal suffix '{0}' is not supported in {1}.</value>
+  </data>
+  <data name="EndOfFile" xml:space="preserve">
+    <value>end of file</value>
+  </data>
+  <data name="ParserExpectedAtEndOfFileWithSpace" xml:space="preserve">
+    <value>Expected {0} before end of file.</value>
+  </data>
+  <data name="ParserExpectedAtEndOfFile" xml:space="preserve">
+    <value>Expected {0} before end of file.</value>
+  </data>
+  <data name="ParserExpectedTokenWithSpace" xml:space="preserve">
+    <value>Expected {0}, but found '{1}'.</value>
+  </data>
+  <data name="ParserExpectedToken" xml:space="preserve">
+    <value>Expected {0}, but found '{1}'.</value>
+  </data>
+  <data name="ParserUndefinedMacroCall" xml:space="preserve">
+    <value>Cannot parse '{0}(' as a declaration because '{0}' is not defined as a macro here. Check that a #define for '{0}' (or an #include defining it) appears before this point and is active in this variant.</value>
+  </data>
+  <data name="EmptyNodeOrToken" xml:space="preserve">
+    <value>&lt;empty&gt;</value>
+  </data>
+  <data name="MissingTokenFormat" xml:space="preserve">
+    <value>{0}(missing)</value>
+  </data>
+  <data name="ConditionTrailingTokens" xml:space="preserve">
+    <value>Unexpected trailing tokens in conditional expression: '{0}'</value>
+  </data>
+  <data name="ConditionEndOfExpression" xml:space="preserve">
+    <value>&lt;end of expression&gt;</value>
+  </data>
+  <data name="ConditionTernaryMissingColon" xml:space="preserve">
+    <value>Missing ':' in ternary operator.</value>
+  </data>
+  <data name="ConditionEmptyExpression" xml:space="preserve">
+    <value>Conditional expression is empty.</value>
+  </data>
+  <data name="ConditionUnclosedParen" xml:space="preserve">
+    <value>Unclosed parenthesis in conditional expression.</value>
+  </data>
+  <data name="ConditionUnexpectedToken" xml:space="preserve">
+    <value>Unexpected token in conditional expression: '{0}'</value>
+  </data>
+  <data name="ConditionInvalidHexLiteral" xml:space="preserve">
+    <value>Invalid hexadecimal integer literal: '{0}'</value>
+  </data>
+  <data name="ConditionNonIntegerLiteral" xml:space="preserve">
+    <value>Only integer literals are allowed in conditional expressions: '{0}'</value>
+  </data>
+  <data name="ConditionDivisionByZero" xml:space="preserve">
+    <value>Division by zero in conditional expression.</value>
+  </data>
+  <data name="ConditionModuloByZero" xml:space="preserve">
+    <value>Modulo by zero in conditional expression.</value>
+  </data>
+  <data name="ConditionUnsupportedOperator" xml:space="preserve">
+    <value>Unsupported operator in conditional expression: '{0}'</value>
+  </data>
+  <data name="PreprocessorHashNotAtLineStart" xml:space="preserve">
+    <value>'#' cannot appear in the middle of a line (no tokens may precede a preprocessor directive).</value>
+  </data>
+  <data name="SyntheticSourceName" xml:space="preserve">
+    <value>&lt;synthetic&gt;</value>
+  </data>
+  <data name="PreprocessorIfdefMissingMacroName" xml:space="preserve">
+    <value>#ifdef / #ifndef requires a macro name.</value>
+  </data>
+  <data name="PreprocessorMultipleSymbolConditionGuidance" xml:space="preserve">
+    <value>To test multiple symbols, write '#if {0}'.</value>
+  </data>
+  <data name="PreprocessorDefinedMissingMacroName" xml:space="preserve">
+    <value>defined requires a macro name.</value>
+  </data>
+  <data name="PreprocessorDefinedUnclosedParen" xml:space="preserve">
+    <value>Unclosed parenthesis in defined().</value>
+  </data>
+  <data name="PreprocessorDefineMissingMacroName" xml:space="preserve">
+    <value>#define requires a macro name.</value>
+  </data>
+  <data name="PreprocessorMacroRedefined" xml:space="preserve">
+    <value>Macro '{0}' is redefined with a different body. #undef it before redefining.</value>
+  </data>
+  <data name="PreprocessorMacroRedefinedWhen" xml:space="preserve">
+    <value>Macro '{0}' is redefined with a different body (when {1}). #undef it before redefining.</value>
+  </data>
+  <data name="PreprocessorDuplicateMacroParameter" xml:space="preserve">
+    <value>Duplicate parameter '{1}' in macro '{0}'.</value>
+  </data>
+  <data name="PreprocessorInvalidMacroParameter" xml:space="preserve">
+    <value>Cannot parse as a macro parameter: '{0}'</value>
+  </data>
+  <data name="PreprocessorUnclosedMacroParameterList" xml:space="preserve">
+    <value>Unclosed parenthesis in macro parameter list.</value>
+  </data>
+  <data name="PreprocessorUndefMissingMacroName" xml:space="preserve">
+    <value>#undef requires a macro name.</value>
+  </data>
+  <data name="PredefinedMacroSourceName" xml:space="preserve">
+    <value>&lt;predefined macro&gt;</value>
+  </data>
+  <data name="PreprocessorUnknownDirective" xml:space="preserve">
+    <value>Unknown preprocessor directive: '#{0}'</value>
+  </data>
+  <data name="PreprocessorIfNestingTooDeep" xml:space="preserve">
+    <value>#if nesting is too deep (maximum 65 levels).</value>
+  </data>
+  <data name="PreprocessorElifWithoutIf" xml:space="preserve">
+    <value>#elif without a matching #if.</value>
+  </data>
+  <data name="PreprocessorElifAfterElse" xml:space="preserve">
+    <value>#elif cannot appear after #else.</value>
+  </data>
+  <data name="PreprocessorElseWithoutIf" xml:space="preserve">
+    <value>#else without a matching #if.</value>
+  </data>
+  <data name="PreprocessorDuplicateElse" xml:space="preserve">
+    <value>Only one #else is allowed per #if.</value>
+  </data>
+  <data name="PreprocessorEndifWithoutIf" xml:space="preserve">
+    <value>#endif without a matching #if.</value>
+  </data>
+  <data name="PreprocessorUnterminatedIfAtLine" xml:space="preserve">
+    <value>Missing matching #endif for #if on line {0}.</value>
+  </data>
+  <data name="PreprocessorUnterminatedIf" xml:space="preserve">
+    <value>Missing matching #endif for #if.</value>
+  </data>
+  <data name="PreprocessorLineMissingNumber" xml:space="preserve">
+    <value>#line requires a line number.</value>
+  </data>
+  <data name="PreprocessorLineInvalidExpression" xml:space="preserve">
+    <value>Cannot parse #line expression: {0}</value>
+  </data>
+  <data name="PreprocessorLineTrailingTokens" xml:space="preserve">
+    <value>Unexpected trailing tokens after #line: '{0}'</value>
+  </data>
+  <data name="PreprocessorTrailingTokensAfterBareDirective" xml:space="preserve">
+    <value>Unexpected tokens after #{0}: '{1}'. Use // to add a comment.</value>
+  </data>
+  <data name="HoistedExpansionSourceName" xml:space="preserve">
+    <value>&lt;hoisted&gt;</value>
+  </data>
+  <data name="PreprocessorInvalidIncludePath" xml:space="preserve">
+    <value>Cannot parse #include path.</value>
+  </data>
+  <data name="PreprocessorIncludeNestingTooDeep" xml:space="preserve">
+    <value>#include nesting is too deep (maximum {0} levels).</value>
+  </data>
+  <data name="PreprocessorMacroArgumentCountMismatch" xml:space="preserve">
+    <value>Wrong number of arguments for macro '{0}' (expected {1}, got {2}).</value>
+  </data>
+  <data name="PreprocessorUnterminatedMacroCallInArgument" xml:space="preserve">
+    <value>Call to macro '{1}' expanded from an argument of macro '{0}' is missing a closing parenthesis within the argument.</value>
+  </data>
+  <data name="PreprocessorUnclosedMacroCallParen" xml:space="preserve">
+    <value>Unclosed parenthesis in invocation of macro '{0}'.</value>
+  </data>
+  <data name="TokenPasteSourceName" xml:space="preserve">
+    <value>&lt;token paste&gt;</value>
+  </data>
+  <data name="PreprocessorTokenPasteError" xml:space="preserve">
+    <value>Token pasting (##): {0}</value>
+  </data>
+  <data name="PreprocessorTokenPasteTooLong" xml:space="preserve">
+    <value>Pasted token is too long (maximum 1024 characters).</value>
+  </data>
+  <data name="PreprocessorTokenPasteInvalidLeft" xml:space="preserve">
+    <value>Cannot apply ## to '{0}'. Only identifiers and operator tokens can be pasted.</value>
+  </data>
+  <data name="PreprocessorTokenPasteNotSingleOperator" xml:space="preserve">
+    <value>Pasting produced '{0}', which is not a single valid operator.</value>
+  </data>
+  <data name="PreprocessorDefinedFromMacroExpansion" xml:space="preserve">
+    <value>defined produced by expanding macro '{0}' cannot be used in a conditional expression.</value>
+  </data>
+  <data name="PreprocessorFunctionLikeMacroWithoutArgsInCondition" xml:space="preserve">
+    <value>Function-like macro '{0}' in a conditional expression is missing argument parentheses.</value>
+  </data>
+  <data name="PreprocessorConditionSuffix" xml:space="preserve">
+    <value> (when {0})</value>
+  </data>
+  <data name="LexerUnterminatedMultiLineComment" xml:space="preserve">
+    <value>Multi-line comment is not closed with '*/'.</value>
+  </data>
+  <data name="LexerUnterminatedLiteral" xml:space="preserve">
+    <value>Literal is not closed with '{0}'.</value>
+  </data>
+</root>

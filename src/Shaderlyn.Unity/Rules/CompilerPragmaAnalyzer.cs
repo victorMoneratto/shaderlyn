@@ -73,8 +73,7 @@ internal sealed class CompilerPragmaAnalyzer : SemanticRuleAnalyzer
                         Report(
                             program.GetBlockLocation(),
                             UnityRuleDescriptors.CompilerPragmaIgnored,
-                            $"include ファイル '{Path.GetFileName(path)}' に書いた #pragma {pragma.Name} は、Unity 2023.2 以降では無視されます。"
-                            + $"#pragma {pragma.Name} をコードブロックか HLSLINCLUDE に移してください。");
+                            SR.FormatCompilerPragmaIgnoredInInclude(Path.GetFileName(path), pragma.Name));
                     }
 
                     continue;
@@ -103,8 +102,7 @@ internal sealed class CompilerPragmaAnalyzer : SemanticRuleAnalyzer
                 Report(
                     neverUseDxc.GetLocation(),
                     UnityRuleDescriptors.CompilerPragmaVersionDependent,
-                    $"同じコードブロックに never_use_dxc と、DXC を要する require {dxcRequirement.Text} が書かれています。"
-                    + "Unity 6.5 以前は FXC、6.6 からは DXC でコンパイルされます。");
+                    SR.FormatCompilerPragmaNeverUseDxcAndRequire(dxcRequirement.Text));
             }
         }
     }
@@ -132,9 +130,7 @@ internal sealed class CompilerPragmaAnalyzer : SemanticRuleAnalyzer
                 report(
                     name.GetLocation(),
                     UnityRuleDescriptors.CompilerPragmaBreaksDx11,
-                    "Unity 6.5 以前は、API名を指定しない use_dxc は、Graphics API for Windows: DX11 / DX12 のどちらの環境でもDXCコンパイルを行います。"
-                    + "DXCコンパイルされたシェーダーは Graphics API for Windows: DX11 では動作しません。"
-                    + "Graphics API for Windows: DX11 でもこのシェーダーを使用する場合、 use_dxc を外してください。");
+                    SR.CompilerPragmaUseDxcNoApiBreaksDx11);
             }
 
             return;
@@ -148,37 +144,28 @@ internal sealed class CompilerPragmaAnalyzer : SemanticRuleAnalyzer
                     report(
                         argument.GetLocation(),
                         UnityRuleDescriptors.CompilerPragmaIgnored,
-                        "use_dxc の API 名 d3d12 は、どのバージョンの Unity でも認識されず、DXCが使用されません。"
-                        + "ほかに DXC の指定が存在しなければ FXC でコンパイルされます。"
-                        + "Graphics API for Windows: DX12 で DXC を使用する場合、Unity 6.6 以降は dx12、6.5 以前は d3d11 を指定してください"
-                        + " (d3d11 は Graphics API for Windows: DX11/DX12 どちらもDXCコンパイルするため、DX11 では動作しません)。");
+                        SR.CompilerPragmaUseDxcD3d12Ignored);
                     break;
 
                 case "dx12" when known && !latest:
                     report(
                         argument.GetLocation(),
                         UnityRuleDescriptors.CompilerPragmaIgnored,
-                        "Unity 6.5 以前は、use_dxc の API 名 dx12 が認識されず、DXCが使用されません。"
-                        + "ほかに DXC の指定が存在しなければ FXC でコンパイルされます。"
-                        + "6.5 以前で Graphics API for Windows: DX12 を DXC にするには d3d11 を書いてください"
-                        + " (DXCコンパイルされたシェーダーは Graphics API for Windows: DX11 では動作しません)。");
+                        SR.CompilerPragmaUseDxcDx12IgnoredPre66);
                     break;
 
                 case "d3d11" when latest:
                     report(
                         argument.GetLocation(),
                         UnityRuleDescriptors.CompilerPragmaNote,
-                        "Unity 6.6 では、use_dxc の API 名 d3d11 は非推奨です。"
-                        + "dx12 と書いてください。");
+                        SR.CompilerPragmaUseDxcD3d11Deprecated);
                     break;
 
                 case "d3d11" when known && dx11:
                     report(
                         argument.GetLocation(),
                         UnityRuleDescriptors.CompilerPragmaBreaksDx11,
-                        "Unity 6.5 以前の use_dxc d3d11 は、Graphics API for Windows: DX11 / DX12 のどちらの環境でもDXCコンパイルを行います。"
-                        + "DXCコンパイルされたシェーダーは Graphics API for Windows: DX11 では動作しません。"
-                        + "Graphics API for Windows: DX11 でもこのシェーダーを使用する場合、 use_dxc を外してください。");
+                        SR.CompilerPragmaUseDxcD3d11BreaksDx11);
                     break;
             }
         }
@@ -213,18 +200,14 @@ internal sealed class CompilerPragmaAnalyzer : SemanticRuleAnalyzer
                     report(
                         value.GetLocation(),
                         UnityRuleDescriptors.CompilerPragmaIgnored,
-                        "Unity 2022.3 は require の値 inlineraytracing を認識しません。"
-                        + "inlineraytracing は Unity 6.4 以降で使用できます。");
+                        SR.CompilerPragmaRequireInlineRayTracingIgnored2022);
                 }
                 else if (band == UnityVersionBand.Unity2023_2To6_3)
                 {
                     report(
                         value.GetLocation(),
                         UnityRuleDescriptors.CompilerPragmaNote,
-                        "Unity 2023.2〜6.3 では、inlineraytracing を満たす GPU が存在しないと判定され、コンパイルされません。"
-                        + "inlineraytracing は Unity 6.4 以降で使用できます。"
-                        + "6.3 以前でもこのシェーダーを使用する場合、multi_compile _ UNITY_DEVICE_SUPPORTS_INLINE_RAY_TRACING で分け、"
-                        + "キーワードが無効な構成にレイトレーシングを使用しない処理を書いてください (6.3 以前はこのキーワードが有効になりません)。");
+                        SR.CompilerPragmaRequireInlineRayTracingNotCompiledPre64);
                 }
             }
 
@@ -240,9 +223,7 @@ internal sealed class CompilerPragmaAnalyzer : SemanticRuleAnalyzer
                 report(
                     value.GetLocation(),
                     UnityRuleDescriptors.CompilerPragmaBreaksDx11,
-                    $"require {value.Text} がキーワードの条件なしで書かれています。"
-                    + "このパスは DXCコンパイルされるため、Graphics API for Windows: DX11 では動作しません。"
-                    + $"Graphics API for Windows: DX11 でも使用する場合、require {value.Text} : キーワード のように条件を付け、DXC と FXC の構成を分けてください。");
+                    SR.FormatCompilerPragmaRequireUnconditionalBreaksDx11(value.Text));
             }
         }
 

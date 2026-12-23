@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ConditionalReportVariantPrefix" xml:space="preserve">
+    <value>In variant {0}: </value>
+  </data>
+  <data name="ConditionSymbolNotMultiValue" xml:space="preserve">
+    <value>'{1}' in '{0}' is not a multi-value symbol and cannot be compared with a number.</value>
+  </data>
+  <data name="ConditionCannotParseTokenAt" xml:space="preserve">
+    <value>cannot parse '{1}' at character {0}</value>
+  </data>
+  <data name="ConditionMissingSymbolNameAt" xml:space="preserve">
+    <value>missing symbol name at character {0}</value>
+  </data>
+  <data name="ConditionMissingIntegerAt" xml:space="preserve">
+    <value>missing integer at character {0}</value>
+  </data>
+  <data name="ConditionExpectedTokenAt" xml:space="preserve">
+    <value>expected '{1}' at character {0}</value>
+  </data>
+  <data name="ConditionParseError" xml:space="preserve">
+    <value>Cannot parse condition '{0}': {1}.</value>
+  </data>
+  <data name="ConditionalMergeEnabledSymbolsRequired" xml:space="preserve">
+    <value>At least one enabled symbol is required.</value>
+  </data>
+  <data name="UnknownSourceName" xml:space="preserve">
+    <value>&lt;unknown&gt;</value>
+  </data>
+  <data name="UnitPreludeSourceName" xml:space="preserve">
+    <value>&lt;unit prelude&gt;</value>
+  </data>
+  <data name="MissingEmbeddedTable" xml:space="preserve">
+    <value>Embedded table '{0}' was not found.</value>
+  </data>
+  <data name="MissingEmbeddedResource" xml:space="preserve">
+    <value>Embedded resource '{0}' was not found.</value>
+  </data>
+  <data name="InvalidResourceColumnCount" xml:space="preserve">
+    <value>Row in '{0}' does not have {1} columns: {2}</value>
+  </data>
+  <data name="UnknownSystemValueCompiler" xml:space="preserve">
+    <value>Unknown compiler '{1}' in '{0}'.</value>
+  </data>
+  <data name="UnknownSystemValueStage" xml:space="preserve">
+    <value>Unknown stage '{1}' in '{0}'.</value>
+  </data>
+  <data name="UnknownSystemValueShape" xml:space="preserve">
+    <value>Unknown passing shape '{1}' in '{0}'.</value>
+  </data>
+</root>

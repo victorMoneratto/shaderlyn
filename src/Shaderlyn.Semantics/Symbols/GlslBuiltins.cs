@@ -201,7 +201,7 @@ internal sealed class GlslBuiltins
     private static GlslBuiltins Load()
     {
         using Stream stream = typeof(GlslBuiltins).Assembly.GetManifestResourceStream(ResourceName)
-                              ?? throw new InvalidOperationException($"埋め込んだ表 {ResourceName} がありません。");
+                              ?? throw new InvalidOperationException(SR.FormatMissingEmbeddedTable(ResourceName));
         using StreamReader reader = new(stream);
 
         Dictionary<int, int> configurationIndex = [];

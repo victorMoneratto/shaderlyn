@@ -18,4 +18,103 @@
   <data name="DefaultSeverityCannotBeNone" xml:space="preserve">
     <value>Rule {0} cannot have a default severity of None. Disable rules in the configuration file instead.</value>
   </data>
+  <data name="TOOL0001_Title" xml:space="preserve">
+    <value>An exception occurred while running an analyzer</value>
+  </data>
+  <data name="TOOL0001_MessageFormat" xml:space="preserve">
+    <value>An exception occurred while running analyzer '{0}': {1}</value>
+  </data>
+  <data name="TOOL0001_Description" xml:space="preserve">
+    <value>This is a bug in the analyzer itself, not a problem in your shader code. Please report this message along with the target file.</value>
+  </data>
+  <data name="TOOL0002_Title" xml:space="preserve">
+    <value>Failed to read file</value>
+  </data>
+  <data name="TOOL0002_MessageFormat" xml:space="preserve">
+    <value>Failed to read file '{0}': {1}</value>
+  </data>
+  <data name="TOOL0002_Description" xml:space="preserve">
+    <value>The target file does not exist, cannot be accessed due to permissions, or is exclusively locked by another process.</value>
+  </data>
+  <data name="TOOL0003_Title" xml:space="preserve">
+    <value>Configuration file contains a problem</value>
+  </data>
+  <data name="TOOL0003_Description" xml:space="preserve">
+    <value>The configuration file contains an entry that could not be understood. That setting was not applied.</value>
+  </data>
+  <data name="TOOL0004_Title" xml:space="preserve">
+    <value>None of the included shader headers could be resolved</value>
+  </data>
+  <data name="TOOL0004_MessageFormat" xml:space="preserve">
+    <value>None of the included shader headers could be resolved ({0}). {1}</value>
+  </data>
+  <data name="TOOL0004_Description" xml:space="preserve">
+    <value>None of the #include directives in this file could be resolved. For Unity packages (Packages/...), specify the Unity project root and ensure Library/PackageCache is cached in CI. For your own headers, check the include path and configured search paths. Analysis performed without resolving headers lacks a reliable basis.</value>
+  </data>
+  <data name="TOOL0005_Title" xml:space="preserve">
+    <value>An undeclared rule was reported</value>
+  </data>
+  <data name="TOOL0005_MessageFormat" xml:space="preserve">
+    <value>Analyzer '{0}' reported rule '{1}', which is not listed in SupportedDiagnostics.</value>
+  </data>
+  <data name="TOOL0005_Description" xml:space="preserve">
+    <value>This is a bug in the analyzer implementation. Add the rule to SupportedDiagnostics. Undeclared rules cannot be disabled from the configuration file and do not appear in --list-rules.</value>
+  </data>
+  <data name="TOOL0006_Title" xml:space="preserve">
+    <value>Message argument count mismatch</value>
+  </data>
+  <data name="TOOL0006_MessageFormat" xml:space="preserve">
+    <value>Rule '{0}' expects {1} message argument(s), but {2} were provided.</value>
+  </data>
+  <data name="TOOL0006_Description" xml:space="preserve">
+    <value>This is a bug in the analyzer implementation. Match the number of format placeholders with the arguments passed to Diagnostic.Create. Otherwise, unexpanded format placeholders are shown to the user.</value>
+  </data>
+  <data name="FileErrorInvalidPathCharacters" xml:space="preserve">
+    <value>The path contains invalid characters.</value>
+  </data>
+  <data name="FileErrorPathIsDirectory" xml:space="preserve">
+    <value>The path is a directory. Specify a file path.</value>
+  </data>
+  <data name="FileErrorAncestorIsFile" xml:space="preserve">
+    <value>'{0}' in the path is a file, not a directory.</value>
+  </data>
+  <data name="FileErrorRootNotFound" xml:space="preserve">
+    <value>Drive or network location '{0}' was not found.</value>
+  </data>
+  <data name="FileErrorFileNotFound" xml:space="preserve">
+    <value>The file was not found.</value>
+  </data>
+  <data name="FileErrorDirectoryNotFound" xml:space="preserve">
+    <value>Directory '{0}' was not found.</value>
+  </data>
+  <data name="FileErrorPathTooLong" xml:space="preserve">
+    <value>The path is too long.</value>
+  </data>
+  <data name="FileErrorReadOnly" xml:space="preserve">
+    <value>The file is read-only.</value>
+  </data>
+  <data name="FileErrorAccessDenied" xml:space="preserve">
+    <value>Access is denied.</value>
+  </data>
+  <data name="FileErrorInUse" xml:space="preserve">
+    <value>The file is being used by another process.</value>
+  </data>
+  <data name="FileErrorDiskFull" xml:space="preserve">
+    <value>There is not enough space on the disk.</value>
+  </data>
+  <data name="FileErrorUnexpected" xml:space="preserve">
+    <value>{0} (0x{1:X8}) occurred.</value>
+  </data>
+  <data name="SymbolConditionAlways" xml:space="preserve">
+    <value>always</value>
+  </data>
+  <data name="SymbolConditionNever" xml:space="preserve">
+    <value>never</value>
+  </data>
+  <data name="SymbolConditionUnknown" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="SyntaxNodeAlreadyHasParent" xml:space="preserve">
+    <value>Node {0} already has parent {1}.</value>
+  </data>
 </root>

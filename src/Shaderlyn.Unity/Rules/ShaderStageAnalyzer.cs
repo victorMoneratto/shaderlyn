@@ -55,18 +55,15 @@ internal sealed class ShaderStageAnalyzer : SemanticRuleAnalyzer
                     UnityRuleDescriptors.MissingShaderStage,
                     program.GetBlockLocation(),
                     compute ? "#pragma kernel" : "#pragma vertex / #pragma fragment",
-                    compute ? "" : PassExcluded));
+                    compute ? "" : SR.ShaderStagePassExcluded));
             }
             else if (!compute && MissingVertexOrFragment(program) is { } missing)
             {
                 context.ReportDiagnostic(Diagnostic.Create(
-                    UnityRuleDescriptors.MissingShaderStage, program.GetBlockLocation(), missing, PassExcluded));
+                    UnityRuleDescriptors.MissingShaderStage, program.GetBlockLocation(), missing, SR.ShaderStagePassExcluded));
             }
         }
     }
-
-    /// <summary>ステージの指定が足りない Pass について、Unity がすること。</summary>
-    private const string PassExcluded = "Unity はこの Pass をコンパイルから外し、SubShader ごと使用できなくなります。";
 
     /// <summary>頂点とフラグメントの片方だけを指定しているなら、足りない方の <c>#pragma</c> を返す。</summary>
     /// <param name="program">検査するコードブロック。</param>

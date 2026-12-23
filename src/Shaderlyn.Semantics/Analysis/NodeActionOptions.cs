@@ -137,7 +137,7 @@ public sealed class NodeCondition
         {
             if (!values.TryGetValue(Symbol, out ImmutableArray<int> candidates))
             {
-                throw new FormatException($"'{text}' の '{Symbol}' は値を持つシンボルではないので、数と比較できません。");
+                throw new FormatException(SR.FormatConditionSymbolNotMultiValue(text, Symbol));
             }
 
             SymbolCondition result = SymbolCondition.Never;
@@ -187,7 +187,7 @@ public sealed class NodeCondition
 
             if (_position < text.Length)
             {
-                throw Error($"{_position + 1} 文字目の '{text[_position..]}' を解析できません");
+                throw Error(SR.FormatConditionCannotParseTokenAt(_position + 1, text[_position..]));
             }
         }
 
@@ -255,7 +255,7 @@ public sealed class NodeCondition
 
             if (start == _position || char.IsAsciiDigit(text[start]))
             {
-                throw Error($"{start + 1} 文字目にシンボルの名前がありません");
+                throw Error(SR.FormatConditionMissingSymbolNameAt(start + 1));
             }
 
             return text[start.._position];
@@ -278,7 +278,7 @@ public sealed class NodeCondition
 
             return int.TryParse(text.AsSpan(start, _position - start), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int value)
                 ? value
-                : throw Error($"{start + 1} 文字目に整数がありません");
+                : throw Error(SR.FormatConditionMissingIntegerAt(start + 1));
         }
 
         private bool Accept(string token)
@@ -300,7 +300,7 @@ public sealed class NodeCondition
         {
             if (!Accept(token))
             {
-                throw Error($"{_position + 1} 文字目に '{token}' が必要です");
+                throw Error(SR.FormatConditionExpectedTokenAt(_position + 1, token));
             }
         }
 
@@ -312,6 +312,6 @@ public sealed class NodeCondition
             }
         }
 
-        private FormatException Error(string reason) => new($"条件 '{text}' を解析できません: {reason}。");
+        private FormatException Error(string reason) => new(SR.FormatConditionParseError(text, reason));
     }
 }
